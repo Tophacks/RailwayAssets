@@ -8,78 +8,78 @@ Standard set (1+4+CC). Friction brakes only (dynamic brake not commanded). Gradi
 
 | v0_kmh | load | gradient | rail | mode | stopped | distance_m | time_s | mean_decel |
 |---|---|---|---|---|---|---|---|---|
-| 80 | tare | 0 | dry | service | True | 351.4 | 29.3 | 0.758 |
-| 80 | tare | 0 | dry | emergency | True | 269.6 | 22 | 1.012 |
-| 80 | tare | 0 | wet | service | True | 351.4 | 29.3 | 0.758 |
-| 80 | tare | 0 | wet | emergency | True | 269.6 | 22 | 1.012 |
-| 80 | tare | -0.01 | dry | service | True | 393.9 | 32.8 | 0.678 |
-| 80 | tare | -0.01 | dry | emergency | True | 292.7 | 23.8 | 0.936 |
-| 80 | tare | -0.01 | wet | service | True | 393.9 | 32.8 | 0.678 |
-| 80 | tare | -0.01 | wet | emergency | True | 292.7 | 23.8 | 0.936 |
-| 80 | tare | 0.01 | dry | service | True | 317.1 | 26.5 | 0.84 |
-| 80 | tare | 0.01 | dry | emergency | True | 249.8 | 20.4 | 1.092 |
-| 80 | tare | 0.01 | wet | service | True | 317.1 | 26.5 | 0.84 |
-| 80 | tare | 0.01 | wet | emergency | True | 249.8 | 20.4 | 1.092 |
-| 80 | full (66 pax x 80 kg per car) | 0 | dry | service | True | 350.1 | 29.2 | 0.762 |
-| 80 | full (66 pax x 80 kg per car) | 0 | dry | emergency | True | 268.7 | 21.9 | 1.017 |
-| 80 | full (66 pax x 80 kg per car) | 0 | wet | service | True | 350.1 | 29.2 | 0.762 |
-| 80 | full (66 pax x 80 kg per car) | 0 | wet | emergency | True | 268.7 | 21.9 | 1.017 |
-| 80 | full (66 pax x 80 kg per car) | -0.01 | dry | service | True | 392.5 | 32.7 | 0.681 |
-| 80 | full (66 pax x 80 kg per car) | -0.01 | dry | emergency | True | 291.7 | 23.7 | 0.94 |
-| 80 | full (66 pax x 80 kg per car) | -0.01 | wet | service | True | 392.5 | 32.7 | 0.681 |
-| 80 | full (66 pax x 80 kg per car) | -0.01 | wet | emergency | True | 291.7 | 23.7 | 0.94 |
-| 80 | full (66 pax x 80 kg per car) | 0.01 | dry | service | True | 315.9 | 26.4 | 0.843 |
-| 80 | full (66 pax x 80 kg per car) | 0.01 | dry | emergency | True | 248.9 | 20.3 | 1.097 |
-| 80 | full (66 pax x 80 kg per car) | 0.01 | wet | service | True | 315.9 | 26.4 | 0.843 |
-| 80 | full (66 pax x 80 kg per car) | 0.01 | wet | emergency | True | 248.9 | 20.3 | 1.097 |
-| 130 | tare | 0 | dry | service | True | 858.8 | 45.5 | 0.794 |
-| 130 | tare | 0 | dry | emergency | True | 649.2 | 33.8 | 1.07 |
-| 130 | tare | 0 | wet | service | True | 858.8 | 45.5 | 0.794 |
-| 130 | tare | 0 | wet | emergency | True | 649.2 | 33.8 | 1.07 |
-| 130 | tare | -0.01 | dry | service | True | 960.2 | 50.9 | 0.709 |
-| 130 | tare | -0.01 | dry | emergency | True | 703.4 | 36.6 | 0.988 |
-| 130 | tare | -0.01 | wet | service | True | 960.2 | 50.9 | 0.709 |
-| 130 | tare | -0.01 | wet | emergency | True | 703.4 | 36.6 | 0.988 |
-| 130 | tare | 0.01 | dry | service | True | 776.7 | 41.1 | 0.878 |
-| 130 | tare | 0.01 | dry | emergency | True | 602.7 | 31.3 | 1.154 |
-| 130 | tare | 0.01 | wet | service | True | 776.7 | 41.1 | 0.878 |
-| 130 | tare | 0.01 | wet | emergency | True | 602.7 | 31.3 | 1.154 |
-| 130 | full (66 pax x 80 kg per car) | 0 | dry | service | True | 856.1 | 45.3 | 0.797 |
-| 130 | full (66 pax x 80 kg per car) | 0 | dry | emergency | True | 647.1 | 33.6 | 1.075 |
-| 130 | full (66 pax x 80 kg per car) | 0 | wet | service | True | 856.1 | 45.3 | 0.797 |
-| 130 | full (66 pax x 80 kg per car) | 0 | wet | emergency | True | 647.1 | 33.6 | 1.075 |
-| 130 | full (66 pax x 80 kg per car) | -0.01 | dry | service | True | 957.4 | 50.7 | 0.712 |
-| 130 | full (66 pax x 80 kg per car) | -0.01 | dry | emergency | True | 701.2 | 36.4 | 0.992 |
-| 130 | full (66 pax x 80 kg per car) | -0.01 | wet | service | True | 957.4 | 50.7 | 0.712 |
-| 130 | full (66 pax x 80 kg per car) | -0.01 | wet | emergency | True | 701.2 | 36.4 | 0.992 |
-| 130 | full (66 pax x 80 kg per car) | 0.01 | dry | service | True | 774.1 | 40.9 | 0.882 |
-| 130 | full (66 pax x 80 kg per car) | 0.01 | dry | emergency | True | 600.6 | 31.2 | 1.157 |
-| 130 | full (66 pax x 80 kg per car) | 0.01 | wet | service | True | 774.1 | 40.9 | 0.882 |
-| 130 | full (66 pax x 80 kg per car) | 0.01 | wet | emergency | True | 600.6 | 31.2 | 1.157 |
-| 160 | tare | 0 | dry | service | True | 1261 | 54.9 | 0.809 |
-| 160 | tare | 0 | dry | emergency | True | 949.7 | 40.6 | 1.093 |
-| 160 | tare | 0 | wet | service | True | 1261 | 54.9 | 0.809 |
-| 160 | tare | 0 | wet | emergency | True | 949.7 | 40.6 | 1.093 |
-| 160 | tare | -0.01 | dry | service | True | 1407 | 61.4 | 0.724 |
-| 160 | tare | -0.01 | dry | emergency | True | 1028 | 44 | 1.009 |
-| 160 | tare | -0.01 | wet | service | True | 1407 | 61.4 | 0.724 |
-| 160 | tare | -0.01 | wet | emergency | True | 1028 | 44 | 1.009 |
-| 160 | tare | 0.01 | dry | service | True | 1142 | 49.7 | 0.893 |
-| 160 | tare | 0.01 | dry | emergency | True | 882.4 | 37.8 | 1.176 |
-| 160 | tare | 0.01 | wet | service | True | 1142 | 49.7 | 0.893 |
-| 160 | tare | 0.01 | wet | emergency | True | 882.4 | 37.8 | 1.176 |
-| 160 | full (66 pax x 80 kg per car) | 0 | dry | service | True | 1257 | 54.7 | 0.812 |
-| 160 | full (66 pax x 80 kg per car) | 0 | dry | emergency | True | 946.9 | 40.5 | 1.097 |
-| 160 | full (66 pax x 80 kg per car) | 0 | wet | service | True | 1257 | 54.7 | 0.812 |
-| 160 | full (66 pax x 80 kg per car) | 0 | wet | emergency | True | 946.9 | 40.5 | 1.097 |
-| 160 | full (66 pax x 80 kg per car) | -0.01 | dry | service | True | 1404 | 61.2 | 0.726 |
-| 160 | full (66 pax x 80 kg per car) | -0.01 | dry | emergency | True | 1025 | 43.8 | 1.014 |
-| 160 | full (66 pax x 80 kg per car) | -0.01 | wet | service | True | 1404 | 61.2 | 0.726 |
-| 160 | full (66 pax x 80 kg per car) | -0.01 | wet | emergency | True | 1025 | 43.8 | 1.014 |
-| 160 | full (66 pax x 80 kg per car) | 0.01 | dry | service | True | 1138 | 49.5 | 0.897 |
-| 160 | full (66 pax x 80 kg per car) | 0.01 | dry | emergency | True | 879.6 | 37.6 | 1.18 |
-| 160 | full (66 pax x 80 kg per car) | 0.01 | wet | service | True | 1138 | 49.5 | 0.897 |
-| 160 | full (66 pax x 80 kg per car) | 0.01 | wet | emergency | True | 879.6 | 37.6 | 1.18 |
+| 80 | tare | 0 | dry | service | True | 352.3 | 29.4 | 0.757 |
+| 80 | tare | 0 | dry | emergency | True | 270.5 | 22 | 1.012 |
+| 80 | tare | 0 | wet | service | True | 352.3 | 29.4 | 0.757 |
+| 80 | tare | 0 | wet | emergency | True | 270.5 | 22 | 1.012 |
+| 80 | tare | -0.01 | dry | service | True | 394.9 | 32.9 | 0.676 |
+| 80 | tare | -0.01 | dry | emergency | True | 293.7 | 23.8 | 0.934 |
+| 80 | tare | -0.01 | wet | service | True | 394.9 | 32.9 | 0.676 |
+| 80 | tare | -0.01 | wet | emergency | True | 293.7 | 23.8 | 0.934 |
+| 80 | tare | 0.01 | dry | service | True | 317.9 | 26.5 | 0.839 |
+| 80 | tare | 0.01 | dry | emergency | True | 250.6 | 20.4 | 1.089 |
+| 80 | tare | 0.01 | wet | service | True | 317.9 | 26.5 | 0.839 |
+| 80 | tare | 0.01 | wet | emergency | True | 250.6 | 20.4 | 1.089 |
+| 80 | full (66 pax x 80 kg per car) | 0 | dry | service | True | 351 | 29.2 | 0.761 |
+| 80 | full (66 pax x 80 kg per car) | 0 | dry | emergency | True | 269.6 | 21.9 | 1.015 |
+| 80 | full (66 pax x 80 kg per car) | 0 | wet | service | True | 351 | 29.2 | 0.761 |
+| 80 | full (66 pax x 80 kg per car) | 0 | wet | emergency | True | 269.6 | 21.9 | 1.015 |
+| 80 | full (66 pax x 80 kg per car) | -0.01 | dry | service | True | 393.5 | 32.7 | 0.68 |
+| 80 | full (66 pax x 80 kg per car) | -0.01 | dry | emergency | True | 292.7 | 23.7 | 0.938 |
+| 80 | full (66 pax x 80 kg per car) | -0.01 | wet | service | True | 393.5 | 32.7 | 0.68 |
+| 80 | full (66 pax x 80 kg per car) | -0.01 | wet | emergency | True | 292.7 | 23.7 | 0.938 |
+| 80 | full (66 pax x 80 kg per car) | 0.01 | dry | service | True | 316.7 | 26.4 | 0.842 |
+| 80 | full (66 pax x 80 kg per car) | 0.01 | dry | emergency | True | 249.7 | 20.3 | 1.095 |
+| 80 | full (66 pax x 80 kg per car) | 0.01 | wet | service | True | 316.7 | 26.4 | 0.842 |
+| 80 | full (66 pax x 80 kg per car) | 0.01 | wet | emergency | True | 249.7 | 20.3 | 1.095 |
+| 130 | tare | 0 | dry | service | True | 860.2 | 45.5 | 0.793 |
+| 130 | tare | 0 | dry | emergency | True | 650.6 | 33.8 | 1.07 |
+| 130 | tare | 0 | wet | service | True | 860.2 | 45.5 | 0.793 |
+| 130 | tare | 0 | wet | emergency | True | 650.6 | 33.8 | 1.07 |
+| 130 | tare | -0.01 | dry | service | True | 961.8 | 50.9 | 0.709 |
+| 130 | tare | -0.01 | dry | emergency | True | 705 | 36.6 | 0.987 |
+| 130 | tare | -0.01 | wet | service | True | 961.8 | 50.9 | 0.709 |
+| 130 | tare | -0.01 | wet | emergency | True | 705 | 36.6 | 0.987 |
+| 130 | tare | 0.01 | dry | service | True | 777.9 | 41.1 | 0.878 |
+| 130 | tare | 0.01 | dry | emergency | True | 604 | 31.4 | 1.152 |
+| 130 | tare | 0.01 | wet | service | True | 777.9 | 41.1 | 0.878 |
+| 130 | tare | 0.01 | wet | emergency | True | 604 | 31.4 | 1.152 |
+| 130 | full (66 pax x 80 kg per car) | 0 | dry | service | True | 857.5 | 45.3 | 0.796 |
+| 130 | full (66 pax x 80 kg per car) | 0 | dry | emergency | True | 648.5 | 33.7 | 1.073 |
+| 130 | full (66 pax x 80 kg per car) | 0 | wet | service | True | 857.5 | 45.3 | 0.796 |
+| 130 | full (66 pax x 80 kg per car) | 0 | wet | emergency | True | 648.5 | 33.7 | 1.073 |
+| 130 | full (66 pax x 80 kg per car) | -0.01 | dry | service | True | 959 | 50.7 | 0.712 |
+| 130 | full (66 pax x 80 kg per car) | -0.01 | dry | emergency | True | 702.7 | 36.5 | 0.991 |
+| 130 | full (66 pax x 80 kg per car) | -0.01 | wet | service | True | 959 | 50.7 | 0.712 |
+| 130 | full (66 pax x 80 kg per car) | -0.01 | wet | emergency | True | 702.7 | 36.5 | 0.991 |
+| 130 | full (66 pax x 80 kg per car) | 0.01 | dry | service | True | 775.3 | 41 | 0.881 |
+| 130 | full (66 pax x 80 kg per car) | 0.01 | dry | emergency | True | 601.9 | 31.2 | 1.157 |
+| 130 | full (66 pax x 80 kg per car) | 0.01 | wet | service | True | 775.3 | 41 | 0.881 |
+| 130 | full (66 pax x 80 kg per car) | 0.01 | wet | emergency | True | 601.9 | 31.2 | 1.157 |
+| 160 | tare | 0 | dry | service | True | 1262 | 55 | 0.808 |
+| 160 | tare | 0 | dry | emergency | True | 951.4 | 40.7 | 1.092 |
+| 160 | tare | 0 | wet | service | True | 1262 | 55 | 0.808 |
+| 160 | tare | 0 | wet | emergency | True | 951.4 | 40.7 | 1.092 |
+| 160 | tare | -0.01 | dry | service | True | 1409 | 61.4 | 0.723 |
+| 160 | tare | -0.01 | dry | emergency | True | 1030 | 44 | 1.009 |
+| 160 | tare | -0.01 | wet | service | True | 1409 | 61.4 | 0.723 |
+| 160 | tare | -0.01 | wet | emergency | True | 1030 | 44.1 | 1.008 |
+| 160 | tare | 0.01 | dry | service | True | 1143 | 49.7 | 0.893 |
+| 160 | tare | 0.01 | dry | emergency | True | 884 | 37.8 | 1.176 |
+| 160 | tare | 0.01 | wet | service | True | 1143 | 49.7 | 0.893 |
+| 160 | tare | 0.01 | wet | emergency | True | 884 | 37.8 | 1.176 |
+| 160 | full (66 pax x 80 kg per car) | 0 | dry | service | True | 1259 | 54.8 | 0.811 |
+| 160 | full (66 pax x 80 kg per car) | 0 | dry | emergency | True | 948.6 | 40.5 | 1.096 |
+| 160 | full (66 pax x 80 kg per car) | 0 | wet | service | True | 1259 | 54.8 | 0.811 |
+| 160 | full (66 pax x 80 kg per car) | 0 | wet | emergency | True | 948.6 | 40.5 | 1.096 |
+| 160 | full (66 pax x 80 kg per car) | -0.01 | dry | service | True | 1406 | 61.2 | 0.726 |
+| 160 | full (66 pax x 80 kg per car) | -0.01 | dry | emergency | True | 1027 | 43.9 | 1.012 |
+| 160 | full (66 pax x 80 kg per car) | -0.01 | wet | service | True | 1406 | 61.2 | 0.726 |
+| 160 | full (66 pax x 80 kg per car) | -0.01 | wet | emergency | True | 1027 | 43.9 | 1.012 |
+| 160 | full (66 pax x 80 kg per car) | 0.01 | dry | service | True | 1140 | 49.5 | 0.897 |
+| 160 | full (66 pax x 80 kg per car) | 0.01 | dry | emergency | True | 881.2 | 37.6 | 1.18 |
+| 160 | full (66 pax x 80 kg per car) | 0.01 | wet | service | True | 1140 | 49.5 | 0.897 |
+| 160 | full (66 pax x 80 kg per car) | 0.01 | wet | emergency | True | 881.2 | 37.6 | 1.18 |
 
 
 > Model output with documented and ESTIMATED parameters; not validated against operational data.

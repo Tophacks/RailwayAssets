@@ -6,13 +6,13 @@
     {
       "rail": "dry",
       "max_traction_first_30s_kN": 262.2,
-      "adhesion_limit_at_that_instant_kN": 295.2,
+      "adhesion_limit_at_that_instant_kN": 295.1,
       "to_100_kmh": {
-        "time_s": 87.7,
-        "distance_m": 1427,
-        "fuel_L": 16.41
+        "time_s": 87.8,
+        "distance_m": 1428,
+        "fuel_L": 16.42
       },
-      "emergency_stop_from_100_kmh_m": 402.7,
+      "emergency_stop_from_100_kmh_m": 403.8,
       "emergency_stop_time_s": 26.7
     },
     {
@@ -20,11 +20,11 @@
       "max_traction_first_30s_kN": 214.3,
       "adhesion_limit_at_that_instant_kN": 214.3,
       "to_100_kmh": {
-        "time_s": 90.7,
+        "time_s": 90.8,
         "distance_m": 1451,
         "fuel_L": 16.53
       },
-      "emergency_stop_from_100_kmh_m": 402.7,
+      "emergency_stop_from_100_kmh_m": 403.8,
       "emergency_stop_time_s": 26.7
     },
     {
@@ -33,11 +33,11 @@
       "adhesion_limit_at_that_instant_kN": 173.5,
       "to_100_kmh": {
         "time_s": 99.7,
-        "distance_m": 1534,
+        "distance_m": 1535,
         "fuel_L": 16.87
       },
-      "emergency_stop_from_100_kmh_m": 435.6,
-      "emergency_stop_time_s": 28.5
+      "emergency_stop_from_100_kmh_m": 436.7,
+      "emergency_stop_time_s": 28.6
     },
     {
       "rail": "leaves",
@@ -48,19 +48,19 @@
         "distance_m": 2307,
         "fuel_L": 19.19
       },
-      "emergency_stop_from_100_kmh_m": 665.3,
+      "emergency_stop_from_100_kmh_m": 666.3,
       "emergency_stop_time_s": 44.3
     },
     {
       "rail": "ice",
-      "max_traction_first_30s_kN": 125.8,
-      "adhesion_limit_at_that_instant_kN": 125.8,
+      "max_traction_first_30s_kN": 125.9,
+      "adhesion_limit_at_that_instant_kN": 125.9,
       "to_100_kmh": {
         "time_s": 130.5,
-        "distance_m": 1941,
+        "distance_m": 1942,
         "fuel_L": 18.15
       },
-      "emergency_stop_from_100_kmh_m": 581.1,
+      "emergency_stop_from_100_kmh_m": 582.2,
       "emergency_stop_time_s": 38.4
     }
   ],

@@ -8,11 +8,11 @@ Curtius-Kniffler adhesion scaled by literature-derived condition factors (wet 0.
 
 | rail | max_traction_first_30s_kN | adhesion_limit_at_that_instant_kN | to_100_kmh | emergency_stop_from_100_kmh_m | emergency_stop_time_s |
 |---|---|---|---|---|---|
-| dry | 262.2 | 295.2 | time_s=87.7, distance_m=1427, fuel_L=16.41 | 402.7 | 26.7 |
-| wet | 214.3 | 214.3 | time_s=90.7, distance_m=1451, fuel_L=16.53 | 402.7 | 26.7 |
-| snow | 173.5 | 173.5 | time_s=99.7, distance_m=1534, fuel_L=16.87 | 435.6 | 28.5 |
-| leaves | 108.8 | 108.8 | time_s=153.8, distance_m=2307, fuel_L=19.19 | 665.3 | 44.3 |
-| ice | 125.8 | 125.8 | time_s=130.5, distance_m=1941, fuel_L=18.15 | 581.1 | 38.4 |
+| dry | 262.2 | 295.1 | time_s=87.8, distance_m=1428, fuel_L=16.42 | 403.8 | 26.7 |
+| wet | 214.3 | 214.3 | time_s=90.8, distance_m=1451, fuel_L=16.53 | 403.8 | 26.7 |
+| snow | 173.5 | 173.5 | time_s=99.7, distance_m=1535, fuel_L=16.87 | 436.7 | 28.6 |
+| leaves | 108.8 | 108.8 | time_s=153.8, distance_m=2307, fuel_L=19.19 | 666.3 | 44.3 |
+| ice | 125.9 | 125.9 | time_s=130.5, distance_m=1942, fuel_L=18.15 | 582.2 | 38.4 |
 
 
 > Model output with documented and ESTIMATED parameters; not validated against operational data.

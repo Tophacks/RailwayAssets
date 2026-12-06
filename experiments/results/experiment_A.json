@@ -9,18 +9,18 @@
       "mass_t": 323.208,
       "length_m": 125.42500000000001,
       "to_100_kmh": {
-        "time_s": 75.4,
-        "distance_m": 1207.0,
-        "fuel_L": 13.82,
-        "wheel_energy_MJ": 147.7
+        "time_s": 75.5,
+        "distance_m": 1209.0,
+        "fuel_L": 13.84,
+        "wheel_energy_MJ": 147.9
       },
       "to_160_kmh": {
-        "time_s": 204.9,
-        "distance_m": 6049.0,
-        "fuel_L": 41.74,
-        "wheel_energy_MJ": 454.8
+        "time_s": 205.0,
+        "distance_m": 6051.0,
+        "fuel_L": 41.75,
+        "wheel_energy_MJ": 454.9
       },
-      "max_acceleration_m_s2": 0.707,
+      "max_acceleration_m_s2": 0.708,
       "speed_at_1800s_kmh": 201.2,
       "residual_acceleration_at_1800s_m_s2": 0.01648
     },
@@ -31,19 +31,19 @@
       "length_m": 151.333,
       "to_100_kmh": {
         "time_s": 87.8,
-        "distance_m": 1430.0,
-        "fuel_L": 16.43,
-        "wheel_energy_MJ": 171.8
+        "distance_m": 1428.0,
+        "fuel_L": 16.42,
+        "wheel_energy_MJ": 171.7
       },
       "to_160_kmh": {
-        "time_s": 249.9,
-        "distance_m": 7511.0,
-        "fuel_L": 51.37,
-        "wheel_energy_MJ": 547.8
+        "time_s": 250.0,
+        "distance_m": 7513.0,
+        "fuel_L": 51.38,
+        "wheel_energy_MJ": 548.0
       },
       "max_acceleration_m_s2": 0.628,
       "speed_at_1800s_kmh": 201.2,
-      "residual_acceleration_at_1800s_m_s2": 0.00292
+      "residual_acceleration_at_1800s_m_s2": 0.00293
     },
     {
       "config": "1 loco + 6 coaches + cab car",
@@ -51,16 +51,16 @@
       "mass_t": 475.614,
       "length_m": 203.149,
       "to_100_kmh": {
-        "time_s": 114.9,
-        "distance_m": 1923.0,
-        "fuel_L": 22.17,
-        "wheel_energy_MJ": 221.6
+        "time_s": 115.0,
+        "distance_m": 1924.0,
+        "fuel_L": 22.18,
+        "wheel_energy_MJ": 221.7
       },
       "to_160_kmh": {
         "time_s": 365.7,
-        "distance_m": 11416.0,
-        "fuel_L": 76.23,
-        "wheel_energy_MJ": 777.6
+        "distance_m": 11414.0,
+        "fuel_L": 76.22,
+        "wheel_energy_MJ": 777.5
       },
       "max_acceleration_m_s2": 0.511,
       "speed_at_1800s_kmh": 187.9,
@@ -73,19 +73,19 @@
       "length_m": 276.75800000000004,
       "to_100_kmh": {
         "time_s": 80.8,
-        "distance_m": 1300.0,
-        "fuel_L": 29.91,
-        "wheel_energy_MJ": 316.1
+        "distance_m": 1298.0,
+        "fuel_L": 29.89,
+        "wheel_energy_MJ": 315.8
       },
       "to_160_kmh": {
-        "time_s": 213.6,
-        "distance_m": 6248.0,
-        "fuel_L": 87.16,
-        "wheel_energy_MJ": 939.0
+        "time_s": 213.7,
+        "distance_m": 6250.0,
+        "fuel_L": 87.18,
+        "wheel_energy_MJ": 939.3
       },
       "max_acceleration_m_s2": 0.666,
       "speed_at_1800s_kmh": 201.2,
-      "residual_acceleration_at_1800s_m_s2": 0.02986
+      "residual_acceleration_at_1800s_m_s2": 0.02987
     }
   ],
   "meta": {

@@ -8,10 +8,10 @@ Level tangent track, dry rail, tare mass with reference fuel, full throttle from
 
 | config | vehicles | mass_t | length_m | to_100_kmh | to_160_kmh | max_acceleration_m_s2 | speed_at_1800s_kmh | residual_acceleration_at_1800s_m_s2 |
 |---|---|---|---|---|---|---|---|---|
-| 1 loco + 3 coaches + cab car | 5 | 323.2 | 125.4 | time_s=75.4, distance_m=1207, fuel_L=13.82, wheel_energy_MJ=147.7 | time_s=204.9, distance_m=6049, fuel_L=41.74, wheel_energy_MJ=454.8 | 0.707 | 201.2 | 0.01648 |
-| 1 loco + 4 coaches + cab car (standard set) | 6 | 374 | 151.3 | time_s=87.8, distance_m=1430, fuel_L=16.43, wheel_energy_MJ=171.8 | time_s=249.9, distance_m=7511, fuel_L=51.37, wheel_energy_MJ=547.8 | 0.628 | 201.2 | 0.00292 |
-| 1 loco + 6 coaches + cab car | 8 | 475.6 | 203.1 | time_s=114.9, distance_m=1923, fuel_L=22.17, wheel_energy_MJ=221.6 | time_s=365.7, distance_m=1.142e+04, fuel_L=76.23, wheel_energy_MJ=777.6 | 0.511 | 187.9 | 7e-05 |
-| 2 locos + 8 coaches + cab car (hypothetical) | 11 | 697.2 | 276.8 | time_s=80.8, distance_m=1300, fuel_L=29.91, wheel_energy_MJ=316.1 | time_s=213.6, distance_m=6248, fuel_L=87.16, wheel_energy_MJ=939 | 0.666 | 201.2 | 0.02986 |
+| 1 loco + 3 coaches + cab car | 5 | 323.2 | 125.4 | time_s=75.5, distance_m=1209, fuel_L=13.84, wheel_energy_MJ=147.9 | time_s=205, distance_m=6051, fuel_L=41.75, wheel_energy_MJ=454.9 | 0.708 | 201.2 | 0.01648 |
+| 1 loco + 4 coaches + cab car (standard set) | 6 | 374 | 151.3 | time_s=87.8, distance_m=1428, fuel_L=16.42, wheel_energy_MJ=171.7 | time_s=250, distance_m=7513, fuel_L=51.38, wheel_energy_MJ=548 | 0.628 | 201.2 | 0.00293 |
+| 1 loco + 6 coaches + cab car | 8 | 475.6 | 203.1 | time_s=115, distance_m=1924, fuel_L=22.18, wheel_energy_MJ=221.7 | time_s=365.7, distance_m=1.141e+04, fuel_L=76.22, wheel_energy_MJ=777.5 | 0.511 | 187.9 | 7e-05 |
+| 2 locos + 8 coaches + cab car (hypothetical) | 11 | 697.2 | 276.8 | time_s=80.8, distance_m=1298, fuel_L=29.89, wheel_energy_MJ=315.8 | time_s=213.7, distance_m=6250, fuel_L=87.18, wheel_energy_MJ=939.3 | 0.666 | 201.2 | 0.02987 |
 
 
 > Model output with documented and ESTIMATED parameters; not validated against operational data.

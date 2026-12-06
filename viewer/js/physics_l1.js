@@ -66,10 +66,16 @@ export class TrainL1JS {
     const bs = this.d.brake_system;
     this.d.vehicles.forEach((v, i) => {
       const delay = bs.initial_delay + v.brake_distance / bs.propagation_speed;
-      const target = this._targetAt(t + dt - delay);
-      const cy = this.cyl[i];
-      const tau = target > cy ? v.tau_apply : v.tau_release;
-      this.cyl[i] = target + (cy - target) * Math.exp(-dt / tau);
+      // exact piecewise update between command arrivals inside the step (as physics/braking/pneumatic.py)
+      const lo = t - delay, hi = t + dt - delay;
+      const edges = [lo, ...this.cmdT.filter((x) => x > lo && x < hi), hi];
+      let cy = this.cyl[i];
+      for (let k = 0; k + 1 < edges.length; k++) {
+        const target = this._targetAt(edges[k]);
+        const tau = target > cy ? v.tau_apply : v.tau_release;
+        cy = target + (cy - target) * Math.exp(-(edges[k + 1] - edges[k]) / tau);
+      }
+      this.cyl[i] = cy;
     });
   }
   _mu(v) {

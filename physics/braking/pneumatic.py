@@ -60,12 +60,19 @@ class PneumaticBrakeSystem:
         return self.initial_delay + self.distances[i] / self.propagation_speed
 
     def update(self, t: float, dt: float) -> None:
-        """Advance cylinders from t to t+dt (target sampled at end of step, i.e. after delay)."""
+        """Advance cylinders from t to t+dt exactly: the delayed command is piecewise constant, so the
+        first-order response is integrated segment by segment between command arrivals inside the step
+        (no step-size dependence of when a brake application starts; see Experiment H)."""
         for i, vp in enumerate(self.vehicles):
-            tgt = self._target_at(t + dt - self.delay(i))
+            a, b = t - self.delay(i), t + dt - self.delay(i)        # command-time window seen by vehicle i
+            k = bisect.bisect_right(self._cmd_t, a)
+            edges = [a] + [x for x in self._cmd_t[k:] if x < b] + [b]
             c = self.cylinder[i]
-            tau = vp.tau_apply if tgt > c else vp.tau_release
-            self.cylinder[i] = tgt + (c - tgt) * math.exp(-dt / tau)
+            for x0, x1 in zip(edges, edges[1:]):
+                tgt = self._target_at(x0)
+                tau = vp.tau_apply if tgt > c else vp.tau_release
+                c = tgt + (c - tgt) * math.exp(-(x1 - x0) / tau)
+            self.cylinder[i] = c
 
     def forces(self) -> list[float]:
         """Friction brake force magnitude per vehicle [N] (before adhesion limit)."""

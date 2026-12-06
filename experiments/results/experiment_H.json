@@ -8,59 +8,59 @@
       "splitting": "lie",
       "integrator": "euler",
       "dt": 1.0,
-      "position_error_m": 7.017881548539663,
-      "velocity_error_m_s": 0.5520164386486659,
-      "energy_closure_rel": 0.0124430856438317,
-      "wall_s": 0.027
+      "position_error_m": 23.165787869602354,
+      "velocity_error_m_s": 0.2806309243731775,
+      "energy_closure_rel": 0.01239147324264257,
+      "wall_s": 0.026
     },
     {
       "level": 1,
       "splitting": "lie",
       "integrator": "euler",
       "dt": 0.5,
-      "position_error_m": 2.574191240863911,
-      "velocity_error_m_s": 0.28838153176861603,
-      "energy_closure_rel": 0.006172911914929811,
-      "wall_s": 0.056
+      "position_error_m": 11.515527611049947,
+      "velocity_error_m_s": 0.13823509673834256,
+      "energy_closure_rel": 0.006160221193127538,
+      "wall_s": 0.055
     },
     {
       "level": 1,
       "splitting": "lie",
       "integrator": "euler",
       "dt": 0.2,
-      "position_error_m": 1.996298252237466,
-      "velocity_error_m_s": 0.10037385777127206,
-      "energy_closure_rel": 0.002456719064291581,
-      "wall_s": 0.145
+      "position_error_m": 4.632770253244416,
+      "velocity_error_m_s": 0.055997181504535476,
+      "energy_closure_rel": 0.002455178088553773,
+      "wall_s": 0.138
     },
     {
       "level": 1,
       "splitting": "lie",
       "integrator": "euler",
       "dt": 0.1,
-      "position_error_m": 1.4631641501136983,
-      "velocity_error_m_s": 0.04238815745568836,
-      "energy_closure_rel": 0.0012263887003983388,
-      "wall_s": 0.274
+      "position_error_m": 2.3259537732610625,
+      "velocity_error_m_s": 0.02785884005708361,
+      "energy_closure_rel": 0.0012261315443841939,
+      "wall_s": 0.272
     },
     {
       "level": 1,
       "splitting": "lie",
       "integrator": "euler",
       "dt": 0.05,
-      "position_error_m": 0.22282093449575768,
-      "velocity_error_m_s": 0.029797203032548403,
-      "energy_closure_rel": 0.0006128367231613137,
-      "wall_s": 0.543
+      "position_error_m": 1.1630212973568632,
+      "velocity_error_m_s": 0.013981315100306979,
+      "energy_closure_rel": 0.000612702662788093,
+      "wall_s": 0.545
     },
     {
       "level": 1,
       "splitting": "lie",
       "integrator": "heun",
       "dt": 1.0,
-      "position_error_m": 14.15150648213239,
-      "velocity_error_m_s": 0.5800264768898531,
-      "energy_closure_rel": 8.290629921304278e-07,
+      "position_error_m": 2.0946354111447363,
+      "velocity_error_m_s": 0.3091560750064568,
+      "energy_closure_rel": 8.287421551182273e-07,
       "wall_s": 0.04
     },
     {
@@ -68,240 +68,240 @@
       "splitting": "lie",
       "integrator": "heun",
       "dt": 0.5,
-      "position_error_m": 7.892920221246641,
-      "velocity_error_m_s": 0.3024105959047514,
-      "energy_closure_rel": 1.0453067236781935e-07,
-      "wall_s": 0.082
+      "position_error_m": 1.0755958000781902,
+      "velocity_error_m_s": 0.15240658379084326,
+      "energy_closure_rel": 1.04511328079776e-07,
+      "wall_s": 0.08
     },
     {
       "level": 1,
       "splitting": "lie",
       "integrator": "heun",
       "dt": 0.2,
-      "position_error_m": 2.159584013431413,
-      "velocity_error_m_s": 0.10600096692026995,
-      "energy_closure_rel": 6.762661893331313e-09,
-      "wall_s": 0.203
+      "position_error_m": 0.480138277772312,
+      "velocity_error_m_s": 0.06164100125916416,
+      "energy_closure_rel": 6.762291384709034e-09,
+      "wall_s": 0.193
     },
     {
       "level": 1,
       "splitting": "lie",
       "integrator": "heun",
       "dt": 0.1,
-      "position_error_m": 0.6097703947270929,
-      "velocity_error_m_s": 0.04520338802499069,
-      "energy_closure_rel": 8.358071842344835e-10,
-      "wall_s": 0.387
+      "position_error_m": 0.2535620106946226,
+      "velocity_error_m_s": 0.030676839352894447,
+      "energy_closure_rel": 8.357910380310945e-10,
+      "wall_s": 0.381
     },
     {
       "level": 1,
       "splitting": "lie",
       "integrator": "heun",
       "dt": 0.05,
-      "position_error_m": 0.8126700930079096,
-      "velocity_error_m_s": 0.031203678043963734,
-      "energy_closure_rel": 1.045401833100666e-10,
-      "wall_s": 0.781
+      "position_error_m": 0.12782434057498904,
+      "velocity_error_m_s": 0.015389318198956836,
+      "energy_closure_rel": 1.0454062133033615e-10,
+      "wall_s": 0.796
     },
     {
       "level": 1,
       "splitting": "lie",
       "integrator": "rk4",
       "dt": 1.0,
-      "position_error_m": 13.867955343323047,
-      "velocity_error_m_s": 0.579467301907167,
-      "energy_closure_rel": 1.0065624037628024e-08,
-      "wall_s": 0.061
+      "position_error_m": 2.3782335782607333,
+      "velocity_error_m_s": 0.3085841099813411,
+      "energy_closure_rel": 1.0065345757994862e-08,
+      "wall_s": 0.068
     },
     {
       "level": 1,
       "splitting": "lie",
       "integrator": "rk4",
       "dt": 0.5,
-      "position_error_m": 7.840671793516776,
-      "velocity_error_m_s": 0.30229538961990476,
-      "energy_closure_rel": 5.758917666836045e-10,
-      "wall_s": 0.128
+      "position_error_m": 1.1278526392161439,
+      "velocity_error_m_s": 0.15228903609693578,
+      "energy_closure_rel": 5.758827659962441e-10,
+      "wall_s": 0.134
     },
     {
       "level": 1,
       "splitting": "lie",
       "integrator": "rk4",
       "dt": 0.2,
-      "position_error_m": 2.1609459654901,
-      "velocity_error_m_s": 0.1059954924075397,
-      "energy_closure_rel": 1.2266275570368992e-11,
-      "wall_s": 0.325
+      "position_error_m": 0.4787772768340801,
+      "velocity_error_m_s": 0.061635321636624774,
+      "energy_closure_rel": 1.2265565949121813e-11,
+      "wall_s": 0.335
     },
     {
       "level": 1,
       "splitting": "lie",
       "integrator": "rk4",
       "dt": 0.1,
-      "position_error_m": 0.6061205529385916,
-      "velocity_error_m_s": 0.04519668434681989,
-      "energy_closure_rel": 1.3112982211798356e-12,
-      "wall_s": 0.633
+      "position_error_m": 0.2572117262498068,
+      "velocity_error_m_s": 0.030670151969179216,
+      "energy_closure_rel": 1.3109621528683895e-12,
+      "wall_s": 0.702
     },
     {
       "level": 1,
       "splitting": "lie",
       "integrator": "rk4",
       "dt": 0.05,
-      "position_error_m": 0.8117900893475962,
-      "velocity_error_m_s": 0.031202047663868804,
-      "energy_closure_rel": 7.65729780888661e-14,
-      "wall_s": 1.304
+      "position_error_m": 0.1287044113223601,
+      "velocity_error_m_s": 0.015387675667264844,
+      "energy_closure_rel": 7.43394566658755e-14,
+      "wall_s": 1.327
     },
     {
       "level": 1,
       "splitting": "strang",
       "integrator": "euler",
       "dt": 1.0,
-      "position_error_m": 11.729632329890592,
-      "velocity_error_m_s": 0.11958119520552479,
-      "energy_closure_rel": 0.012349701924428847,
-      "wall_s": 0.041
+      "position_error_m": 20.734286053905635,
+      "velocity_error_m_s": 0.032736716372157026,
+      "energy_closure_rel": 0.012324968095240025,
+      "wall_s": 0.042
     },
     {
       "level": 1,
       "splitting": "strang",
       "integrator": "euler",
       "dt": 0.5,
-      "position_error_m": 5.905480427578368,
-      "velocity_error_m_s": 0.061076067331187645,
-      "energy_closure_rel": 0.0061485345512362665,
-      "wall_s": 0.082
+      "position_error_m": 10.287048912076898,
+      "velocity_error_m_s": 0.012980401829259414,
+      "energy_closure_rel": 0.006142015764731921,
+      "wall_s": 0.087
     },
     {
       "level": 1,
       "splitting": "strang",
       "integrator": "euler",
       "dt": 0.2,
-      "position_error_m": 3.2897516415678183,
-      "velocity_error_m_s": 0.008634624390500889,
-      "energy_closure_rel": 0.0024528528833210167,
-      "wall_s": 0.202
+      "position_error_m": 4.152290126425214,
+      "velocity_error_m_s": 0.005915086186327301,
+      "energy_closure_rel": 0.002452337806440277,
+      "wall_s": 0.247
     },
     {
       "level": 1,
       "splitting": "strang",
       "integrator": "euler",
       "dt": 0.1,
-      "position_error_m": 1.133499416205268,
-      "velocity_error_m_s": 0.01294205299768425,
-      "energy_closure_rel": 0.0012256943102167564,
-      "wall_s": 0.385
+      "position_error_m": 2.0626146265040006,
+      "velocity_error_m_s": 0.002707214615992548,
+      "energy_closure_rel": 0.0012254245976216836,
+      "wall_s": 0.414
     },
     {
       "level": 1,
       "splitting": "strang",
       "integrator": "euler",
       "dt": 0.05,
-      "position_error_m": 0.5505902390941628,
-      "velocity_error_m_s": 0.006753904431842983,
-      "energy_closure_rel": 0.0006125993173082801,
-      "wall_s": 0.789
+      "position_error_m": 1.0337245086784606,
+      "velocity_error_m_s": 0.0013834044389575695,
+      "energy_closure_rel": 0.0006125266119573069,
+      "wall_s": 0.823
     },
     {
       "level": 1,
       "splitting": "strang",
       "integrator": "heun",
       "dt": 1.0,
-      "position_error_m": 9.231374757239792,
-      "velocity_error_m_s": 0.1478953821431208,
-      "energy_closure_rel": 8.615964562302637e-07,
-      "wall_s": 0.051
+      "position_error_m": 0.17155201648984075,
+      "velocity_error_m_s": 0.004130899780570019,
+      "energy_closure_rel": 8.614468430897958e-07,
+      "wall_s": 0.056
     },
     {
       "level": 1,
       "splitting": "strang",
       "integrator": "heun",
       "dt": 0.5,
-      "position_error_m": 4.506949438135962,
-      "velocity_error_m_s": 0.07518752207887935,
-      "energy_closure_rel": 1.0511940734497857e-07,
-      "wall_s": 0.104
+      "position_error_m": 0.1118592759285093,
+      "velocity_error_m_s": 0.0012011171716697078,
+      "energy_closure_rel": 1.0510961864225407e-07,
+      "wall_s": 0.106
     },
     {
       "level": 1,
       "splitting": "strang",
       "integrator": "heun",
       "dt": 0.2,
-      "position_error_m": 0.8572976413097422,
-      "velocity_error_m_s": 0.014275299813646392,
-      "energy_closure_rel": 6.6777708404541315e-09,
-      "wall_s": 0.28
+      "position_error_m": 0.006328076510726532,
+      "velocity_error_m_s": 0.0002688032089226411,
+      "energy_closure_rel": 6.677646284405698e-09,
+      "wall_s": 0.264
     },
     {
       "level": 1,
       "splitting": "strang",
       "integrator": "heun",
       "dt": 0.1,
-      "position_error_m": 0.93779607727447,
-      "velocity_error_m_s": 0.015757543717968225,
-      "energy_closure_rel": 8.411123439329402e-10,
-      "wall_s": 0.566
+      "position_error_m": 0.008098172021163919,
+      "velocity_error_m_s": 0.00011129593408032434,
+      "energy_closure_rel": 8.410966799475047e-10,
+      "wall_s": 0.539
     },
     {
       "level": 1,
       "splitting": "strang",
       "integrator": "heun",
       "dt": 0.05,
-      "position_error_m": 0.48433644720535085,
-      "velocity_error_m_s": 0.0081612414323331,
-      "energy_closure_rel": 1.0486046922890788e-10,
-      "wall_s": 1.155
+      "position_error_m": 0.0010469491235198802,
+      "velocity_error_m_s": 2.4726734303648357e-05,
+      "energy_closure_rel": 1.0485577720434738e-10,
+      "wall_s": 1.085
     },
     {
       "level": 1,
       "splitting": "strang",
       "integrator": "rk4",
       "dt": 1.0,
-      "position_error_m": 9.204162617317706,
-      "velocity_error_m_s": 0.14767231329477593,
-      "energy_closure_rel": 8.060549765141002e-09,
-      "wall_s": 0.096
+      "position_error_m": 0.14439064637463161,
+      "velocity_error_m_s": 0.004350347280849931,
+      "energy_closure_rel": 8.060410907778032e-09,
+      "wall_s": 0.079
     },
     {
       "level": 1,
       "splitting": "strang",
       "integrator": "rk4",
       "dt": 0.5,
-      "position_error_m": 4.47544103490327,
-      "velocity_error_m_s": 0.0750986842908965,
-      "energy_closure_rel": 5.339927703471822e-10,
-      "wall_s": 0.154
+      "position_error_m": 0.08036068307774258,
+      "velocity_error_m_s": 0.0011133689676006142,
+      "energy_closure_rel": 5.339879020109694e-10,
+      "wall_s": 0.16
     },
     {
       "level": 1,
       "splitting": "strang",
       "integrator": "rk4",
       "dt": 0.2,
-      "position_error_m": 0.8422421977957129,
-      "velocity_error_m_s": 0.014247724252825833,
-      "energy_closure_rel": 2.132537806640687e-11,
-      "wall_s": 0.371
+      "position_error_m": 0.02138282838404848,
+      "velocity_error_m_s": 0.00029628141734061586,
+      "energy_closure_rel": 2.132396439754173e-11,
+      "wall_s": 0.41
     },
     {
       "level": 1,
       "splitting": "strang",
       "integrator": "rk4",
       "dt": 0.1,
-      "position_error_m": 0.9381194126090122,
-      "velocity_error_m_s": 0.015756101794301536,
-      "energy_closure_rel": 7.628045459529433e-13,
-      "wall_s": 0.756
+      "position_error_m": 0.008421377809099795,
+      "velocity_error_m_s": 0.00010982820609495292,
+      "energy_closure_rel": 7.645825660388803e-13,
+      "wall_s": 0.797
     },
     {
       "level": 1,
       "splitting": "strang",
       "integrator": "rk4",
       "dt": 0.05,
-      "position_error_m": 0.4843850102242868,
-      "velocity_error_m_s": 0.008160848069216797,
-      "energy_closure_rel": 4.5739517553096073e-14,
-      "wall_s": 1.53
+      "position_error_m": 0.0010955065472444403,
+      "velocity_error_m_s": 2.4331810704047996e-05,
+      "energy_closure_rel": 4.5565062840881285e-14,
+      "wall_s": 1.675
     }
   ],
   "results_l2": [
@@ -310,76 +310,76 @@
       "integrator": "semi_implicit_euler",
       "dt": 0.02,
       "finite": true,
-      "position_error_m": 0.031128971067801103,
-      "velocity_error_m_s": 0.0066431509107820474,
+      "position_error_m": 0.16997804795391858,
+      "velocity_error_m_s": 0.0009662465745687854,
       "max_coupler_force_kN": 174.24,
       "max_coupler_force_ref_kN": 174.35,
-      "energy_closure_rel": 0.0008946979330553843,
-      "wall_s": 0.96
+      "energy_closure_rel": 0.0008945223062775365,
+      "wall_s": 1.0
     },
     {
       "level": 2,
       "integrator": "semi_implicit_euler",
       "dt": 0.01,
       "finite": true,
-      "position_error_m": 0.051622636034380776,
-      "velocity_error_m_s": 0.001198141589163093,
+      "position_error_m": 0.08162835345547137,
+      "velocity_error_m_s": 0.00046400974593474587,
       "max_coupler_force_kN": 174.31,
       "max_coupler_force_ref_kN": 174.35,
-      "energy_closure_rel": 0.00044721643067257194,
-      "wall_s": 1.88
+      "energy_closure_rel": 0.00044719177156657554,
+      "wall_s": 2.01
     },
     {
       "level": 2,
       "integrator": "semi_implicit_euler",
       "dt": 0.005,
       "finite": true,
-      "position_error_m": 0.012398287605037694,
-      "velocity_error_m_s": 0.0012219282335008685,
+      "position_error_m": 0.038703022818253885,
+      "velocity_error_m_s": 0.00022010909274250423,
       "max_coupler_force_kN": 174.34,
       "max_coupler_force_ref_kN": 174.35,
-      "energy_closure_rel": 0.00022358623293677364,
-      "wall_s": 3.88
+      "energy_closure_rel": 0.0002235772033259954,
+      "wall_s": 3.94
     },
     {
       "level": 2,
       "integrator": "semi_implicit_euler",
       "dt": 0.002,
       "finite": true,
-      "position_error_m": 0.004120986412999628,
-      "velocity_error_m_s": 0.00040748309753002587,
+      "position_error_m": 0.012891404624497227,
+      "velocity_error_m_s": 7.335611177783363e-05,
       "max_coupler_force_kN": 174.35,
       "max_coupler_force_ref_kN": 174.35,
-      "energy_closure_rel": 8.94278828654663e-05,
-      "wall_s": 9.64
+      "energy_closure_rel": 8.94264450988752e-05,
+      "wall_s": 10.07
     },
     {
       "level": 2,
       "integrator": "semi_implicit_euler",
       "dt": 0.001,
       "finite": true,
-      "position_error_m": 0.003923949427417028,
-      "velocity_error_m_s": 2.323716797647535e-06,
+      "position_error_m": 0.00429564792830206,
+      "velocity_error_m_s": 2.4442286457926343e-05,
       "max_coupler_force_kN": 174.35,
       "max_coupler_force_ref_kN": 174.35,
-      "energy_closure_rel": 4.471271721616938e-05,
-      "wall_s": 19.46
+      "energy_closure_rel": 4.4712489726140894e-05,
+      "wall_s": 19.77
     }
   ],
   "reference_l1": {
-    "s": 7893.454219438639,
-    "v": 4.262540311123358,
-    "energy_err_rel": 1.1277269129109214e-13,
-    "wall_s": 15.587696322,
+    "s": 7893.478428909381,
+    "v": 4.262949870641118,
+    "energy_err_rel": 1.1750614324977173e-13,
+    "wall_s": 16.31250346799993,
     "steps": 60000
   },
   "reference_l2": {
-    "s": 1027.5626802022118,
-    "v": 4.710297669961952,
+    "s": 1027.565599704133,
+    "v": 4.710457465338621,
     "max_coupler_force_kN": 174.34947693929237,
     "finite": true,
-    "energy_err_rel": 2.2356144126401898e-05,
-    "wall_s": 40.54741155199997
+    "energy_err_rel": 2.2356058344453184e-05,
+    "wall_s": 40.254209360000004
   },
   "meta": {
     "python": "3.13.18",

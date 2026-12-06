@@ -1,6 +1,12 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
+### Changed — numerical accuracy (Experiment H finding)
+- L1/L2 step with Strang splitting of actuator and mechanical updates (`splitting="strang"`, default; `"lie"`
+  kept for comparison); brake cylinders integrate the delayed command exactly between command arrivals.
+  JS port updated identically (cross-check still within 1e-6 m/s). Experiment H now compares both:
+  Heun/RK4 position error at dt 0.05 s 0.81 m → 1.1 mm. Experiments A, B and D regenerated (changes are
+  within the old splitting error).
 ### Added — viewer curve following
 - `viewer/js/track.js`: port of the alignment closed forms (straight, arc, clothoid) and `vehicle_pose`;
   `scripts/export_tracks.py` → `viewer/data/tracks.json` (20 km straight; ovals R 600 m and R 190 m with

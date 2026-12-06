@@ -33,7 +33,7 @@ optional refinements (any change requires re-approval).
   oval tracks; bodies on the pivot chord, bogies yaw with the track (JS port cross-checked with Python).
 
 ## v0.3 — physics depth
-* Strang splitting or sub-stepped subsystems so L1 trajectory accuracy follows the integrator order (Experiment H finding).
+* ~~Strang splitting so L1 trajectory accuracy follows the integrator order~~ — done (Experiment H: 0.81 m → 1.1 mm at dt 0.05 s).
 * Experiments C (freight dynamics — needs freight specs), E (curving and ride), G (fleet energy, with uncertainty ranges).
 * Brake-pipe pressure model (L2), wheel-slip dynamics, traction motor thermal limits.
 * Calibration plan against published or measured runs (requires data; would enable EMPIRICALLY VALIDATED).

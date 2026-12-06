@@ -22,10 +22,12 @@ Run everything with `.venv/bin/python -m pytest` (Blender-dependent tests use th
 | JS browser port vs Python L1 (3 scenarios) | trace comparison | 1e-6 m/s, 1e-5 m | verified |
 
 ## Numerical convergence (Experiment H, experiments/results/experiment_H.md)
-* L1 trajectory error versus dt is **first order** for all integrators because subsystem states are advanced
-  once per step (Lie splitting); RK4 does not buy trajectory accuracy here, only energy closure (≈1e-12).
-  Errors are not monotone at dt = 0.05 s (cancellation of splitting and event-timing errors). Logged as an
-  open item (ROADMAP: Strang splitting / sub-stepped subsystems).
+* L1 now uses **Strang splitting** (actuators dt/2 → mechanics dt → actuators dt/2) and integrates the delayed
+  brake command exactly between command arrivals. With Heun or RK4 the position error after the 300 s scenario
+  falls from 0.14 m (dt 1 s) to 1.1 mm (dt 0.05 s), against 0.81 m at 0.05 s before; roughly second order,
+  not monotone where the traction curve and adhesion limit have kinks. Euler stays first order. Lie splitting
+  remains selectable (`splitting="lie"`) and is reported alongside for comparison. RK4 is still limited to
+  about second order overall by the splitting and the non-smooth force laws; its benefit is energy closure (≈1e-13).
 * L2 semi-implicit Euler stable for dt ≤ 0.02 s on the standard set; peak coupler force converged
   (174.8 kN at all tested dt); energy closure first order (9e-4 at 0.02 s → 4.5e-5 at 0.001 s).
 
