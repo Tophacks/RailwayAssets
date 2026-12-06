@@ -34,7 +34,7 @@ def export(consist_id: str) -> dict:
         "consist_id": consist_id,
         "name": c.name,
         "generated_by": "scripts/export_lab_data.py",
-        "vehicles": [dict(label=v.label, spec=v.spec.id, mass=float(m), meq=float(me), length=float(L), centre=float(x),
+        "vehicles": [dict(label=v.label, spec=v.spec.id, reversed=bool(v.reversed), mass=float(m), meq=float(me), length=float(L), centre=float(x),
                           davis_a=d.a, davis_b=d.b, c_lead=d.c_lead, c_trailing=d.c_trailing, braked_N=float(bn),
                           emergency_force=b.emergency_force, tau_apply=b.tau_apply, tau_release=b.tau_release,
                           holding_force=b.holding_force, brake_distance=float(dist))

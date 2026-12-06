@@ -33,6 +33,7 @@ class BogieParams:
     secondary: str = "flexicoil"     # 'flexicoil' (loco) or 'airspring' (coach)
     tread_brakes: bool = True
     disc_brakes: bool = False
+    sanders: bool = True             # sand pipes (locomotives only)
     name: str = "bogie"
 
 
@@ -113,7 +114,8 @@ def build_bogie_frame(p: BogieParams, col, mats):
         # yaw damper (horizontal, outside)
         pb.add("damper", add_cylinder, 0.05, 0.9, center=(-0.55, s * (ya + 0.16), 0.90), axis="x", segments=14)
         # sand pipe toward the leading wheel
-        pb.add("hose", tube_along, np.array([(a - 0.6, s * 0.72, 0.95), (a - 0.75, s * 0.72, 0.6), (a - 0.62, s * 0.72, 0.15)]), 0.018, 8)
+        if p.sanders:
+            pb.add("hose", tube_along, np.array([(a - 0.6, s * 0.72, 0.95), (a - 0.75, s * 0.72, 0.6), (a - 0.62, s * 0.72, 0.15)]), 0.018, 8)
     # transoms
     for x in (-0.45, 0.45):
         pb.add("bogie_frame", add_box, (0.32, 2 * ya - 0.1, 0.24), center=(x * a / 1.5, 0, 0.66), bevel=0.02)

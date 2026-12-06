@@ -1,0 +1,85 @@
+{
+  "schema_version": "0.1.0",
+  "asset": [
+    "via-rail.siemens-venture-coach",
+    "via-rail.siemens-venture-cab-car"
+  ],
+  "policy": "Photographs are NOT stored in this repository. They were viewed from Wikimedia Commons (upload.wikimedia.org) for estimation and comparison. Comparison sheets that embed a photograph are derivative works and carry that photograph's licence and attribution.",
+  "photos": [
+    {
+      "id": "commons-8",
+      "file": "File:Brampton_ON_CN-Rail_CN-Halton-Subdivision_MP-14_GO-Transit_Kitchener-Line_2026-09-22_(72).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_CN-Rail_CN-Halton-Subdivision_MP-14_GO-Transit_Kitchener-Line_2026-09-22_(72).jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2026-09-22 13:39:17",
+      "view": "coach_side_door_end",
+      "notes": "Coach (business class) coupled to the locomotive. Primary reference for livery band proportions, window shape, door at the car end, lowered roof section with HVAC grilles, dark skirts.",
+      "used_for": [
+        "livery band heights",
+        "window shape",
+        "door position",
+        "roof HVAC",
+        "comparison cmp_008"
+      ]
+    },
+    {
+      "id": "commons-15",
+      "file": "File:Brampton_ON_CN-Rail_CN-Halton-Subdivision_MP-14_GO-Transit_Kitchener-Line_2026-10-18_(23).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_CN-Rail_CN-Halton-Subdivision_MP-14_GO-Transit_Kitchener-Line_2026-10-18_(23).jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2026-10-18 17:08:51",
+      "view": "cab_car_side_and_coach_end",
+      "notes": "Cab car side (rear, door end) and the next coach's door end: one door per side at the adjoining ends.",
+      "used_for": [
+        "door arrangement",
+        "window count"
+      ]
+    },
+    {
+      "id": "commons-17",
+      "file": "File:Brampton_ON_CN-Rail_CN-Halton-Subdivision_MP-14_GO-Transit_Kitchener-Line_2026-10-18_(25).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_CN-Rail_CN-Halton-Subdivision_MP-14_GO-Transit_Kitchener-Line_2026-10-18_(25).jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2026-10-18 17:08:56",
+      "view": "coach_sides_rake",
+      "notes": "Several coaches; window pitch and door pairs at car joints.",
+      "used_for": [
+        "window pitch",
+        "door arrangement"
+      ]
+    },
+    {
+      "id": "commons-43",
+      "file": "File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2025-07-30_(4).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2025-07-30_(4).jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-07-30 13:15:15",
+      "view": "coach_end_closeup",
+      "notes": "Coach door end and gangway next to the locomotive.",
+      "used_for": [
+        "door",
+        "gangway",
+        "window corner radius"
+      ]
+    },
+    {
+      "id": "commons-76",
+      "file": "File:VIA_2311.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:VIA_2311.jpg",
+      "author": "RYS 77W",
+      "licence": "CC BY 4.0",
+      "date": "2024-06-15",
+      "view": "cab_car_front_three_quarter",
+      "notes": "Cab car 2311 leading. Primary reference for the cab-car side livery (dark swath behind the cab, diagonal end of the yellow band), cab side window and mirror.",
+      "used_for": [
+        "cab car livery",
+        "cab side window",
+        "comparison cmp_076"
+      ]
+    }
+  ]
+}

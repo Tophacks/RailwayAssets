@@ -7,6 +7,7 @@
   {
    "label": "SCV-42",
    "spec": "via-rail.siemens-scv42",
+   "reversed": false,
    "mass": 120000.0,
    "meq": 144000.0,
    "length": 21.793,
@@ -25,6 +26,7 @@
   {
    "label": "coach-1",
    "spec": "via-rail.siemens-venture-coach",
+   "reversed": false,
    "mass": 50802.0,
    "meq": 53342.1,
    "length": 25.908,
@@ -43,6 +45,7 @@
   {
    "label": "coach-2",
    "spec": "via-rail.siemens-venture-coach",
+   "reversed": false,
    "mass": 50802.0,
    "meq": 53342.1,
    "length": 25.908,
@@ -61,6 +64,7 @@
   {
    "label": "coach-3",
    "spec": "via-rail.siemens-venture-coach",
+   "reversed": false,
    "mass": 50802.0,
    "meq": 53342.1,
    "length": 25.908,
@@ -79,6 +83,7 @@
   {
    "label": "coach-4",
    "spec": "via-rail.siemens-venture-coach",
+   "reversed": false,
    "mass": 50802.0,
    "meq": 53342.1,
    "length": 25.908,
@@ -97,6 +102,7 @@
   {
    "label": "cab-car",
    "spec": "via-rail.siemens-venture-cab-car",
+   "reversed": true,
    "mass": 52000.0,
    "meq": 54600.0,
    "length": 25.908,

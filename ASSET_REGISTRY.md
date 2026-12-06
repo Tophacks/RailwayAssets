@@ -3,8 +3,8 @@
 | asset id | kind | spec | generator | visual status | geometric | physical spec | notes |
 |---|---|---|---|---|---|---|---|
 | via-rail.siemens-scv42 | locomotive | ✔ | generators/vehicles/charger.py | FOUNDER APPROVED (2026-12-06) | GENERATED (dimension checks pass) | ✔ (partly ESTIMATED) | visual baseline for fleet |
-| via-rail.siemens-venture-coach | coach | ✔ | — | NOT STARTED | NOT STARTED | ✔ (mass discrepancy D-1) | unblocked — next |
-| via-rail.siemens-venture-cab-car | cab car | ✔ | — | NOT STARTED | NOT STARTED | ✔ (mass ESTIMATED) | unblocked — next |
+| via-rail.siemens-venture-coach | coach | ✔ | generators/vehicles/venture.py | AWAITING VISUAL REVIEW | GENERATED (dimension checks pass) | ✔ (mass discrepancy D-1) | renders/venture-coach/REVIEW.md |
+| via-rail.siemens-venture-cab-car | cab car | ✔ | generators/vehicles/venture.py | AWAITING VISUAL REVIEW | GENERATED (dimension checks pass) | ✔ (mass ESTIMATED) | cab = SCV-42 nose; renders/venture-cab-car/REVIEW.md |
 | track.ballasted-standard | infrastructure | — | generators/infrastructure/track.py | GENERATED | GENERATED | n/a | generic 115RE-class rail, concrete ties |
 
 Machine-readable: `assets/manifest.json`. Per-asset metadata: `assets/vehicles/<id>/metadata.json`.

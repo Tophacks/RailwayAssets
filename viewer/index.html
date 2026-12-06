@@ -22,6 +22,8 @@
     <h2>Asset</h2>
     <div class="row"><label for="lod">LOD</label>
       <select id="lod"><option value="0">LOD0</option><option value="1">LOD1</option><option value="2">LOD2</option></select></div>
+    <div class="row"><label for="show">Show</label>
+      <select id="show"><option value="consist">Whole trainset</option><option value="loco">Locomotive only</option></select></div>
     <div class="row"><label for="livery">Livery</label>
       <select id="livery">
         <option value="via-rail-venture-2022-inspired">VIA Venture-era colours (unbranded)</option>
@@ -45,7 +47,7 @@
     </div>
     <table id="readout"></table>
     <canvas id="chart" width="340" height="170" aria-label="speed-time chart"></canvas>
-    <p class="note">Consist: <span id="consistname"></span>. Only the locomotive is rendered (coaches: NOT STARTED).
+    <p class="note">Consist: <span id="consistname"></span>. Coaches and cab car are AWAITING VISUAL REVIEW (locomotive: FOUNDER APPROVED).
       Physics parameters marked ESTIMATED in the specification affect every number shown. Model output, not operational data.</p>
   </section>
   <section>

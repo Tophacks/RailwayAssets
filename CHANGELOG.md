@@ -1,6 +1,20 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
+### Added — Venture trainset (AWAITING VISUAL REVIEW)
+- `generators/vehicles/venture.py`: Venture coach and cab car from one carbody family; data-sheet length,
+  width, height, floor height, door width and truck centres; photo-derived window band, doors, gangways,
+  roof HVAC, skirts; cab car reuses the approved SCV-42 nose. Air-spring disc-braked passenger bogies.
+- `scripts/build_venture.py` (GLB LOD0–2 + schema-valid metadata with dimension checks) and
+  `scripts/render_venture.py` (review renders per car and of the whole trainset); comparison sheets against
+  Commons photographs 8 and 76 (`renders/venture-comparisons`, photo licence applies).
+- References: `references/venture/photos.json` and `reference-sheet.md`.
+- Viewer shows the whole trainset from the consist specification (vehicle order, spacing at coupler
+  faces, reversed cab car); wheel rotation uses each vehicle's rolling radius.
+- Tests: GLB/metadata checks for all three vehicles, Venture layout and consist spacing tests.
+### Changed
+- `BogieParams.sanders` (default on) so passenger bogies omit sand pipes; SCV-42 exports unchanged
+  (content digests still match approval.json).
 ### Licensing
 - Repository licensed CC BY-NC-SA 4.0, © 2026 Tophacks: attribution to Tophacks required; commercial use
   only under a separate licence (NOTICE, COMMERCIAL-LICENSING.md). SPDX headers in all source files;

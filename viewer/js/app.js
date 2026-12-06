@@ -8,7 +8,6 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { TrainL1JS } from "./physics_l1.js";
 
 const ROOT = "..";
-const ASSET = "via-rail.siemens-scv42";
 const CONSIST = "via-rail.venture-standard-6";
 const $ = (id) => document.getElementById(id);
 
@@ -26,8 +25,8 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 const sun = new THREE.DirectionalLight(0xffffff, 2.2);
 sun.position.set(30, 40, 20); sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
-Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, near: 1, far: 120 });
+sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -150, right: 30, top: 40, bottom: -40, near: 1, far: 200 });
 scene.add(sun, sun.target);
 scene.add(new THREE.HemisphereLight(0xdfe8f0, 0x4a4a40, 0.6));
 const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 2000);
@@ -62,8 +61,11 @@ const TRACK_LEN = 2400, GAUGE = 1.435;
   }
 }
 
-// ------------------------------------------------------------------ asset
-let loco = null, finishes = null, wheelNodes = [], meta = null;
+// ------------------------------------------------------------------ assets (whole consist)
+// One glTF per vehicle type and LOD; each vehicle is a clone (shared geometry + role materials),
+// placed at its centre relative to the front coupler face (viewer/data/<consist>.json, from the
+// same consist specification the physics uses) and turned 180 deg when the consist marks it reversed.
+let trainGroup = null, finishes = null, wheelNodes = [], metas = {};
 const loader = new GLTFLoader();
 const roleMaterials = new Map();
 
@@ -87,24 +89,40 @@ async function applyLivery(id) {
 }
 
 async function loadLOD(lod) {
-  const gltf = await loader.loadAsync(`${ROOT}/exports/glb/${ASSET}.lod${lod}.glb`);
-  if (loco) scene.remove(loco);
-  loco = gltf.scene;
+  const only = $("show").value === "loco";
+  const vehicles = only ? data.vehicles.slice(0, 1) : data.vehicles;
+  const ids = [...new Set(vehicles.map((v) => v.spec))];
+  const scenes = {};
+  await Promise.all(ids.map(async (id) => {
+    scenes[id] = (await loader.loadAsync(`${ROOT}/exports/glb/${id}.lod${lod}.glb`)).scene;
+  }));
+  if (trainGroup) scene.remove(trainGroup);
+  trainGroup = new THREE.Group();
   roleMaterials.clear(); wheelNodes = [];
-  loco.traverse((o) => {
-    if (o.isMesh) {
-      o.castShadow = true; o.receiveShadow = true;
-      const ms = Array.isArray(o.material) ? o.material : [o.material];
-      for (const m of ms) { if (!roleMaterials.has(m.name)) roleMaterials.set(m.name, new Set()); roleMaterials.get(m.name).add(m); }
-    }
-    if (/_axle\d$/.test(o.name)) wheelNodes.push(o);
-  });
-  scene.add(loco);
+  for (const v of vehicles) {
+    const veh = scenes[v.spec].clone();
+    veh.position.x = v.centre;
+    if (v.reversed) veh.rotation.y = Math.PI;
+    const r = metas[v.spec].components.find((c) => c.kind === "wheelset_pivot").rolling_radius;
+    veh.traverse((o) => {
+      if (o.isMesh) {
+        o.castShadow = true; o.receiveShadow = true;
+        const ms = Array.isArray(o.material) ? o.material : [o.material];
+        for (const m of ms) { if (!roleMaterials.has(m.name)) roleMaterials.set(m.name, new Set()); roleMaterials.get(m.name).add(m); }
+      }
+      if (/_axle\d$/.test(o.name)) wheelNodes.push({ node: o, r, sgn: v.reversed ? -1 : 1 });
+    });
+    trainGroup.add(veh);
+  }
+  trainGroup.position.x = train ? train.position : 0;
+  scene.add(trainGroup);
   await applyLivery($("livery").value);
-  const L = meta.lods.find((x) => x.level === lod);
-  $("assetinfo").innerHTML = `<span class="badge">${meta.status}</span>\n${meta.name}\n` +
-    `LOD${lod}: ${L.triangles.toLocaleString()} triangles, ${(L.bytes / 1e6).toFixed(2)} MB\n` +
-    `Length ${meta.dimensions.length.toFixed(3)} m · width ${meta.dimensions.width.toFixed(3)} m · height ${meta.dimensions.height.toFixed(2)} m`;
+  $("assetinfo").innerHTML = ids.map((id) => {
+    const m = metas[id], L = m.lods.find((x) => x.level === lod);
+    const n = vehicles.filter((v) => v.spec === id).length;
+    return `<span class="badge">${m.status}</span> ${n > 1 ? n + " × " : ""}${m.name}\n` +
+      `  LOD${lod}: ${L.triangles.toLocaleString()} triangles · ${m.dimensions.length.toFixed(3)} × ${m.dimensions.width.toFixed(3)} × ${m.dimensions.height.toFixed(2)} m`;
+  }).join("\n");
 }
 
 // ------------------------------------------------------------------ physics
@@ -181,7 +199,7 @@ function frame() {
       const v0 = train.velocity;
       train.step(); acc -= train.dt; n++;
       const ds = (train.velocity + v0) * 0.5 * train.dt;
-      for (const w of wheelNodes) w.rotateZ(-ds / 0.5585);
+      for (const w of wheelNodes) w.node.rotateZ(-w.sgn * ds / w.r);
       if (Math.floor(train.t) !== lastSample) {
         lastSample = Math.floor(train.t);
         const f = train.last;
@@ -189,11 +207,11 @@ function frame() {
           f.traction.toFixed(0), f.friction_brake.toFixed(0), f.dynamic_brake.toFixed(0), train.energy().fuel_mass.toFixed(3)]);
       }
     }
-    if (loco) {
-      // train position = front coupler face of vehicle 0; the asset origin is at its centre
-      const x = train.position - meta.dimensions.length / 2;
-      const dx = x - loco.position.x;
-      loco.position.x = x;
+    if (trainGroup) {
+      // train position = front coupler face of vehicle 0; vehicle centres are offsets from it
+      const x = train.position;
+      const dx = x - trainGroup.position.x;
+      trainGroup.position.x = x;
       camera.position.x += dx; controls.target.x += dx;
       sun.position.x += dx; sun.target.position.x += dx;
     }
@@ -206,14 +224,12 @@ function frame() {
 
 async function main() {
   resize();
-  [finishes, meta, data] = await Promise.all([
-    loadJSON("data/finishes.json"),
-    loadJSON(`${ROOT}/assets/vehicles/${ASSET}/metadata.json`),
-    loadJSON(`data/${CONSIST}.json`),
-  ]);
+  [finishes, data] = await Promise.all([loadJSON("data/finishes.json"), loadJSON(`data/${CONSIST}.json`)]);
+  for (const id of new Set(data.vehicles.map((v) => v.spec))) metas[id] = await loadJSON(`${ROOT}/assets/vehicles/${id}/metadata.json`);
   $("consistname").textContent = data.name;
   await loadLOD(0);
   $("lod").onchange = () => loadLOD(Number($("lod").value));
+  $("show").onchange = () => loadLOD(Number($("lod").value));
   $("livery").onchange = () => applyLivery($("livery").value);
   newTrain();
   frame();
