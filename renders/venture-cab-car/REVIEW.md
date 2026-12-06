@@ -1,6 +1,6 @@
 # Venture cab car: visual review
 
-Status: **AWAITING VISUAL REVIEW** (not founder approved).
+Status: **FOUNDER APPROVED** 2026-12-06. The founder accepted the known differences below as-is. The approval is bound to the exported content digests in `assets/vehicles/via-rail.siemens-venture-cab-car/approval.json`; any change to the geometry or materials needs re-approval.
 
 Rendered by `scripts/render_venture.py --kind cab_car` (settings in `render_manifest.json`). The
 generating agent inspected every image and compared `cmp_076` side by side with Commons photograph 76

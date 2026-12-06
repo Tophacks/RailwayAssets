@@ -1,6 +1,9 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
+### Approved
+- Venture cab car FOUNDER APPROVED (2026-12-06); approval bound to the exported GLB content digests
+  (`assets/vehicles/via-rail.siemens-venture-cab-car/approval.json`). The coach is still awaiting review.
 ### Added — Venture trainset (AWAITING VISUAL REVIEW)
 - `generators/vehicles/venture.py`: Venture coach and cab car from one carbody family; data-sheet length,
   width, height, floor height, door width and truck centres; photo-derived window band, doors, gangways,

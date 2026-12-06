@@ -31,14 +31,15 @@
       "id": "via-rail.siemens-venture-cab-car",
       "kind": "cab_car",
       "spec": "specifications/vehicles/via-rail.siemens-venture-cab-car.json",
-      "status": "AWAITING VISUAL REVIEW",
+      "status": "FOUNDER APPROVED",
       "metadata": "assets/vehicles/via-rail.siemens-venture-cab-car/metadata.json",
       "glb": [
         "exports/glb/via-rail.siemens-venture-cab-car.lod0.glb",
         "exports/glb/via-rail.siemens-venture-cab-car.lod1.glb",
         "exports/glb/via-rail.siemens-venture-cab-car.lod2.glb"
       ],
-      "review": "renders/venture-cab-car/REVIEW.md"
+      "review": "renders/venture-cab-car/REVIEW.md",
+      "approval": "assets/vehicles/via-rail.siemens-venture-cab-car/approval.json"
     }
   ]
 }

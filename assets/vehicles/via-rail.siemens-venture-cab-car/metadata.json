@@ -6,8 +6,8 @@
   "prototype_manufacturer": "Siemens Mobility",
   "operator": "VIA Rail Canada",
   "model_version": "0.1.0",
-  "status": "AWAITING VISUAL REVIEW",
-  "status_note": "Generated and rendered; not founder approved. Geometry is photo-derived around data-sheet dimensions, not manufacturer CAD.",
+  "status": "FOUNDER APPROVED",
+  "status_note": "Founder approved 2026-12-06 (approval.json).",
   "dimensions": {
     "length": 25.908,
     "width": 3.273,
@@ -434,7 +434,7 @@
   "commercial_use": "Not permitted without a separate written licence from Tophacks (COMMERCIAL-LICENSING.md).",
   "branding": "No trademarks, wordmarks or logos reproduced; operator colours only (livery file).",
   "validation": {
-    "visual": "AWAITING VISUAL REVIEW",
+    "visual": "FOUNDER APPROVED",
     "geometric": "GENERATED",
     "physical": "NOT STARTED"
   },
@@ -448,6 +448,6 @@
     "Gangway diaphragm is a simplified bellows block.",
     "Livery colours are visual estimates, not operator paint codes; wordmarks, maple leaf and class lettering omitted."
   ],
-  "generated_utc": "2026-12-06T21:56:18+00:00",
+  "generated_utc": "2026-12-06T22:53:06+00:00",
   "blender": "5.3.0"
 }

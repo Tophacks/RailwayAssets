@@ -14,7 +14,8 @@ MATHEMATICALLY VERIFIED · EMPIRICALLY VALIDATED · BLOCKED
 | Browser viewer + L1 physics lab (JS port cross-checked) | GENERATED |
 | Experiments A, B, D, H | GENERATED (model outputs) |
 | Experiments C, E, F, G | NOT STARTED |
-| Venture coach + cab car models, LOD0–2 GLB, metadata, review renders | AWAITING VISUAL REVIEW |
+| Venture cab car model, LOD0–2 GLB, metadata, review renders | FOUNDER APPROVED (2026-12-06) |
+| Venture coach model, LOD0–2 GLB, metadata, review renders | AWAITING VISUAL REVIEW |
 | Viewer: whole trainset (locomotive + 4 coaches + cab car) | GENERATED |
 
 ## Gate: founder visual approval of the SCV-42 — PASSED 2026-12-06
@@ -41,5 +42,5 @@ consists; turnout geometry and terminal/platform infrastructure (Experiment F).
 
 ## Decisions pending from the founder
 * Venture car mass source (discrepancy D-1).
-* Visual review of the Venture coach and cab car (renders/venture-coach, renders/venture-cab-car, renders/consist).
+* Visual review of the Venture coach (renders/venture-coach, renders/consist). Cab car approved 2026-12-06.
 * Whether reference photographs may be bundled (currently linked only).
