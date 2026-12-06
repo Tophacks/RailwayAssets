@@ -57,8 +57,8 @@ compared side-by-side with three Commons photographs, then approved by the found
 Platform/curve clearance, turnout geometry, door pivots, LOD silhouette metric. Consist assembly is checked
 on tangent track only (coupler faces touch; tests/assets/test_glb.py).
 
-Venture coach and cab car: dimension checks pass (metadata.json). Cab car visual status FOUNDER APPROVED
-2026-12-06 (digest-bound, approval.json); coach AWAITING VISUAL REVIEW.
+Venture coach and cab car: dimension checks pass (metadata.json). Both cars FOUNDER APPROVED
+2026-12-06 (digest-bound, approval.json).
 Their renders were inspected by the generating agent and compared side-by-side with Commons photographs
 8 and 76; they are not founder approved.
 

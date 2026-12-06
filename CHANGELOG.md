@@ -6,8 +6,10 @@
   mass. Lab data and Experiments A, B, D regenerated (standard set 0–160 km/h 250.7 s → 249.9 s).
 ### Approved
 - Venture cab car FOUNDER APPROVED (2026-12-06); approval bound to the exported GLB content digests
-  (`assets/vehicles/via-rail.siemens-venture-cab-car/approval.json`). The coach is still awaiting review.
-### Added — Venture trainset (AWAITING VISUAL REVIEW)
+  (`assets/vehicles/via-rail.siemens-venture-cab-car/approval.json`).
+- Venture coach FOUNDER APPROVED (2026-12-06), bound the same way
+  (`assets/vehicles/via-rail.siemens-venture-coach/approval.json`). The whole standard trainset is now approved.
+### Added — Venture trainset (FOUNDER APPROVED 2026-12-06)
 - `generators/vehicles/venture.py`: Venture coach and cab car from one carbody family; data-sheet length,
   width, height, floor height, door width and truck centres; photo-derived window band, doors, gangways,
   roof HVAC, skirts; cab car reuses the approved SCV-42 nose. Air-spring disc-braked passenger bogies.

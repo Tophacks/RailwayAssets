@@ -15,7 +15,7 @@ MATHEMATICALLY VERIFIED · EMPIRICALLY VALIDATED · BLOCKED
 | Experiments A, B, D, H | GENERATED (model outputs) |
 | Experiments C, E, F, G | NOT STARTED |
 | Venture cab car model, LOD0–2 GLB, metadata, review renders | FOUNDER APPROVED (2026-12-06) |
-| Venture coach model, LOD0–2 GLB, metadata, review renders | AWAITING VISUAL REVIEW |
+| Venture coach model, LOD0–2 GLB, metadata, review renders | FOUNDER APPROVED (2026-12-06) |
 | Viewer: whole trainset (locomotive + 4 coaches + cab car) | GENERATED |
 
 ## Gate: founder visual approval of the SCV-42 — PASSED 2026-12-06
@@ -24,8 +24,8 @@ expansion is unblocked. The known differences in renders/charger/REVIEW.md were 
 optional refinements (any change requires re-approval).
 
 ## v0.2 — Venture trainset
-* ~~Venture coach and cab car generators sharing the BodyProfile/regions toolkit; gangways~~ — generated,
-  AWAITING VISUAL REVIEW (renders/venture-*/REVIEW.md). Consist coupler-face spacing is tested; end
+* ~~Venture coach and cab car generators sharing the BodyProfile/regions toolkit; gangways~~ — done,
+  FOUNDER APPROVED 2026-12-06 (renders/venture-*/REVIEW.md). Consist coupler-face spacing is tested; end
   clearances on curves and platform-edge clearance are still NOT STARTED.
 * Resolve D-1 (car mass) from a primary source.
 * ~~Viewer: render the whole consist~~ (done, tangent track); curve following with `vehicle_pose`.
@@ -42,5 +42,4 @@ consists; turnout geometry and terminal/platform infrastructure (Experiment F).
 
 ## Decisions pending from the founder
 * Venture coach mass source (discrepancy D-1; cab car resolved 2026-12-06 at 50,802 kg).
-* Visual review of the Venture coach (renders/venture-coach, renders/consist). Cab car approved 2026-12-06.
 * Whether reference photographs may be bundled (currently linked only).
