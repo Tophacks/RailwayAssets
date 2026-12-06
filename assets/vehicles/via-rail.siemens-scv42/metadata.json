@@ -6,8 +6,8 @@
   "prototype_manufacturer": "Siemens Mobility",
   "operator": "VIA Rail Canada",
   "model_version": "0.1.0",
-  "status": "AWAITING VISUAL REVIEW",
-  "status_note": "Generated and rendered; not founder approved. Geometry is reference-derived, not manufacturer CAD.",
+  "status": "FOUNDER APPROVED",
+  "status_note": "Founder approved 2026-12-06 (approval.json). Geometry is reference-derived, not manufacturer CAD.",
   "dimensions": {
     "length": 21.793,
     "width": 3.131,
@@ -395,7 +395,7 @@
   "licence": "UNDECIDED - pending founder decision (see LICENSE_PENDING.md)",
   "branding": "No trademarks, wordmarks or logos reproduced; operator colours only (livery file).",
   "validation": {
-    "visual": "AWAITING VISUAL REVIEW",
+    "visual": "FOUNDER APPROVED",
     "geometric": "GENERATED",
     "physical": "NOT STARTED"
   },
@@ -406,6 +406,6 @@
     "Wipers, number boards, horns and antennae are simplified.",
     "Livery colours are visual estimates, not operator paint codes."
   ],
-  "generated_utc": "2026-12-06T19:14:56+00:00",
+  "generated_utc": "2026-12-06T20:17:17+00:00",
   "blender": "5.3.0"
 }

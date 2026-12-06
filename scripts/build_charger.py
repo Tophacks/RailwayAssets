@@ -110,6 +110,17 @@ def main(argv):
         print(f"[build] lod{lod}: {st['triangles']} tris, {st['bytes'] / 1e6:.2f} MB", flush=True)
     L = spec["geometry"]["length_over_couplers"]["value"]
     lod0 = lods["lod0"]
+    # founder approval is bound to the exact approved exports (assets/vehicles/<id>/approval.json)
+    appr_p = REPO / "assets" / "vehicles" / ASSET_ID / "approval.json"
+    visual_status = "AWAITING VISUAL REVIEW"
+    status_note = "Generated and rendered; not founder approved. Geometry is reference-derived, not manufacturer CAD."
+    if appr_p.exists():
+        appr = json.loads(appr_p.read_text())
+        if all(appr["approved_glb_sha256"].get(k[3:]) == v["sha256"] for k, v in lods.items()):
+            visual_status = "FOUNDER APPROVED"
+            status_note = f"Founder approved {appr['date']} (approval.json). Geometry is reference-derived, not manufacturer CAD."
+        else:
+            status_note = "Exports differ from the founder-approved version (approval.json); re-review required."
     meta = {
         "schema_version": "0.1.0",
         "asset_id": ASSET_ID,
@@ -118,8 +129,8 @@ def main(argv):
         "prototype_manufacturer": "Siemens Mobility",
         "operator": "VIA Rail Canada",
         "model_version": "0.1.0",
-        "status": "AWAITING VISUAL REVIEW",
-        "status_note": "Generated and rendered; not founder approved. Geometry is reference-derived, not manufacturer CAD.",
+        "status": visual_status,
+        "status_note": status_note,
         "dimensions": {"length": round(lod0["bbox_max"][0] - lod0["bbox_min"][0], 4),
                        "width": round(lod0["bbox_max"][1] - lod0["bbox_min"][1], 4),
                        "height": lod0["bbox_max"][2]},
@@ -154,7 +165,7 @@ def main(argv):
                     "railfans-ca-via-charger", "commons-scv42-category"],
         "licence": "UNDECIDED - pending founder decision (see LICENSE_PENDING.md)",
         "branding": "No trademarks, wordmarks or logos reproduced; operator colours only (livery file).",
-        "validation": {"visual": "AWAITING VISUAL REVIEW", "geometric": "GENERATED", "physical": "NOT STARTED"},
+        "validation": {"visual": visual_status, "geometric": "GENERATED", "physical": "NOT STARTED"},
         "known_limitations": [
             "Nose surface, livery boundaries and detail positions are estimated from photographs (no CAD/drawings).",
             "Roof equipment layout, bogie internals and underframe equipment are generic approximations.",

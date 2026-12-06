@@ -48,10 +48,10 @@ integral, cant, vehicle pose on curves — mathematically verified.
 | Truck centres 12.44 m | 12.44 m | pass |
 | Metadata against `asset-metadata.schema.json` | valid | pass |
 | GLB re-import (tests/assets/test_glb.py) | see test | automated |
-| **Visual accuracy** | renders + photo comparisons in renders/charger | **AWAITING VISUAL REVIEW** |
+| **Visual accuracy** | renders + photo comparisons in renders/charger | **FOUNDER APPROVED** 2026-12-06 (hash-bound, approval.json) |
 
 Visual inspection: the renders were inspected by the generating agent (images viewed during iteration) and
-compared side-by-side with three Commons photographs. This is not founder approval.
+compared side-by-side with three Commons photographs, then approved by the founder on 2026-12-06.
 
 ## Not yet implemented validations (mandate §45)
 Platform/curve clearance, turnout geometry, door pivots, consist-assembly geometry, LOD silhouette metric.

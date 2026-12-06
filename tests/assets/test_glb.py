@@ -30,7 +30,10 @@ def test_metadata_schema_and_status(meta):
     from railwayassets.registry import schema_validator
     errors = [e.message for e in schema_validator("asset-metadata.schema.json").iter_errors(meta)]
     assert not errors
-    assert meta["validation"]["visual"] != "FOUNDER APPROVED", "approval may only be set by the founder"
+    # FOUNDER APPROVED is only legitimate when backed by approval.json whose hashes match the exports
+    if meta["validation"]["visual"] == "FOUNDER APPROVED":
+        appr = json.loads((META.parent / "approval.json").read_text())
+        assert {str(l["level"]): l["sha256"] for l in meta["lods"]} == appr["approved_glb_sha256"]
     assert all(c["passed"] for c in meta["dimension_checks"]), meta["dimension_checks"]
 
 

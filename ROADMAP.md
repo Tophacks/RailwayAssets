@@ -9,14 +9,16 @@ MATHEMATICALLY VERIFIED · EMPIRICALLY VALIDATED · BLOCKED
 | Repository structure, packaging, schemas, source registry | GENERATED |
 | L1 / L2 physics, braking, traction, adhesion, couplers, energy, API | MATHEMATICALLY VERIFIED |
 | Track geometry (straight, arc, clothoid, vertical curves, cant) | MATHEMATICALLY VERIFIED |
-| SCV-42 locomotive model, LOD0–2 GLB, metadata | AWAITING VISUAL REVIEW |
-| SCV-42 review renders (10) + 3 reference comparisons | AWAITING VISUAL REVIEW |
+| SCV-42 locomotive model, LOD0–2 GLB, metadata | FOUNDER APPROVED (2026-12-06) |
+| SCV-42 review renders (10) + 3 reference comparisons | FOUNDER APPROVED (2026-12-06) |
 | Browser viewer + L1 physics lab (JS port cross-checked) | GENERATED |
 | Experiments A, B, D, H | GENERATED (model outputs) |
 | Experiments C, E, F, G | NOT STARTED |
 
-## Gate: founder visual approval of the SCV-42
-Everything below that adds vehicles is **BLOCKED** until the SCV-42 is FOUNDER APPROVED.
+## Gate: founder visual approval of the SCV-42 — PASSED 2026-12-06
+Approval is bound to the approved exports (`assets/vehicles/via-rail.siemens-scv42/approval.json`); fleet
+expansion is unblocked. The known differences in renders/charger/REVIEW.md were accepted as-is and remain
+optional refinements (any change requires re-approval).
 
 ## v0.2 — Venture trainset
 * Venture coach and cab car generators sharing the BodyProfile/regions toolkit; gangways; consist assembly
@@ -35,6 +37,5 @@ GO Transit (MP40PH-3C, BiLevel), Ontario Northland Northlander (SC-42 / Venture-
 consists; turnout geometry and terminal/platform infrastructure (Experiment F).
 
 ## Decisions pending from the founder
-* SCV-42 visual approval or requested changes.
 * Repository licence (LICENSE_PENDING.md).
 * Whether reference photographs may be bundled (currently linked only).

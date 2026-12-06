@@ -2,8 +2,8 @@
 
 Procedural railway assets, track geometry and deterministic train physics, built from documented
 specifications. v0.1 is the engineering foundation: a physics engine verified against analytic solutions,
-and a visual baseline locomotive (Siemens Charger, VIA Rail SCV-42, unbranded) **awaiting founder visual
-review** before the fleet is expanded.
+and a **founder-approved** visual baseline locomotive (Siemens Charger, VIA Rail SCV-42, unbranded) from
+which the fleet is expanded.
 
 > Nothing here is EMPIRICALLY VALIDATED. Physics results are model outputs with partly estimated
 > parameters; 3D models are reconstructed from public photographs and data sheets, not manufacturer CAD.
