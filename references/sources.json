@@ -229,6 +229,18 @@
         "Venture cab car mass 50,802 kg"
       ],
       "notes": "Founder-supplied value; equals the unattributed per-car figure on Wikipedia. Not a manufacturer document."
+    },
+    "founder-2026-12-06-coach-mass": {
+      "title": "Venture coach mass, stated by the RailwayAssets founder",
+      "publisher": "Tophacks (founder)",
+      "year": 2026,
+      "type": "project_decision",
+      "accessed": "2026-12-06",
+      "retrieval": "conversation",
+      "key_facts": [
+        "Siemens Venture coach mass 50.8 t per coach"
+      ],
+      "notes": "Founder-supplied value; consistent with the unattributed per-car figure on Wikipedia (50,802 kg). Not a manufacturer document."
     }
   }
 }

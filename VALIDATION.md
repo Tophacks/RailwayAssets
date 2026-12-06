@@ -66,6 +66,7 @@ Their renders were inspected by the generating agent and compared side-by-side w
 * **D-1 — Venture car mass.** Wikipedia lists 50,802 kg per car (type unattributed). The Siemens data sheet gives
   524,903 kg for a trainset of one locomotive, four coaches and one cab car, i.e. ≈ 81 t per passenger car after
   subtracting 120 t for the locomotive. The two cannot both describe the same vehicles. **Cab car: resolved
-  2026-12-06** — the founder supplied 50,802 kg (source `founder-2026-12-06-cab-car-mass`). **Coach: still open**;
-  v0.1 uses 50.8 t, and results of Experiments A/B/D scale with this choice. With both cars at 50.8 t the
-  set is ~374 t, so the 524.9 t data-sheet figure stays unexplained (it may include payload, fuel or another basis).
+  2026-12-06** — the founder supplied 50,802 kg (source `founder-2026-12-06-cab-car-mass`). **Coach: resolved
+  2026-12-06** — the founder confirmed 50.8 t per coach (source `founder-2026-12-06-coach-mass`). Model inputs are
+  therefore settled. With these masses the set is ~374 t, so the 524.9 t data-sheet figure stays unexplained (it may
+  include payload, fuel or another basis); it is recorded here but not used.

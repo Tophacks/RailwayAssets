@@ -27,7 +27,7 @@ optional refinements (any change requires re-approval).
 * ~~Venture coach and cab car generators sharing the BodyProfile/regions toolkit; gangways~~ — done,
   FOUNDER APPROVED 2026-12-06 (renders/venture-*/REVIEW.md). Consist coupler-face spacing is tested; end
   clearances on curves and platform-edge clearance are still NOT STARTED.
-* Resolve D-1 (car mass) from a primary source.
+* ~~Resolve D-1 (car mass)~~ — founder-confirmed 2026-12-06 (coach 50.8 t, cab car 50,802 kg).
 * ~~Viewer: render the whole consist~~ (done, tangent track); curve following with `vehicle_pose`.
 
 ## v0.3 — physics depth
@@ -41,5 +41,4 @@ GO Transit (MP40PH-3C, BiLevel), Ontario Northland Northlander (SC-42 / Venture-
 consists; turnout geometry and terminal/platform infrastructure (Experiment F).
 
 ## Decisions pending from the founder
-* Venture coach mass source (discrepancy D-1; cab car resolved 2026-12-06 at 50,802 kg).
 * Whether reference photographs may be bundled (currently linked only).

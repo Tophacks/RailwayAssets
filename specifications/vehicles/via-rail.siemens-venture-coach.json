@@ -138,15 +138,12 @@
       "unit": "kg",
       "status": "independently_documented",
       "sources": [
+        "founder-2026-12-06-coach-mass",
         "wikipedia-siemens-venture"
       ],
-      "uncertainty": {
-        "kind": "range",
-        "low": 50802.0,
-        "high": 80981.0
-      },
+      "source_value": "50.8 t per coach (founder); 50,802 kg (Wikipedia)",
       "applicability": "empty",
-      "notes": "Wikipedia lists 50,802 kg (car type unattributed). Siemens trainset weight 524,903 kg (4 coaches + cab car + loco) implies ~81 t/car average — unresolved discrepancy (VALIDATION.md D-1)."
+      "notes": "Founder confirmed 2026-12-06 that one Venture coach weighs 50.8 t. The Siemens trainset weight 524,903 kg is not reproduced by these per-car masses (~374 t for the set); see VALIDATION.md D-1 (resolved for model inputs)."
     },
     "rotary_allowance": {
       "value": 0.05,
@@ -446,7 +443,7 @@
     }
   },
   "limitations": [
-    "Per-car mass unresolved (see VALIDATION.md D-1).",
+    "Per-car mass founder-confirmed (50.8 t); the published trainset weight is not explained by it (VALIDATION.md D-1).",
     "Bogie geometry unverified.",
     "Resistance and braking parameters literature-derived/estimated, uncalibrated."
   ]

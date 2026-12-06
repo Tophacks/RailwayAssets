@@ -1,6 +1,9 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
+### Changed — coach mass provenance
+- Venture coach mass 50.8 t confirmed by the founder (value unchanged; provenance and notes updated).
+  Discrepancy D-1 resolved for model inputs.
 ### Changed — cab car mass
 - Venture cab car mass set to 50,802 kg (founder-supplied, was 52,000 kg ESTIMATED); Davis A/B scaled with
   mass. Lab data and Experiments A, B, D regenerated (standard set 0–160 km/h 250.7 s → 249.9 s).
