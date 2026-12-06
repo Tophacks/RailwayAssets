@@ -28,6 +28,10 @@
 PBR metallic–roughness only (exports to glTF 2.0 core + clearcoat/transmission/emissive-strength extensions).
 Roles map to finishes in `generators/materials/library.py`; liveries remap roles. Weathering is render-only.
 
+## Credit
+Every exported model carries `asset.copyright` naming Tophacks and the licence; asset metadata repeats the
+licence, copyright and attribution text.
+
 ## Branding
 No operator or manufacturer logos, wordmarks or registered graphics. Operator colour schemes are allowed
 as "inspired" liveries; an unbranded generic livery must always exist.

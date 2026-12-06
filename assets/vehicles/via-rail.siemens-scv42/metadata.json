@@ -82,8 +82,9 @@
         4.5
       ],
       "file": "exports/glb/via-rail.siemens-scv42.lod0.glb",
-      "bytes": 3217936,
-      "sha256": "48ef4dff7a0dd7d5138111e69246345051bf1284fa011b7fb32a52f0ccd43888"
+      "bytes": 3218112,
+      "sha256": "2afb7eb12efa9b87310f2fb712d4d7b41239b3932b9fd8e27d28124edd3d7e9e",
+      "content_digest": "5b99d40cc009db858ca2358d7c83be96b146e31d755e1c7fcfac34f45645ec29"
     },
     {
       "level": 1,
@@ -145,8 +146,9 @@
         4.5
       ],
       "file": "exports/glb/via-rail.siemens-scv42.lod1.glb",
-      "bytes": 1240712,
-      "sha256": "bf0965ef7513a3d5ee58e88b56b2816844a000f4c8b35db0919190b76597801b"
+      "bytes": 1240884,
+      "sha256": "f0055ec0384a3479e1fbba2f6e91e5ca036fd58a00cbbbcc08fcfad06fbfa64a",
+      "content_digest": "e5c9555f4a733b9e5a812b7bdbfde659e245271c4262b72663e568f4db89ea25"
     },
     {
       "level": 2,
@@ -205,8 +207,9 @@
         4.5
       ],
       "file": "exports/glb/via-rail.siemens-scv42.lod2.glb",
-      "bytes": 304844,
-      "sha256": "73e4a43a998d351b8bdc3b428e586d44174716e5dee62a2d43e31b3827157aea"
+      "bytes": 305020,
+      "sha256": "0eeaf4e773898e2a663d7d66f088bce38966f713876a2311e969f931dc6d6bba",
+      "content_digest": "cd8128a29f918ef3efb36b7a57f26965e5565ff9049bad34eafe1165c603f61d"
     }
   ],
   "materials": [
@@ -392,7 +395,10 @@
     "railfans-ca-via-charger",
     "commons-scv42-category"
   ],
-  "licence": "UNDECIDED - pending founder decision (see LICENSE_PENDING.md)",
+  "licence": "CC-BY-NC-SA-4.0",
+  "copyright": "(c) 2026 Tophacks",
+  "attribution": "RailwayAssets by Tophacks - https://github.com/Tophacks/railwayassets (CC BY-NC-SA 4.0)",
+  "commercial_use": "Not permitted without a separate written licence from Tophacks (COMMERCIAL-LICENSING.md).",
   "branding": "No trademarks, wordmarks or logos reproduced; operator colours only (livery file).",
   "validation": {
     "visual": "FOUNDER APPROVED",
@@ -406,6 +412,6 @@
     "Wipers, number boards, horns and antennae are simplified.",
     "Livery colours are visual estimates, not operator paint codes."
   ],
-  "generated_utc": "2026-12-06T20:17:17+00:00",
+  "generated_utc": "2026-12-06T21:28:03+00:00",
   "blender": "5.3.0"
 }

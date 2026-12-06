@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 """Unit conversion utilities.
 
 All physics code operates in SI internally (m, s, kg, N, J, W, m/s, rad, Pa, K).

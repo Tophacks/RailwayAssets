@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 """Build the SCV-42 asset: GLB per LOD + metadata with measured dimensions.
 
 Usage: .venv/bin/python scripts/build_charger.py [--livery ID] [--blend]
@@ -24,8 +26,11 @@ import numpy as np  # noqa: E402
 
 from generators.core import bl  # noqa: E402
 from generators.vehicles import charger  # noqa: E402
+from railwayassets.glb import content_digest  # noqa: E402
 
 ASSET_ID = "via-rail.siemens-scv42"
+COPYRIGHT = ("RailwayAssets (c) 2026 Tophacks - CC BY-NC-SA 4.0 - credit Tophacks; commercial use requires a "
+             "licence from Tophacks - https://github.com/Tophacks/railwayassets")
 
 
 def mesh_stats(root):
@@ -59,7 +64,7 @@ def export_glb(path: Path):
     path.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", export_yup=True, export_apply=True,
                               export_materials="EXPORT", export_extras=True, export_cameras=False,
-                              export_lights=False, export_animations=False)
+                              export_lights=False, export_animations=False, export_copyright=COPYRIGHT)
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
@@ -77,7 +82,8 @@ def main(argv):
         st = mesh_stats(root)
         glb = REPO / "exports" / "glb" / f"{ASSET_ID}.lod{lod}.glb"
         sha = export_glb(glb)
-        st.update(file=str(glb.relative_to(REPO)), bytes=glb.stat().st_size, sha256=sha)
+        st.update(file=str(glb.relative_to(REPO)), bytes=glb.stat().st_size, sha256=sha,
+                  content_digest=content_digest(glb.read_bytes()))
         lods[f"lod{lod}"] = st
         if lod == 0:
             bmin, bmax = np.array(st["bbox_min"]), np.array(st["bbox_max"])
@@ -116,7 +122,7 @@ def main(argv):
     status_note = "Generated and rendered; not founder approved. Geometry is reference-derived, not manufacturer CAD."
     if appr_p.exists():
         appr = json.loads(appr_p.read_text())
-        if all(appr["approved_glb_sha256"].get(k[3:]) == v["sha256"] for k, v in lods.items()):
+        if all(appr["approved_content_digest"].get(k[3:]) == v["content_digest"] for k, v in lods.items()):
             visual_status = "FOUNDER APPROVED"
             status_note = f"Founder approved {appr['date']} (approval.json). Geometry is reference-derived, not manufacturer CAD."
         else:
@@ -163,7 +169,10 @@ def main(argv):
         "dimension_checks": checks,
         "sources": ["siemens-via-venture-datasheet-2024", "siemens-charger-brochure", "wikipedia-siemens-charger",
                     "railfans-ca-via-charger", "commons-scv42-category"],
-        "licence": "UNDECIDED - pending founder decision (see LICENSE_PENDING.md)",
+        "licence": "CC-BY-NC-SA-4.0",
+        "copyright": "(c) 2026 Tophacks",
+        "attribution": "RailwayAssets by Tophacks - https://github.com/Tophacks/railwayassets (CC BY-NC-SA 4.0)",
+        "commercial_use": "Not permitted without a separate written licence from Tophacks (COMMERCIAL-LICENSING.md).",
         "branding": "No trademarks, wordmarks or logos reproduced; operator colours only (livery file).",
         "validation": {"visual": visual_status, "geometric": "GENERATED", "physical": "NOT STARTED"},
         "known_limitations": [

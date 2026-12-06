@@ -37,5 +37,5 @@ GO Transit (MP40PH-3C, BiLevel), Ontario Northland Northlander (SC-42 / Venture-
 consists; turnout geometry and terminal/platform infrastructure (Experiment F).
 
 ## Decisions pending from the founder
-* Repository licence (LICENSE_PENDING.md).
+* Venture car mass source (discrepancy D-1).
 * Whether reference photographs may be bundled (currently linked only).

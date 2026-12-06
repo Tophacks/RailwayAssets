@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 """Procedural generator: Siemens Charger family, VIA Rail SCV-42 variant (unbranded).
 
 Coordinate frame (see docs/COORDINATES.md): Blender metres, +X = No. 1 (cab) end, +Z up,

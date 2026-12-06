@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 """Train consist assembly (vehicle ordering, orientation, loading, derived quantities).
 
 Vehicle 0 is at the *A end* of the train = the end with the highest chainage.

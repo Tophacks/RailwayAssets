@@ -47,7 +47,15 @@ print(sim.velocity() * 3.6, "km/h", sim.energy()["fuel_volume_L"], "L")
 ## Documents
 [ROADMAP](ROADMAP.md) · [ASSET_REGISTRY](ASSET_REGISTRY.md) · [PHYSICS_SPECIFICATION](PHYSICS_SPECIFICATION.md) ·
 [VISUAL_STANDARDS](VISUAL_STANDARDS.md) · [VALIDATION](VALIDATION.md) · [CHANGELOG](CHANGELOG.md) ·
-[COORDINATES](docs/COORDINATES.md) · [Licence status](LICENSE_PENDING.md)
+[COORDINATES](docs/COORDINATES.md) · [NOTICE](NOTICE) · [Commercial licensing](COMMERCIAL-LICENSING.md)
+
+## Licence and credit
+© 2026 **Tophacks**. Licensed under [CC BY-NC-SA 4.0](LICENSE): free for non-commercial use, provided you
+**credit Tophacks** (see [NOTICE](NOTICE) for the required wording), state your changes, and share
+adaptations under the same licence. **Commercial use, including any use intended to make money, requires a
+separate licence: contact Tophacks first** ([COMMERCIAL-LICENSING.md](COMMERCIAL-LICENSING.md)).
+Photo comparison sheets in `renders/charger/comparisons/` are CC BY-SA 4.0 because they embed third-party
+photographs.
 
 ## Branding
 Manufacturer and operator names identify the prototypes only. No logos, wordmarks or registered graphics

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 """Export resolved per-vehicle physics parameters for the browser physics lab (viewer/data/*.json).
 
 The browser model (viewer/js/physics_l1.js) is a port of railwayassets.physics TrainL1 restricted

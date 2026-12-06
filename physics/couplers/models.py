@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 """Longitudinal coupler / draft-gear model.
 
 Extension e [m] = actual gap - nominal gap (+ve = tension). A symmetric slack zone of

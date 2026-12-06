@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 """Physical constants (SI). Values are conventional/standard, not railway-specific."""
 
 #: Standard gravitational acceleration [m/s^2] (CGPM 1901 conventional value).

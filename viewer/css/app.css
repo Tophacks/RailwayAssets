@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: CC-BY-NC-SA-4.0
+   Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence) */
 :root { --bg:#0f1114; --panel:#171a1f; --fg:#e6e8eb; --mut:#9aa3ad; --acc:#e0a400; --line:#2a2f36; }
 * { box-sizing: border-box; }
 html, body { margin:0; height:100%; background:var(--bg); color:var(--fg); font:13px/1.4 system-ui, sans-serif; }
@@ -17,3 +19,4 @@ canvas { width:100%; background:#0f1114; border:1px solid var(--line); margin-to
 .info { color:var(--mut); font-size:12px; white-space:pre-line; }
 .note { color:var(--mut); font-size:11px; }
 .badge { color:#111; background:var(--acc); padding:0 4px; border-radius:2px; font-size:11px; }
+.note a { color: var(--acc); }

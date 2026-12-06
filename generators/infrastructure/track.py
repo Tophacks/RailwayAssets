@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 """Procedural ballasted track (straight or following a geometry.Alignment).
 
 Rail: simplified 115RE-class flat-bottom section (head 69.85 mm, height 168.3 mm, base

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 """Generic two-axle locomotive/passenger bogie generator (parametric, role-tagged).
 
 Dimensions come from the vehicle specification where known (wheelbase, wheel diameter,

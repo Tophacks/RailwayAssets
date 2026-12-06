@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 """Track alignment geometry (pure Python/NumPy; no Blender dependency).
 
 Coordinate convention (shared by physics, generators and viewer — see docs/COORDINATES.md):

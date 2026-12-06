@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 """GLB export validity, LOD consistency, metadata completeness, reproducible generation."""
 import json
 import struct
@@ -33,8 +35,17 @@ def test_metadata_schema_and_status(meta):
     # FOUNDER APPROVED is only legitimate when backed by approval.json whose hashes match the exports
     if meta["validation"]["visual"] == "FOUNDER APPROVED":
         appr = json.loads((META.parent / "approval.json").read_text())
-        assert {str(l["level"]): l["sha256"] for l in meta["lods"]} == appr["approved_glb_sha256"]
+        from railwayassets.glb import content_digest
+        actual = {str(l["level"]): content_digest((REPO / l["file"]).read_bytes()) for l in meta["lods"]}
+        assert actual == appr["approved_content_digest"]
     assert all(c["passed"] for c in meta["dimension_checks"]), meta["dimension_checks"]
+
+
+def test_licence_and_credit_embedded(meta):
+    assert meta["licence"] == "CC-BY-NC-SA-4.0" and "Tophacks" in meta["copyright"]
+    for l in meta["lods"]:
+        g = read_glb(REPO / l["file"])
+        assert "Tophacks" in g["asset"].get("copyright", "") and "CC BY-NC-SA 4.0" in g["asset"]["copyright"]
 
 
 def test_lods_monotone_and_files_match(meta):

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 """Simplified automatic air brake with propagation delay.
 
 A brake command (service fraction or emergency) issued at time t0 from a controlling cab

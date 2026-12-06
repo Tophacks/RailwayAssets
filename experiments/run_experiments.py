@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 """Reproducible physics experiments A, B, D and H (mandate §43).
 
     .venv/bin/python experiments/run_experiments.py [A B D H]

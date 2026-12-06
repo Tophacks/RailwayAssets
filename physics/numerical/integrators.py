@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 """Fixed-step integrators for y' = f(t, y) with numpy state vectors.
 
 All are deterministic (no adaptivity) so replays are bit-identical for the same inputs.

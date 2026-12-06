@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 """Geometry-driven vehicle articulation on an alignment.
 
 Each vehicle body is carried by two bogie pivots spaced ``truck_centres`` apart along the

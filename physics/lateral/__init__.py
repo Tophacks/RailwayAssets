@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 """Quasi-static curving quantities (Level-3 research models are NOT implemented).
 
 These are kinematic indicators only. They are not validated derailment predictions.

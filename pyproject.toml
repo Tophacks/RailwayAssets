@@ -8,7 +8,8 @@ version = "0.1.0.dev0"
 description = "Railway asset generation, track geometry and longitudinal train physics (RailwayAssets)"
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26", "scipy>=1.11", "jsonschema>=4.20"]
-# Licence intentionally not declared: distribution licence awaits founder approval.
+license = { text = "CC-BY-NC-SA-4.0" }  # commercial use requires a separate licence from Tophacks (COMMERCIAL-LICENSING.md)
+authors = [{ name = "Tophacks" }]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

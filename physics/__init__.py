@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 """RailwayAssets standalone railway physics engine (``railwayassets.physics``).
 
 Independent of Blender, rendering and dispatching. All quantities SI.

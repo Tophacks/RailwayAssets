@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: CC-BY-NC-SA-4.0
+// Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 // node viewer/tools/run_scenario.mjs <consist.json> <scenario.json>  -> JSON trace on stdout
 import { readFileSync } from "node:fs";
 import { TrainL1JS } from "../js/physics_l1.js";

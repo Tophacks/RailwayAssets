@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: CC-BY-NC-SA-4.0
+// Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 // RailwayAssets viewer + physics lab. Serve the repository root (python -m http.server) and open /viewer/.
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
