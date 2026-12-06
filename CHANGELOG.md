@@ -1,6 +1,13 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
+### Added — viewer curve following
+- `viewer/js/track.js`: port of the alignment closed forms (straight, arc, clothoid) and `vehicle_pose`;
+  `scripts/export_tracks.py` → `viewer/data/tracks.json` (20 km straight; ovals R 600 m and R 190 m with
+  clothoid transitions, closing exactly). Viewer has a Track selector; track, ties and ballast are swept along
+  the alignment; each body sits on its pivot chord and its bogies yaw to the track tangent.
+- `tests/viewer/test_track_crosscheck.py`: JS positions, headings, curvature and vehicle poses match Python
+  (1e-7 m, 1e-10 rad). The browser physics still has no curve resistance (noted in the viewer).
 ### Added — clearance testing (GENERATED)
 - `geometry/clearance.py`: vehicle outlines from the approved GLBs, body placement on the pivot chord,
   closed-form curve throws, polygon gaps, whole-consist sweep, platform-edge extent.

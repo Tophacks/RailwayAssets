@@ -16,7 +16,7 @@ MATHEMATICALLY VERIFIED · EMPIRICALLY VALIDATED · BLOCKED
 | Experiments C, E, F, G | NOT STARTED |
 | Venture cab car model, LOD0–2 GLB, metadata, review renders | FOUNDER APPROVED (2026-12-06) |
 | Venture coach model, LOD0–2 GLB, metadata, review renders | FOUNDER APPROVED (2026-12-06) |
-| Viewer: whole trainset (locomotive + 4 coaches + cab car) | GENERATED |
+| Viewer: whole trainset (locomotive + 4 coaches + cab car), curve following | GENERATED |
 
 ## Gate: founder visual approval of the SCV-42 — PASSED 2026-12-06
 Approval is bound to the approved exports (`assets/vehicles/via-rail.siemens-scv42/approval.json`); fleet
@@ -29,7 +29,8 @@ optional refinements (any change requires re-approval).
 * ~~Clearance testing~~ — kinematic curve/S-curve/platform-edge study done (experiments/results/clearance.md,
   GENERATED). Next: suspension and play allowances, coupler/gangway limits, comparison with a published gauge.
 * ~~Resolve D-1 (car mass)~~ — founder-confirmed 2026-12-06 (coach 50.8 t, cab car 50,802 kg).
-* ~~Viewer: render the whole consist~~ (done, tangent track); curve following with `vehicle_pose`.
+* ~~Viewer: render the whole consist~~; ~~curve following with `vehicle_pose`~~ — done: straight, R 600 m and R 190 m
+  oval tracks; bodies on the pivot chord, bogies yaw with the track (JS port cross-checked with Python).
 
 ## v0.3 — physics depth
 * Strang splitting or sub-stepped subsystems so L1 trajectory accuracy follows the integrator order (Experiment H finding).

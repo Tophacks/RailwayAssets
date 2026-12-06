@@ -29,6 +29,8 @@
         <option value="via-rail-venture-2022-inspired">VIA Venture-era colours (unbranded)</option>
         <option value="generic-unbranded">Generic unbranded</option>
       </select></div>
+    <div class="row"><label for="track">Track</label><select id="track"></select></div>
+    <div id="trackinfo" class="info"></div>
     <div id="assetinfo" class="info"></div>
   </section>
   <section>
@@ -48,7 +50,8 @@
     <table id="readout"></table>
     <canvas id="chart" width="340" height="170" aria-label="speed-time chart"></canvas>
     <p class="note">Consist: <span id="consistname"></span>. Locomotive, coaches and cab car: FOUNDER APPROVED.
-      Physics parameters marked ESTIMATED in the specification affect every number shown. Model output, not operational data.</p>
+      Bodies sit on the chord between bogie pivots and bogies follow the track (geometry only); the browser physics
+      uses the gradient set here and has no curve resistance. Physics parameters marked ESTIMATED in the specification affect every number shown. Model output, not operational data.</p>
   </section>
   <section>
     <p class="note">RailwayAssets © 2026 Tophacks — <a href="../LICENSE">CC BY-NC-SA 4.0</a>. Credit Tophacks when you use it;
