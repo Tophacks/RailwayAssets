@@ -95,13 +95,16 @@ class _TrainBase:
 
     def __init__(self, consist: Consist, alignment, environment: Environment | None = None,
                  s0: float = 0.0, v0: float = 0.0, dt: float = 0.05, integrator: str = "rk4",
-                 curve_model: str = "rockl", adhesion_utilisation: float = 0.95):
+                 curve_model: str = "rockl", adhesion_utilisation: float = 0.95, splitting: str = "strang"):
         self.consist = consist
         self.alignment = alignment
         self.env = environment or Environment()
         self.dt = dt
         self.integrator_name = integrator
         self.integrator = INTEGRATORS[integrator]
+        if splitting not in ("strang", "lie"):
+            raise ValueError("splitting must be 'strang' or 'lie'")
+        self.splitting = splitting
         self.curve_model = curve_model
         self.adhesion_utilisation = adhesion_utilisation
         self.t = 0.0
@@ -224,20 +227,31 @@ class _TrainBase:
         fb.per_vehicle_active = act
         return fb
 
-    def _update_subsystems(self, dt: float):
+    def _update_subsystems(self, dt: float, t: float | None = None):
+        """Advance the actuator states (engine/DB excitation, brake cylinders: exact first-order responses)
+        over [t, t + dt]; the commands are latched at the start of the step (``self.t``)."""
+        t = self.t if t is None else t
         c = self.controls
         for _, u in self.units:
             u.update(c.throttle if c.reverser != 0 else 0.0, c.dynamic_brake, dt)
         self.brakes.command(self.t, c.brake_target(self._service_ratio))
-        self.brakes.update(self.t, dt)
+        self.brakes.update(t, dt)
         self.env.advance(dt)
 
     # ------------------------------------------------------------------ public stepping
     def step(self, dt: float | None = None):
         dt = self.dt if dt is None else dt
-        self._update_subsystems(dt)
         v_before = self.velocity
-        self._advance(dt)
+        if self.splitting == "strang":
+            # Strang splitting: actuators dt/2, mechanics dt (seeing the mid-step actuator state), actuators dt/2.
+            # Second order in dt overall, so the mechanical integrator's order is not capped at one (Experiment H).
+            self._update_subsystems(dt / 2, self.t)
+            self._advance(dt)
+            self._update_subsystems(dt / 2, self.t + dt / 2)
+            self._refresh_last()
+        else:  # "lie": actuators first, then mechanics (first order; kept for comparison)
+            self._update_subsystems(dt)
+            self._advance(dt)
         self.t += dt
         a = self.acceleration
         self.jerk = (a - self._prev_a) / dt

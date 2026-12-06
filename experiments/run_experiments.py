@@ -12,6 +12,7 @@ NOT measurements and NOT calibrated against VIA Rail operations. See VALIDATION.
 from __future__ import annotations
 
 import copy
+import itertools
 import json
 import math
 import platform
@@ -153,10 +154,10 @@ def experiment_d():
 
 
 # --------------------------------------------------------------------------- H
-def _scenario_l1(dt, integrator):
+def _scenario_l1(dt, integrator, splitting="strang"):
     c = consist(4, 1)
     track = Alignment.straight(100000.0, gradient=0.004)
-    tr = TrainL1(c, track, Environment(), dt=dt, integrator=integrator)
+    tr = TrainL1(c, track, Environment(), dt=dt, integrator=integrator, splitting=splitting)
     ke0 = tr.kinetic_energy()
     tr.set_reverser(1); tr.set_throttle(1.0)
     t0 = time.perf_counter()
@@ -192,13 +193,12 @@ def _scenario_l2(dt):
 
 def experiment_h():
     rows = []
-    ref = _scenario_l1(0.01, "rk4")
-    for integ in ("euler", "heun", "rk4"):
-        for dt in (1.0, 0.5, 0.2, 0.1, 0.05):
-            r = _scenario_l1(dt, integ)
-            rows.append(dict(level=1, integrator=integ, dt=dt, position_error_m=abs(r["s"] - ref["s"]),
-                             velocity_error_m_s=abs(r["v"] - ref["v"]), energy_closure_rel=r["energy_err_rel"],
-                             wall_s=round(r["wall_s"], 3)))
+    ref = _scenario_l1(0.005, "rk4")
+    for split, integ, dt in itertools.product(("lie", "strang"), ("euler", "heun", "rk4"), (1.0, 0.5, 0.2, 0.1, 0.05)):
+        r = _scenario_l1(dt, integ, split)
+        rows.append(dict(level=1, splitting=split, integrator=integ, dt=dt, position_error_m=abs(r["s"] - ref["s"]),
+                         velocity_error_m_s=abs(r["v"] - ref["v"]), energy_closure_rel=r["energy_err_rel"],
+                         wall_s=round(r["wall_s"], 3)))
     rows2 = []
     ref2 = _scenario_l2(0.0005)
     for dt in (0.02, 0.01, 0.005, 0.002, 0.001):
@@ -212,8 +212,9 @@ def experiment_h():
                           max_coupler_force_kN=round(r["max_coupler_force_kN"], 2),
                           max_coupler_force_ref_kN=round(ref2["max_coupler_force_kN"], 2),
                           energy_closure_rel=r["energy_err_rel"], wall_s=round(r["wall_s"], 2)))
-    note = ("L1: standard set, +0.4 % grade, 240 s full throttle then 60 s at 70 % service brake; reference = RK4, "
-            "dt = 0.01 s. L2: 60 s full throttle then 20 s emergency, coupler forces; reference = dt 0.0005 s. "
+    note = ("L1: standard set, +0.4 % grade, 240 s full throttle then 60 s at 70 % service brake; reference = RK4 with Strang "
+            "splitting, dt = 0.005 s. 'lie' = actuators then mechanics each step (first order); 'strang' = actuators "
+            "dt/2, mechanics dt, actuators dt/2 (the default since 0.1.0-dev). L2: 60 s full throttle then 20 s emergency, coupler forces; reference = dt 0.0005 s. "
             "Wall times are single-threaded CPython on this machine and indicative only.")
     return dict(id="H", title="Numerical convergence", note=note, results_l1=rows, results_l2=rows2,
                 reference_l1=ref, reference_l2=ref2, meta=meta())

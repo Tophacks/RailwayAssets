@@ -53,7 +53,7 @@ export class TrainL1JS {
     for (let k = 0; k < this.cmdT.length; k++) if (this.cmdT[k] <= t) i = k;
     return this.cmdV[i];
   }
-  _updateSubsystems(dt) {
+  _updateSubsystems(dt, t = this.t) {
     const c = this.controls;
     for (const u of this.units) {
       const a = u.p.tau_engine > 0 ? Math.exp(-dt / u.p.tau_engine) : 0;
@@ -66,7 +66,7 @@ export class TrainL1JS {
     const bs = this.d.brake_system;
     this.d.vehicles.forEach((v, i) => {
       const delay = bs.initial_delay + v.brake_distance / bs.propagation_speed;
-      const target = this._targetAt(this.t + dt - delay);
+      const target = this._targetAt(t + dt - delay);
       const cy = this.cyl[i];
       const tau = target > cy ? v.tau_apply : v.tau_release;
       this.cyl[i] = target + (cy - target) * Math.exp(-dt / tau);
@@ -212,9 +212,12 @@ export class TrainL1JS {
   }
   step() {
     const dt = this.dt;
-    this._updateSubsystems(dt);
     const vb = this.velocity;
+    // Strang splitting, as physics/longitudinal/models.py: actuators dt/2, mechanics dt, actuators dt/2
+    this._updateSubsystems(dt / 2, this.t);
     this._advance(dt);
+    this._updateSubsystems(dt / 2, this.t + dt / 2);
+    this._refresh();
     this.t += dt;
     this.odometer += Math.abs(this.velocity + vb) * 0.5 * dt;
     return this;
