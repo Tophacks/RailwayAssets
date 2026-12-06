@@ -25,8 +25,9 @@ optional refinements (any change requires re-approval).
 
 ## v0.2 — Venture trainset
 * ~~Venture coach and cab car generators sharing the BodyProfile/regions toolkit; gangways~~ — done,
-  FOUNDER APPROVED 2026-12-06 (renders/venture-*/REVIEW.md). Consist coupler-face spacing is tested; end
-  clearances on curves and platform-edge clearance are still NOT STARTED.
+  FOUNDER APPROVED 2026-12-06 (renders/venture-*/REVIEW.md). Consist coupler-face spacing is tested.
+* ~~Clearance testing~~ — kinematic curve/S-curve/platform-edge study done (experiments/results/clearance.md,
+  GENERATED). Next: suspension and play allowances, coupler/gangway limits, comparison with a published gauge.
 * ~~Resolve D-1 (car mass)~~ — founder-confirmed 2026-12-06 (coach 50.8 t, cab car 50,802 kg).
 * ~~Viewer: render the whole consist~~ (done, tangent track); curve following with `vehicle_pose`.
 

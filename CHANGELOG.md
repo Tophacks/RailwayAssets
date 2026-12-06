@@ -1,6 +1,12 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
+### Added — clearance testing (GENERATED)
+- `geometry/clearance.py`: vehicle outlines from the approved GLBs, body placement on the pivot chord,
+  closed-form curve throws, polygon gaps, whole-consist sweep, platform-edge extent.
+- `scripts/clearance_study.py` → `experiments/results/clearance.{json,md}` and plots: envelope on curves,
+  standard set through curves and S-curves (gaps stay ≥ 0.42 m at R = 90 m), platform-edge tables.
+- `tests/geometry/test_clearance.py`: closed-form checks on box vehicles and asset clearance checks.
 ### Changed — coach mass provenance
 - Venture coach mass 50.8 t confirmed by the founder (value unchanged; provenance and notes updated).
   Discrepancy D-1 resolved for model inputs.

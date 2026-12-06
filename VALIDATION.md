@@ -53,14 +53,23 @@ integral, cant, vehicle pose on curves — mathematically verified.
 Visual inspection: the renders were inspected by the generating agent (images viewed during iteration) and
 compared side-by-side with three Commons photographs, then approved by the founder on 2026-12-06.
 
+## Clearance (geometry/clearance.py, scripts/clearance_study.py) — GENERATED
+Kinematic clearance of the approved LOD0 outlines: swept envelope on curves of 1000–90 m, the whole standard set
+pulled through curves and S-curves of 300/150/90 m (rigid gaps between cars, relative yaw, coupler-face offset),
+and the smallest platform-edge offset not reached at each platform height (tangent, R300, R150; inside/outside).
+Results: experiments/results/clearance.md. Tests (tests/geometry/test_clearance.py) check the method against
+closed forms on box vehicles and check that the rigid outlines of the set stay apart down to R = 90 m.
+Limits: no suspension travel, wheel/rail play, cant lean or dynamic sway; coupler/gangway articulation limits are
+not documented, so no pass/fail is asserted for them; no comparison with a published vehicle gauge or platform
+standard (none assumed). Pivots are spaced along the track by arc length (chord < 1 mm short at R ≥ 120 m).
+
 ## Not yet implemented validations (mandate §45)
-Platform/curve clearance, turnout geometry, door pivots, LOD silhouette metric. Consist assembly is checked
-on tangent track only (coupler faces touch; tests/assets/test_glb.py).
+Turnout geometry, door pivots, LOD silhouette metric, gauging against a published kinematic gauge.
 
 Venture coach and cab car: dimension checks pass (metadata.json). Both cars FOUNDER APPROVED
 2026-12-06 (digest-bound, approval.json).
 Their renders were inspected by the generating agent and compared side-by-side with Commons photographs
-8 and 76; they are not founder approved.
+8 and 76.
 
 ## Open discrepancies
 * **D-1 — Venture car mass.** Wikipedia lists 50,802 kg per car (type unattributed). The Siemens data sheet gives
