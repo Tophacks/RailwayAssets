@@ -1,0 +1,254 @@
+{
+  "01_side_ortho": {
+    "camera": {
+      "location": [
+        0,
+        -40,
+        2.2
+      ],
+      "target": [
+        0,
+        0,
+        2.2
+      ],
+      "ortho_scale": 27.0,
+      "lens_mm": 50
+    },
+    "resolution": [
+      2700,
+      560
+    ],
+    "samples": 64,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "livery": "via-rail-venture-2022-inspired",
+    "environment": false,
+    "weathering": false,
+    "build_seconds": 40.3,
+    "render_seconds": 49.3,
+    "blender": "5.3.0"
+  },
+  "02_end_ortho": {
+    "camera": {
+      "location": [
+        -40,
+        0,
+        2.2
+      ],
+      "target": [
+        0,
+        0,
+        2.2
+      ],
+      "ortho_scale": 5.2,
+      "lens_mm": 50
+    },
+    "resolution": [
+      1100,
+      1100
+    ],
+    "samples": 64,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "livery": "via-rail-venture-2022-inspired",
+    "environment": false,
+    "weathering": false,
+    "build_seconds": 40.3,
+    "render_seconds": 28.7,
+    "blender": "5.3.0"
+  },
+  "03_top_ortho": {
+    "camera": {
+      "location": [
+        0,
+        0,
+        40
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "ortho_scale": 27.0,
+      "lens_mm": 50
+    },
+    "resolution": [
+      2700,
+      560
+    ],
+    "samples": 64,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "livery": "via-rail-venture-2022-inspired",
+    "environment": false,
+    "weathering": false,
+    "build_seconds": 40.3,
+    "render_seconds": 57.6,
+    "blender": "5.3.0"
+  },
+  "04_three_quarter": {
+    "camera": {
+      "location": [
+        22.0,
+        -13.0,
+        3.0
+      ],
+      "target": [
+        5.0,
+        0,
+        2.0
+      ],
+      "ortho_scale": null,
+      "lens_mm": 35
+    },
+    "resolution": [
+      1800,
+      1200
+    ],
+    "samples": 64,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "livery": "via-rail-venture-2022-inspired",
+    "environment": false,
+    "weathering": false,
+    "build_seconds": 40.3,
+    "render_seconds": 55.9,
+    "blender": "5.3.0"
+  },
+  "05_door_closeup": {
+    "camera": {
+      "location": [
+        -8.6,
+        -6.0,
+        2.2
+      ],
+      "target": [
+        -11.2,
+        0,
+        2.0
+      ],
+      "ortho_scale": null,
+      "lens_mm": 40
+    },
+    "resolution": [
+      1800,
+      1200
+    ],
+    "samples": 64,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "livery": "via-rail-venture-2022-inspired",
+    "environment": false,
+    "weathering": false,
+    "build_seconds": 40.3,
+    "render_seconds": 88.3,
+    "blender": "5.3.0"
+  },
+  "06_bogie_closeup": {
+    "camera": {
+      "location": [
+        -6.6,
+        -4.8,
+        0.9
+      ],
+      "target": [
+        -9.07,
+        0,
+        0.6
+      ],
+      "ortho_scale": null,
+      "lens_mm": 40
+    },
+    "resolution": [
+      1800,
+      1200
+    ],
+    "samples": 64,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "livery": "via-rail-venture-2022-inspired",
+    "environment": false,
+    "weathering": false,
+    "build_seconds": 40.3,
+    "render_seconds": 98.8,
+    "blender": "5.3.0"
+  },
+  "07_front_ortho": {
+    "camera": {
+      "location": [
+        40,
+        0,
+        2.2
+      ],
+      "target": [
+        0,
+        0,
+        2.2
+      ],
+      "ortho_scale": 5.2,
+      "lens_mm": 50
+    },
+    "resolution": [
+      1100,
+      1100
+    ],
+    "samples": 64,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "livery": "via-rail-venture-2022-inspired",
+    "environment": false,
+    "weathering": false,
+    "build_seconds": 40.3,
+    "render_seconds": 31.8,
+    "blender": "5.3.0"
+  },
+  "08_front_three_quarter": {
+    "camera": {
+      "location": [
+        24.5,
+        -9.5,
+        2.5
+      ],
+      "target": [
+        8.5,
+        0,
+        2.0
+      ],
+      "ortho_scale": null,
+      "lens_mm": 40
+    },
+    "resolution": [
+      1800,
+      1200
+    ],
+    "samples": 64,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "livery": "via-rail-venture-2022-inspired",
+    "environment": false,
+    "weathering": false,
+    "build_seconds": 40.3,
+    "render_seconds": 54.5,
+    "blender": "5.3.0"
+  },
+  "cmp_076": {
+    "camera": {
+      "location": [
+        21.0,
+        -4.6,
+        2.0
+      ],
+      "target": [
+        6.0,
+        0.5,
+        2.0
+      ],
+      "ortho_scale": null,
+      "lens_mm": 40
+    },
+    "resolution": [
+      1280,
+      960
+    ],
+    "samples": 64,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "livery": "via-rail-venture-2022-inspired",
+    "environment": true,
+    "weathering": true,
+    "build_seconds": 37.0,
+    "render_seconds": 36.8,
+    "blender": "5.3.0"
+  }
+}

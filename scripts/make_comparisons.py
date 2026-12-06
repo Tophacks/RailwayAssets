@@ -48,6 +48,9 @@ def main():
             img = Image.open(Path(a.photos) / f"{int(n):03d}.jpg")
         else:
             raise SystemExit("download the photos first (see references/scv-42/photos.json)")
+        if not (REPO / "renders" / f"{shot}.png").exists():
+            print("skip (render missing):", shot)
+            continue
         ren = Image.open(REPO / "renders" / f"{shot}.png").convert("RGB")
         img = img.convert("RGB")
         w = 1000

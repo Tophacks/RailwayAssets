@@ -41,10 +41,10 @@ CAB = {
     "08_front_three_quarter": dict(loc=(24.5, -9.5, 2.5), tgt=(8.5, 0, 2.0), lens=40, res=(1800, 1200)),
     "cmp_076": dict(loc=(21.0, -4.6, 2.0), tgt=(6.0, 0.5, 2.0), lens=40, res=(1280, 960), env=True),
 }
-COACH_ENV = {"cmp_008": dict(loc=(-21.0, -15.0, 2.0), tgt=(-6.0, 0, 2.4), lens=35, res=(1280, 854), env=True)}
+COACH_ENV = {"cmp_008": dict(loc=(4.0, 9.5, 1.7), tgt=(-10.5, 0.0, 2.2), lens=30, res=(1280, 854), env=True)}
 CONSIST = {
     "09_consist": dict(loc=(36.0, -26.0, 4.0), tgt=(4.0, 0, 2.0), lens=35, res=(1920, 1080), env=True),
-    "10_consist_cab_end": dict(loc=(-40.0, -22.0, 3.2), tgt=(-62.0, 0, 2.2), lens=40, res=(1920, 1080), env=True),
+    "10_consist_cab_end": dict(loc=(-152.0, -11.0, 2.6), tgt=(-128.0, 0, 2.2), lens=35, res=(1920, 1080), env=True),
 }
 
 
@@ -57,12 +57,12 @@ def shots_for(kind):
 
 
 def build_consist(env):
-    """SCV-42 + 3 coaches + cab car, coupled at the coupler faces (positions from the specifications)."""
+    """SCV-42 + 4 coaches + cab car (venture-standard-6), coupled at the coupler faces."""
     root, _ = charger.build(lod=0, weathering=env)
     L_loco = 21.793
     L_car = 25.908
     x = -L_loco / 2 - L_car / 2
-    for i in range(3):
+    for i in range(4):
         venture.build("coach", lod=0, name=f"VCOACH{i + 1}", x_offset=x, weathering=env)
         x -= L_car
     venture.build("cab_car", lod=0, name="VCAB", x_offset=x, flip=True, weathering=env)
