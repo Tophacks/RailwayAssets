@@ -1,0 +1,226 @@
+{
+  "id": "H",
+  "title": "Numerical convergence",
+  "note": "L1: standard set, +0.4 % grade, 240 s full throttle then 60 s at 70 % service brake; reference = RK4, dt = 0.01 s. L2: 60 s full throttle then 20 s emergency, coupler forces; reference = dt 0.0005 s. Wall times are single-threaded CPython on this machine and indicative only.",
+  "results_l1": [
+    {
+      "level": 1,
+      "integrator": "euler",
+      "dt": 1.0,
+      "position_error_m": 7.096225697515365,
+      "velocity_error_m_s": 0.5461792314411129,
+      "energy_closure_rel": 0.012467537571163216,
+      "wall_s": 0.025
+    },
+    {
+      "level": 1,
+      "integrator": "euler",
+      "dt": 0.5,
+      "position_error_m": 2.6574864222648102,
+      "velocity_error_m_s": 0.2829476810446887,
+      "energy_closure_rel": 0.006185096124722705,
+      "wall_s": 0.052
+    },
+    {
+      "level": 1,
+      "integrator": "euler",
+      "dt": 0.2,
+      "position_error_m": 2.074603572340493,
+      "velocity_error_m_s": 0.09524506995624105,
+      "energy_closure_rel": 0.0024615849492068934,
+      "wall_s": 0.125
+    },
+    {
+      "level": 1,
+      "integrator": "euler",
+      "dt": 0.1,
+      "position_error_m": 1.5516954314516624,
+      "velocity_error_m_s": 0.03733174926604388,
+      "energy_closure_rel": 0.0012288223130379346,
+      "wall_s": 0.254
+    },
+    {
+      "level": 1,
+      "integrator": "euler",
+      "dt": 0.05,
+      "position_error_m": 0.3120148288917335,
+      "velocity_error_m_s": 0.02474217777795662,
+      "energy_closure_rel": 0.0006140527454325856,
+      "wall_s": 0.516
+    },
+    {
+      "level": 1,
+      "integrator": "heun",
+      "dt": 1.0,
+      "position_error_m": 14.046058812389674,
+      "velocity_error_m_s": 0.5742564227433027,
+      "energy_closure_rel": 8.228695946230347e-07,
+      "wall_s": 0.037
+    },
+    {
+      "level": 1,
+      "integrator": "heun",
+      "dt": 0.5,
+      "position_error_m": 7.796359528999346,
+      "velocity_error_m_s": 0.2970083258228895,
+      "energy_closure_rel": 1.0359454842305582e-07,
+      "wall_s": 0.073
+    },
+    {
+      "level": 1,
+      "integrator": "heun",
+      "dt": 0.2,
+      "position_error_m": 2.0762703560658338,
+      "velocity_error_m_s": 0.10088495909560713,
+      "energy_closure_rel": 6.673271068511386e-09,
+      "wall_s": 0.187
+    },
+    {
+      "level": 1,
+      "integrator": "heun",
+      "dt": 0.1,
+      "position_error_m": 0.5186749764689011,
+      "velocity_error_m_s": 0.04015325806384684,
+      "energy_closure_rel": 8.354726725873176e-10,
+      "wall_s": 0.394
+    },
+    {
+      "level": 1,
+      "integrator": "heun",
+      "dt": 0.05,
+      "position_error_m": 0.722203863145296,
+      "velocity_error_m_s": 0.026151818472416544,
+      "energy_closure_rel": 1.0402751018301968e-10,
+      "wall_s": 0.783
+    },
+    {
+      "level": 1,
+      "integrator": "rk4",
+      "dt": 1.0,
+      "position_error_m": 13.725648060947606,
+      "velocity_error_m_s": 0.5736470770377355,
+      "energy_closure_rel": 1.085497173159537e-08,
+      "wall_s": 0.065
+    },
+    {
+      "level": 1,
+      "integrator": "rk4",
+      "dt": 0.5,
+      "position_error_m": 7.7253482392816295,
+      "velocity_error_m_s": 0.29686722554990697,
+      "energy_closure_rel": 6.599501705828382e-10,
+      "wall_s": 0.128
+    },
+    {
+      "level": 1,
+      "integrator": "rk4",
+      "dt": 0.2,
+      "position_error_m": 2.070881336030652,
+      "velocity_error_m_s": 0.10087013932135314,
+      "energy_closure_rel": 1.3476532214913042e-11,
+      "wall_s": 0.321
+    },
+    {
+      "level": 1,
+      "integrator": "rk4",
+      "dt": 0.1,
+      "position_error_m": 0.5184748938172561,
+      "velocity_error_m_s": 0.040151184181224764,
+      "energy_closure_rel": 7.67272612425653e-13,
+      "wall_s": 0.64
+    },
+    {
+      "level": 1,
+      "integrator": "rk4",
+      "dt": 0.05,
+      "position_error_m": 0.7215557774607078,
+      "velocity_error_m_s": 0.026150477062637734,
+      "energy_closure_rel": 6.505290118660555e-14,
+      "wall_s": 1.267
+    }
+  ],
+  "results_l2": [
+    {
+      "level": 2,
+      "integrator": "semi_implicit_euler",
+      "dt": 0.02,
+      "finite": true,
+      "position_error_m": 0.032476384314577444,
+      "velocity_error_m_s": 0.0230316776642292,
+      "max_coupler_force_kN": 174.7,
+      "max_coupler_force_ref_kN": 174.79,
+      "energy_closure_rel": 0.0008973564148851541,
+      "wall_s": 0.68
+    },
+    {
+      "level": 2,
+      "integrator": "semi_implicit_euler",
+      "dt": 0.01,
+      "finite": true,
+      "position_error_m": 0.02802462323143118,
+      "velocity_error_m_s": 0.008935388920692233,
+      "max_coupler_force_kN": 174.75,
+      "max_coupler_force_ref_kN": 174.79,
+      "energy_closure_rel": 0.0004484152633165812,
+      "wall_s": 1.39
+    },
+    {
+      "level": 2,
+      "integrator": "semi_implicit_euler",
+      "dt": 0.005,
+      "finite": true,
+      "position_error_m": 0.006935415043244575,
+      "velocity_error_m_s": 0.00532401241320013,
+      "max_coupler_force_kN": 174.77,
+      "max_coupler_force_ref_kN": 174.79,
+      "energy_closure_rel": 0.00022415495236537353,
+      "wall_s": 2.81
+    },
+    {
+      "level": 2,
+      "integrator": "semi_implicit_euler",
+      "dt": 0.002,
+      "finite": true,
+      "position_error_m": 0.002344633268421603,
+      "velocity_error_m_s": 0.001774638944311846,
+      "max_coupler_force_kN": 174.78,
+      "max_coupler_force_ref_kN": 174.79,
+      "energy_closure_rel": 8.96471350410038e-05,
+      "wall_s": 6.85
+    },
+    {
+      "level": 2,
+      "integrator": "semi_implicit_euler",
+      "dt": 0.001,
+      "finite": true,
+      "position_error_m": 0.005972265569425872,
+      "velocity_error_m_s": 0.00022527719906673127,
+      "max_coupler_force_kN": 174.79,
+      "max_coupler_force_ref_kN": 174.79,
+      "energy_closure_rel": 4.4820782245253654e-05,
+      "wall_s": 13.16
+    }
+  ],
+  "reference_l1": {
+    "s": 7880.141807236668,
+    "v": 4.207135001222986,
+    "energy_err_rel": 3.5017631473414497e-14,
+    "wall_s": 6.518472947999726,
+    "steps": 30000
+  },
+  "reference_l2": {
+    "s": 1025.3598180829656,
+    "v": 4.6703312281747165,
+    "max_coupler_force_kN": 174.79017732845318,
+    "finite": true,
+    "energy_err_rel": 2.2409936613810274e-05,
+    "wall_s": 27.178314051000598
+  },
+  "meta": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "model": "railwayassets.physics L1 (aggregated) unless stated",
+    "disclaimer": "Model output with documented and ESTIMATED parameters; not validated against operational data."
+  }
+}

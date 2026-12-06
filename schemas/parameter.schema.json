@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://railwayassets/schemas/parameter.schema.json",
+  "title": "Provenance-tracked engineering parameter (v0.1.0)",
+  "type": "object",
+  "required": ["value", "unit", "status", "sources"],
+  "properties": {
+    "value": {"type": ["number", "null"], "description": "SI value; null only when status is 'unknown'"},
+    "unit": {"enum": ["m", "m^2", "m^3", "s", "kg", "kg*m^2", "N", "N/(m/s)", "N/(m/s)^2", "N/m", "N*s/m", "J", "W", "m/s", "m/s^2", "m/s^3", "N/kg", "rad", "rad/s", "Pa", "K", "1", "kg/J", "kg/s", "J/kg", "kg/m^3", "count"]},
+    "status": {"enum": ["manufacturer_verified", "independently_documented", "experimentally_calibrated", "literature_derived", "estimated", "unknown"]},
+    "sources": {"type": "array", "items": {"type": "string"}},
+    "source_value": {"type": "string", "description": "value verbatim as printed in the source"},
+    "uncertainty": {
+      "oneOf": [
+        {"type": "object", "required": ["kind", "value"], "properties": {"kind": {"enum": ["absolute", "relative"]}, "value": {"type": "number", "minimum": 0}}},
+        {"type": "object", "required": ["kind", "low", "high"], "properties": {"kind": {"const": "range"}, "low": {"type": "number"}, "high": {"type": "number"}}}
+      ]
+    },
+    "applicability": {"type": "string"},
+    "notes": {"type": "string"}
+  },
+  "allOf": [{"if": {"properties": {"value": {"type": "null"}}}, "then": {"properties": {"status": {"const": "unknown"}}}}],
+  "additionalProperties": false
+}

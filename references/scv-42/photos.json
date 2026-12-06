@@ -1,0 +1,228 @@
+{
+  "schema_version": "0.1.0",
+  "asset": "via-rail.siemens-scv42",
+  "policy": "Photographs are NOT stored in this repository. They were viewed from Wikimedia Commons (upload.wikimedia.org) for measurement and comparison. Comparison sheets that embed a photograph are derivative works and carry that photograph's licence and attribution.",
+  "photos": [
+    {
+      "id": "commons-7",
+      "file": "File:Brampton_ON_CN-Rail_CN-Halton-Subdivision_MP-14_GO-Transit_Kitchener-Line_2026-09-22_(71).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_CN-Rail_CN-Halton-Subdivision_MP-14_GO-Transit_Kitchener-Line_2026-09-22_(71).jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2026-09-22 13:39:15",
+      "view": "rear_three_quarter",
+      "notes": "Rear three-quarter view of a Venture trainset (cab car / locomotive rear in consist).",
+      "used_for": [
+        "visual reference"
+      ]
+    },
+    {
+      "id": "commons-8",
+      "file": "File:Brampton_ON_CN-Rail_CN-Halton-Subdivision_MP-14_GO-Transit_Kitchener-Line_2026-09-22_(72).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_CN-Rail_CN-Halton-Subdivision_MP-14_GO-Transit_Kitchener-Line_2026-09-22_(72).jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2026-09-22 13:39:17",
+      "view": "rear_end_coupled",
+      "notes": "Rear end of a coupled consist.",
+      "used_for": [
+        "visual reference"
+      ]
+    },
+    {
+      "id": "commons-15",
+      "file": "File:Brampton_ON_CN-Rail_CN-Halton-Subdivision_MP-14_GO-Transit_Kitchener-Line_2026-10-18_(23).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_CN-Rail_CN-Halton-Subdivision_MP-14_GO-Transit_Kitchener-Line_2026-10-18_(23).jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2026-10-18 17:08:51",
+      "view": "coach_side",
+      "notes": "Venture coach side.",
+      "used_for": [
+        "visual reference"
+      ]
+    },
+    {
+      "id": "commons-20",
+      "file": "File:Brampton_ON_CN-Rail_Freight-Train_2025-09-15_(5).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_CN-Rail_Freight-Train_2025-09-15_(5).jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-09-15 18:14:26",
+      "view": "side_closeup_body",
+      "notes": "Body side close-up.",
+      "used_for": [
+        "visual reference"
+      ]
+    },
+    {
+      "id": "commons-28",
+      "file": "File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2025-05-27.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2025-05-27.jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-05-27 13:05:44",
+      "view": "front_three_quarter_platform",
+      "notes": "Front three-quarter view from the platform.",
+      "used_for": [
+        "visual reference"
+      ]
+    },
+    {
+      "id": "commons-35",
+      "file": "File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2025-05-27_(6).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2025-05-27_(6).jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-05-27 13:08:18",
+      "view": "front_three_quarter",
+      "notes": "Front three-quarter view.",
+      "used_for": [
+        "visual reference"
+      ]
+    },
+    {
+      "id": "commons-36",
+      "file": "File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2025-05-27_(7).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2025-05-27_(7).jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-05-27 13:08:34",
+      "view": "front_three_quarter_2",
+      "notes": "Unit 2223, cab end, right-side front three-quarter view. Primary reference for nose shape, mask, lamp layout, yellow A-pillar/roof bands, diagonal side stripe, cab door, X-braced grille and louvres.",
+      "used_for": [
+        "visual reference",
+        "comparison sheet"
+      ]
+    },
+    {
+      "id": "commons-37",
+      "file": "File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2025-05-27_(8).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2025-05-27_(8).jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-05-27 13:09:00",
+      "view": "rear_coupling_detail",
+      "notes": "Rear coupling detail.",
+      "used_for": [
+        "visual reference"
+      ]
+    },
+    {
+      "id": "commons-43",
+      "file": "File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2025-07-30_(4).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2025-07-30_(4).jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-07-30 13:15:15",
+      "view": "loco_side_coupled",
+      "notes": "Locomotive side coupled to Venture coaches. Reference for side grille/louvre positions and roof line.",
+      "used_for": [
+        "visual reference"
+      ]
+    },
+    {
+      "id": "commons-46",
+      "file": "File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2025-07-30_(7).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2025-07-30_(7).jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-07-30 13:16:51",
+      "view": "front_three_quarter_station",
+      "notes": "Front three-quarter view in station.",
+      "used_for": [
+        "visual reference"
+      ]
+    },
+    {
+      "id": "commons-50",
+      "file": "File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2025-09-08_(4).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2025-09-08_(4).jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-09-08 18:10:43",
+      "view": "side_cab_door_closeup",
+      "notes": "Unit 2200, left side cab door close-up. Reference for door, handrails, mirror box, diagonal stripe path and silver lower-front panel.",
+      "used_for": [
+        "visual reference",
+        "comparison sheet"
+      ]
+    },
+    {
+      "id": "commons-51",
+      "file": "File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2025-09-08_(5).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2025-09-08_(5).jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-09-08 18:11:49",
+      "view": "front_near_head_on",
+      "notes": "Near head-on front view.",
+      "used_for": [
+        "visual reference"
+      ]
+    },
+    {
+      "id": "commons-52",
+      "file": "File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2025-09-08_(6).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2025-09-08_(6).jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-09-08 18:14:04",
+      "view": "front_head_on",
+      "notes": "Unit 2200, near head-on front view. Primary reference for front-view livery boundaries (mask taper, windshield, corner lamp housings, coupler pocket, snowplow).",
+      "used_for": [
+        "visual reference",
+        "comparison sheet"
+      ]
+    },
+    {
+      "id": "commons-65",
+      "file": "File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2026-05-11_(5).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2026-05-11_(5).jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2026-05-11 18:10:57",
+      "view": "front_three_quarter_cabcar_or_loco",
+      "notes": "Front three-quarter view (cab car or locomotive).",
+      "used_for": [
+        "visual reference"
+      ]
+    },
+    {
+      "id": "commons-69",
+      "file": "File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2026-06-02_(3).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_VIA-Rail-Canada_Passenger-Train_2026-06-02_(3).jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2026-06-02 18:12:40",
+      "view": "front_three_quarter_low",
+      "notes": "Low front three-quarter view.",
+      "used_for": [
+        "visual reference"
+      ]
+    },
+    {
+      "id": "commons-76",
+      "file": "File:VIA_2311.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:VIA_2311.jpg",
+      "author": "RYS 77W",
+      "licence": "CC BY 4.0",
+      "date": "{{Taken on|location=Canada|2024-06-15 18",
+      "view": "cab_car_front_three_quarter",
+      "notes": "Venture cab car front three-quarter view (unit 2311).",
+      "used_for": [
+        "visual reference"
+      ]
+    }
+  ],
+  "manufacturer_material": [
+    {
+      "source": "siemens-charger-brochure",
+      "use": "Visual reference only (shows SC-44 / ALC-42 Charger variants). Not redistributed."
+    },
+    {
+      "source": "siemens-via-venture-datasheet-2024",
+      "use": "Dimensions and performance figures (see specification)."
+    }
+  ]
+}

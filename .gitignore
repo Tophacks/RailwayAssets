@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
+# Blender intermediates
+*.blend1
+*.blend@
+# Large generated outputs (reproducible from source; see docs/PIPELINE.md)
+exports/blend/*.blend
+renders/**/*.exr
+# Node
+node_modules/
+viewer/dist/
+# Scratch
+experiments/**/scratch/
+.DS_Store

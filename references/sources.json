@@ -1,0 +1,222 @@
+{
+  "schema_version": "0.1.0",
+  "notes": "Every source was retrieved and read on the accessed date unless marked 'search_snippet_only'. Siemens documents are copyrighted; they are cited, not redistributed.",
+  "sources": {
+    "siemens-via-venture-datasheet-2024": {
+      "title": "Venture Trainsets — VIA Rail (data sheet)",
+      "publisher": "Siemens Mobility, Inc.",
+      "year": 2024,
+      "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:49168602-e72b-4c82-866f-6038a4f05411/VIA-Rail-Venture-Trainsets-Data-Sheet_original.pdf",
+      "type": "manufacturer_datasheet",
+      "accessed": "2026-12-06",
+      "retrieval": "full_text",
+      "key_facts": [
+        "QSK95 16-cyl 4,200 hp @ 1,800 rpm",
+        "201 km/h / 125 mph max operational speed (Canadian limit 160 km/h)",
+        "HEP 600 kW",
+        "Tractive effort max 290 kN / 65,000 lb",
+        "Fuel tank 8328 L / 2,200 gal",
+        "Economy 194 seats, Business 87 seats, 6 wheelchair lifts, 5 mobility aid spaces",
+        "Passenger car: L 25908 mm, W 3201 mm, H 4268 mm, floor 1296 mm ATR, side door 864 mm, truck centres 18136 mm",
+        "Trainset weight 524903 kg for 4 coaches + 1 cab car + 1 locomotive",
+        "Sliding-plug side doors with trap doors and retractable low-level entry steps",
+        "Roof-mounted HVAC",
+        "Air spring secondary suspension",
+        "Electrodynamic braking feeding onboard electrical system"
+      ]
+    },
+    "siemens-alc42-datasheet-2024": {
+      "title": "Amtrak Long Distance ALC-42 Charger Diesel-Electric Locomotive (data sheet)",
+      "publisher": "Siemens Mobility, Inc.",
+      "year": 2024,
+      "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:b2e899ce-b43e-448b-91a2-dea1784f01b2/Amtrak-ALC-42-Data-Sheet_original.pdf",
+      "type": "manufacturer_datasheet",
+      "accessed": "2026-12-06",
+      "retrieval": "full_text",
+      "key_facts": [
+        "Weight 280,000 lb / 127006 kg",
+        "Length 71.5 ft / 21793 mm",
+        "Width incl. handrails 10 ft / 3048 mm",
+        "Height 14.7 ft / 4480 mm",
+        "Truck centres 40.8 ft / 12440 mm",
+        "Wheel 44 in new / 41 in worn (1117/1041 mm)",
+        "Bo'Bo'",
+        "Min curve radius 250 ft / 76 m",
+        "Fuel 2,200 gal, DEF 260 gal",
+        "HEP 1,000 kW",
+        "TE max 65,000 lb / 290 kN",
+        "Flexicoil primary+secondary, triangular tie rod, pinion hollow-shaft drive, fully suspended motors",
+        "800,000 lb buff strength, CEM push-back couplers"
+      ]
+    },
+    "siemens-marc-charger-datasheet-2024": {
+      "title": "MARC Charger Diesel-Electric Locomotive (data sheet)",
+      "publisher": "Siemens Mobility, Inc.",
+      "year": 2024,
+      "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:6036a8f7-ce96-43d1-bf97-76cac10c66b0/MARC-Charger-Data-Sheet_original.pdf",
+      "type": "manufacturer_datasheet",
+      "accessed": "2026-12-06",
+      "retrieval": "full_text",
+      "key_facts": [
+        "Weight 267,000 lb / 121109 kg (SC-44, 1,800 gal fuel)",
+        "Same body dimensions as ALC-42",
+        "4,400 hp variant",
+        "HEP 600 kW"
+      ]
+    },
+    "siemens-charger-brochure": {
+      "title": "Charger — Diesel-Electric Passenger Locomotive (brochure)",
+      "publisher": "Siemens Mobility, Inc.",
+      "year": 2024,
+      "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:1ddf8215-f5a2-4bf4-abd7-6d6118db7718/Charger-Brochure.pdf",
+      "type": "manufacturer_brochure",
+      "accessed": "2026-12-06",
+      "retrieval": "full_text_and_images",
+      "key_facts": [
+        "QSK95 rated up to 4,200 hp",
+        "2,200 gal fuel tank",
+        "Photographs of SC-44 (CDTX 2111/2120), ALC-42 (306), MARC SC-44 (83) used as body-form references (not redistributed)"
+      ]
+    },
+    "siemens-sf7000-datasheet": {
+      "title": "SF 7000 bogie data sheet",
+      "publisher": "Siemens Mobility",
+      "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:59bb027d-feb3-412b-9842-dffcd22fbd6a/mobility-datasheet-bogies-sf7000-en.pdf",
+      "type": "manufacturer_datasheet",
+      "accessed": "2026-12-06",
+      "retrieval": "search_snippet_only",
+      "key_facts": [
+        "Wheelbase 2200 mm motor / 2100 mm trailer; NOT confirmed as the Venture bogie"
+      ]
+    },
+    "wikipedia-siemens-charger": {
+      "title": "Siemens Charger (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Siemens_Charger",
+      "type": "encyclopedia",
+      "accessed": "2026-12-06",
+      "retrieval": "search_snippet_only",
+      "key_facts": [
+        "Truck wheelbase 9.8 ft (3 m)",
+        "Truck centres 40.8 ft",
+        "Weight 260,000 lb (120 t) generic",
+        "SCV-42: VIA units built as SC-44 and derated; larger snowplow pilots, HID beam below main headlights, powertrain winterisation"
+      ]
+    },
+    "railfans-ca-via-charger": {
+      "title": "VIA Rail Canada — Siemens SC-44 Charger roster page",
+      "publisher": "Railfans Canada",
+      "url": "https://www.railfans.ca/via-rail-canada/engines/siemens-sc-44-charger",
+      "type": "enthusiast_database",
+      "accessed": "2026-12-06",
+      "retrieval": "search_snippet_only",
+      "key_facts": [
+        "Length 71 ft 6 in",
+        "Width 10 ft 6 in",
+        "Height 14 ft 0 in",
+        "Weight 254,556 lb (120,001 kg)"
+      ]
+    },
+    "wikipedia-siemens-venture": {
+      "title": "Siemens Venture (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Siemens_Venture",
+      "type": "encyclopedia",
+      "accessed": "2026-12-06",
+      "retrieval": "search_snippet_only",
+      "key_facts": [
+        "Car weight 112,000 lb (50,802 kg) — car type unattributed",
+        "Cab ends of cab cars identical to locomotive cab sections (VIA)",
+        "VIA cab car driving position accessed from passenger compartment; no separate crew doors",
+        "Ontario Northland: three trainsets, each Charger + 3 Venture cars incl. one cab car"
+      ]
+    },
+    "ontario-northland-venture-page": {
+      "title": "Siemens Venture Trainset — Northlander",
+      "publisher": "Ontario Northland",
+      "url": "https://ontarionorthland.ca/en/northlander/siemens-venture-trainset",
+      "type": "operator",
+      "accessed": "2026-12-06",
+      "retrieval": "search_snippet_only",
+      "key_facts": [
+        "One locomotive and three passenger cars per trainset"
+      ]
+    },
+    "commons-scv42-category": {
+      "title": "Wikimedia Commons — Category:Siemens SCV-42 and Venture fixed trainsets of Via Rail",
+      "url": "https://commons.wikimedia.org/wiki/Category:Siemens_SCV-42_and_Venture_fixed_trainsets_of_Via_Rail",
+      "type": "photo_archive",
+      "accessed": "2026-12-06",
+      "retrieval": "full_text_and_images",
+      "key_facts": [
+        "Freely-licensed photographs; individual files, authors and licences recorded in references/scv-42/photos.json"
+      ]
+    },
+    "hay-1982-railroad-engineering": {
+      "title": "Railroad Engineering, 2nd ed. (modified Davis equation)",
+      "publisher": "W. W. Hay, Wiley",
+      "year": 1982,
+      "type": "textbook",
+      "retrieval": "literature_knowledge",
+      "key_facts": [
+        "R = 0.6 + 20/w + 0.01V + K V^2/(w n) lbf/ton (AREMA modified Davis)"
+      ]
+    },
+    "davis-1926": {
+      "title": "The Tractive Resistance of Electric Locomotives and Cars",
+      "publisher": "W. J. Davis Jr., General Electric Review 29",
+      "year": 1926,
+      "type": "journal",
+      "retrieval": "literature_knowledge",
+      "key_facts": [
+        "Air resistance 0.0024 A V^2 (lead), 0.0005 A V^2 trailing locomotives, 0.00034 A V^2 trailing cars, lbf with A in ft^2, V mph"
+      ]
+    },
+    "curtius-kniffler-1950": {
+      "title": "Neue Erkenntnisse über die Haftung zwischen Treibrad und Schiene",
+      "publisher": "E. W. Curtius, A. Kniffler, Elektrische Bahnen 20",
+      "year": 1950,
+      "type": "journal",
+      "retrieval": "literature_knowledge",
+      "key_facts": [
+        "mu = 0.161 + 7.5/(v_kmh + 44)"
+      ]
+    },
+    "wende-2003-fahrdynamik": {
+      "title": "Fahrdynamik des Schienenverkehrs",
+      "publisher": "D. Wende, Teubner",
+      "year": 2003,
+      "type": "textbook",
+      "retrieval": "literature_knowledge",
+      "key_facts": [
+        "Röckl curve resistance",
+        "rotating mass allowances: locomotives 1.15–1.30, coaches 1.03–1.08"
+      ]
+    },
+    "olofsson-lewis-2006": {
+      "title": "Tribology of the wheel–rail contact (Handbook of Railway Vehicle Dynamics, ch. 5)",
+      "publisher": "U. Olofsson, R. Lewis, CRC Press",
+      "year": 2006,
+      "type": "book_chapter",
+      "retrieval": "literature_knowledge",
+      "key_facts": [
+        "Adhesion ranges: dry 0.4–0.5 (lab) / 0.25–0.35 field, wet 0.15–0.25, leaves < 0.1"
+      ]
+    },
+    "aar-coupler-height": {
+      "title": "AAR Manual of Standards and Recommended Practices, Section S (coupler centreline height)",
+      "publisher": "Association of American Railroads",
+      "type": "standard",
+      "retrieval": "literature_knowledge",
+      "key_facts": [
+        "Coupler centreline height above top of rail 34.5 in max (empty) / 32.5 in min (loaded)"
+      ]
+    },
+    "standard-gauge": {
+      "title": "Standard gauge 1,435 mm (4 ft 8½ in) — AAR / CN / VIA track standards",
+      "type": "standard",
+      "retrieval": "literature_knowledge",
+      "key_facts": [
+        "1435 mm"
+      ]
+    }
+  }
+}

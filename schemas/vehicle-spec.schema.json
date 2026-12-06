@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://railwayassets/schemas/vehicle-spec.schema.json",
+  "title": "Rolling-stock physical specification (v0.1.0)",
+  "type": "object",
+  "required": ["schema_version", "id", "name", "category", "manufacturer", "operator", "prototype", "geometry", "mass", "braking", "resistance", "adhesion", "couplers", "limitations"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "id": {"type": "string", "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$"},
+    "name": {"type": "string"},
+    "category": {"enum": ["locomotive", "passenger-coach", "passenger-cab-car", "multiple-unit", "freight-wagon", "maintenance-vehicle"]},
+    "manufacturer": {"type": "string"},
+    "operator": {"type": "string"},
+    "prototype": {"type": "object", "required": ["designation", "family", "has_cab", "sources"]},
+    "geometry": {"$ref": "#/$defs/group", "required": ["length_over_couplers", "width", "height", "truck_centres", "wheel_diameter_new", "track_gauge"]},
+    "mass": {"$ref": "#/$defs/group", "required": ["reference", "rotary_allowance"]},
+    "propulsion": {"$ref": "#/$defs/group"},
+    "braking": {"$ref": "#/$defs/group", "required": ["service_brake_rate", "emergency_brake_rate", "propagation_speed", "initial_delay", "application_time_constant", "release_time_constant"]},
+    "resistance": {"$ref": "#/$defs/group", "required": ["davis_a", "davis_a_per_kg", "davis_b", "davis_c_lead", "davis_c_trailing"]},
+    "adhesion": {"$ref": "#/$defs/group", "required": ["driven_axle_fraction"]},
+    "couplers": {"$ref": "#/$defs/group", "required": ["stiffness", "damping", "slack", "draft_gear_travel", "force_limit"]},
+    "energy": {"$ref": "#/$defs/group"},
+    "suspension": {"$ref": "#/$defs/group"},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {"group": {"type": "object", "additionalProperties": {"$ref": "parameter.schema.json"}}}
+}

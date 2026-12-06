@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://railwayassets/schemas/track.schema.json",
+  "title": "Track alignment exchange format (v0.1.0) — output of Alignment.to_dict()",
+  "type": "object",
+  "required": ["name", "length", "elements", "grade_breakpoints", "cant_breakpoints", "speed_limits", "samples"],
+  "properties": {
+    "elements": {"type": "array", "items": {"type": "object", "required": ["kind", "s0", "length", "k0", "k1"],
+      "properties": {"kind": {"enum": ["straight", "arc", "clothoid"]}}}},
+    "grade_breakpoints": {"type": "array"}, "cant_breakpoints": {"type": "array"}, "speed_limits": {"type": "array"},
+    "samples": {"type": "array", "items": {"type": "object", "required": ["s", "x", "y", "z", "heading"]}}
+  }
+}

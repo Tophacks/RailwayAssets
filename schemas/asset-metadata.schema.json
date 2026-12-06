@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://railwayassets/schemas/asset-metadata.schema.json",
+  "title": "3D asset metadata (v0.1.0)",
+  "type": "object",
+  "required": ["schema_version", "asset_id", "name", "category", "prototype_manufacturer", "operator", "model_version", "dimensions", "track_gauge", "coordinate_system", "lods", "materials", "components", "sockets", "physical_spec", "sources", "licence", "validation", "known_limitations"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "asset_id": {"type": "string"},
+    "name": {"type": "string"},
+    "category": {"type": "string"},
+    "prototype_manufacturer": {"type": "string"},
+    "operator": {"type": "string"},
+    "model_version": {"type": "string"},
+    "dimensions": {"type": "object", "required": ["length", "width", "height"], "properties": {"length": {"type": "number"}, "width": {"type": "number"}, "height": {"type": "number"}}},
+    "track_gauge": {"type": "number"},
+    "coordinate_system": {"type": "object", "required": ["units", "forward", "up", "origin"]},
+    "lods": {"type": "array", "items": {"type": "object", "required": ["level", "triangles", "file"]}},
+    "materials": {"type": "array", "items": {"type": "string"}},
+    "components": {"type": "array", "items": {"type": "object", "required": ["id", "kind"]}},
+    "sockets": {"type": "array", "items": {"type": "object", "required": ["id", "position"]}},
+    "physical_spec": {"type": "string"},
+    "liveries": {"type": "array", "items": {"type": "string"}},
+    "sources": {"type": "array", "items": {"type": "string"}},
+    "licence": {"type": "string"},
+    "validation": {"type": "object", "required": ["visual", "geometric", "physical"],
+      "properties": {"visual": {"$ref": "#/$defs/status"}, "geometric": {"$ref": "#/$defs/status"}, "physical": {"$ref": "#/$defs/status"}}},
+    "known_limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {"status": {"enum": ["NOT STARTED", "IN PROGRESS", "GENERATED", "AWAITING VISUAL REVIEW", "FOUNDER APPROVED", "MATHEMATICALLY VERIFIED", "EMPIRICALLY VALIDATED", "BLOCKED"]}}
+}

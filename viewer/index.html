@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RailwayAssets — viewer & physics lab</title>
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="scene"></div>
+<aside id="panel">
+  <h1>RailwayAssets <span class="ver">v0.1</span></h1>
+  <section>
+    <h2>Asset</h2>
+    <div class="row"><label for="lod">LOD</label>
+      <select id="lod"><option value="0">LOD0</option><option value="1">LOD1</option><option value="2">LOD2</option></select></div>
+    <div class="row"><label for="livery">Livery</label>
+      <select id="livery">
+        <option value="via-rail-venture-2022-inspired">VIA Venture-era colours (unbranded)</option>
+        <option value="generic-unbranded">Generic unbranded</option>
+      </select></div>
+    <div id="assetinfo" class="info"></div>
+  </section>
+  <section>
+    <h2>Physics lab — L1 (browser port)</h2>
+    <div class="row"><label for="throttle">Throttle</label><input id="throttle" type="range" min="0" max="1" step="0.125" value="0"><output id="throttle_o">0%</output></div>
+    <div class="row"><label for="brake">Train brake</label><input id="brake" type="range" min="0" max="1" step="0.05" value="0"><output id="brake_o">0%</output></div>
+    <div class="row"><label for="dynbrake">Dynamic brake</label><input id="dynbrake" type="range" min="0" max="1" step="0.05" value="0"><output id="dynbrake_o">0%</output></div>
+    <div class="row"><label for="rail">Rail</label>
+      <select id="rail"><option>dry</option><option>wet</option><option>snow</option><option>leaves</option><option>ice</option><option>sanded_wet</option><option>contaminated</option></select></div>
+    <div class="row"><label for="grade">Gradient ‰</label><input id="grade" type="number" min="-30" max="30" step="1" value="0"></div>
+    <div class="row"><label for="speedup">Time ×</label><select id="speedup"><option>1</option><option selected>4</option><option>10</option><option>30</option></select></div>
+    <div class="buttons">
+      <button id="emerg" class="danger">Emergency</button>
+      <button id="reset">Reset</button>
+      <button id="csv">Export CSV</button>
+    </div>
+    <table id="readout"></table>
+    <canvas id="chart" width="340" height="170" aria-label="speed-time chart"></canvas>
+    <p class="note">Consist: <span id="consistname"></span>. Only the locomotive is rendered (coaches: NOT STARTED).
+      Physics parameters marked ESTIMATED in the specification affect every number shown. Model output, not operational data.</p>
+  </section>
+</aside>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

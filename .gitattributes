@@ -1,0 +1,9 @@
+# Binary assets tracked with Git LFS. Generated assets are reproducible from
+# source; only reviewed release exports and renders are committed.
+# GLB exports are small (<5 MB per file) and stored as regular binaries so the repository works
+# without an LFS endpoint. Move them to LFS if they grow (see CHANGELOG).
+*.glb binary
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.exr filter=lfs diff=lfs merge=lfs -text
+*.png binary
+*.jpg binary

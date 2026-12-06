@@ -1,0 +1,74 @@
+{
+  "id": "D",
+  "title": "Environmental effects (rail condition)",
+  "note": "Curtius-Kniffler adhesion scaled by literature-derived condition factors (wet 0.65, snow 0.5, leaves 0.3, ice 0.35); environment variability disabled (deterministic). Standard set, level track.",
+  "results": [
+    {
+      "rail": "dry",
+      "max_traction_first_30s_kN": 262.3,
+      "adhesion_limit_at_that_instant_kN": 295.2,
+      "to_100_kmh": {
+        "time_s": 88.0,
+        "distance_m": 1432,
+        "fuel_L": 16.47
+      },
+      "emergency_stop_from_100_kmh_m": 402.7,
+      "emergency_stop_time_s": 26.7
+    },
+    {
+      "rail": "wet",
+      "max_traction_first_30s_kN": 214.3,
+      "adhesion_limit_at_that_instant_kN": 214.3,
+      "to_100_kmh": {
+        "time_s": 91.0,
+        "distance_m": 1455,
+        "fuel_L": 16.58
+      },
+      "emergency_stop_from_100_kmh_m": 402.7,
+      "emergency_stop_time_s": 26.7
+    },
+    {
+      "rail": "snow",
+      "max_traction_first_30s_kN": 173.5,
+      "adhesion_limit_at_that_instant_kN": 173.5,
+      "to_100_kmh": {
+        "time_s": 100.0,
+        "distance_m": 1539,
+        "fuel_L": 16.92
+      },
+      "emergency_stop_from_100_kmh_m": 435.6,
+      "emergency_stop_time_s": 28.5
+    },
+    {
+      "rail": "leaves",
+      "max_traction_first_30s_kN": 108.8,
+      "adhesion_limit_at_that_instant_kN": 108.8,
+      "to_100_kmh": {
+        "time_s": 154.3,
+        "distance_m": 2315,
+        "fuel_L": 19.25
+      },
+      "emergency_stop_from_100_kmh_m": 665.3,
+      "emergency_stop_time_s": 44.3
+    },
+    {
+      "rail": "ice",
+      "max_traction_first_30s_kN": 125.9,
+      "adhesion_limit_at_that_instant_kN": 125.9,
+      "to_100_kmh": {
+        "time_s": 130.9,
+        "distance_m": 1947,
+        "fuel_L": 18.2
+      },
+      "emergency_stop_from_100_kmh_m": 581.1,
+      "emergency_stop_time_s": 38.4
+    }
+  ],
+  "meta": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "model": "railwayassets.physics L1 (aggregated) unless stated",
+    "disclaimer": "Model output with documented and ESTIMATED parameters; not validated against operational data."
+  }
+}

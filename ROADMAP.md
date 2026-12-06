@@ -1,0 +1,40 @@
+# Roadmap
+
+Status keys: NOT STARTED · IN PROGRESS · GENERATED · AWAITING VISUAL REVIEW · FOUNDER APPROVED ·
+MATHEMATICALLY VERIFIED · EMPIRICALLY VALIDATED · BLOCKED
+
+## v0.1 — engineering foundation (this branch)
+| item | status |
+|---|---|
+| Repository structure, packaging, schemas, source registry | GENERATED |
+| L1 / L2 physics, braking, traction, adhesion, couplers, energy, API | MATHEMATICALLY VERIFIED |
+| Track geometry (straight, arc, clothoid, vertical curves, cant) | MATHEMATICALLY VERIFIED |
+| SCV-42 locomotive model, LOD0–2 GLB, metadata | AWAITING VISUAL REVIEW |
+| SCV-42 review renders (10) + 3 reference comparisons | AWAITING VISUAL REVIEW |
+| Browser viewer + L1 physics lab (JS port cross-checked) | GENERATED |
+| Experiments A, B, D, H | GENERATED (model outputs) |
+| Experiments C, E, F, G | NOT STARTED |
+
+## Gate: founder visual approval of the SCV-42
+Everything below that adds vehicles is **BLOCKED** until the SCV-42 is FOUNDER APPROVED.
+
+## v0.2 — Venture trainset
+* Venture coach and cab car generators sharing the BodyProfile/regions toolkit; gangways; consist assembly
+  geometry tests (coupler alignment, end clearances, platform-edge clearance).
+* Resolve D-1 (car mass) from a primary source.
+* Viewer: render the whole consist; curve following with `vehicle_pose`.
+
+## v0.3 — physics depth
+* Strang splitting or sub-stepped subsystems so L1 trajectory accuracy follows the integrator order (Experiment H finding).
+* Experiments C (freight dynamics — needs freight specs), E (curving and ride), G (fleet energy, with uncertainty ranges).
+* Brake-pipe pressure model (L2), wheel-slip dynamics, traction motor thermal limits.
+* Calibration plan against published or measured runs (requires data; would enable EMPIRICALLY VALIDATED).
+
+## v0.4 — fleet expansion (after approval)
+GO Transit (MP40PH-3C, BiLevel), Ontario Northland Northlander (SC-42 / Venture-based), freight reference
+consists; turnout geometry and terminal/platform infrastructure (Experiment F).
+
+## Decisions pending from the founder
+* SCV-42 visual approval or requested changes.
+* Repository licence (LICENSE_PENDING.md).
+* Whether reference photographs may be bundled (currently linked only).

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://railwayassets/schemas/consist.schema.json",
+  "title": "Train consist (v0.1.0)",
+  "type": "object",
+  "required": ["schema_version", "id", "name", "status", "sources", "vehicles"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "id": {"type": "string"}, "name": {"type": "string"}, "notes": {"type": "string"},
+    "status": {"enum": ["manufacturer_verified", "independently_documented", "estimated", "fictional_demonstration"]},
+    "sources": {"type": "array", "items": {"type": "string"}},
+    "controlling_vehicle": {"oneOf": [{"type": "integer", "minimum": 0}, {"const": "last"}]},
+    "hep_demand": {"type": ["number", "null"]},
+    "vehicles": {"type": "array", "minItems": 1, "items": {
+      "type": "object", "required": ["spec"],
+      "properties": {"spec": {"type": "string"}, "label": {"type": "string"}, "count": {"type": "integer", "minimum": 1},
+                     "reversed": {"type": "boolean"}, "payload": {"type": "number", "minimum": 0},
+                     "fuel_fraction": {"type": ["number", "null"], "minimum": 0, "maximum": 1}},
+      "additionalProperties": false}}
+  }
+}

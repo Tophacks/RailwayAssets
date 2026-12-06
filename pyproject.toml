@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "railwayassets"
+version = "0.1.0.dev0"
+description = "Railway asset generation, track geometry and longitudinal train physics (RailwayAssets)"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "jsonschema>=4.20"]
+# Licence intentionally not declared: distribution licence awaits founder approval.
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+blender = ["bpy>=4.2"]
+experiments = ["matplotlib>=3.8"]
+
+[tool.setuptools]
+package-dir = { "railwayassets" = "src/railwayassets", "railwayassets.physics" = "physics", "railwayassets.geometry" = "geometry" }
+packages = [
+  "railwayassets",
+  "railwayassets.physics", "railwayassets.physics.core", "railwayassets.physics.longitudinal",
+  "railwayassets.physics.traction", "railwayassets.physics.braking", "railwayassets.physics.resistance",
+  "railwayassets.physics.adhesion", "railwayassets.physics.couplers", "railwayassets.physics.energy",
+  "railwayassets.physics.environment", "railwayassets.physics.numerical", "railwayassets.physics.lateral",
+  "railwayassets.geometry",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

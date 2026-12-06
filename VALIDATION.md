@@ -1,0 +1,63 @@
+# Validation record — RailwayAssets v0.1
+
+Terms: **MATHEMATICALLY VERIFIED** = reproduces an analytic/reference solution in an automated test.
+**EMPIRICALLY VALIDATED** = agrees with measured data — *nothing in v0.1 has this status.*
+Run everything with `.venv/bin/python -m pytest` (Blender-dependent tests use the `bpy` wheel).
+
+## Physics (tests/physics)
+| check | method | tolerance | status |
+|---|---|---|---|
+| Constant-force motion | closed form s = ½at² | 1e-9 rel | verified |
+| Rotary mass allowance | a = F/(m(1+λ)) | 1e-9 rel | verified |
+| Constant-decel stopping distance | v²/2a incl. delay | 1e-3 rel | verified |
+| No velocity reversal under braking | zero-crossing location | v ≥ 0 | verified |
+| Gradient force, holding on grade | m g sin θ; static capacity | 1e-9 | verified |
+| Davis coast-down | SciPy `solve_ivp` (rtol 1e-10) | 1e-4 m | verified |
+| Integrator orders (smooth problem) | log₂ error ratio | ±0.35 | Euler 1, Heun 2, RK4 4 |
+| Energy closure L1 / L2 | ΔKE + ΔPE − ΣW | 1e-6 rel | verified |
+| Brake propagation timing | delay = t₀ + d/c | 1 step | verified |
+| Traction limits (TE, P/v, adhesion) | per-regime closed form | 1e-9 rel | verified |
+| L2 momentum / coupler split / L1–L2 agreement | conservation & comparison | documented in tests | verified |
+| Deterministic replay, save/restore, telemetry export | bit-exact repeat | exact | verified |
+| JS browser port vs Python L1 (3 scenarios) | trace comparison | 1e-6 m/s, 1e-5 m | verified |
+
+## Numerical convergence (Experiment H, experiments/results/experiment_H.md)
+* L1 trajectory error versus dt is **first order** for all integrators because subsystem states are advanced
+  once per step (Lie splitting); RK4 does not buy trajectory accuracy here, only energy closure (≈1e-12).
+  Errors are not monotone at dt = 0.05 s (cancellation of splitting and event-timing errors). Logged as an
+  open item (ROADMAP: Strang splitting / sub-stepped subsystems).
+* L2 semi-implicit Euler stable for dt ≤ 0.02 s on the standard set; peak coupler force converged
+  (174.8 kN at all tested dt); energy closure first order (9e-4 at 0.02 s → 4.5e-5 at 0.001 s).
+
+## Experiments A, B, D (experiments/results)
+Model outputs with ESTIMATED parameters (transmission efficiency, brake rates, Willans fuel line, adhesion
+condition factors, cab-car mass). Plausibility only, e.g. standard set 0–160 km/h in ~251 s; emergency stop
+from 160 km/h ~950 m (dry). **Not compared with VIA Rail operational data; not calibrated.**
+
+## Geometry (tests/geometry)
+Alignment continuity (position/heading/curvature), clothoid against Fresnel integrals, exact elevation
+integral, cant, vehicle pose on curves — mathematically verified.
+
+## Assets
+| check | SCV-42 LOD0 | status |
+|---|---|---|
+| Length over couplers 21.793 m | 21.793 m (measured from mesh) | pass |
+| Body width ≤ 3.048 m | 2.960 m | pass |
+| Envelope incl. mirrors ≤ 3.148 m | 3.131 m | pass |
+| Height ≤ 4.48 m (+0.05) | 4.50 m (antenna tip) | pass within tolerance |
+| Truck centres 12.44 m | 12.44 m | pass |
+| Metadata against `asset-metadata.schema.json` | valid | pass |
+| GLB re-import (tests/assets/test_glb.py) | see test | automated |
+| **Visual accuracy** | renders + photo comparisons in renders/charger | **AWAITING VISUAL REVIEW** |
+
+Visual inspection: the renders were inspected by the generating agent (images viewed during iteration) and
+compared side-by-side with three Commons photographs. This is not founder approval.
+
+## Not yet implemented validations (mandate §45)
+Platform/curve clearance, turnout geometry, door pivots, consist-assembly geometry, LOD silhouette metric.
+
+## Open discrepancies
+* **D-1 — Venture car mass.** Wikipedia lists 50,802 kg per car (type unattributed). The Siemens data sheet gives
+  524,903 kg for a trainset of one locomotive, four coaches and one cab car, i.e. ≈ 81 t per passenger car after
+  subtracting 120 t for the locomotive. The two cannot both describe the same vehicles. v0.1 uses 50.8 t
+  (coach) and 52 t (cab car, ESTIMATED); results of Experiments A/B/D scale with this choice. Needs a primary source.

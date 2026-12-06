@@ -1,0 +1,98 @@
+{
+  "id": "A",
+  "title": "Passenger train acceleration",
+  "note": "Level tangent track, dry rail, tare mass with reference fuel, full throttle from rest, HEP load per spec. Traction cuts out at the locomotive's design maximum speed (propulsion.max_operating_speed = 201 km/h), so a train reaching that value is speed-capped, not in force balance; trains below it after 1800 s are near their balancing speed (see residual acceleration). Canadian line speeds are lower (160 km/h); speeds above that are shown only as model capability.",
+  "results": [
+    {
+      "config": "1 loco + 3 coaches + cab car",
+      "vehicles": 5,
+      "mass_t": 324.406,
+      "length_m": 125.42500000000001,
+      "to_100_kmh": {
+        "time_s": 75.7,
+        "distance_m": 1213.0,
+        "fuel_L": 13.88,
+        "wheel_energy_MJ": 148.4
+      },
+      "to_160_kmh": {
+        "time_s": 205.6,
+        "distance_m": 6070.0,
+        "fuel_L": 41.89,
+        "wheel_energy_MJ": 456.4
+      },
+      "max_acceleration_m_s2": 0.705,
+      "speed_at_1800s_kmh": 201.2,
+      "residual_acceleration_at_1800s_m_s2": 0.01639
+    },
+    {
+      "config": "1 loco + 4 coaches + cab car (standard set)",
+      "vehicles": 6,
+      "mass_t": 375.208,
+      "length_m": 151.333,
+      "to_100_kmh": {
+        "time_s": 88.0,
+        "distance_m": 1433.0,
+        "fuel_L": 16.47,
+        "wheel_energy_MJ": 172.2
+      },
+      "to_160_kmh": {
+        "time_s": 250.7,
+        "distance_m": 7536.0,
+        "fuel_L": 51.54,
+        "wheel_energy_MJ": 549.6
+      },
+      "max_acceleration_m_s2": 0.626,
+      "speed_at_1800s_kmh": 201.2,
+      "residual_acceleration_at_1800s_m_s2": 0.00288
+    },
+    {
+      "config": "1 loco + 6 coaches + cab car",
+      "vehicles": 8,
+      "mass_t": 476.812,
+      "length_m": 203.149,
+      "to_100_kmh": {
+        "time_s": 115.2,
+        "distance_m": 1928.0,
+        "fuel_L": 22.23,
+        "wheel_energy_MJ": 222.2
+      },
+      "to_160_kmh": {
+        "time_s": 366.6,
+        "distance_m": 11445.0,
+        "fuel_L": 76.42,
+        "wheel_energy_MJ": 779.5
+      },
+      "max_acceleration_m_s2": 0.51,
+      "speed_at_1800s_kmh": 187.9,
+      "residual_acceleration_at_1800s_m_s2": 7e-05
+    },
+    {
+      "config": "2 locos + 8 coaches + cab car (hypothetical)",
+      "vehicles": 11,
+      "mass_t": 698.416,
+      "length_m": 276.75800000000004,
+      "to_100_kmh": {
+        "time_s": 80.9,
+        "distance_m": 1301.0,
+        "fuel_L": 29.95,
+        "wheel_energy_MJ": 316.5
+      },
+      "to_160_kmh": {
+        "time_s": 214.0,
+        "distance_m": 6261.0,
+        "fuel_L": 87.33,
+        "wheel_energy_MJ": 940.9
+      },
+      "max_acceleration_m_s2": 0.665,
+      "speed_at_1800s_kmh": 201.2,
+      "residual_acceleration_at_1800s_m_s2": 0.0298
+    }
+  ],
+  "meta": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "model": "railwayassets.physics L1 (aggregated) unless stated",
+    "disclaimer": "Model output with documented and ESTIMATED parameters; not validated against operational data."
+  }
+}

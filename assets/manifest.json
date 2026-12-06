@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "assets": [
+    {"id": "via-rail.siemens-scv42", "kind": "locomotive", "metadata": "assets/vehicles/via-rail.siemens-scv42/metadata.json",
+     "spec": "specifications/vehicles/via-rail.siemens-scv42.json", "glb": ["exports/glb/via-rail.siemens-scv42.lod0.glb",
+     "exports/glb/via-rail.siemens-scv42.lod1.glb", "exports/glb/via-rail.siemens-scv42.lod2.glb"], "status": "AWAITING VISUAL REVIEW"},
+    {"id": "via-rail.siemens-venture-coach", "kind": "coach", "spec": "specifications/vehicles/via-rail.siemens-venture-coach.json", "status": "NOT STARTED"},
+    {"id": "via-rail.siemens-venture-cab-car", "kind": "cab_car", "spec": "specifications/vehicles/via-rail.siemens-venture-cab-car.json", "status": "NOT STARTED"}
+  ]
+}
