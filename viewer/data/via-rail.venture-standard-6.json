@@ -103,19 +103,19 @@
    "label": "cab-car",
    "spec": "via-rail.siemens-venture-cab-car",
    "reversed": true,
-   "mass": 52000.0,
-   "meq": 54600.0,
+   "mass": 50802.0,
+   "meq": 53342.1,
    "length": 25.908,
    "centre": -138.37900000000002,
-   "davis_a": 508.8,
-   "davis_b": 5.7,
+   "davis_a": 505.3,
+   "davis_b": 5.57,
    "c_lead": 6.411,
    "c_trailing": 0.945,
-   "braked_N": 509945.8,
-   "emergency_force": 65000.0,
+   "braked_N": 498197.4333,
+   "emergency_force": 63502.5,
    "tau_apply": 2.0,
    "tau_release": 4.0,
-   "holding_force": 52000.0,
+   "holding_force": 50802.0,
    "brake_distance": 127.48250000000002
   }
  ],
@@ -155,5 +155,5 @@
   }
  },
  "length": 151.333,
- "mass": 375208.0
+ "mass": 374010.0
 }

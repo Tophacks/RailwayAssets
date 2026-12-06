@@ -538,7 +538,7 @@
       "rail": "dry",
       "mode": "service",
       "stopped": true,
-      "distance_m": 1260.7,
+      "distance_m": 1260.6,
       "time_s": 54.9,
       "mean_decel": 0.809
     },
@@ -549,7 +549,7 @@
       "rail": "dry",
       "mode": "emergency",
       "stopped": true,
-      "distance_m": 949.8,
+      "distance_m": 949.7,
       "time_s": 40.6,
       "mean_decel": 1.093
     },
@@ -560,7 +560,7 @@
       "rail": "wet",
       "mode": "service",
       "stopped": true,
-      "distance_m": 1260.7,
+      "distance_m": 1260.6,
       "time_s": 54.9,
       "mean_decel": 0.809
     },
@@ -571,7 +571,7 @@
       "rail": "wet",
       "mode": "emergency",
       "stopped": true,
-      "distance_m": 949.8,
+      "distance_m": 949.7,
       "time_s": 40.6,
       "mean_decel": 1.093
     },
@@ -670,7 +670,7 @@
       "rail": "dry",
       "mode": "service",
       "stopped": true,
-      "distance_m": 1257.4,
+      "distance_m": 1257.3,
       "time_s": 54.7,
       "mean_decel": 0.812
     },
@@ -692,7 +692,7 @@
       "rail": "wet",
       "mode": "service",
       "stopped": true,
-      "distance_m": 1257.4,
+      "distance_m": 1257.3,
       "time_s": 54.7,
       "mean_decel": 0.812
     },
@@ -714,7 +714,7 @@
       "rail": "dry",
       "mode": "service",
       "stopped": true,
-      "distance_m": 1404.2,
+      "distance_m": 1404.1,
       "time_s": 61.2,
       "mean_decel": 0.726
     },
@@ -725,7 +725,7 @@
       "rail": "dry",
       "mode": "emergency",
       "stopped": true,
-      "distance_m": 1025.2,
+      "distance_m": 1025.1,
       "time_s": 43.8,
       "mean_decel": 1.014
     },
@@ -736,7 +736,7 @@
       "rail": "wet",
       "mode": "service",
       "stopped": true,
-      "distance_m": 1404.2,
+      "distance_m": 1404.1,
       "time_s": 61.2,
       "mean_decel": 0.726
     },
@@ -758,7 +758,7 @@
       "rail": "dry",
       "mode": "service",
       "stopped": true,
-      "distance_m": 1138.3,
+      "distance_m": 1138.2,
       "time_s": 49.5,
       "mean_decel": 0.897
     },
@@ -769,9 +769,9 @@
       "rail": "dry",
       "mode": "emergency",
       "stopped": true,
-      "distance_m": 879.7,
+      "distance_m": 879.6,
       "time_s": 37.6,
-      "mean_decel": 1.182
+      "mean_decel": 1.18
     },
     {
       "v0_kmh": 160,
@@ -780,7 +780,7 @@
       "rail": "wet",
       "mode": "service",
       "stopped": true,
-      "distance_m": 1138.3,
+      "distance_m": 1138.2,
       "time_s": 49.5,
       "mean_decel": 0.897
     },
@@ -791,9 +791,9 @@
       "rail": "wet",
       "mode": "emergency",
       "stopped": true,
-      "distance_m": 879.7,
+      "distance_m": 879.6,
       "time_s": 37.6,
-      "mean_decel": 1.182
+      "mean_decel": 1.18
     }
   ],
   "meta": {

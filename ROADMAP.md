@@ -41,6 +41,6 @@ GO Transit (MP40PH-3C, BiLevel), Ontario Northland Northlander (SC-42 / Venture-
 consists; turnout geometry and terminal/platform infrastructure (Experiment F).
 
 ## Decisions pending from the founder
-* Venture car mass source (discrepancy D-1).
+* Venture coach mass source (discrepancy D-1; cab car resolved 2026-12-06 at 50,802 kg).
 * Visual review of the Venture coach (renders/venture-coach, renders/consist). Cab car approved 2026-12-06.
 * Whether reference photographs may be bundled (currently linked only).

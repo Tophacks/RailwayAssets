@@ -1,6 +1,9 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
+### Changed — cab car mass
+- Venture cab car mass set to 50,802 kg (founder-supplied, was 52,000 kg ESTIMATED); Davis A/B scaled with
+  mass. Lab data and Experiments A, B, D regenerated (standard set 0–160 km/h 250.7 s → 249.9 s).
 ### Approved
 - Venture cab car FOUNDER APPROVED (2026-12-06); approval bound to the exported GLB content digests
   (`assets/vehicles/via-rail.siemens-venture-cab-car/approval.json`). The coach is still awaiting review.

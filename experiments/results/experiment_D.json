@@ -5,12 +5,12 @@
   "results": [
     {
       "rail": "dry",
-      "max_traction_first_30s_kN": 262.3,
+      "max_traction_first_30s_kN": 262.2,
       "adhesion_limit_at_that_instant_kN": 295.2,
       "to_100_kmh": {
-        "time_s": 88.0,
-        "distance_m": 1432,
-        "fuel_L": 16.47
+        "time_s": 87.7,
+        "distance_m": 1427,
+        "fuel_L": 16.41
       },
       "emergency_stop_from_100_kmh_m": 402.7,
       "emergency_stop_time_s": 26.7
@@ -20,9 +20,9 @@
       "max_traction_first_30s_kN": 214.3,
       "adhesion_limit_at_that_instant_kN": 214.3,
       "to_100_kmh": {
-        "time_s": 91.0,
-        "distance_m": 1455,
-        "fuel_L": 16.58
+        "time_s": 90.7,
+        "distance_m": 1451,
+        "fuel_L": 16.53
       },
       "emergency_stop_from_100_kmh_m": 402.7,
       "emergency_stop_time_s": 26.7
@@ -32,9 +32,9 @@
       "max_traction_first_30s_kN": 173.5,
       "adhesion_limit_at_that_instant_kN": 173.5,
       "to_100_kmh": {
-        "time_s": 100.0,
-        "distance_m": 1539,
-        "fuel_L": 16.92
+        "time_s": 99.7,
+        "distance_m": 1534,
+        "fuel_L": 16.87
       },
       "emergency_stop_from_100_kmh_m": 435.6,
       "emergency_stop_time_s": 28.5
@@ -44,21 +44,21 @@
       "max_traction_first_30s_kN": 108.8,
       "adhesion_limit_at_that_instant_kN": 108.8,
       "to_100_kmh": {
-        "time_s": 154.3,
-        "distance_m": 2315,
-        "fuel_L": 19.25
+        "time_s": 153.8,
+        "distance_m": 2307,
+        "fuel_L": 19.19
       },
       "emergency_stop_from_100_kmh_m": 665.3,
       "emergency_stop_time_s": 44.3
     },
     {
       "rail": "ice",
-      "max_traction_first_30s_kN": 125.9,
-      "adhesion_limit_at_that_instant_kN": 125.9,
+      "max_traction_first_30s_kN": 125.8,
+      "adhesion_limit_at_that_instant_kN": 125.8,
       "to_100_kmh": {
-        "time_s": 130.9,
-        "distance_m": 1947,
-        "fuel_L": 18.2
+        "time_s": 130.5,
+        "distance_m": 1941,
+        "fuel_L": 18.15
       },
       "emergency_stop_from_100_kmh_m": 581.1,
       "emergency_stop_time_s": 38.4

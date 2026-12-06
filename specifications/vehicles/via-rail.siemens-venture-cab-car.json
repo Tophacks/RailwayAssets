@@ -134,19 +134,16 @@
   },
   "mass": {
     "reference": {
-      "value": 52000.0,
+      "value": 50802.0,
       "unit": "kg",
-      "status": "estimated",
+      "status": "independently_documented",
       "sources": [
+        "founder-2026-12-06-cab-car-mass",
         "wikipedia-siemens-venture"
       ],
-      "uncertainty": {
-        "kind": "range",
-        "low": 50802.0,
-        "high": 80981.0
-      },
+      "source_value": "50802 kg",
       "applicability": "empty",
-      "notes": "Wikipedia lists 50,802 kg (car type unattributed). Siemens trainset weight 524,903 kg (4 coaches + cab car + loco) implies ~81 t/car average — unresolved discrepancy (VALIDATION.md D-1). Cab car assumed +1.2 t for cab equipment."
+      "notes": "Founder-supplied 2026-12-06 (matches the Wikipedia per-car figure). The Siemens trainset weight 524,903 kg would imply ~81 t per passenger car; that discrepancy (VALIDATION.md D-1) remains open for the coaches."
     },
     "rotary_allowance": {
       "value": 0.05,
@@ -279,7 +276,7 @@
   },
   "resistance": {
     "davis_a": {
-      "value": 508.8,
+      "value": 505.3,
       "unit": "N",
       "status": "literature_derived",
       "sources": [
@@ -303,7 +300,7 @@
       "applicability": "N per kg"
     },
     "davis_b": {
-      "value": 5.7,
+      "value": 5.57,
       "unit": "N/(m/s)",
       "status": "literature_derived",
       "sources": [
@@ -446,7 +443,7 @@
     }
   },
   "limitations": [
-    "Per-car mass unresolved (see VALIDATION.md D-1).",
+    "Cab-car mass founder-supplied (50,802 kg); coach mass discrepancy D-1 still open.",
     "Bogie geometry unverified.",
     "Resistance and braking parameters literature-derived/estimated, uncalibrated."
   ]

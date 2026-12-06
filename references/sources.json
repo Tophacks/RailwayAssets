@@ -217,6 +217,18 @@
       "key_facts": [
         "1435 mm"
       ]
+    },
+    "founder-2026-12-06-cab-car-mass": {
+      "title": "Venture cab car mass, stated by the RailwayAssets founder",
+      "publisher": "Tophacks (founder)",
+      "year": 2026,
+      "type": "project_decision",
+      "accessed": "2026-12-06",
+      "retrieval": "conversation",
+      "key_facts": [
+        "Venture cab car mass 50,802 kg"
+      ],
+      "notes": "Founder-supplied value; equals the unattributed per-car figure on Wikipedia. Not a manufacturer document."
     }
   }
 }

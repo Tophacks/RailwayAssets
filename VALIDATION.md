@@ -31,7 +31,7 @@ Run everything with `.venv/bin/python -m pytest` (Blender-dependent tests use th
 
 ## Experiments A, B, D (experiments/results)
 Model outputs with ESTIMATED parameters (transmission efficiency, brake rates, Willans fuel line, adhesion
-condition factors, cab-car mass). Plausibility only, e.g. standard set 0–160 km/h in ~251 s; emergency stop
+condition factors, coach mass). Plausibility only, e.g. standard set 0–160 km/h in ~250 s; emergency stop
 from 160 km/h ~950 m (dry). **Not compared with VIA Rail operational data; not calibrated.**
 
 ## Geometry (tests/geometry)
@@ -65,5 +65,7 @@ Their renders were inspected by the generating agent and compared side-by-side w
 ## Open discrepancies
 * **D-1 — Venture car mass.** Wikipedia lists 50,802 kg per car (type unattributed). The Siemens data sheet gives
   524,903 kg for a trainset of one locomotive, four coaches and one cab car, i.e. ≈ 81 t per passenger car after
-  subtracting 120 t for the locomotive. The two cannot both describe the same vehicles. v0.1 uses 50.8 t
-  (coach) and 52 t (cab car, ESTIMATED); results of Experiments A/B/D scale with this choice. Needs a primary source.
+  subtracting 120 t for the locomotive. The two cannot both describe the same vehicles. **Cab car: resolved
+  2026-12-06** — the founder supplied 50,802 kg (source `founder-2026-12-06-cab-car-mass`). **Coach: still open**;
+  v0.1 uses 50.8 t, and results of Experiments A/B/D scale with this choice. With both cars at 50.8 t the
+  set is ~374 t, so the 524.9 t data-sheet figure stays unexplained (it may include payload, fuel or another basis).

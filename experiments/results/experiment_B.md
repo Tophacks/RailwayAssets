@@ -57,9 +57,9 @@ Standard set (1+4+CC). Friction brakes only (dynamic brake not commanded). Gradi
 | 130 | full (66 pax x 80 kg per car) | 0.01 | wet | service | True | 774.1 | 40.9 | 0.882 |
 | 130 | full (66 pax x 80 kg per car) | 0.01 | wet | emergency | True | 600.6 | 31.2 | 1.157 |
 | 160 | tare | 0 | dry | service | True | 1261 | 54.9 | 0.809 |
-| 160 | tare | 0 | dry | emergency | True | 949.8 | 40.6 | 1.093 |
+| 160 | tare | 0 | dry | emergency | True | 949.7 | 40.6 | 1.093 |
 | 160 | tare | 0 | wet | service | True | 1261 | 54.9 | 0.809 |
-| 160 | tare | 0 | wet | emergency | True | 949.8 | 40.6 | 1.093 |
+| 160 | tare | 0 | wet | emergency | True | 949.7 | 40.6 | 1.093 |
 | 160 | tare | -0.01 | dry | service | True | 1407 | 61.4 | 0.724 |
 | 160 | tare | -0.01 | dry | emergency | True | 1028 | 44 | 1.009 |
 | 160 | tare | -0.01 | wet | service | True | 1407 | 61.4 | 0.724 |
@@ -77,9 +77,9 @@ Standard set (1+4+CC). Friction brakes only (dynamic brake not commanded). Gradi
 | 160 | full (66 pax x 80 kg per car) | -0.01 | wet | service | True | 1404 | 61.2 | 0.726 |
 | 160 | full (66 pax x 80 kg per car) | -0.01 | wet | emergency | True | 1025 | 43.8 | 1.014 |
 | 160 | full (66 pax x 80 kg per car) | 0.01 | dry | service | True | 1138 | 49.5 | 0.897 |
-| 160 | full (66 pax x 80 kg per car) | 0.01 | dry | emergency | True | 879.7 | 37.6 | 1.182 |
+| 160 | full (66 pax x 80 kg per car) | 0.01 | dry | emergency | True | 879.6 | 37.6 | 1.18 |
 | 160 | full (66 pax x 80 kg per car) | 0.01 | wet | service | True | 1138 | 49.5 | 0.897 |
-| 160 | full (66 pax x 80 kg per car) | 0.01 | wet | emergency | True | 879.7 | 37.6 | 1.182 |
+| 160 | full (66 pax x 80 kg per car) | 0.01 | wet | emergency | True | 879.6 | 37.6 | 1.18 |
 
 
 > Model output with documented and ESTIMATED parameters; not validated against operational data.

@@ -6,86 +6,86 @@
     {
       "config": "1 loco + 3 coaches + cab car",
       "vehicles": 5,
-      "mass_t": 324.406,
+      "mass_t": 323.208,
       "length_m": 125.42500000000001,
       "to_100_kmh": {
-        "time_s": 75.7,
-        "distance_m": 1213.0,
-        "fuel_L": 13.88,
-        "wheel_energy_MJ": 148.4
+        "time_s": 75.4,
+        "distance_m": 1207.0,
+        "fuel_L": 13.82,
+        "wheel_energy_MJ": 147.7
       },
       "to_160_kmh": {
-        "time_s": 205.6,
-        "distance_m": 6070.0,
-        "fuel_L": 41.89,
-        "wheel_energy_MJ": 456.4
+        "time_s": 204.9,
+        "distance_m": 6049.0,
+        "fuel_L": 41.74,
+        "wheel_energy_MJ": 454.8
       },
-      "max_acceleration_m_s2": 0.705,
+      "max_acceleration_m_s2": 0.707,
       "speed_at_1800s_kmh": 201.2,
-      "residual_acceleration_at_1800s_m_s2": 0.01639
+      "residual_acceleration_at_1800s_m_s2": 0.01648
     },
     {
       "config": "1 loco + 4 coaches + cab car (standard set)",
       "vehicles": 6,
-      "mass_t": 375.208,
+      "mass_t": 374.01,
       "length_m": 151.333,
       "to_100_kmh": {
-        "time_s": 88.0,
-        "distance_m": 1433.0,
-        "fuel_L": 16.47,
-        "wheel_energy_MJ": 172.2
+        "time_s": 87.8,
+        "distance_m": 1430.0,
+        "fuel_L": 16.43,
+        "wheel_energy_MJ": 171.8
       },
       "to_160_kmh": {
-        "time_s": 250.7,
-        "distance_m": 7536.0,
-        "fuel_L": 51.54,
-        "wheel_energy_MJ": 549.6
+        "time_s": 249.9,
+        "distance_m": 7511.0,
+        "fuel_L": 51.37,
+        "wheel_energy_MJ": 547.8
       },
-      "max_acceleration_m_s2": 0.626,
+      "max_acceleration_m_s2": 0.628,
       "speed_at_1800s_kmh": 201.2,
-      "residual_acceleration_at_1800s_m_s2": 0.00288
+      "residual_acceleration_at_1800s_m_s2": 0.00292
     },
     {
       "config": "1 loco + 6 coaches + cab car",
       "vehicles": 8,
-      "mass_t": 476.812,
+      "mass_t": 475.614,
       "length_m": 203.149,
       "to_100_kmh": {
-        "time_s": 115.2,
-        "distance_m": 1928.0,
-        "fuel_L": 22.23,
-        "wheel_energy_MJ": 222.2
+        "time_s": 114.9,
+        "distance_m": 1923.0,
+        "fuel_L": 22.17,
+        "wheel_energy_MJ": 221.6
       },
       "to_160_kmh": {
-        "time_s": 366.6,
-        "distance_m": 11445.0,
-        "fuel_L": 76.42,
-        "wheel_energy_MJ": 779.5
+        "time_s": 365.7,
+        "distance_m": 11416.0,
+        "fuel_L": 76.23,
+        "wheel_energy_MJ": 777.6
       },
-      "max_acceleration_m_s2": 0.51,
+      "max_acceleration_m_s2": 0.511,
       "speed_at_1800s_kmh": 187.9,
       "residual_acceleration_at_1800s_m_s2": 7e-05
     },
     {
       "config": "2 locos + 8 coaches + cab car (hypothetical)",
       "vehicles": 11,
-      "mass_t": 698.416,
+      "mass_t": 697.218,
       "length_m": 276.75800000000004,
       "to_100_kmh": {
-        "time_s": 80.9,
-        "distance_m": 1301.0,
-        "fuel_L": 29.95,
-        "wheel_energy_MJ": 316.5
+        "time_s": 80.8,
+        "distance_m": 1300.0,
+        "fuel_L": 29.91,
+        "wheel_energy_MJ": 316.1
       },
       "to_160_kmh": {
-        "time_s": 214.0,
-        "distance_m": 6261.0,
-        "fuel_L": 87.33,
-        "wheel_energy_MJ": 940.9
+        "time_s": 213.6,
+        "distance_m": 6248.0,
+        "fuel_L": 87.16,
+        "wheel_energy_MJ": 939.0
       },
-      "max_acceleration_m_s2": 0.665,
+      "max_acceleration_m_s2": 0.666,
       "speed_at_1800s_kmh": 201.2,
-      "residual_acceleration_at_1800s_m_s2": 0.0298
+      "residual_acceleration_at_1800s_m_s2": 0.02986
     }
   ],
   "meta": {
