@@ -241,6 +241,111 @@
         "Siemens Venture coach mass 50.8 t per coach"
       ],
       "notes": "Founder-supplied value; consistent with the unattributed per-car figure on Wikipedia (50,802 kg). Not a manufacturer document."
+    },
+    "metrolinx-gts-3004-sheet2": {
+      "title": "GO Track Standard GTS-3004, curved platform adjustments (sheet 2: tables and worked example)",
+      "publisher": "Metrolinx",
+      "year": null,
+      "url": "https://assets.metrolinx.com/image/upload/Documents/Engineering/GTS-3004_2.pdf",
+      "type": "owner_standard",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text (drawing sheet, text layer read; tables not transcribed)",
+      "key_facts": [
+        "Standard platform height above top of rail, mixed-use platform = 127 mm",
+        "Xo (platform horizontal offset from track centreline, tangent) = 1632 mm; for accessibility platforms the appropriate offset is used",
+        "Rail centres B = 1510 mm (136 lb rail)",
+        "Additional widening on curves Wc = 25.4 mm per degree of curve",
+        "Platforms not to sit on superelevated track without the adjustment tables (HRAISE/HLOWER)"
+      ],
+      "notes": "Metrolinx publications are copyrighted ('may be used solely as required for services performed on behalf of Metrolinx'); only cited numeric values are recorded here, the documents are not redistributed."
+    },
+    "metrolinx-level-boarding-part1-rev01": {
+      "title": "Level Boarding - Part 1: Passive Protection, Revision 01",
+      "publisher": "Metrolinx",
+      "year": 2020,
+      "url": "https://assets.metrolinx.com/image/upload/v1743532185/Documents/Engineering/Level_Boarding_Part_1_REV01.pdf",
+      "type": "owner_standard",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text",
+      "key_facts": [
+        "Current GO platforms are 127 mm above top of rail (ATR); level-boarding platforms will be 610 mm ATR (s1.1)",
+        "Horizontal platform edge: 1632 mm from track centreline at 127 mm ATR; 1753 mm at 610 mm ATR (s11.1 r)",
+        "Canopy underside 3483 mm above a 127 mm ATR platform (3000 mm above a 610 mm platform) (s7.1)",
+        "Wall/pole bases 300 mm above LB platform = 783 mm above a 127 mm platform"
+      ],
+      "notes": "Metrolinx publications are copyrighted ('may be used solely as required for services performed on behalf of Metrolinx'); only cited numeric values are recorded here, the documents are not redistributed."
+    },
+    "metrolinx-ds04-v2-2025": {
+      "title": "GO Station Architecture Design Standard DS-04 (MX-FAE-STD-A004) Version 2.0",
+      "publisher": "Metrolinx",
+      "year": 2025,
+      "url": "https://assets.metrolinx.com/image/upload/v1761664307/Documents/Engineering/GO_Station_Architecture_Design_Standard_DS-04_R02.pdf",
+      "type": "owner_standard",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text (text search of the 12k-line extraction; not all sections read)",
+      "key_facts": [
+        "Planning dimensions: side platform width 4900 mm incl. shelters; island platform width 7800 mm minimum; platform length 315 m (s5, Table 5-1 b)",
+        "Tactile walking surface indicator along platform edge: 610 mm (Table 5-2 i)",
+        "Edge of platform to any structure: 2440 mm minimum (Table 5-2 ii)",
+        "Platform canopy underside 3350 mm above top of platform level (TOPL)",
+        "Tactile attention indicators: yellow at platform edge; 610 mm deep at tops of stairs",
+        "Concrete base WB1 400 mm above finished floor"
+      ],
+      "notes": "Metrolinx publications are copyrighted ('may be used solely as required for services performed on behalf of Metrolinx'); only cited numeric values are recorded here, the documents are not redistributed."
+    },
+    "wikipedia-brampton-go-station": {
+      "title": "Brampton GO station (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Brampton_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text (API extract)",
+      "key_facts": [
+        "Served by GO Kitchener line and VIA Rail",
+        "Second platform on the south side built 2009-2011 with covered section, lighting, snow melting",
+        "Passenger tunnel; track owned by CN, shared with freight"
+      ]
+    },
+    "via-station-brampton": {
+      "title": "Brampton train station (VIA Rail station page)",
+      "publisher": "VIA Rail Canada",
+      "year": 2026,
+      "url": "https://www.viarail.ca/en/explore-our-destinations/stations/ontario/brampton",
+      "type": "operator_web",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text",
+      "key_facts": [
+        "Underground tunnels (east and west) to the platforms",
+        "Platform accessible by wheelchair; wheelchair lift available"
+      ]
+    },
+    "commons-brampton-station-map": {
+      "title": "Brampton GO/VIA on-site station map photograph, 2024-06-17 (13)",
+      "publisher": "Wikimedia Commons, Milan Suvajac, CC BY-SA 4.0",
+      "year": 2024,
+      "url": "https://commons.wikimedia.org/wiki/File:Brampton_ON_Via-Rail-and-GO-Transit-Station-Brampton_2024-06-17_(13).jpg",
+      "type": "photo",
+      "accessed": "2026-12-07",
+      "retrieval": "image viewed",
+      "key_facts": [
+        "Schematic: two tracks, one platform each side, west and east tunnels with stairs, east tunnel elevators, VIA boarding area on the west part of the south platform, bus terminal south-east"
+      ],
+      "notes": "Schematic map, not to scale: positions taken from it are ESTIMATED."
+    },
+    "wikipedia-gta-station-candidates-2026": {
+      "title": "Wikipedia articles: Guildwood, Oshawa, Oakville, Aldershot, Malton, Georgetown, Brampton GO stations",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Malton_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text (API extract)",
+      "key_facts": [
+        "VIA ended service at Malton from 2026-10-25",
+        "VIA withdrawal at Guildwood announced 2026-09-16 and partly reversed 2026-09-25",
+        "Oakville renovation began May 2026"
+      ]
     }
   }
 }
