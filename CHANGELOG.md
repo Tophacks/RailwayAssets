@@ -1,6 +1,10 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
+### Added — TransitOps interface 2: platforms and terminal layout
+- `platform.generic-side.{metrolinx-127,level-610}` GLBs (nodes `platform_body`, `platform_tactile_strip`, `platform_canopy`)
+  and data; `terminal.generic-union-style` N-track layout (`layout.n6.json`, schema terminal-layout/1.0.0, track.js
+  elements, platform faces, berths) and GLB; `viewer/js/platform.js` and `terminal_layout.door_at_platform` positioning.
 ### Added — TransitOps interface 1: Venture doors (docs/TRANSITOPS_INTERFACE.md)
 - Doors variant exports `exports/glb/<venture id>.doors.lod{0,1,2}.glb`: door leaves cut from the body as nodes
   `<P>_door_<L|R>_1`; metadata `doors` contract v1.0.0 (0..1 open parameter, plug-then-slide translation, nominal

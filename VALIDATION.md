@@ -118,3 +118,5 @@ Closed-form and drawing-table checks only (frog angle to 5″; spread tables No.
 | item | check | label |
 |---|---|---|
 | Venture doors variant | node names, rest translations, leaf width = clear width, open/plug deltas vs spec, JS contract = Python formula, approved exports byte-identical (tests/assets/test_doors.py, test_approvals.py) | software validated; door kinematics and timings ASSUMED — not empirically validated |
+| Platform asset and terminal layout | GLB node bounds = data (height, edge offset, width, length, canopy), spacing = width + offsets for N = 1, 2, 6, 14, export = generator (tests/infrastructure/test_terminal.py) | software validated; not empirically validated |
+| Door-to-platform positioning | straight: exact s and gap; curve R 300: gap = offset − (R(1−cos(tc/2R)) + y); JS = Python to 1e-6 | mathematically verified (cases tested), software validated |

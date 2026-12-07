@@ -8200,6 +8200,640 @@
    "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
    "method": "not recorded",
    "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "platform.generic-side",
+   "parameter": "parameters.length",
+   "value": 315.0,
+   "unit": "m",
+   "evidence_class": 5,
+   "class_name": "Engineering estimate",
+   "status": "estimated",
+   "source_ids": [
+    "metrolinx-ds04-v2-2025"
+   ],
+   "source_documents": [
+    "GO Station Architecture Design Standard DS-04 (MX-FAE-STD-A004) Version 2.0"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2025
+   ],
+   "document_revision": [
+    "Version 2.0 (R02)"
+   ],
+   "page_or_section": [
+    "Table 5-1 (p. 71) for platform planning dimensions; other clauses not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "platform.generic-side",
+   "parameter": "parameters.width",
+   "value": 4.9,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-ds04-v2-2025"
+   ],
+   "source_documents": [
+    "GO Station Architecture Design Standard DS-04 (MX-FAE-STD-A004) Version 2.0"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2025
+   ],
+   "document_revision": [
+    "Version 2.0 (R02)"
+   ],
+   "page_or_section": [
+    "Table 5-1 (p. 71) for platform planning dimensions; other clauses not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "platform.generic-side",
+   "parameter": "parameters.edge_strip_width",
+   "value": 0.61,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-ds04-v2-2025"
+   ],
+   "source_documents": [
+    "GO Station Architecture Design Standard DS-04 (MX-FAE-STD-A004) Version 2.0"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2025
+   ],
+   "document_revision": [
+    "Version 2.0 (R02)"
+   ],
+   "page_or_section": [
+    "Table 5-1 (p. 71) for platform planning dimensions; other clauses not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "platform.generic-side",
+   "parameter": "parameters.canopy_underside_above_platform",
+   "value": 3.483,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-level-boarding-part1-rev01"
+   ],
+   "source_documents": [
+    "Level Boarding - Part 1: Passive Protection, Revision 01"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2020
+   ],
+   "document_revision": [
+    "Revision 01"
+   ],
+   "page_or_section": [
+    "section not recorded (text search)"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "platform.generic-side",
+   "parameter": "parameters.canopy_column_clearance_from_edge",
+   "value": 2.44,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-ds04-v2-2025"
+   ],
+   "source_documents": [
+    "GO Station Architecture Design Standard DS-04 (MX-FAE-STD-A004) Version 2.0"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2025
+   ],
+   "document_revision": [
+    "Version 2.0 (R02)"
+   ],
+   "page_or_section": [
+    "Table 5-1 (p. 71) for platform planning dimensions; other clauses not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "platform.generic-side",
+   "parameter": "parameters.canopy_depth",
+   "value": 3.2,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "station_kit default"
+  },
+  {
+   "station": "platform.generic-side",
+   "parameter": "parameters.canopy_length_fraction",
+   "value": 1.0,
+   "unit": "1",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "canopy over the full platform length"
+  },
+  {
+   "station": "platform.generic-side",
+   "parameter": "parameters.canopy_column_spacing",
+   "value": 7.5,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "not recorded"
+  },
+  {
+   "station": "platform.generic-side",
+   "parameter": "parameters.ground_z",
+   "value": -0.75,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "model ground plane (station_kit.GROUND_Z)"
+  },
+  {
+   "station": "terminal.generic-union-style",
+   "parameter": "n_tracks",
+   "value": 6,
+   "unit": "1",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "set by the consumer; 2..14 tested"
+  },
+  {
+   "station": "terminal.generic-union-style",
+   "parameter": "outer_side_platforms",
+   "value": true,
+   "unit": "not recorded",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "side platforms on the outside of track 1 and track N, so every track has two faces"
+  },
+  {
+   "station": "terminal.generic-union-style",
+   "parameter": "platform_length",
+   "value": 315.0,
+   "unit": "m",
+   "evidence_class": 5,
+   "class_name": "Engineering estimate",
+   "status": "estimated",
+   "source_ids": [
+    "metrolinx-ds04-v2-2025"
+   ],
+   "source_documents": [
+    "GO Station Architecture Design Standard DS-04 (MX-FAE-STD-A004) Version 2.0"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2025
+   ],
+   "document_revision": [
+    "Version 2.0 (R02)"
+   ],
+   "page_or_section": [
+    "Table 5-1 (p. 71) for platform planning dimensions; other clauses not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "terminal.generic-union-style",
+   "parameter": "island_width",
+   "value": 7.8,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-ds04-v2-2025"
+   ],
+   "source_documents": [
+    "GO Station Architecture Design Standard DS-04 (MX-FAE-STD-A004) Version 2.0"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2025
+   ],
+   "document_revision": [
+    "Version 2.0 (R02)"
+   ],
+   "page_or_section": [
+    "Table 5-1 (p. 71) for platform planning dimensions; other clauses not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "terminal.generic-union-style",
+   "parameter": "side_width",
+   "value": 4.9,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-ds04-v2-2025"
+   ],
+   "source_documents": [
+    "GO Station Architecture Design Standard DS-04 (MX-FAE-STD-A004) Version 2.0"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2025
+   ],
+   "document_revision": [
+    "Version 2.0 (R02)"
+   ],
+   "page_or_section": [
+    "Table 5-1 (p. 71) for platform planning dimensions; other clauses not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "terminal.generic-union-style",
+   "parameter": "edge_strip_width",
+   "value": 0.61,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-ds04-v2-2025"
+   ],
+   "source_documents": [
+    "GO Station Architecture Design Standard DS-04 (MX-FAE-STD-A004) Version 2.0"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2025
+   ],
+   "document_revision": [
+    "Version 2.0 (R02)"
+   ],
+   "page_or_section": [
+    "Table 5-1 (p. 71) for platform planning dimensions; other clauses not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "terminal.generic-union-style",
+   "parameter": "face_category",
+   "value": "mixed_use",
+   "unit": "not recorded",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "choice of baselines.json category for every face (the category's own height and edge offset are sourced there) unless face_overrides says otherwise"
+  },
+  {
+   "station": "terminal.generic-union-style",
+   "parameter": "face_overrides",
+   "value": {},
+   "unit": "not recorded",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "{\"<track>:<L|R>\": \"<category>\"}"
+  },
+  {
+   "station": "terminal.generic-union-style",
+   "parameter": "approach_length",
+   "value": 120.0,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "plain track from s = 0 to the platform start; the throat of item 3 attaches at s = 0"
+  },
+  {
+   "station": "terminal.generic-union-style",
+   "parameter": "end_length",
+   "value": 20.0,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "track beyond the platform end to the stub end (buffer stops not modelled)"
+  },
+  {
+   "station": "terminal.generic-union-style",
+   "parameter": "berth_train_length",
+   "value": 150.0,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "placeholder train length used only to mark berths"
+  },
+  {
+   "station": "terminal.generic-union-style",
+   "parameter": "berth_gap",
+   "value": 10.0,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "not recorded"
+  },
+  {
+   "station": "terminal.generic-union-style",
+   "parameter": "canopy",
+   "value": true,
+   "unit": "not recorded",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "per-face canopy nodes in the GLB (placeholder flat canopies, not a train shed)"
   }
  ]
 }

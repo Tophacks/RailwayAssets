@@ -1,0 +1,89 @@
+{
+  "schema": "railwayassets.platform-asset-spec/1.0.0",
+  "id": "platform.generic-side",
+  "description": "Standalone side-platform asset for consumers (TransitOps). Each variant references a platform category in specifications/stations/baselines.json for its height above rail and edge offset; nothing here overrides those values.",
+  "frame": "Blender: +X along the serving track (chainage s = x), +Y left, +Z up, origin on the track centreline at top of rail at the platform start (s0 = 0). The platform lies on the +Y (left) side; mirror in Y for a right-hand platform. glTF: (x, z, -y).",
+  "variants": {
+    "metrolinx-127": {
+      "category": "mixed_use",
+      "status_note": "height 0.127 m and edge offset 1.632 m are sourced Metrolinx standard values (baselines.json), not a measured station"
+    },
+    "level-610": {
+      "category": "level_boarding_full_platform",
+      "status_note": "height 0.610 m and edge offset 1.753 m are sourced (Metrolinx Level Boarding Part 1 Rev 01)"
+    }
+  },
+  "parameters": {
+    "length": {
+      "value": 315.0,
+      "unit": "m",
+      "status": "estimated",
+      "sources": [
+        "metrolinx-ds04-v2-2025"
+      ],
+      "note": "DS-04 planning length; any length can be generated"
+    },
+    "width": {
+      "value": 4.9,
+      "unit": "m",
+      "status": "sourced",
+      "sources": [
+        "metrolinx-ds04-v2-2025"
+      ],
+      "note": "side-platform planning width"
+    },
+    "edge_strip_width": {
+      "value": 0.61,
+      "unit": "m",
+      "status": "sourced",
+      "sources": [
+        "metrolinx-ds04-v2-2025"
+      ]
+    },
+    "canopy_underside_above_platform": {
+      "value": 3.483,
+      "unit": "m",
+      "status": "sourced",
+      "sources": [
+        "metrolinx-level-boarding-part1-rev01"
+      ],
+      "note": "gta.brampton.json canopy_underside_atr, applied above the platform top as station_kit.canopy does"
+    },
+    "canopy_column_clearance_from_edge": {
+      "value": 2.44,
+      "unit": "m",
+      "status": "sourced",
+      "sources": [
+        "metrolinx-ds04-v2-2025"
+      ],
+      "note": "minimum edge-to-structure clearance"
+    },
+    "canopy_depth": {
+      "value": 3.2,
+      "unit": "m",
+      "status": "assumed",
+      "sources": [],
+      "note": "station_kit default"
+    },
+    "canopy_length_fraction": {
+      "value": 1.0,
+      "unit": "1",
+      "status": "assumed",
+      "sources": [],
+      "note": "canopy over the full platform length"
+    },
+    "canopy_column_spacing": {
+      "value": 7.5,
+      "unit": "m",
+      "status": "assumed",
+      "sources": []
+    },
+    "ground_z": {
+      "value": -0.75,
+      "unit": "m",
+      "status": "assumed",
+      "sources": [],
+      "note": "model ground plane (station_kit.GROUND_Z)"
+    }
+  }
+}

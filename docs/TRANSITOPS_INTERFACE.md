@@ -23,3 +23,40 @@ additive JSON keys. Validation labels: *mathematically verified* (closed-form ch
 * SCV-42: not done (optional; it has crew doors only).
 * Labels: software validated (tests/assets/test_doors.py); kinematics not empirically validated; visual status of the
   doors variant AWAITING VISUAL REVIEW (renders/venture-doors/).
+
+## 2. Platforms, terminal layout and door-to-platform positioning
+* Files (all new):
+  * `exports/glb/stations/platform.generic-side.{metrolinx-127,level-610}.glb`, data `assets/stations/platform.generic-side/<variant>.json`
+    (schema `railwayassets.platform-asset/1.0.0`), spec `specifications/stations/platform.generic-side.json`.
+  * `exports/glb/stations/terminal.generic-union-style.n6.glb`, data `assets/stations/terminal.generic-union-style/layout.n6.json`
+    (schema `railwayassets.terminal-layout/1.0.0`), spec `specifications/stations/terminal.generic-union-style.json`
+    (`terminal-spec/1.0.0`). Other sizes: `scripts/build_transitops_stations.py --tracks N` (1–14 tested; layout data
+    also from `generators.infrastructure.terminal_layout.terminal_layout(N)`, no Blender needed).
+  * `viewer/js/platform.js` (`lateralOffset`, `doorAtPlatform`), Python `generators/infrastructure/terminal_layout.py`.
+* **Platform asset.** Frame: +X along the serving track (chainage s = x), +Y left, +Z up; origin on the track centreline at
+  top of rail at the platform start; the platform is on the left (+Y), so mirror in Y for a right-hand one. Nodes:
+  `platform_body` (deck edge at y = `edge_offset`, top at `height_above_rail`), `platform_tactile_strip`,
+  `platform_canopy` (optional: hide or drop the node). Variants: `metrolinx-127` (0.127 m / 1.632 m) and `level-610`
+  (0.610 m / 1.753 m), both sourced Metrolinx values via `baselines.json`; width 4.9 m and strip 0.61 m sourced; length
+  315 m is a planning value. Canopy underside 3.483 m above the deck (sourced), columns 2.44 m behind the edge (sourced),
+  roof leading edge 0.4 m in front of the column line, depth 3.2 m (assumed).
+* **Terminal layout.** N parallel straight tracks `T1..TN` (T1 north at y = 0, then −y), s = 0 at the throat end; the
+  platforms run s = 120…435 m, the stub ends at s = 455 m (buffer stops not modelled). Island `I<i>` between Ti and
+  Ti+1 (deck 7.8 m, sourced planning width), side platforms `S1` and `S<N>` outside. Track spacing = island width + the
+  two edge offsets (11.064 m with 127 mm faces), so the decks have exactly the spec width. Each track's `elements` use
+  the `viewer/data/tracks.json` format and load directly into `new Track(...)` (track.js). Each **face** (`T<n>L` /
+  `T<n>R`) gives the track, side, `s0`/`s1`, `height_above_rail`, `edge_offset`, `edge_lateral` (signed),
+  category, evidence status and placeholder berths. GLB nodes: `platform_<face>`, `tactile_<face>`, `canopy_<platform>`
+  (placeholder flat canopies; island canopy columns on the centre line). Track geometry is not in this GLB.
+* **Positioning convention.** A vehicle stands on track T with its body centre (midway between the bogie pivots, the
+  GLB origin) at chainage `s_c`. `reversed = false` means the vehicle's +X (No. 1 end) points towards increasing s, so
+  vehicle-left = track-left. The body lies on the chord between the pivots at `s_c ± tc/2` (`vehiclePose`).
+  `doorAtPlatform(track, face, s_c, reversed, tc, leaf, sill)` (JS) and `door_at_platform` (Python) give, for a door
+  leaf from the doors contract (section 1): the chainage range the doorway covers, the track side it is on,
+  `faces_platform`, `within_platform`, `lateral_gap` (edge offset − lateral distance of the closed door surface, on the
+  door's mid line) and `step_height` (sill − platform height). On straight track s_door = s_c ± x_door exactly. To
+  stop door 1 at a chainage s*, set s_c = s* − x_door (or + x_door when reversed).
+* Labels: software validated (tests/infrastructure/test_terminal.py: GLB dimensions against the data, layout rules for
+  N = 1, 2, 6, 14, JS = Python on a curve and a straight, closed-form chord offset on R 300 m); the positioning
+  geometry is mathematically verified for the straight and circular cases tested; nothing is empirically validated
+  and the terminal is not any real station. Visual status GENERATED (not rendered or reviewed).
