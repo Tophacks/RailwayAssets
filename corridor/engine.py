@@ -1,0 +1,528 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
+"""Autonomous multi-train operations on the Smiths Falls - Ottawa network (pure Python, deterministic, no Blender).
+
+Reuses: ``geometry.network`` (routes over the track graph, switches), ``signalling.interlocking`` (route conflicts, locking),
+``signalling.system`` (signal aspects, edge coverage by a whole consist) and ``railwayassets.physics`` (Venture consist
+longitudinal dynamics with grade/curve resistance).  New here: the dispatcher that walks every train hop by hop.
+
+How a train moves
+* A *hop* is a route from the train's current edge to a stopping point (platform berth or holding point) in the next control
+  point (CP).  The dispatcher asks the interlocking for it; it is granted only if no conflicting route is locked, no edge of
+  it is occupied by another consist, and every switch it needs can move (rules R4-R6).  The train's movement authority (MA)
+  ends at the end of the last granted hop; the controller brakes to stop there and the next hop is requested early enough
+  to let the train run through without braking when it is granted in time.
+* Occupancy is edge-based: every edge touched by any part of the whole consist (front minus consist length .. front).
+  Insulated joints (see ``network``) split long pieces so that a standing train does not foul switches.
+* Opposing movements on the single track are separated by the interlocking (shared sections conflict); meets happen in
+  the loops / at Fallowfield; a train waiting for a meet stands at a holding point.
+
+What this is not: a verified operating plan.  Speeds, dwell and turn-around times are scenario parameters (``PARAMS``) whose
+statuses are recorded in every result; the real timetable, signalling and speed restrictions are BLOCKED.
+"""
+from __future__ import annotations
+
+import bisect
+import math
+from dataclasses import dataclass, field
+
+from geometry.network import Route, Step
+from railwayassets.physics import Simulation
+from railwayassets.registry import load_consist
+from signalling.aspects import Aspect
+from signalling.system import Signal, SignalSystem, edges_covered
+
+from . import network as N
+
+KMH = 1 / 3.6
+CONSIST_ID = "via-rail.venture-standard-6"
+TRUCK_CENTRES = {"via-rail.siemens-scv42": 12.44, "via-rail.siemens-venture-coach": 18.136, "via-rail.siemens-venture-cab-car": 18.136}
+GLB_OF = {"via-rail.siemens-scv42": "via-rail.siemens-scv42", "via-rail.siemens-venture-coach": "via-rail.siemens-venture-coach",
+          "via-rail.siemens-venture-cab-car": "via-rail.siemens-venture-cab-car"}
+
+PARAMS = {
+    "line_speed_kmh": dict(value=100.0, status="assumed", note="Scenario parameter. Real speed restrictions are BLOCKED (NRWN speed fields are -1/unknown)."),
+    "lateral_accel_ms2": dict(value=0.8, status="assumed", note="Curve speed cap v = sqrt(a*R) on the ESTIMATED radii; not a documented restriction."),
+    "diverging_kmh": dict(value=25.0, status="estimated", note="Ottawa ladder sandbox value (spec operations_sim.diverging_speed_limit)."),
+    "station_kmh": dict(value=40.0, status="estimated", note="Ottawa sandbox approach speed (spec operations_sim.approach_speed), applied inside station/loop windows."),
+    "brake_plan_fraction": dict(value=0.55, status="estimated", note="Fraction of service brake rate planned for stops (ottawa sandbox)."),
+    "brake_lag_s": dict(value=2.5, status="estimated", note="Brake build-up lag allowance."),
+    "dt_physics_s": dict(value=0.2, status="numerical", note="Physics integration step; the dispatcher steps once per second."),
+    "door_open_delay_s": dict(value=5.0, status="assumed", note="Delay from stopping to doors open."),
+    "door_close_lead_s": dict(value=8.0, status="assumed", note="Doors close this long before departure."),
+    "hop_lookahead_s": dict(value=60.0, status="assumed", note="Next hop is requested when the MA end is closer than max(braking distance*1.3, v*lookahead)."),
+}
+
+
+class OccupiedError(Exception):
+    pass
+
+
+@dataclass
+class Call:
+    cp: str
+    dwell: float = 120.0           # seconds standing here (terminal: turn-around, reversal included)
+    track: int | None = None       # preferred platform track
+
+
+@dataclass
+class TrainPlan:
+    id: str
+    calls: list                    # calls[0] = spawn location (standing, ready after ``depart_t``)
+    depart_t: float = 0.0
+    spawn_t: float = 0.0
+    track0: int = 1
+    facing: int = +1
+    despawn_at_end: bool = True
+
+
+@dataclass
+class Scenario:
+    name: str
+    description: str
+    trains: list
+    horizon: float = 4 * 3600.0
+    track_pref: dict = field(default_factory=dict)      # (cp, dir) -> ordered tracks for stops
+
+
+class Train:
+    def __init__(self, plan: TrainPlan):
+        self.plan = plan
+        self.id = plan.id
+        self.call_i = 0
+        self.phase = "unspawned"      # unspawned | standing | moving | gone
+        self.cp = plan.calls[0].cp
+        self.track = plan.track0
+        self.facing = plan.facing
+        self.steps: list = []
+        self.rt: Route | None = None
+        self.s = 0.0
+        self.v = 0.0
+        self.sim: Simulation | None = None
+        self.ma_stop = 0.0
+        self.ma_hold = False          # MA ends at a holding point (not the final target)
+        self.hop_id: str | None = None
+        self.hop_target: str | None = None
+        self.va = None
+        self.ready_t = plan.depart_t
+        self.t_stop = 0.0
+        self.log_once: set = set()
+        self.cons = load_consist(CONSIST_ID)
+        self.L = float(self.cons.length)
+        self.odo = 0.0
+
+    @property
+    def cab_leading(self):
+        return self.facing < 0
+
+
+class Engine:
+    def __init__(self, sc: Scenario, cor: N.Corridor | None = None, params: dict | None = None):
+        self.sc = sc
+        self.cor = cor or N.build()
+        self.P = {k: dict(v) for k, v in PARAMS.items()}
+        for k, v in (params or {}).items():
+            self.P[k]["value"] = v
+        self.net, self.il = self.cor.net, self.cor.il
+        self.ss = SignalSystem(self.il, [])
+        self.trains = [Train(p) for p in sc.trains]
+        self.t = 0.0
+        self.events: list = []
+        self.rows: list = []
+        self.samples: list = []
+        self.paths: dict = {}
+        self.max_overlap = 0
+        self._viol: set = set()
+        self.refusals: dict = {}
+        self.a_serv = 0.9
+        import json
+        from pathlib import Path
+        self.a_serv = json.loads((N.REPO / "specifications/vehicles/via-rail.siemens-venture-coach.json").read_text())["braking"]["service_brake_rate"]["value"]
+
+    # ------------------------------------------------------------------ helpers
+    def val(self, k):
+        return self.P[k]["value"]
+
+    def ev(self, tr, kind, **kw):
+        self.events.append(dict(t=round(self.t, 1), train=tr.id if tr else None, type=kind, **kw))
+
+    def dir_to(self, a: str, b: str) -> int:
+        o = self.cor.order
+        return +1 if o.index(b) > o.index(a) else -1
+
+    def next_cp(self, cp: str, d: int) -> str:
+        o = self.cor.order
+        return o[o.index(cp) + d]
+
+    def step_index(self, rt: Route, s: float) -> int:
+        s = min(max(s, 0.0), rt.length)
+        return max(0, min(len(rt.steps) - 1, bisect.bisect_right(rt.offsets, s) - 1))
+
+    def coverage(self, tr: Train) -> set:
+        if tr.phase in ("unspawned", "gone") or tr.rt is None:
+            return set()
+        return edges_covered(tr.rt, tr.s, tr.L)
+
+    def occupied_by_others(self, tr: Train) -> set:
+        out = set()
+        for o in self.trains:
+            if o is not tr:
+                out |= self.coverage(o)
+        return out
+
+    def route_chainage(self, rt: Route, idx: int, cp: N.CP, u: float) -> float:
+        st = rt.steps[idx]
+        ua, ub, _ = self.cor.edge_u(cp, st.edge.id)
+        local = (u - ua) if st.direction > 0 else (ub - u)
+        return rt.offsets[idx] + local
+
+    def edge_of(self, cp: N.CP, track: int, u: float) -> str:
+        return self.cor.edge_at(cp, track, u)[0]
+
+    # ------------------------------------------------------------------ spawn
+    def spawn(self, tr: Train):
+        cp = self.cor.cps[tr.cp]
+        d = tr.facing
+        u_f = cp.berth.get((tr.track, d)) if (tr.track, d) in cp.berth else None
+        if u_f is None:
+            raise ValueError(f"{tr.id}: no berth on {cp.id} track {tr.track} direction {d}")
+        pieces = cp.track_edges[tr.track]
+        if d > 0:
+            steps = [(e, +1) for a, b, e in pieces if a <= u_f + 1e-6]
+        else:
+            steps = [(e, -1) for a, b, e in reversed(pieces) if b >= u_f - 1e-6]
+        rt = self.net.route_from(steps, tr.id)
+        s = self.route_chainage(rt, len(steps) - 1, cp, u_f)
+        tr.steps, tr.rt, tr.s, tr.v = steps, rt, s, 0.0
+        cov = edges_covered(rt, s, tr.L)
+        locked = set()
+        for rid in self.il.active:
+            locked |= self.il.routes[rid].edges
+        if cov & locked:
+            tr.steps, tr.rt = [], None
+            raise OccupiedError(f"{tr.id}: spawn location is locked by an active route")
+        for o in self.trains:
+            if o is not tr and o.phase != "unspawned" and cov & self.coverage(o):
+                tr.steps, tr.rt = [], None
+                raise OccupiedError(f"{tr.id}: spawn location is occupied by {o.id}")
+        tr.phase = "standing"
+        tr.t_stop = self.t
+        tr.ready_t = max(tr.plan.depart_t, self.t)
+        self.ev(tr, "spawn", cp=tr.cp, track=tr.track, facing=tr.facing)
+
+    # ------------------------------------------------------------------ hop requests
+    def find_path(self, start, goal_edge):
+        key = (start, goal_edge)
+        if key in self.paths:
+            return self.paths[key]
+        if start[0] == goal_edge:
+            best = [start]
+        else:
+            ps = self.net.find_paths(start, goal_edge, max_edges=16)
+            best = min(ps, key=lambda p: sum(self.net.edges[e].alignment.length for e, _ in p), default=None)
+        self.paths[key] = best
+        return best
+
+    def track_candidates(self, tr: Train, cp: N.CP, final: bool, d: int):
+        if final:
+            call = tr.plan.calls[tr.call_i + 1]
+            pref = self.sc.track_pref.get((cp.id, d)) or []
+            if call.track:
+                pref = [call.track] + [t for t in pref if t != call.track]
+            allt = sorted({t for p in cp.platforms for t in p.serves})
+            pref = list(pref) + [t for t in allt if t not in pref]
+            return [(t, cp.berth[(t, d)]) for t in pref if (t, d) in cp.berth]
+        return [(t, cp.hold[(t, d)]) for t in (1, 2) if (t, d) in cp.hold]
+
+    def request_hop(self, tr: Train, here: str, d: int) -> bool:
+        """Try to extend the train's movement authority from CP ``here`` to the next CP in direction ``d``."""
+        goal_cp = tr.plan.calls[tr.call_i + 1].cp
+        tgt = self.next_cp(here, d)
+        final = tgt == goal_cp
+        cp = self.cor.cps[tgt]
+        i_f = self.step_index(tr.rt, tr.s)
+        start = (tr.rt.steps[i_f].edge.id, tr.rt.steps[i_f].direction)
+        others = self.occupied_by_others(tr)
+        reasons = []
+        for track, u_t in self.track_candidates(tr, cp, final, d):
+            ge = self.edge_of(cp, track, u_t)
+            path = self.find_path(start, ge)
+            if not path or path[-1][1] != d:
+                continue
+            rid = "R:" + ">".join(f"{e}{'+' if x > 0 else '-'}" for e, x in path)
+            try:
+                if rid not in self.il.routes:
+                    sid = "S:" + rid[2:].split(">")[0]
+                    self.il.define_route(rid, path, sid, None, self.val("diverging_kmh") * KMH)
+                    self.ss.signals[sid] = Signal(sid, path[0][0], path[0][1], 0.0, (), True)
+                r = self.il.routes[rid]
+            except Exception as e:                          # invalid path through switches
+                reasons.append(f"{track}: {e}")
+                continue
+            # switches: may only move if nothing foul is occupied by ANOTHER train
+            bad = [n for n, pos in r.positions.items() if self.net.switches[n].position != pos and not self.il.can_move_switch(n, pos, others).granted]
+            if bad:
+                reasons.append(f"T{track}: switch {bad[0]} cannot move")
+                continue
+            old = tr.hop_id
+            if old and old in self.il.active:
+                self.il.release(old)
+            res = self.il.request(rid, occupied_edges=others)
+            if not res.granted:
+                if old and old in self.il.routes:
+                    self.il.request(old)                   # restore the previous authority
+                reasons.append(f"T{track}: " + res.reasons[0])
+                continue
+            # granted: rebuild the route (history + new path) and the physics model
+            self.extend(tr, path, cp, track, u_t, rid, final, d)
+            sig = self.ss.signals["S:" + rid[2:].split(">")[0]]
+            asp = self.ss.aspect(sig.id, others)
+            self.ev(tr, "authority", to=tgt, track=track, route=rid, aspect=asp.name, final=final, hold=not final)
+            tr.log_once.discard("refused")
+            return True
+        if "refused" not in tr.log_once:
+            tr.log_once.add("refused")
+            self.ev(tr, "waiting", at=here, next=tgt, reason=reasons[0] if reasons else "no path")
+        self.refusals[tr.id] = self.refusals.get(tr.id, 0) + 1
+        return False
+
+    def extend(self, tr: Train, path, cp: N.CP, track: int, u_t: float, rid: str, final: bool, d: int):
+        rt = tr.rt
+        i_f = self.step_index(rt, tr.s)
+        # trim history behind the rear (keep one extra edge), then append the new path (its first element is the front edge)
+        i_r = self.step_index(rt, max(tr.s - tr.L - 1.0, 0.0))
+        steps = [(st.edge.id, st.direction) for st in rt.steps[i_r:i_f]] + list(path)
+        local_front = tr.s - rt.offsets[i_f]
+        new = self.net.route_from(steps, tr.id)
+        k_f = i_f - i_r
+        s_new = new.offsets[k_f] + local_front
+        tr.steps, tr.rt, tr.s = steps, new, s_new
+        tr.ma_stop = self.route_chainage(new, len(steps) - 1, cp, u_t)
+        tr.ma_hold = not final
+        tr.hop_id = rid
+        tr.hop_target = (cp.id, track)
+        tr.va = self.speed_profile(tr)
+        tr.sim = Simulation.from_ids(CONSIST_ID, new, dt=self.val("dt_physics_s"), s0=s_new, v0=tr.v)
+        tr.sim.record = False
+
+    # ------------------------------------------------------------------ speed profile / control
+    def speed_profile(self, tr: Train):
+        rt = tr.rt
+        ds = 10.0
+        n = int(rt.length / ds) + 2
+        a_b = self.val("brake_plan_fraction") * self.a_serv
+        vl, a_lat = self.val("line_speed_kmh") * KMH, self.val("lateral_accel_ms2")
+        v_div, v_st = self.val("diverging_kmh") * KMH, self.val("station_kmh") * KMH
+        lim = []
+        for i in range(n):
+            s = min(i * ds, rt.length)
+            p = rt.at(s)
+            v = vl
+            if p.curvature != 0.0:
+                v = min(v, math.sqrt(a_lat / abs(p.curvature)))
+            eid = rt.steps[self.step_index(rt, s)].edge.id
+            if "diag" in eid:
+                v = min(v, v_div)
+            if eid.startswith(("SF.", "FF.", "OTT.")):
+                v = min(v, v_st)
+            lim.append(v)
+        i_end = min(n - 1, int(round(tr.ma_stop / ds)))
+        va = lim[:]
+        for i in range(i_end, n):
+            va[i] = 0.0
+        for i in range(i_end - 1, -1, -1):
+            va[i] = min(lim[i], math.sqrt(va[i + 1] ** 2 + 2 * a_b * ds))
+        return (ds, va)
+
+    def target_speed(self, tr: Train, s: float) -> float:
+        ds, va = tr.va
+        i = min(int(s / ds), len(va) - 2)
+        f = (s - i * ds) / ds
+        return va[i] * (1 - f) + va[i + 1] * f
+
+    def advance(self, tr: Train):
+        frac, lag = self.val("brake_plan_fraction"), self.val("brake_lag_s")
+        a_serv = self.a_serv
+        ma = tr.ma_stop
+
+        def ctl(t):
+            s, v = t.position, t.velocity
+            d = ma - s
+            need = v * v / (2 * max(d - v * lag, 0.3))
+            if v > 0.05 and (need > frac * a_serv or d < v * v / (2 * frac * a_serv) + v * lag):
+                t.set_throttle(0.0); t.set_train_brake(min(1.0, max(need / a_serv, 0.3))); return
+            vt = self.target_speed(tr, s)
+            if d > 1.0:
+                vt = max(vt, min(1.0, 0.5 * math.sqrt(d)))      # creep the last metres instead of stopping short
+            if d < 1.0 and v < 0.3:
+                t.set_throttle(0.0); t.set_train_brake(1.0); return
+            if v > vt + 1.0:
+                t.set_throttle(0.0); t.set_train_brake(0.35)
+            elif v > vt + 0.2:
+                t.set_throttle(0.0); t.set_train_brake(0.0)
+            elif v < vt - 0.3 and d > 2.0:
+                t.set_throttle(1.0); t.set_train_brake(0.0)
+            else:
+                t.set_throttle(0.0); t.set_train_brake(0.0)
+
+        tr.sim.advance(1.0, ctl)
+        tr.s, tr.v = tr.sim.position(), tr.sim.velocity()
+
+    # ------------------------------------------------------------------ state machine (1 s)
+    def depart_ready(self, tr: Train) -> bool:
+        return tr.phase == "standing" and self.t >= tr.ready_t and tr.call_i + 1 < len(tr.plan.calls)
+
+    def maybe_reverse(self, tr: Train):
+        goal_cp = tr.plan.calls[tr.call_i + 1].cp
+        want = self.dir_to(tr.cp, goal_cp)
+        if want == tr.facing:
+            return
+        cp = self.cor.cps[tr.cp]
+        if cp.id not in ("SF", "OTT"):
+            raise ValueError(f"{tr.id}: reversal only at terminals")
+        rt = tr.rt
+        i_f = self.step_index(rt, tr.s)
+        i_r = self.step_index(rt, max(tr.s - tr.L, 0.0))
+        sub = rt.steps[i_r:i_f + 1]
+        new_steps = [(st.edge.id, -st.direction) for st in reversed(sub)]
+        s_new = rt.offsets[i_f + 1] - (tr.s - tr.L)
+        tr.steps = new_steps
+        tr.rt = self.net.route_from(new_steps, tr.id)
+        tr.s = s_new
+        tr.facing = -tr.facing
+        self.ev(tr, "reverse", cp=tr.cp, leading="cab car" if tr.cab_leading else "locomotive")
+
+    def step_train(self, tr: Train):
+        P = tr.plan
+        if tr.phase == "unspawned":
+            if self.t >= P.spawn_t:
+                try:
+                    self.spawn(tr)
+                except OccupiedError:
+                    if "spawn_blocked" not in tr.log_once:
+                        tr.log_once.add("spawn_blocked"); self.ev(tr, "spawn_blocked", cp=tr.cp)
+            return
+        if tr.phase == "standing":
+            if tr.call_i + 1 >= len(P.calls):
+                if P.despawn_at_end and math.isfinite(P.calls[tr.call_i].dwell) and self.t >= tr.ready_t:
+                    tr.phase = "gone"; self.ev(tr, "despawn", cp=tr.cp)
+                return
+            if self.depart_ready(tr):
+                self.maybe_reverse(tr)
+                goal_cp = P.calls[tr.call_i + 1].cp
+                if self.request_hop(tr, tr.cp, self.dir_to(tr.cp, goal_cp)):
+                    tr.phase = "moving"
+                    delay = round(self.t - tr.ready_t, 1)
+                    self.ev(tr, "depart", cp=tr.cp, ready_at=round(tr.ready_t, 1), delay_s=delay)
+                    self.rows.append(dict(train=tr.id, kind="departure", cp=tr.cp, t=self.t, ready=tr.ready_t, delay=delay))
+            return
+        if tr.phase == "moving":
+            self.advance(tr)
+            d = tr.ma_stop - tr.s
+            if tr.ma_hold:                                        # authority ends at a holding point: ask for the next hop early
+                brake_d = tr.v * tr.v / (2 * self.val("brake_plan_fraction") * self.a_serv)
+                if d < max(1.3 * brake_d + 200.0, tr.v * self.val("hop_lookahead_s")):
+                    self.request_hop(tr, tr.hop_target[0], tr.facing)
+                    d = tr.ma_stop - tr.s
+            if d < 3.0 and tr.v < 0.05:
+                self.arrive(tr, d)
+
+    def arrive(self, tr: Train, d_err: float):
+        cp_id, track = tr.hop_target
+        tr.cp, tr.track = cp_id, track
+        tr.phase = "standing"
+        tr.t_stop = self.t
+        if tr.hop_id in self.il.active:
+            self.il.release(tr.hop_id)                    # standing consist is protected by occupancy
+        goal = tr.plan.calls[tr.call_i + 1]
+        if cp_id == goal.cp and not tr.ma_hold:
+            tr.call_i += 1
+            call = tr.plan.calls[tr.call_i]
+            tr.ready_t = self.t + call.dwell
+            self.ev(tr, "arrive", cp=cp_id, track=track, stop_error_m=round(d_err, 2))
+            plats = [p.id for p in self.cor.cps[cp_id].platforms if track in p.serves]
+            elev = [p.id for p in self.cor.cps[cp_id].platforms if track in p.serves and p.level == "standard"]
+            self.ev(tr, "doors_open", cp=cp_id, platforms=plats, delay_s=self.val("door_open_delay_s"),
+                    boarding="elevated platform: step/gap not assumed level" if elev else "low-level platform: steps")
+            self.ev(tr, "boarding_window", cp=cp_id, dwell_s=call.dwell)
+            self.rows.append(dict(train=tr.id, kind="arrival", cp=cp_id, track=track, t=self.t, stop_error_m=round(d_err, 2), dwell=call.dwell))
+        else:
+            tr.ready_t = self.t
+            self.ev(tr, "hold", cp=cp_id, track=track, stop_error_m=round(d_err, 2))
+
+    def invariants(self):
+        covs = [(o.id, self.coverage(o)) for o in self.trains if o.phase in ("standing", "moving")]
+        for i in range(len(covs)):
+            for j in range(i + 1, len(covs)):
+                if covs[i][1] & covs[j][1]:
+                    self.max_overlap += 1
+                    key = ("viol", covs[i][0], covs[j][0])
+                    if key not in self._viol:
+                        self._viol.add(key)
+                        self.ev(None, "VIOLATION", a=covs[i][0], b=covs[j][0], edges=sorted(covs[i][1] & covs[j][1]))
+
+    # ------------------------------------------------------------------ recording
+    def car_poses(self, tr: Train):
+        cons = tr.cons
+        rt = tr.rt
+        out = []
+        for i, v in enumerate(cons.vehicles):
+            c = float(cons.centre_offset[i])
+            if tr.cab_leading:
+                c = -(tr.L + c)
+            tc = self._tc(v)
+            sc = tr.s + c
+            pf, pr = rt.at(min(max(sc + tc / 2, 0.0), rt.length)), rt.at(min(max(sc - tc / 2, 0.0), rt.length))
+            yaw = math.atan2(pf.y - pr.y, pf.x - pr.x)
+            out.append((round((pf.x + pr.x) / 2, 2), round((pf.y + pr.y) / 2, 2), round(yaw + (math.pi if tr.cab_leading else 0.0), 4)))
+        return out
+
+    def _tc(self, v):
+        sid = getattr(v.spec, "id", None) or str(v.spec)
+        return TRUCK_CENTRES.get(sid, 18.0)
+
+    def corridor_chainage(self, tr: Train) -> float:
+        """Position of the front along the main line (metres from Smiths Falls) for schematics: section local chainage, or the CP window
+        coordinate of the front edge (diagonals use their start)."""
+        i = self.step_index(tr.rt, tr.s)
+        st = tr.rt.steps[i]
+        loc = tr.s - tr.rt.offsets[i]
+        eid = st.edge.id
+        if eid.startswith("SEC."):
+            a = self.cor.cps[self.cor.sections[eid][0]]
+            base = a.s0 + a.length
+            return base + (loc if st.direction > 0 else st.edge.alignment.length - loc)
+        cp = self.cor.cps[eid.split(".")[0]]
+        ua, ub, _ = self.cor.edge_u(cp, eid)
+        return cp.s0 + (ua + loc if st.direction > 0 else ub - loc)
+
+    def record(self):
+        row = {"t": round(self.t, 1), "trains": {}}
+        for tr in self.trains:
+            if tr.phase in ("standing", "moving"):
+                row["trains"][tr.id] = {"v": round(tr.v, 2), "ch": round(self.corridor_chainage(tr), 1), "cars": self.car_poses(tr), "ph": tr.phase[0]}
+        self.samples.append(row)
+
+    # ------------------------------------------------------------------ run
+    def run(self, rec_dt: float = 2.0) -> dict:
+        t_end = self.sc.horizon
+        last_rec = -1e9
+        while self.t <= t_end:
+            for tr in self.trains:
+                self.step_train(tr)
+            self.invariants()
+            if self.t - last_rec >= rec_dt - 1e-9:
+                self.record(); last_rec = self.t
+            if all(tr.phase == "gone" or (tr.phase == "standing" and tr.call_i + 1 >= len(tr.plan.calls) and not tr.plan.despawn_at_end) for tr in self.trains):
+                break
+            self.t += 1.0
+        return self.result()
+
+    def result(self) -> dict:
+        arr = [r for r in self.rows if r["kind"] == "arrival"]
+        dep = [r for r in self.rows if r["kind"] == "departure"]
+        done = all(tr.phase == "gone" or tr.call_i + 1 >= len(tr.plan.calls) for tr in self.trains)
+        return dict(scenario=self.sc.name, description=self.sc.description, end_time_s=self.t, completed=done,
+                    trains=[tr.id for tr in self.trains], rows=self.rows, events=self.events, overlaps=self.max_overlap,
+                    params=self.P, max_stop_error_m=max((abs(r["stop_error_m"]) for r in arr), default=0.0),
+                    total_delay_s=round(sum(r["delay"] for r in dep), 1), refusals=self.refusals)

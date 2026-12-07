@@ -15,6 +15,8 @@ EXTRACT = ROOT / "references/corridor/nrwn_smiths_falls_ottawa.geojson"
 OUT = ROOT / "corridor/data/smiths_falls_ottawa.alignment.json"
 PATH_CLASSES = ("Main", "Connecting", "Crossover", "Siding")
 SIDING_CLASSES = ("Siding", "Crossover", "Connecting", "Spur")
+# straight windows for control points (assumed generic layouts need straight track; the line is straight there anyway)
+CP_WINDOWS = [(22400.0, 23000.0), (35800.0, 36400.0), (50000.0, 50920.0)]
 STATIONS = {"Smiths Falls": "Smiths Falls", "Fallowfield": "Fallowfield", "Ottawa": "Ottawa"}
 
 
@@ -28,7 +30,7 @@ def build(extract: Path = EXTRACT) -> tuple[dict, g.LocalPlane]:
     b, _ = gr.nearest_node(*st["Ottawa"])
     L, path = gr.shortest(a, b, allow=lambda p: p["trackclass"] in PATH_CLASSES)
     poly, ids = gr.polyline(path)
-    al, rep = g.fit_alignment(poly, name="smiths-falls-ottawa")
+    al, rep = g.fit_alignment(poly, name="smiths-falls-ottawa", straight_windows=CP_WINDOWS)
     # chainage of each path node (cumulative graph length) mapped onto fitted alignment length
     scale = al.length / L
     cum, nodes = 0.0, [(a, 0.0)]

@@ -188,6 +188,42 @@
       "status": "FOUNDER APPROVED",
       "approval": "assets/stations/gta.brampton/approval.json",
       "review": "renders/stations/gta.brampton/"
+    },
+    {
+      "id": "via-rail.ottawa-station-generic-rev2",
+      "kind": "station",
+      "metadata": "assets/stations/via-rail.ottawa-station-generic-rev2/metadata.json",
+      "spec": "specifications/stations/via-rail.ottawa-station-generic-rev2.json",
+      "glb": [
+        "exports/glb/via-rail.ottawa-station-generic-rev2.lod0.glb",
+        "exports/glb/via-rail.ottawa-station-generic-rev2.lod1.glb",
+        "exports/glb/via-rail.ottawa-station-generic-rev2.lod2.glb"
+      ],
+      "status": "AWAITING VISUAL REVIEW"
+    },
+    {
+      "id": "via-rail.smiths-falls-station-generic",
+      "kind": "station",
+      "metadata": "assets/stations/via-rail.smiths-falls-station-generic/metadata.json",
+      "spec": "specifications/stations/via-rail.smiths-falls-station-generic.json",
+      "glb": [
+        "exports/glb/stations/via-rail.smiths-falls-station-generic.lod0.glb",
+        "exports/glb/stations/via-rail.smiths-falls-station-generic.lod1.glb",
+        "exports/glb/stations/via-rail.smiths-falls-station-generic.lod2.glb"
+      ],
+      "status": "AWAITING VISUAL REVIEW"
+    },
+    {
+      "id": "via-rail.fallowfield-station-generic",
+      "kind": "station",
+      "metadata": "assets/stations/via-rail.fallowfield-station-generic/metadata.json",
+      "spec": "specifications/stations/via-rail.fallowfield-station-generic.json",
+      "glb": [
+        "exports/glb/stations/via-rail.fallowfield-station-generic.lod0.glb",
+        "exports/glb/stations/via-rail.fallowfield-station-generic.lod1.glb",
+        "exports/glb/stations/via-rail.fallowfield-station-generic.lod2.glb"
+      ],
+      "status": "AWAITING VISUAL REVIEW"
     }
   ]
 }

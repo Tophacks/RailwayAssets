@@ -16,7 +16,7 @@ from __future__ import annotations
 import heapq
 import json
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 
@@ -144,8 +144,8 @@ def resample(poly: np.ndarray, step: float) -> tuple[np.ndarray, np.ndarray]:
 
 
 def fit_alignment(poly: np.ndarray, knot: float = 40.0, window: float = 120.0, name: str = "corridor",
-                  z: np.ndarray | None = None, z_is_real: bool = False, speed: list[tuple[float, float]] | None = None
-                  ) -> tuple[Alignment, dict]:
+                  z: np.ndarray | None = None, z_is_real: bool = False, speed: list[tuple[float, float]] | None = None,
+                  straight_windows: list[tuple[float, float]] | None = None) -> tuple[Alignment, dict]:
     """Fit a piecewise-circular alignment to a metre polyline. Returns (Alignment, quality report).
 
     Heading is taken from a Gaussian-smoothed polyline (sigma = ``window``/2), knots every ``knot`` metres, and each
@@ -199,6 +199,9 @@ def fit_alignment(poly: np.ndarray, knot: float = 40.0, window: float = 120.0, n
         els.append(HorizontalElement(kind, float(ln), k, k, s0, float(P[i, 0]), float(P[i, 1]), h0))
         s0 += ln
     x, y = P[-1]
+    windows_actual = []
+    if straight_windows:
+        els, windows_actual = merge_straight_windows(els, straight_windows)
     zf = None
     if z_is_real and z is not None and len(z) > 1:
         zs = np.interp(np.arange(0, s0, 25.0), np.linspace(0, s0, len(z)), z)
@@ -217,8 +220,41 @@ def fit_alignment(poly: np.ndarray, knot: float = 40.0, window: float = 120.0, n
            "max_heading_jump_deg": round(math.degrees(hjump), 3),
            "elevation": "from source Z" if zf else "none (flat; source has no elevation)",
            "method": "ESTIMATED: Gaussian-smoothed centre-line -> piecewise-circular elements",
-           "knot_m": knot, "window_m": window}
+           "knot_m": knot, "window_m": window, "straight_windows": windows_actual}
     return al, rep
+
+
+def merge_straight_windows(els, windows):
+    """Replace the elements lying inside each requested (start, end) chainage window by ONE straight element joining the window's
+    end points (positions at both ends are unchanged; the interior moves by the chord error, reported). Returns (elements, windows
+    actually used as dicts with the maximum interior deviation)."""
+    out, used, i = [], [], 0
+    wins = sorted(windows)
+    shift = 0.0
+    while i < len(els):
+        e = els[i]
+        w = next((w for w in wins if abs(e.s0 - w[0]) <= 25.0), None)
+        if w is None:
+            out.append(replace(e, s0=e.s0 + shift)); i += 1; continue
+        j = i
+        while j + 1 < len(els) and els[j + 1].s0 + els[j + 1].length <= w[1] + 25.0:
+            j += 1
+        a, b = els[i], els[j]
+        x1, y1 = b.position(b.length)
+        dx, dy = x1 - a.x0, y1 - a.y0
+        ln = math.hypot(dx, dy)
+        dev = 0.0
+        h = math.atan2(dy, dx)
+        for k in range(i, j + 1):
+            for u in (0.0, els[k].length / 2):
+                px, py = els[k].position(u)
+                dev = max(dev, abs(-(px - a.x0) * math.sin(h) + (py - a.y0) * math.cos(h)))
+        new = HorizontalElement("straight", ln, 0.0, 0.0, a.s0 + shift, a.x0, a.y0, h)
+        used.append({"s0": round(new.s0, 3), "length": round(ln, 3), "max_interior_shift_m": round(dev, 3)})
+        shift += ln - sum(els[k].length for k in range(i, j + 1))
+        out.append(new)
+        i = j + 1
+    return out, used
 
 
 def _make_alignment(name, els, speed, zf):

@@ -137,3 +137,6 @@
 
 ## Track network and signalling (claude/turnouts-signalling, unreleased)
 - Added turnout and crossover geometry, track network graph, generic signalling package, turnout and signal models, docs/TRACK_AND_SIGNALLING.md.
+
+## Smiths Falls - Ottawa corridor (claude/corridor-ottawa, unreleased)
+- NRWN alignment importer (`corridor/georef.py`), connected network (`corridor/network.py`), autonomous multi-train engine (`corridor/engine.py`), scenarios, exporter, three.js demo (`corridor_demo/`), Ottawa rev2 (500 m provisional) and Smiths Falls / Fallowfield stations; docs/CORRIDOR_SIM.md, CORRIDOR_INTEGRATION.md, EXPANSION_UNION_SARNIA.md. Software-simulated only.

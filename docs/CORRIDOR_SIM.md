@@ -1,0 +1,52 @@
+# Smiths Falls – Ottawa corridor simulation (software-simulated, not validated)
+
+Branch `claude/corridor-ottawa`. Everything here runs the existing Venture stock, physics, interlocking and signalling; nothing was rebuilt.
+
+## What was built
+| Piece | Where |
+|---|---|
+| Alignment importer (NRWN → fitted piecewise-circular alignment, quality report) | `corridor/georef.py`, `corridor/smiths_falls_ottawa.py`, `scripts/extract_corridor_nrwn.py`, `docs/CORRIDOR_DATA.md` |
+| Connected network (SF, loops L1/L2, Fallowfield, Ottawa ladder) on existing `geometry.network.TrackNetwork` | `corridor/network.py` |
+| Autonomous multi-train engine | `corridor/engine.py`, scenarios `corridor/scenarios.py` |
+| Exporter (geometry + recorded runs) | `corridor/export.py`, `scripts/run_corridor_sim.py` |
+| 3D browser demo | `corridor_demo/` (three.js vendored, MIT) |
+| Stations | Ottawa rev2 (500 m provisional), Smiths Falls, Fallowfield |
+
+## Engine in one paragraph
+Control points (CPs) own a section each. A train asks for a *hop*: a route from its current edge to a hold or berth point at the next CP. The interlocking grants it only if no edge on it is occupied or locked in either direction (single track). Movement authority ends at the end of the last granted hop; the controller brakes to that point on a braking-curve speed profile with a creep floor, and requests the next hop early so unobstructed trains run through. Meets therefore happen at loops or Fallowfield, because the opposing hop is refused until the train clears. Terminals (SF, OTT) reverse the set (cab car leads) after the turn-around dwell. Arrivals at Ottawa take the first free platform track. Invariant checked every step: no two trains share an edge (`overlaps` must be 0).
+
+## Results (experiments/results/corridor_sim.md)
+`single-train`, `meet`, `service-4` and `ottawa-staging` all complete with 0 edge overlaps; max stop error ≈ 2–3 m. These are *software* results; no real operation was compared.
+
+## Sourced / estimated / assumed / blocked
+| Item | Status |
+|---|---|
+| Centre-line geometry (65.7 km) | SOURCED NRWN Ontario v2.0 (2016/17, ±10 m); fit p95 deviation 1.4 m, max 7.2 m |
+| Station positions on the line | ESTIMATED from NRWN station points / Wikipedia coordinates |
+| Number of tracks, loops, loop lengths and positions (loops at NRWN siding attach points ≈ 22.4 and 35.9 km) | ASSUMED – NRWN classification only, not verified track layout |
+| Line speed 100 km/h, curve cap √(0.8 R), diverging 25 km/h, station 40 km/h | ASSUMED / ESTIMATED; real speed restrictions BLOCKED |
+| Elevation / gradient | BLOCKED (NRWN Z = 0); flat assumed |
+| Ottawa platform length 500 m | ESTIMATED – founder visual estimate, unsurveyed, imagery predates renovations, per-platform lengths may differ; elevated platform is next to Track 1, others low-level; level boarding NOT assumed |
+| Ottawa tracks east of the NRWN end | ASSUMED straight extension of 1.1 km |
+| Signalling, aspects, block layout | ASSUMED: one section per CP pair, no intermediate blocks; aspects decorative |
+| Timetable, dwell, turn-around | BLOCKED (VIA timetable not used); scenario parameters only |
+| Doors / boarding | event log only |
+
+## Known limitations
+- Section locked until the train enters the next CP (no intermediate blocks), so headways are pessimistic.
+- Occupancy is per edge: one train per piece, no double berthing.
+- Cab-leading running reuses forward physics with mirrored poses.
+- SF platform sits on a gently curved fitted alignment; the straight station model is a chord.
+- ORWN could not be downloaded; the NRWN vs ORWN comparison is open.
+
+## Run it
+```bash
+.venv/bin/python scripts/run_corridor_sim.py meet service-4 ottawa-staging single-train
+.venv/bin/python -m pytest tests/corridor -q
+```
+Demo: serve the repository root with any static file server (for example `python -m http.server 8000`) and open `/corridor_demo/index.html`. The page lists WebGL, asset and render problems in its Diagnostics panel instead of a black screen; the schematic and event timeline keep working without WebGL. **The browser demo was only syntax-checked (`node --check`): it has not been run in a browser in this session**, because starting a local web server was refused by the session's permission classifier. Treat it as untested until someone opens it.
+
+## Requests to other sessions
+- **TransitOps**: see `docs/CORRIDOR_INTEGRATION.md`.
+- **Founder**: review Ottawa rev2 (per-platform lengths, which platforms are low-level); supply real track plan or operational documents if available.
+- **Anyone with access**: obtain ORWN and compare; widen the NRWN extract east of Ottawa station; open `corridor_demo/index.html` in a browser and report diagnostics.

@@ -1,0 +1,13 @@
+/* SPDX-License-Identifier: CC-BY-NC-SA-4.0 ; Copyright (c) 2026 Tophacks - see NOTICE */
+html,body{margin:0;height:100%;font:13px system-ui,sans-serif;background:#1b2128;color:#e6ebf0;overflow:hidden}
+#scene{position:absolute;inset:0}
+#schematic{position:absolute;left:0;bottom:0;width:calc(100% - 340px);height:150px;background:#10161cdd}
+#panel{position:absolute;top:0;right:0;width:340px;height:100%;box-sizing:border-box;padding:10px;background:#141a21ee;overflow:auto}
+h1{font-size:16px;margin:0 0 4px}.note{color:#9fb0c0;margin:0 0 8px;font-size:11px}
+.row{display:flex;gap:6px;align-items:center;margin:5px 0}.row label{width:60px;color:#9fb0c0}.row select{flex:1}
+input[type=range]{flex:1}button{padding:3px 10px}
+#events{max-height:36vh;overflow:auto;border-top:1px solid #2c3742;margin-top:6px}
+#events div{padding:2px 4px;border-bottom:1px solid #222c36;cursor:pointer;font-size:11px}#events div:hover{background:#243241}
+#events .cur{background:#2b3f55}
+pre#diag{white-space:pre-wrap;font-size:10px;color:#9fd0a0;max-height:22vh;overflow:auto}
+#fail{position:absolute;left:12px;top:12px;max-width:60%;padding:10px;background:#5a1a1acc;border:1px solid #d66;font-size:12px;white-space:pre-wrap}

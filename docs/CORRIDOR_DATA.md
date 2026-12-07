@@ -49,3 +49,6 @@ Importer quality report (committed, regression-tested): length 65,678 m vs sourc
 * Obtain ORWN (or Ontario LIO) layer and compare against NRWN (better vintage, possible per-track detail).
 * Supplementary licensed sources for station track layouts (e.g. OpenStreetMap ODbL extracts) – to be evaluated before use.
 * Requests to other sessions: see `HANDOFFS.md` (platform-length review for GTA station specs).
+
+## Update: straight windows and use
+The alignment now contains merged straight windows at the three control points (≈ 22.4 km, 35.8 km, 50.0 km; 600 m, 600 m, 920 m) so station and loop layouts sit on exactly straight track. The network, engine and demo that consume it are described in `docs/CORRIDOR_SIM.md`.

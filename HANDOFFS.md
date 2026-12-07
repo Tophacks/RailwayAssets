@@ -54,3 +54,23 @@ Same shape as H-001 for each of: gta.bloor, gta.weston, gta.etobicoke-north, gta
 gta.kitchener, gta.guildwood, gta.oakville, gta.aldershot, gta.oshawa, gta.burlington, gta.pickering (spec `specifications/stations/<id>.json`,
 metadata `assets/stations/<id>/metadata.json`, glb `exports/glb/stations/<id>.lod{0,1,2}.glb`, status AWAITING VISUAL REVIEW, engineering PROVISIONAL, NOT VALIDATED, kind station,
 note "layout from platform/track counts; arrangement assumed"). Also gta.toronto-union (schematic, IN PROGRESS, no metadata.json yet).
+
+## H-020 corridor -> founder: review Ottawa rev2 platforms and corridor assumptions
+Status: OPEN
+Ottawa rev2 (`via-rail.ottawa-station-generic-rev2`, 500 m provisional, AWAITING VISUAL REVIEW) needs per-platform lengths and confirmation of which platforms are low-level. The v1 approved exports are untouched. Loops, loop lengths, line speed and track counts on Smiths Falls - Ottawa are ASSUMED (docs/CORRIDOR_SIM.md).
+
+## H-021 corridor -> stations: GTA platform lengths are placeholders
+Status: OPEN
+All 16 `specifications/stations/gta.*.json` use platform_length 315 m (assumed). Needed: sourced per-station lengths; Toronto Union is schematic only.
+
+## H-022 corridor -> data: ORWN and wider NRWN extract
+Status: OPEN
+ORWN could not be downloaded, so NRWN-only; extend the extract east of Ottawa station (current Ottawa tracks include a 1.1 km ASSUMED extension).
+
+## H-023 corridor -> TransitOps: integration contract
+Status: OPEN
+Read docs/CORRIDOR_INTEGRATION.md (geometry/run schemas, Python API, research hooks). TransitOps was not modified.
+
+## H-024 corridor -> anyone: browser demo untested
+Status: OPEN
+corridor_demo/ was only syntax-checked; open it in a browser (serve the repo root) and report the Diagnostics panel output.
