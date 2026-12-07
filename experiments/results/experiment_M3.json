@@ -1,0 +1,110 @@
+{
+  "id": "M3",
+  "title": "Traction motor thermal limit",
+  "note": "Traction-motor thermal derating (physics/traction/thermal.py): full throttle on a constant grade for 40 minutes, standard set. The continuous tractive effort of the SCV-42 is UNKNOWN, so the continuous rating is a SCENARIO parameter (F_cont / F_max = 0.35, 0.5, 0.65); thermal constants (time constant 25 min, 40 degC cooling air, derating 160-190 degC, cooling ratio 0.35, 15 m/s) are ESTIMATED. Grades up to 3 % are a stress test of the model, not a statement about any line. 'time_to_derate_start' is when the winding first reaches 160 degC; None = never within 40 min. The experiment shows the mechanism and sensitivity, not the real locomotive's limit.",
+  "results": [
+    {
+      "grade_pct": 1.0,
+      "continuous_fraction": "no thermal model",
+      "speed_kmh_at_40min": 141.9,
+      "motor_temp_degC": null,
+      "derate": 1.0,
+      "time_to_derate_start_min": null
+    },
+    {
+      "grade_pct": 1.0,
+      "continuous_fraction": 0.35,
+      "speed_kmh_at_40min": 141.9,
+      "motor_temp_degC": 109.2,
+      "derate": 1.0,
+      "time_to_derate_start_min": null
+    },
+    {
+      "grade_pct": 1.0,
+      "continuous_fraction": 0.5,
+      "speed_kmh_at_40min": 141.9,
+      "motor_temp_degC": 92.3,
+      "derate": 1.0,
+      "time_to_derate_start_min": null
+    },
+    {
+      "grade_pct": 1.0,
+      "continuous_fraction": 0.65,
+      "speed_kmh_at_40min": 141.9,
+      "motor_temp_degC": 85.6,
+      "derate": 1.0,
+      "time_to_derate_start_min": null
+    },
+    {
+      "grade_pct": 2.0,
+      "continuous_fraction": "no thermal model",
+      "speed_kmh_at_40min": 97.3,
+      "motor_temp_degC": null,
+      "derate": 1.0,
+      "time_to_derate_start_min": null
+    },
+    {
+      "grade_pct": 2.0,
+      "continuous_fraction": 0.35,
+      "speed_kmh_at_40min": 97.3,
+      "motor_temp_degC": 126.9,
+      "derate": 1.0,
+      "time_to_derate_start_min": null
+    },
+    {
+      "grade_pct": 2.0,
+      "continuous_fraction": 0.5,
+      "speed_kmh_at_40min": 97.3,
+      "motor_temp_degC": 93.1,
+      "derate": 1.0,
+      "time_to_derate_start_min": null
+    },
+    {
+      "grade_pct": 2.0,
+      "continuous_fraction": 0.65,
+      "speed_kmh_at_40min": 97.3,
+      "motor_temp_degC": 79.9,
+      "derate": 1.0,
+      "time_to_derate_start_min": null
+    },
+    {
+      "grade_pct": 3.0,
+      "continuous_fraction": "no thermal model",
+      "speed_kmh_at_40min": 70.6,
+      "motor_temp_degC": null,
+      "derate": 1.0,
+      "time_to_derate_start_min": null
+    },
+    {
+      "grade_pct": 3.0,
+      "continuous_fraction": 0.35,
+      "speed_kmh_at_40min": 50.2,
+      "motor_temp_degC": 169.7,
+      "derate": 0.675,
+      "time_to_derate_start_min": 29.8
+    },
+    {
+      "grade_pct": 3.0,
+      "continuous_fraction": 0.5,
+      "speed_kmh_at_40min": 70.6,
+      "motor_temp_degC": 112.7,
+      "derate": 1.0,
+      "time_to_derate_start_min": null
+    },
+    {
+      "grade_pct": 3.0,
+      "continuous_fraction": 0.65,
+      "speed_kmh_at_40min": 70.6,
+      "motor_temp_degC": 88.2,
+      "derate": 1.0,
+      "time_to_derate_start_min": null
+    }
+  ],
+  "meta": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "model": "railwayassets.physics L1 (aggregated) unless stated",
+    "disclaimer": "Model output with documented and ESTIMATED parameters; not validated against operational data."
+  }
+}

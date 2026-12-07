@@ -450,6 +450,173 @@ def experiment_g(n_mc=24, seed=2026):
                 results_monte_carlo=mc, meta=meta())
 
 
+# --------------------------------------------------------------------------- M1: brake-pipe pressure model
+def _brake_times(sys_, cmd, t_end=60.0, dt=0.01):
+    """Time for each vehicle's cylinder to reach 50 % and 90 % of its final value after a command at t = 0."""
+    sys_.command(0.0, cmd)
+    t, hit50, hit90 = 0.0, {}, {}
+    # final value: 1.0 for emergency, the commanded fraction for service
+    final = cmd
+    while t < t_end:
+        sys_.update(t, dt)
+        t += dt
+        for i, c in enumerate(sys_.cylinder):
+            if i not in hit50 and c >= 0.5 * final: hit50[i] = t
+            if i not in hit90 and c >= 0.9 * final: hit90[i] = t
+        if len(hit90) == len(sys_.cylinder):
+            break
+    n = len(sys_.cylinder)
+    return [round(hit50.get(i, float("nan")), 2) for i in range(n)], [round(hit90.get(i, float("nan")), 2) for i in range(n)]
+
+
+def _stop_l2(v0_kmh, mode, brake_model, dt=0.01, pipe_params=None):
+    from railwayassets.physics import TrainL2
+    c = consist(4, 1)
+    tr = TrainL2(c, Alignment.straight(100000.0), Environment(), v0=v0_kmh * KMH, dt=dt, brake_model=brake_model,
+                 brake_pipe_params=pipe_params)
+    if mode == "emergency":
+        tr.emergency_brake(True)
+    else:
+        tr.set_train_brake(1.0)
+    fmax = 0.0
+    while not tr.stationary and tr.t < 300.0:
+        tr.step()
+        fmax = max(fmax, max((abs(f) for f in tr.coupler_forces()), default=0.0))
+    return dict(distance_m=round(tr.odometer, 1), time_s=round(tr.t, 1), max_coupler_force_kN=round(fmax / 1e3, 1))
+
+
+def experiment_m1():
+    import dataclasses
+    from railwayassets.physics import TrainL2
+    from railwayassets.physics.braking.brake_pipe import BrakePipeParams, BrakePipeSystem
+    c = consist(4, 1)
+    labels = [v.label for v in c.vehicles]
+    rows_t = []
+    for cmd_name, cmd in (("service 70 %", 0.7), ("emergency", 1.0)):
+        simple = TrainL2(c, Alignment.straight(1000.0), Environment(), brake_model="simple").brakes
+        pipe = TrainL2(c, Alignment.straight(1000.0), Environment(), brake_model="pipe").brakes
+        t50s, t90s = _brake_times(simple, cmd)
+        t50p, t90p = _brake_times(pipe, cmd)
+        for i, lab in enumerate(labels):
+            rows_t.append(dict(command=cmd_name, vehicle=lab, t50_simple_s=t50s[i], t50_pipe_s=t50p[i], t90_simple_s=t90s[i], t90_pipe_s=t90p[i]))
+    rows_n = []
+    for n in (6, 12, 24, 36):
+        for cmd_name, cmd in (("service 70 %", 0.7), ("emergency", 1.0)):
+            from railwayassets.physics.braking.pneumatic import BrakeVehicleParams, PneumaticBrakeSystem
+            vp = [BrakeVehicleParams(1e5, 0.7, 2.0, 4.0, 0.0)] * n
+            dist = [25.0 * i for i in range(n)]
+            pipe = BrakePipeSystem(vp, dist, 250.0, 0.5, spacing=[25.0] * (n - 1))
+            simple = PneumaticBrakeSystem(vp, dist, 250.0, 0.5)
+            a50, a90 = _brake_times(pipe, cmd, 400.0)
+            b50, b90 = _brake_times(simple, cmd, 400.0)
+            rows_n.append(dict(vehicles=n, command=cmd_name, head_t50_pipe_s=a50[0], rear_t50_pipe_s=a50[-1], rear_t90_pipe_s=a90[-1],
+                               rear_t50_simple_s=b50[-1], rear_t90_simple_s=b90[-1], rear_minus_head_t50_pipe_s=round(a50[-1] - a50[0], 2),
+                               rear_minus_head_t50_simple_s=round(b50[-1] - b50[0], 2)))
+    rows_s = []
+    for v0 in (100, 160):
+        for mode in ("service", "emergency"):
+            for bm in ("simple", "pipe"):
+                rows_s.append(dict(v0_kmh=v0, mode=mode, brake_model=bm, **_stop_l2(v0, mode, bm)))
+    base = BrakePipeParams()
+    rows_u = []
+    for label, ch in (("nominal", {}), ("damping ratio 0.2", dict(zeta=0.2)), ("damping ratio 0.6", dict(zeta=0.6)),
+                      ("head conductance x0.5", dict(head_conductance=base.head_conductance * 0.5)),
+                      ("head conductance x2", dict(head_conductance=base.head_conductance * 2)),
+                      ("emergency vent x0.5", dict(emergency_vent=base.emergency_vent * 0.5)),
+                      ("emergency vent x2", dict(emergency_vent=base.emergency_vent * 2))):
+        pp = dataclasses.replace(base, **ch)
+        re_ = _stop_l2(160, "emergency", "pipe", pipe_params=pp)
+        rs = _stop_l2(160, "service", "pipe", pipe_params=pp)
+        rows_u.append(dict(case=label, emergency_stop_160_kmh_m=re_["distance_m"], emergency_max_coupler_kN=re_["max_coupler_force_kN"],
+                           service_stop_160_kmh_m=rs["distance_m"], service_max_coupler_kN=rs["max_coupler_force_kN"]))
+    note = ("Brake-pipe pressure model (physics/braking/brake_pipe.py) against the simple fixed-delay model. All pipe, reservoir, "
+            "cylinder and valve parameters are ESTIMATED generic values (BrakePipeParams) tuned to give the same order of "
+            "application time as the simple model; neither model is validated. Table 1: time to 50 % / 90 % of final cylinder "
+            "pressure per vehicle of the standard set. Table 2: how head-to-rear delay scales with train length (25 m vehicles; "
+            "the simple model's delay is d/c = 0.1 s per vehicle; the pipe model's front is attenuated by the pipe damping and "
+            "the finite head-end flow, so its apparent speed is lower). Table 3: L2 stops with each model. Table 4: sensitivity of the "
+            "pipe-model emergency and service stops from 160 km/h to its ESTIMATED parameters (one at a time, factor 2 / damping 0.2-0.6). "
+            "Findings: with these parameters the pipe model's SERVICE application is slower than the simple model's (t90 about 11.5 s vs 5.1 s at the "
+            "head) and its head-to-rear delay grows much faster with length (the head-end orifice has to drain a volume proportional to the "
+            "length; delays of tens of seconds for 24-36 vehicles are an artefact of keeping the ESTIMATED head conductance fixed - a real "
+            "brake valve and its settings are not modelled and the long-train rows must not be read as predictions); its EMERGENCY application is faster (the vent and quick action are quick). Emergency stops are insensitive to the pipe "
+            "parameters because the application completes in about 2 s of a 40 s stop. The service-brake parameters are therefore the ones "
+            "a calibration would have to fix first.")
+    return dict(id="M1", title="Brake-pipe pressure model", note=note, results_per_vehicle=rows_t, results_length_scaling=rows_n,
+                results_stops=rows_s, results_sensitivity=rows_u, meta=meta())
+
+
+# --------------------------------------------------------------------------- M2: wheel slip and slide
+def experiment_m2():
+    from railwayassets.physics.adhesion.creep import WheelsetParams, WspController, run_braking, run_traction, curtius_kniffler
+    rows_t, rows_b = [], []
+    for cond in ("dry", "wet", "leaves"):
+        for J in (60.0, 120.0, 240.0):
+            for dem in (0.7, 0.95, 1.2):
+                p = WheelsetParams(condition=cond, inertia=J)
+                free = run_traction(p, 10.0, dem, 15.0)
+                held = run_traction(p, 10.0, dem, 15.0, WspController())
+                rows_t.append(dict(condition=cond, wheelset_inertia_kgm2=J, torque_demand_over_peak=dem,
+                                   mean_F_over_peak_unprotected=round(free["mean_F_over_mu_max_N"], 3), max_creep_unprotected=round(free["max_abs_creep"], 3),
+                                   mean_F_over_peak_protected=round(held["mean_F_over_mu_max_N"], 3), max_creep_protected=round(held["max_abs_creep"], 3)))
+    for cond in ("dry", "wet", "leaves"):
+        p = WheelsetParams(condition=cond, mass=1e4)
+        v0 = 100 * KMH
+        for dec in (0.8, 1.5, 3.0):
+            free = run_braking(p, v0, dec, t_max=200.0)
+            held = run_braking(p, v0, dec, WspController(), t_max=200.0)
+            a_peak = p.mu_max(v0) * 9.80665          # peak adhesion deceleration at the initial speed (speed dependence ignored)
+            ideal = v0 ** 2 / (2 * min(dec, a_peak))
+            rows_b.append(dict(condition=cond, demand_decel_m_s2=dec, peak_adhesion_decel_at_100_kmh_m_s2=round(a_peak, 2),
+                               stop_m_unprotected=round(free["stop_distance_m"], 0), locked_s_unprotected=round(free["locked_time_s"], 1),
+                               stop_m_protected=round(held["stop_distance_m"], 0), locked_s_protected=round(held["locked_time_s"], 1),
+                               stop_m_ideal_const_decel=round(ideal, 0)))
+    util = [r["mean_F_over_peak_protected"] for r in rows_t if r["torque_demand_over_peak"] >= 0.95]
+    note = ("One wheelset (rational creep law, critical creep 2 %, ESTIMATED) with and without a ramp-limited slip/slide protection "
+            "controller (scenario tuning). Wheelset inertia is UNKNOWN in the vehicle specification: it is swept (60-240 kg m^2, scenario). "
+            "Traction: torque demand held at 0.7, 0.95 and 1.2 times the adhesion peak at 10 m/s on an axle carrying 10 t; the "
+            "unprotected axle runs away once the demand passes the peak (the peak falls with speed, so a demand just below it at 10 m/s "
+            "can pass it as the vehicle accelerates). Braking: single braked axle carrying 10 t of train mass (brake "
+            "torque demands the stated deceleration), from 100 km/h; 'ideal' = constant deceleration at the lower of the demand and the "
+            "peak adhesion value. Mean realised fraction of the adhesion peak with protection when the demand is at or above it: "
+            f"{min(util):.2f} to {max(util):.2f} (the L1/L2 models assume 0.95 'utilisation', an ESTIMATED figure; this supports the "
+            "order of magnitude only). Speed dependence of mu follows Curtius-Kniffler and condition factors are the model's ESTIMATES.")
+    return dict(id="M2", title="Wheel slip and slide dynamics", note=note, results_traction=rows_t, results_braking=rows_b, meta=meta())
+
+
+# --------------------------------------------------------------------------- M3: traction motor thermal limit
+def experiment_m3():
+    from railwayassets.physics.traction.thermal import ThermalParams
+    rows = []
+    for grade in (0.01, 0.02, 0.03):
+        base = TrainL1(consist(4, 1), Alignment.straight(100000.0, gradient=grade), Environment(), dt=0.5, integrator="rk4")
+        base.set_reverser(1); base.set_throttle(1.0)
+        base.run(2400.0)
+        row0 = dict(grade_pct=grade * 100, continuous_fraction="no thermal model", speed_kmh_at_40min=round(base.velocity * 3.6, 1),
+                    motor_temp_degC=None, derate=1.0, time_to_derate_start_min=None)
+        rows.append(row0)
+        for frac in (0.35, 0.5, 0.65):
+            tp = ThermalParams(continuous_fraction=frac)
+            tr = TrainL1(consist(4, 1), Alignment.straight(100000.0, gradient=grade), Environment(), dt=0.5, integrator="rk4", motor_thermal=tp)
+            tr.set_reverser(1); tr.set_throttle(1.0)
+            t_start = None
+            while tr.t < 2400.0:
+                tr.step()
+                if t_start is None and tr.units[0][1].state.motor_temp >= tp.t_start:
+                    t_start = tr.t
+            tel = tr.telemetry()
+            rows.append(dict(grade_pct=grade * 100, continuous_fraction=frac, speed_kmh_at_40min=round(tr.velocity * 3.6, 1),
+                             motor_temp_degC=round(tel["motor_temp_k"] - 273.15, 1), derate=round(tel["derate"], 3),
+                             time_to_derate_start_min=None if t_start is None else round(t_start / 60, 1)))
+    note = ("Traction-motor thermal derating (physics/traction/thermal.py): full throttle on a constant grade for 40 minutes, standard "
+            "set. The continuous tractive effort of the SCV-42 is UNKNOWN, so the continuous rating is a SCENARIO parameter "
+            "(F_cont / F_max = 0.35, 0.5, 0.65); thermal constants (time constant 25 min, 40 degC cooling air, derating "
+            "160-190 degC, cooling ratio 0.35, 15 m/s) are ESTIMATED. Grades up to 3 % are a stress test of the model, not a statement about "
+            "any line. 'time_to_derate_start' is when the winding first reaches 160 degC; None = never within 40 min. The experiment "
+            "shows the mechanism and sensitivity, not the real locomotive's limit.")
+    return dict(id="M3", title="Traction motor thermal limit", note=note, results=rows, meta=meta())
+
+
 # --------------------------------------------------------------------------- output
 def _md_table(rows):
     if not rows:
@@ -517,9 +684,12 @@ def main(which):
         write(experiment_e()); print("E done", round(time.time() - t0, 1))
     if "G" in which:
         write(experiment_g()); print("G done", round(time.time() - t0, 1))
+    for key, fn in (("M1", experiment_m1), ("M2", experiment_m2), ("M3", experiment_m3)):
+        if key in which:
+            write(fn()); print(key, "done", round(time.time() - t0, 1))
     if "H" in which:
         r = experiment_h(); write(r); plot_h(r); print("H done", round(time.time() - t0, 1))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or ["A", "B", "D", "E", "G", "H"])
+    main(sys.argv[1:] or ["A", "B", "D", "E", "G", "H", "M1", "M2", "M3"])

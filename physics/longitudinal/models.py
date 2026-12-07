@@ -97,7 +97,7 @@ class _TrainBase:
     def __init__(self, consist: Consist, alignment, environment: Environment | None = None,
                  s0: float = 0.0, v0: float = 0.0, dt: float = 0.05, integrator: str = "rk4",
                  curve_model: str = "rockl", adhesion_utilisation: float = 0.95, splitting: str = "strang",
-                 curve_scale: float = 1.0, brake_model: str = "simple", brake_pipe_params=None):
+                 curve_scale: float = 1.0, brake_model: str = "simple", brake_pipe_params=None, motor_thermal=None):
         self.consist = consist
         self.alignment = alignment
         self.env = environment or Environment()
@@ -114,6 +114,10 @@ class _TrainBase:
         self.t = 0.0
         self.controls = Controls()
         self.units = consist.propulsion_units()
+        if motor_thermal is not None:             # optional traction-motor thermal derating (physics/traction/thermal.py)
+            from ..traction.thermal import MotorThermal
+            for _, u in self.units:
+                u.attach_thermal(MotorThermal(motor_thermal))
         bp = consist.brake_params()
         ref = consist.vehicles[consist.controlling_vehicle].spec
         if brake_model == "simple":
@@ -246,8 +250,11 @@ class _TrainBase:
         over [t, t + dt]; the commands are latched at the start of the step (``self.t``)."""
         t = self.t if t is None else t
         c = self.controls
+        n_units = max(len(self.units), 1)
         for _, u in self.units:
             u.update(c.throttle if c.reverser != 0 else 0.0, c.dynamic_brake, dt)
+            if u.thermal is not None:
+                u.update_thermal(abs(self.last.traction) / n_units, self.velocity, dt)
         self.brakes.command(self.t, c.brake_target(self._service_ratio))
         self.brakes.update(t, dt)
         self.env.advance(dt)
@@ -310,6 +317,8 @@ class _TrainBase:
             "unbalanced_lateral_acc": unbalanced_lateral_acceleration(v, front.curvature, front.cant),
             "speed_limit": front.speed_limit, "odometer": self.odometer,
             "coupler_forces": self.coupler_forces(),
+            "motor_temp_k": max((u.state.motor_temp for _, u in self.units if u.thermal is not None), default=None),
+            "derate": min((u.derate_factor() for _, u in self.units), default=1.0),
         }
 
     def coupler_forces(self) -> list[float]:

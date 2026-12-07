@@ -1,0 +1,349 @@
+{
+  "id": "M2",
+  "title": "Wheel slip and slide dynamics",
+  "note": "One wheelset (rational creep law, critical creep 2 %, ESTIMATED) with and without a ramp-limited slip/slide protection controller (scenario tuning). Wheelset inertia is UNKNOWN in the vehicle specification: it is swept (60-240 kg m^2, scenario). Traction: torque demand held at 0.7, 0.95 and 1.2 times the adhesion peak at 10 m/s on an axle carrying 10 t; the unprotected axle runs away once the demand passes the peak (the peak falls with speed, so a demand just below it at 10 m/s can pass it as the vehicle accelerates). Braking: single braked axle carrying 10 t of train mass (brake torque demands the stated deceleration), from 100 km/h; 'ideal' = constant deceleration at the lower of the demand and the peak adhesion value. Mean realised fraction of the adhesion peak with protection when the demand is at or above it: 0.89 to 0.93 (the L1/L2 models assume 0.95 'utilisation', an ESTIMATED figure; this supports the order of magnitude only). Speed dependence of mu follows Curtius-Kniffler and condition factors are the model's ESTIMATES.",
+  "results_traction": [
+    {
+      "condition": "dry",
+      "wheelset_inertia_kgm2": 60.0,
+      "torque_demand_over_peak": 0.7,
+      "mean_F_over_peak_unprotected": 0.755,
+      "max_creep_unprotected": 0.011,
+      "mean_F_over_peak_protected": 0.755,
+      "max_creep_protected": 0.011
+    },
+    {
+      "condition": "dry",
+      "wheelset_inertia_kgm2": 60.0,
+      "torque_demand_over_peak": 0.95,
+      "mean_F_over_peak_unprotected": 0.2,
+      "max_creep_unprotected": 0.985,
+      "mean_F_over_peak_protected": 0.913,
+      "max_creep_protected": 0.03
+    },
+    {
+      "condition": "dry",
+      "wheelset_inertia_kgm2": 60.0,
+      "torque_demand_over_peak": 1.2,
+      "mean_F_over_peak_unprotected": 0.071,
+      "max_creep_unprotected": 0.993,
+      "mean_F_over_peak_protected": 0.921,
+      "max_creep_protected": 0.032
+    },
+    {
+      "condition": "dry",
+      "wheelset_inertia_kgm2": 120.0,
+      "torque_demand_over_peak": 0.7,
+      "mean_F_over_peak_unprotected": 0.736,
+      "max_creep_unprotected": 0.011,
+      "mean_F_over_peak_protected": 0.736,
+      "max_creep_protected": 0.011
+    },
+    {
+      "condition": "dry",
+      "wheelset_inertia_kgm2": 120.0,
+      "torque_demand_over_peak": 0.95,
+      "mean_F_over_peak_unprotected": 0.276,
+      "max_creep_unprotected": 0.963,
+      "mean_F_over_peak_protected": 0.921,
+      "max_creep_protected": 0.03
+    },
+    {
+      "condition": "dry",
+      "wheelset_inertia_kgm2": 120.0,
+      "torque_demand_over_peak": 1.2,
+      "mean_F_over_peak_unprotected": 0.075,
+      "max_creep_unprotected": 0.985,
+      "mean_F_over_peak_protected": 0.927,
+      "max_creep_protected": 0.031
+    },
+    {
+      "condition": "dry",
+      "wheelset_inertia_kgm2": 240.0,
+      "torque_demand_over_peak": 0.7,
+      "mean_F_over_peak_unprotected": 0.701,
+      "max_creep_unprotected": 0.01,
+      "mean_F_over_peak_protected": 0.701,
+      "max_creep_protected": 0.01
+    },
+    {
+      "condition": "dry",
+      "wheelset_inertia_kgm2": 240.0,
+      "torque_demand_over_peak": 0.95,
+      "mean_F_over_peak_unprotected": 0.462,
+      "max_creep_unprotected": 0.875,
+      "mean_F_over_peak_protected": 0.912,
+      "max_creep_protected": 0.03
+    },
+    {
+      "condition": "dry",
+      "wheelset_inertia_kgm2": 240.0,
+      "torque_demand_over_peak": 1.2,
+      "mean_F_over_peak_unprotected": 0.082,
+      "max_creep_unprotected": 0.97,
+      "mean_F_over_peak_protected": 0.929,
+      "max_creep_protected": 0.032
+    },
+    {
+      "condition": "wet",
+      "wheelset_inertia_kgm2": 60.0,
+      "torque_demand_over_peak": 0.7,
+      "mean_F_over_peak_unprotected": 0.73,
+      "max_creep_unprotected": 0.01,
+      "mean_F_over_peak_protected": 0.73,
+      "max_creep_protected": 0.01
+    },
+    {
+      "condition": "wet",
+      "wheelset_inertia_kgm2": 60.0,
+      "torque_demand_over_peak": 0.95,
+      "mean_F_over_peak_unprotected": 0.286,
+      "max_creep_unprotected": 0.975,
+      "mean_F_over_peak_protected": 0.922,
+      "max_creep_protected": 0.03
+    },
+    {
+      "condition": "wet",
+      "wheelset_inertia_kgm2": 60.0,
+      "torque_demand_over_peak": 1.2,
+      "mean_F_over_peak_unprotected": 0.073,
+      "max_creep_unprotected": 0.99,
+      "mean_F_over_peak_protected": 0.918,
+      "max_creep_protected": 0.034
+    },
+    {
+      "condition": "wet",
+      "wheelset_inertia_kgm2": 120.0,
+      "torque_demand_over_peak": 0.7,
+      "mean_F_over_peak_unprotected": 0.711,
+      "max_creep_unprotected": 0.01,
+      "mean_F_over_peak_protected": 0.711,
+      "max_creep_protected": 0.01
+    },
+    {
+      "condition": "wet",
+      "wheelset_inertia_kgm2": 120.0,
+      "torque_demand_over_peak": 0.95,
+      "mean_F_over_peak_unprotected": 0.402,
+      "max_creep_unprotected": 0.933,
+      "mean_F_over_peak_protected": 0.919,
+      "max_creep_protected": 0.029
+    },
+    {
+      "condition": "wet",
+      "wheelset_inertia_kgm2": 120.0,
+      "torque_demand_over_peak": 1.2,
+      "mean_F_over_peak_unprotected": 0.078,
+      "max_creep_unprotected": 0.979,
+      "mean_F_over_peak_protected": 0.917,
+      "max_creep_protected": 0.031
+    },
+    {
+      "condition": "wet",
+      "wheelset_inertia_kgm2": 240.0,
+      "torque_demand_over_peak": 0.7,
+      "mean_F_over_peak_unprotected": 0.678,
+      "max_creep_unprotected": 0.009,
+      "mean_F_over_peak_protected": 0.678,
+      "max_creep_protected": 0.009
+    },
+    {
+      "condition": "wet",
+      "wheelset_inertia_kgm2": 240.0,
+      "torque_demand_over_peak": 0.95,
+      "mean_F_over_peak_unprotected": 0.685,
+      "max_creep_unprotected": 0.705,
+      "mean_F_over_peak_protected": 0.909,
+      "max_creep_protected": 0.03
+    },
+    {
+      "condition": "wet",
+      "wheelset_inertia_kgm2": 240.0,
+      "torque_demand_over_peak": 1.2,
+      "mean_F_over_peak_unprotected": 0.087,
+      "max_creep_unprotected": 0.958,
+      "mean_F_over_peak_protected": 0.923,
+      "max_creep_protected": 0.031
+    },
+    {
+      "condition": "leaves",
+      "wheelset_inertia_kgm2": 60.0,
+      "torque_demand_over_peak": 0.7,
+      "mean_F_over_peak_unprotected": 0.697,
+      "max_creep_unprotected": 0.009,
+      "mean_F_over_peak_protected": 0.697,
+      "max_creep_protected": 0.009
+    },
+    {
+      "condition": "leaves",
+      "wheelset_inertia_kgm2": 60.0,
+      "torque_demand_over_peak": 0.95,
+      "mean_F_over_peak_unprotected": 0.573,
+      "max_creep_unprotected": 0.913,
+      "mean_F_over_peak_protected": 0.916,
+      "max_creep_protected": 0.03
+    },
+    {
+      "condition": "leaves",
+      "wheelset_inertia_kgm2": 60.0,
+      "torque_demand_over_peak": 1.2,
+      "mean_F_over_peak_unprotected": 0.078,
+      "max_creep_unprotected": 0.979,
+      "mean_F_over_peak_protected": 0.929,
+      "max_creep_protected": 0.032
+    },
+    {
+      "condition": "leaves",
+      "wheelset_inertia_kgm2": 120.0,
+      "torque_demand_over_peak": 0.7,
+      "mean_F_over_peak_unprotected": 0.68,
+      "max_creep_unprotected": 0.009,
+      "mean_F_over_peak_protected": 0.68,
+      "max_creep_protected": 0.009
+    },
+    {
+      "condition": "leaves",
+      "wheelset_inertia_kgm2": 120.0,
+      "torque_demand_over_peak": 0.95,
+      "mean_F_over_peak_unprotected": 0.819,
+      "max_creep_unprotected": 0.582,
+      "mean_F_over_peak_protected": 0.922,
+      "max_creep_protected": 0.03
+    },
+    {
+      "condition": "leaves",
+      "wheelset_inertia_kgm2": 120.0,
+      "torque_demand_over_peak": 1.2,
+      "mean_F_over_peak_unprotected": 0.086,
+      "max_creep_unprotected": 0.959,
+      "mean_F_over_peak_protected": 0.928,
+      "max_creep_protected": 0.031
+    },
+    {
+      "condition": "leaves",
+      "wheelset_inertia_kgm2": 240.0,
+      "torque_demand_over_peak": 0.7,
+      "mean_F_over_peak_unprotected": 0.648,
+      "max_creep_unprotected": 0.008,
+      "mean_F_over_peak_protected": 0.648,
+      "max_creep_protected": 0.008
+    },
+    {
+      "condition": "leaves",
+      "wheelset_inertia_kgm2": 240.0,
+      "torque_demand_over_peak": 0.95,
+      "mean_F_over_peak_unprotected": 0.892,
+      "max_creep_unprotected": 0.016,
+      "mean_F_over_peak_protected": 0.892,
+      "max_creep_protected": 0.016
+    },
+    {
+      "condition": "leaves",
+      "wheelset_inertia_kgm2": 240.0,
+      "torque_demand_over_peak": 1.2,
+      "mean_F_over_peak_unprotected": 0.103,
+      "max_creep_unprotected": 0.918,
+      "mean_F_over_peak_protected": 0.93,
+      "max_creep_protected": 0.03
+    }
+  ],
+  "results_braking": [
+    {
+      "condition": "dry",
+      "demand_decel_m_s2": 0.8,
+      "peak_adhesion_decel_at_100_kmh_m_s2": 2.09,
+      "stop_m_unprotected": 512.0,
+      "locked_s_unprotected": 0.0,
+      "stop_m_protected": 512.0,
+      "locked_s_protected": 0.0,
+      "stop_m_ideal_const_decel": 482.0
+    },
+    {
+      "condition": "dry",
+      "demand_decel_m_s2": 1.5,
+      "peak_adhesion_decel_at_100_kmh_m_s2": 2.09,
+      "stop_m_unprotected": 277.0,
+      "locked_s_unprotected": 0.4,
+      "stop_m_protected": 277.0,
+      "locked_s_protected": 0.4,
+      "stop_m_ideal_const_decel": 257.0
+    },
+    {
+      "condition": "dry",
+      "demand_decel_m_s2": 3.0,
+      "peak_adhesion_decel_at_100_kmh_m_s2": 2.09,
+      "stop_m_unprotected": 3636.0,
+      "locked_s_unprotected": 199.1,
+      "stop_m_protected": 194.0,
+      "locked_s_protected": 2.3,
+      "stop_m_ideal_const_decel": 185.0
+    },
+    {
+      "condition": "wet",
+      "demand_decel_m_s2": 0.8,
+      "peak_adhesion_decel_at_100_kmh_m_s2": 1.36,
+      "stop_m_unprotected": 512.0,
+      "locked_s_unprotected": 0.0,
+      "stop_m_protected": 512.0,
+      "locked_s_protected": 0.0,
+      "stop_m_ideal_const_decel": 482.0
+    },
+    {
+      "condition": "wet",
+      "demand_decel_m_s2": 1.5,
+      "peak_adhesion_decel_at_100_kmh_m_s2": 1.36,
+      "stop_m_unprotected": 4228.0,
+      "locked_s_unprotected": 198.2,
+      "stop_m_protected": 297.0,
+      "locked_s_protected": 0.0,
+      "stop_m_ideal_const_decel": 284.0
+    },
+    {
+      "condition": "wet",
+      "demand_decel_m_s2": 3.0,
+      "peak_adhesion_decel_at_100_kmh_m_s2": 1.36,
+      "stop_m_unprotected": 4348.0,
+      "locked_s_unprotected": 199.2,
+      "stop_m_protected": 298.0,
+      "locked_s_protected": 15.6,
+      "stop_m_ideal_const_decel": 284.0
+    },
+    {
+      "condition": "leaves",
+      "demand_decel_m_s2": 0.8,
+      "peak_adhesion_decel_at_100_kmh_m_s2": 0.63,
+      "stop_m_unprotected": 4961.0,
+      "locked_s_unprotected": 197.6,
+      "stop_m_protected": 617.0,
+      "locked_s_protected": 0.0,
+      "stop_m_ideal_const_decel": 615.0
+    },
+    {
+      "condition": "leaves",
+      "demand_decel_m_s2": 1.5,
+      "peak_adhesion_decel_at_100_kmh_m_s2": 0.63,
+      "stop_m_unprotected": 4998.0,
+      "locked_s_unprotected": 198.7,
+      "stop_m_protected": 652.0,
+      "locked_s_protected": 33.0,
+      "stop_m_ideal_const_decel": 615.0
+    },
+    {
+      "condition": "leaves",
+      "demand_decel_m_s2": 3.0,
+      "peak_adhesion_decel_at_100_kmh_m_s2": 0.63,
+      "stop_m_unprotected": 5013.0,
+      "locked_s_unprotected": 199.3,
+      "stop_m_protected": 647.0,
+      "locked_s_protected": 34.0,
+      "stop_m_ideal_const_decel": 615.0
+    }
+  ],
+  "meta": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "model": "railwayassets.physics L1 (aggregated) unless stated",
+    "disclaimer": "Model output with documented and ESTIMATED parameters; not validated against operational data."
+  }
+}
