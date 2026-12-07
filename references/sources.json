@@ -346,6 +346,34 @@
         "VIA withdrawal at Guildwood announced 2026-09-16 and partly reversed 2026-09-25",
         "Oakville renovation began May 2026"
       ]
+    },
+    "wikipedia-union-station-toronto": {
+        "title": "Union Station (Toronto)",
+        "publisher": "Wikipedia (CC BY-SA 4.0)",
+        "year": 2026,
+        "url": "https://en.wikipedia.org/wiki/Union_Station_(Toronto)",
+        "type": "encyclopedia",
+        "accessed": "2026-12-07",
+        "retrieval": "full_text (API extract)",
+        "key_facts": [
+            "train shed with platforms numbered 3-27; platform 3 serves one track",
+            "platform number rule: south of track n = 2n, north = 2n-1 (track 1 north = 3)",
+            "UP Express uses a separate station west of the main building",
+            "shed roof too low for electrification (2016)"
+        ]
+    },
+    "metrolinx-union-platform-numbers": {
+        "title": "The mystery of how Toronto's Union Station platform numbers work",
+        "publisher": "Metrolinx",
+        "year": 2025,
+        "url": "https://www.metrolinx.com/en/discover/the-mystery-of-how-toronto%E2%80%99s-union-station-platform-numbers-work",
+        "type": "agency web page",
+        "accessed": "2026-12-07",
+        "retrieval": "search snippet only (page not read in full)",
+        "key_facts": [
+            "tracks numbered north to south, 1 to 14",
+            "platform numbering follows track numbers"
+        ]
     }
   }
 }

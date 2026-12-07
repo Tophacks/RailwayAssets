@@ -93,6 +93,12 @@ def build(lod=0, signage="neutral", station_id="gta.brampton", parking=True):
     plat.role_index("platform_concrete"); plat.role_index("tactile_yellow")
     kit.platform(plat, A1, N, ds=D["ds"])
     kit.platform(plat, A2, S, ds=D["ds"], boarding_blue=boarding)
+    # raised accessible boarding platform and ramps on the south platform (founder-directed provisional values)
+    mini_len = val(spec, "platform", "raised_boarding_length")
+    mini_s0 = frac(val(spec, "platform", "raised_boarding_position")) - mini_len / 2
+    mini = kit.raised_boarding_platform(plat, A2, S, mini_s0, mini_s0 + mini_len, val(spec, "platform", "raised_boarding_height_atr"),
+                                        val(spec, "platform", "raised_boarding_edge_offset"), val(spec, "platform", "raised_boarding_depth"),
+                                        val(spec, "platform", "raised_boarding_ramp_slope"), detail=D["rails"])
     # open stairs down to grade at both platform ends (map shows stairs at the east end)
     n_st = int(math.ceil((h - kit.GROUND_Z) / riser))
     for A, P in ((A1, N), (A2, S)):
@@ -105,7 +111,10 @@ def build(lod=0, signage="neutral", station_id="gta.brampton", parking=True):
     # shelters: south platform every ~38 m around the boarding area, north platform two
     for P, A, S_list in ((S, A2, [boarding[0] + 4 + 14 * i for i in range(5)]), (N, A1, [s_b - 25, s_b + 25])):
         for s in S_list:
-            kit.shelter(furn, A, P, s, tuple(shelter_sz), back_clear=clear, detail=D["detail"])
+            if P is S and mini_s0 - mini["ramp_length"] - 3.0 < s < mini_s0 + mini_len + mini["ramp_length"] + 3.0:
+                continue          # keep shelters off the raised boarding pad and its ramps
+            kit.curved_shelter(furn, A, P, s, tuple(shelter_sz), back_clear=clear, rise=val(spec, "canopy_and_shelter", "shelter_roof_rise"),
+                               detail=D["detail"])
     # light poles every 25 m behind the shelters line; signs
     if D["poles"]:
         for P, A in ((N, A1), (S, A2)):

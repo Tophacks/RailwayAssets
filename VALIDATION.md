@@ -81,3 +81,13 @@ Their renders were inspected by the generating agent and compared side-by-side w
   2026-12-06** — the founder confirmed 50.8 t per coach (source `founder-2026-12-06-coach-mass`). Model inputs are
   therefore settled. With these masses the set is ~374 t, so the 524.9 t data-sheet figure stays unexplained (it may
   include payload, fuel or another basis); it is recorded here but not used.
+
+## Stations (stations session)
+* `gta.brampton`: dimension checks measured on the built LOD0 mesh pass (platform height, edge offset, tactile strip, length, raised-pad height and edge
+  offset); the spec values are Metrolinx standards or founder-directed provisional values, not as-built measurements. Status: MATHEMATICALLY consistent
+  with its spec; **NOT EMPIRICALLY VALIDATED**.
+* Platform-edge gaps (`renders/stations/gta.brampton/PLATFORM_GAPS.md`) are **kinematic only** (no suspension, play, sway, cant, tolerance); a negative
+  gap would mean the standard offset is struck in the model, not a verified real-world collision risk. Closed form vs placement differ by up to 0.27 m
+  where bogie parts set the reach (see HANDOFFS H-002).
+* Evidence classes for every station parameter: `specifications/stations/evidence_registry.json` (no class-1 as-built measurement exists).
+* Union schematic: geometry self-consistency tests only (`tests/infrastructure/test_union_*.py`); dimensions are assumed.

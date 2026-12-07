@@ -24,13 +24,13 @@
   "lods": [
     {
       "level": 0,
-      "triangles": 13278,
+      "triangles": 13814,
       "objects": 5,
       "per_object_triangles": {
         "station_access": 284,
-        "station_furniture": 9612,
+        "station_furniture": 9780,
         "station_ground": 1274,
-        "station_platforms": 2012,
+        "station_platforms": 2380,
         "station_tunnels": 96
       },
       "materials": [
@@ -63,19 +63,19 @@
         7.127
       ],
       "file": "exports/glb/stations/gta.brampton.lod0.glb",
-      "bytes": 647004,
-      "sha256": "2ccb230c3c2b25e21148a81f4855261ea274708d1d57a25bedd927b13fd3af32",
-      "content_digest": "a92044394d6b7bdac965eafc9ad8caffb05e95f6334efa4761fb4e4cd59f8062"
+      "bytes": 666108,
+      "sha256": "1a0faefe51d9f1833e881e0fffc1510fd0a32127c228d76dcc7771b1d7e3f72b",
+      "content_digest": "b657c955cf9e3bd973b329a80908c75152722a62c23f9ab802ff304e477b0f40"
     },
     {
       "level": 1,
-      "triangles": 10270,
+      "triangles": 10530,
       "objects": 5,
       "per_object_triangles": {
         "station_access": 284,
-        "station_furniture": 7716,
+        "station_furniture": 7920,
         "station_ground": 1274,
-        "station_platforms": 900,
+        "station_platforms": 956,
         "station_tunnels": 96
       },
       "materials": [
@@ -107,19 +107,19 @@
         7.127
       ],
       "file": "exports/glb/stations/gta.brampton.lod1.glb",
-      "bytes": 529468,
-      "sha256": "ad9960f2ae9f511ca1be63b74ded26f7d6aacc0248a8705c83f2cebaf9968f70",
-      "content_digest": "634cdcf3db9e459e1e2e4cb3f6b0fc66a482d7df63747b4ef85455e7e9fd8fa9"
+      "bytes": 537004,
+      "sha256": "d97fd08f6a9f33f52df4dac5098910e1722a0e906b770d78162f677b9db28275",
+      "content_digest": "832b148ae0bdaa222ee5ba39972128e7f9e50c7e62de54483a98fdd78c2c0091"
     },
     {
       "level": 2,
-      "triangles": 1332,
+      "triangles": 1592,
       "objects": 4,
       "per_object_triangles": {
         "station_access": 284,
-        "station_furniture": 588,
+        "station_furniture": 792,
         "station_ground": 48,
-        "station_platforms": 412
+        "station_platforms": 468
       },
       "materials": [
         "stn_boarding_blue",
@@ -145,9 +145,9 @@
         3.727
       ],
       "file": "exports/glb/stations/gta.brampton.lod2.glb",
-      "bytes": 76152,
-      "sha256": "6fe851c7ce858671953ca987ea4870961c7033aa177b33e64929aa1802b10f5b",
-      "content_digest": "30f499590ceaa80c885c66cadf18f3762b71a464bedbb27683777e53fce335ba"
+      "bytes": 83688,
+      "sha256": "b628e681df7e57388b0c3c0084a08901681e93db7e872f40b860f262d4b30eb0",
+      "content_digest": "f67cdf51a25dd684a2cf18012b39aa0ea9008c32932579b39be9a561a0068c33"
     }
   ],
   "materials": [
@@ -291,6 +291,22 @@
       "source": "metrolinx-ds04-v2-2025"
     },
     {
+      "name": "raised_boarding_height_atr",
+      "spec": 0.533,
+      "model": 0.533,
+      "tolerance": 0.001,
+      "passed": true,
+      "note": "founder-directed provisional value; unverified"
+    },
+    {
+      "name": "raised_boarding_edge_offset",
+      "spec": 1.988,
+      "model": 1.988,
+      "tolerance": 0.001,
+      "passed": true,
+      "note": "founder-directed provisional value; unverified"
+    },
+    {
       "name": "platform_length",
       "spec": 315.0,
       "model": 315.0,
@@ -322,11 +338,11 @@
     "Track spacing (4.5 m) is an assumed placeholder; the platform-gap result does not depend on it.",
     "Positions of tunnels, entrance buildings and the VIA boarding area are read from a schematic map photograph and are indicative only.",
     "Building, shelter, stair, elevator, pole and fence sizes are estimated from photographs without a scale reference (about +-30%).",
-    "The raised blue mini-platform, the heritage station building, the bus terminal, signals and overhead wires are not modelled.",
+    "The raised boarding pad is built with placeholder length/depth/ramp slope and founder-directed 533 mm / 1988 mm values (unverified); the heritage station building, the bus terminal, signals and overhead wires are not modelled.",
     "Straight track only; the kit follows curves but Brampton is modelled straight.",
     "Photographs are from 2022-2025; construction near the station was photographed in July 2026 and the current layout may differ.",
     "Signs are blank panels; no GO, VIA or Metrolinx logos or lettering."
   ],
-  "generated_utc": "2026-12-07T01:00:39+00:00",
+  "generated_utc": "2026-12-07T01:31:55+00:00",
   "blender": "5.3.0"
 }

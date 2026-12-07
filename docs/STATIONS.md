@@ -37,7 +37,7 @@ from July 2026 show construction near the station (scope unknown, platforms not 
 * **Estimated from the station map and photographs:** positions of tunnels, entrance buildings and the VIA boarding
   area (fractions of platform length), building, shelter, stair-width, pole and fence sizes (about +-30%, no scale reference).
 * **Assumed (no source, placeholders):** track spacing 4.5 m, stair riser/tread, tunnel height and depth, elevator size.
-* **Not modelled:** the raised blue mini-platform, the heritage station building, bus terminal, signals, overhead wires.
+* **Not modelled:** (see the 2026-12-07 update below for the raised pad) the heritage station building, bus terminal, signals, overhead wires.
 * The Metrolinx documents are copyrighted ("may be used solely as required for services performed on behalf of Metrolinx").
   Only cited numeric values are recorded; the documents are not redistributed.
 
@@ -59,3 +59,16 @@ The VIA Venture floor is 1.296 m above rail, so a 127 mm or 610 mm platform is n
    Suggested row: kind `station`, spec `specifications/stations/gta.brampton.json`, metadata `assets/stations/gta.brampton/metadata.json`,
    glb `exports/glb/stations/gta.brampton.lod{0,1,2}.glb`, status AWAITING VISUAL REVIEW.
 4. `schemas/asset-metadata.schema.json` is reused unchanged for stations (category `station`); a station-specific schema would be cleaner.
+
+## Update 2026-12-07 (founder directive)
+* **Baselines** per category: `specifications/stations/baselines.json` (evidence class per value). Only 127 mm / 1,632 mm, 4.9 m, 7.8 m, 10.67 m, 315 m,
+  0.610 m strip were found in the documents read; 254 mm, UP Express and 533 mm / 1,988 mm are founder-provided (class 7). The 610 / 1,753 mm *full level-boarding
+  platform* values (Level Boarding Part 1 Rev 01) are a different case from the 533 / 1,988 mm *mini-platform*.
+* **Brampton**: raised boarding pad on the south platform (height/edge from the founder baseline, length 20 m, depth 3 m, 1:12 ramps: all placeholders),
+  curved shelter roofs (rise 0.35 m estimated). Shelters keep clear of the pad. Gap report now includes 254 mm and 533 mm cases (UNVERIFIED values).
+* **Toronto Union** (`specifications/stations/gta.toronto-union.json`, `generators/infrastructure/union_layout.py`, `station_union.py`): research notes and a
+  schematic of five tracks (numbered 2-6), four islands with unequal faces (127 / 254 / 127 / 533 mm), one 9.4 m wide island, barrel-vault bays, stairs and
+  elevators, and double berthing. It is a layout test bed with assumed dimensions, **not** the as-built shed. Facts used: tracks numbered 1-14 north to south,
+  platform number rule (south of track n = 2n, north = 2n-1, track 1 north = 3), UP Express in a separate station. Not modelled: the real shed roof and columns,
+  concourses, track curvature in the throat, platform-specific data. Renders: `renders/stations/gta.toronto-union/`.
+* **Coordination**: requests to other sessions now live in `HANDOFFS.md`; the earlier "Requests to the vehicle/physics session" list above is superseded by H-001..H-006.

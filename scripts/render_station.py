@@ -50,6 +50,10 @@ def shots(spec):
         "08_train_at_platform": dict(loc=(bx - 80, 17.0, 9.0), tgt=(bx - 5, -3.0, 2.0), lens=28, res=(1920, 1080), env=True, train=bx),
         "09_train_edge_closeup": dict(loc=(bx + 6.0, ys - 3.4, 0.62), tgt=(bx - 2.0, ys, 0.45), lens=24, res=(1800, 1200), env=True, train=bx),
         "10_train_end_three_quarter": dict(loc=(bx + 52, -20.0, 3.2), tgt=(bx + 18, -3.0, 2.0), lens=35, res=(1920, 1080), env=True, train=bx),
+        # raised accessible boarding pad (south platform) and curved shelter roofs (founder-directed refinements, 2026-12-07)
+        "11_raised_boarding": dict(loc=(X(val(spec, "platform", "raised_boarding_position")) - 20, ys + 1.4, 1.5),
+                                   tgt=(X(val(spec, "platform", "raised_boarding_position")) + 2, ys - 4.0, 0.3), lens=26, res=(1800, 1200), env=True),
+        "12_curved_shelter": dict(loc=(X(0.30) + 20, -9.5, 1.9), tgt=(X(0.30) + 3, -5.6, 1.6), lens=35, res=(1800, 1200), env=True),
     }
     return S
 

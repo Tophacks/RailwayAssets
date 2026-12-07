@@ -46,6 +46,22 @@ def measure_platform(spec):
     return deck_z, edge, strip_w, length
 
 
+def measure_raised_pad(spec):
+    """Height and edge offset of the raised accessible boarding pad, measured on the built mesh (south platform)."""
+    sp = val(spec, "layout", "tracks", "centre_spacing")
+    ob = bpy.data.objects["station_platforms"]
+    co = np.array([ob.matrix_world @ v.co for v in ob.data.vertices])
+    south = co[co[:, 1] < -sp / 2 - 0.5]
+    L = val(spec, "platform", "length")
+    xc = val(spec, "platform", "raised_boarding_position") * L - L / 2          # pad centre, world x
+    half = val(spec, "platform", "raised_boarding_length") / 2 + 0.01
+    pad = south[(south[:, 2] > val(spec, "platform", "height_atr") + 0.2) & (south[:, 2] < 0.7) & (np.abs(south[:, 0] - xc) < half)]  # pad flat only (no ramps, stairs)
+    lat = -pad[:, 1] - sp / 2                       # lateral offset from the track centreline
+    edge = float(lat[lat > 1.5].min())              # the pad's track-side edge
+    top = float(pad[np.isclose(lat, edge, atol=1e-4), 2].min())    # deck height there (tactile strip is 4 mm higher)
+    return top, edge
+
+
 def build(station_id, signage):
     spec = load_station_spec(station_id)
     lods, checks = {}, []
@@ -67,6 +83,10 @@ def build(station_id, signage):
                 ch("platform_height_atr", val(spec, "platform", "height_atr"), z, 0.001, source="metrolinx-level-boarding-part1-rev01"),
                 ch("platform_edge_offset", val(spec, "platform", "edge_offset_tangent"), e, 0.001, source="metrolinx-level-boarding-part1-rev01"),
                 ch("tactile_strip_width", val(spec, "platform", "edge_strip_width"), w, 0.001, source="metrolinx-ds04-v2-2025"),
+                ch("raised_boarding_height_atr", val(spec, "platform", "raised_boarding_height_atr"), measure_raised_pad(spec)[0], 0.001,
+                   note="founder-directed provisional value; unverified"),
+                ch("raised_boarding_edge_offset", val(spec, "platform", "raised_boarding_edge_offset"), measure_raised_pad(spec)[1], 0.001,
+                   note="founder-directed provisional value; unverified"),
                 ch("platform_length", val(spec, "platform", "length"), L, 0.01, note="DS-04 planning length; as-built unknown"),
             ]
     return spec, lods, checks, info
@@ -105,7 +125,7 @@ def main(argv):
         "Track spacing (4.5 m) is an assumed placeholder; the platform-gap result does not depend on it.",
         "Positions of tunnels, entrance buildings and the VIA boarding area are read from a schematic map photograph and are indicative only.",
         "Building, shelter, stair, elevator, pole and fence sizes are estimated from photographs without a scale reference (about +-30%).",
-        "The raised blue mini-platform, the heritage station building, the bus terminal, signals and overhead wires are not modelled.",
+        "The raised boarding pad is built with placeholder length/depth/ramp slope and founder-directed 533 mm / 1988 mm values (unverified); the heritage station building, the bus terminal, signals and overhead wires are not modelled.",
         "Straight track only; the kit follows curves but Brampton is modelled straight.",
         "Photographs are from 2022-2025; construction near the station was photographed in July 2026 and the current layout may differ.",
         "Signs are blank panels; no GO, VIA or Metrolinx logos or lettering.",

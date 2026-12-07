@@ -31,6 +31,9 @@ def run(station_id):
     cases = {
         "127 mm ATR (Metrolinx GO standard, as modelled)": (val(spec, "platform", "height_atr"), val(spec, "platform", "edge_offset_tangent")),
         "610 mm ATR (Metrolinx future level boarding)": (val(spec, "platform", "level_boarding_height_atr"), val(spec, "platform", "level_boarding_edge_offset")),
+        # founder-directed provisional baselines (2026-12-07), unverified against any document read here
+        "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)": (0.254, 1.632),
+        "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)": (0.533, 1.988),
     }
     straight = AlignmentBuilder("straight").straight(400.0).build()
     out = {"station": station_id, "method": "gap_by_placement (outline placed on the alignment) with closed-form cross-check",

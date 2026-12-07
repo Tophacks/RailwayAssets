@@ -279,3 +279,112 @@ def parking_edge(pb, alignment, s0, s1, d, depth=18.0, side=-1, stall_width=2.6,
     for i in range(n + 1):
         s = s0 + i * stall_width
         pb.add("paint_line_white", lambda bm, s=s: box_at(bm, alignment, s, d + side * (0.4 + stall_length / 2), 0.004, (0.1, stall_length, 0.006)))
+
+
+# --------------------------------------------------------------------------- curved roofs, raised boarding, terminal elements
+def arch_profile(width: float, rise: float, z_spring: float, thickness: float, segments: int = 12):
+    """Closed (lateral, z) outline of a circular-arc shell of chord ``width`` and ``rise`` (lateral 0 = centre).
+    The crown outer surface is at z_spring + rise; the shell is ``thickness`` thick (radially)."""
+    if rise <= 0 or width <= 0:
+        raise ValueError("width and rise must be positive")
+    R = (width * width / 4 + rise * rise) / (2 * rise)
+    a = math.asin(min(1.0, width / (2 * R)))
+    if rise > R:      # more than a semicircle: not supported
+        raise ValueError("rise exceeds a semicircle")
+    phis = np.linspace(-a, a, segments + 1)
+    zc = z_spring + rise - R
+    outer = [(R * math.sin(p), zc + R * math.cos(p)) for p in phis]
+    Ri = max(R - thickness, 0.01)
+    inner = [(Ri * math.sin(p), zc + Ri * math.cos(p)) for p in phis[::-1]]
+    return outer + inner
+
+
+def arched_roof(pb, alignment, s0, s1, d_centre, width, z_spring, rise, thickness=0.08, role="roof_metal",
+                segments=12, ds=2.0):
+    """Curved (barrel) roof of chord ``width`` centred on lateral ``d_centre``, swept from s0 to s1."""
+    prof = arch_profile(width, rise, z_spring, thickness, segments)
+    pb.add(role, sweep_profile, alignment, s0, s1, prof, +1, ds, d0=d_centre)
+
+
+def curved_shelter(pb, alignment, plat: PlatformSpec, s, size=(3.0, 1.8, 2.5), back_clear=2.44, rise=0.35, detail=True):
+    """Shelter like ``shelter`` but with a barrel roof across the track (rise ``rise`` over the shelter depth).
+    The roof's lowest edge is at ``size[2]`` above the platform; its crown is ``rise`` higher."""
+    L, W, H = size
+    d = plat.track_centre_offset + plat.side * (plat.edge_offset + back_clear + W / 2)
+    z0 = plat.height
+    arched_roof(pb, alignment, s - (L + 0.3) / 2, s + (L + 0.3) / 2, d, W + 0.4, z0 + H, rise, 0.06, ds=L + 0.3)
+    dback = d + plat.side * (W / 2 - 0.03)
+    pb.add("glass", lambda bm: box_at(bm, alignment, s, dback, z0 + H / 2, (L, 0.04, H - 0.1)))
+    for k in (-1, 1):
+        pb.add("glass", lambda bm, k=k: box_at(bm, alignment, s + k * (L / 2 - 0.02), d, z0 + H / 2, (0.04, W, H - 0.1)))
+    for k in (-1, 0, 1):
+        pb.add("steel_dark", lambda bm, k=k: box_at(bm, alignment, s + k * (L / 2 - 0.03), dback, z0 + H / 2, (0.08, 0.08, H)))
+    if detail:
+        pb.add("steel_dark", lambda bm: box_at(bm, alignment, s, dback - plat.side * 0.25, z0 + 0.45, (L - 0.4, 0.4, 0.05)))
+
+
+def _wedge(bm, alignment, s_a, s_b, d0, d1, z_a, z_b, z_base):
+    """Sloped slab between chainages s_a (top at z_a) and s_b (top at z_b), laterals d0..d1, solid to z_base."""
+    P = [loc(alignment, s, d, z) for (s, z) in ((s_a, z_a), (s_b, z_b)) for d in (d0, d1)]
+    B = [loc(alignment, s, d, z_base) for s in (s_a, s_b) for d in (d0, d1)]
+    v = [bm.verts.new(p) for p in P + B]      # 0..3 top (a:d0,d1  b:d0,d1), 4..7 base
+    for f in ((0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)):
+        bm.faces.new([v[i] for i in f])
+
+
+def raised_boarding_platform(pb, alignment, plat: PlatformSpec, s0, s1, height, edge_offset, depth=3.0,
+                             ramp_slope=1.0 / 12.0, strip_width=None, rail_height=0.9, ds=2.0, detail=True):
+    """Raised accessible boarding platform ('mini-platform') on top of a lower side platform: a pad of ``height``
+    ATR whose edge is ``edge_offset`` from the track centreline (further out than the host edge), ``depth`` deep,
+    with a tactile strip on its edge and a ramp at each end rising from the host platform at ``ramp_slope``
+    (rise / run). Ramps extend outwards beyond s0 and s1. Returns dict(ramp_length, pad=(s0, s1))."""
+    strip_w = plat.edge_strip_width if strip_width is None else strip_width
+    if height <= plat.height:
+        raise ValueError("raised platform must be higher than the host platform")
+    rise = height - plat.height
+    run = rise / ramp_slope
+    d_a = plat.track_centre_offset + plat.side * edge_offset
+    d_b = plat.track_centre_offset + plat.side * (edge_offset + depth)
+    lo, hi = sorted((d_a, d_b))
+    pb.add("platform_concrete", lambda bm: _wedge(bm, alignment, s0, s1, lo, hi, height, height, plat.height))
+    for s_pad, s_far in ((s0, s0 - run), (s1, s1 + run)):
+        pb.add("platform_concrete", lambda bm, s_pad=s_pad, s_far=s_far: _wedge(bm, alignment, s_far, s_pad, lo, hi, plat.height, height, plat.height) if s_far < s_pad
+               else _wedge(bm, alignment, s_pad, s_far, lo, hi, height, plat.height, plat.height))
+    pb.add("tactile_yellow", strip, alignment, s0, s1, edge_offset, edge_offset + strip_w, height + 0.004, plat.side, ds,
+           d0=plat.track_centre_offset)
+    if detail:     # guard rail along the pad's back edge and both ramp sides' outer edge
+        fence(pb, alignment, s0 - run, s1 + run, d_b - plat.side * 0.05, rail_height, 2.0, 2, "paint_white", ds=ds)
+    return dict(ramp_length=run, pad=(s0, s1))
+
+
+def island_platform(pb, north_alignment, south_alignment, island, spacing: float, ds: float = 5.0):
+    """Island platform between two tracks: each face is built from its own track with its own height and edge
+    offset (faces need not match); the span between the edges is split equally at the platform centre.
+    ``spacing`` is the actual centre-to-centre track distance. Returns the usable width."""
+    span = spacing - island.north_face.edge_offset - island.south_face.edge_offset
+    if span <= 0:
+        raise ValueError("tracks too close for the platform edges")
+    for A, face, side in ((north_alignment, island.north_face, -1), (south_alignment, island.south_face, +1)):
+        p = PlatformSpec(f"p{face.number}", side, island.s0, island.length, face.height, face.edge_offset, span / 2, 0.610)
+        platform(pb, A, p, ds=ds)
+    return span
+
+
+def shed_bay(pb, alignment, s0, s1, d_from, d_to, z_spring, rise, column_spacing=12.0, thickness=0.12):
+    """One barrel-vault bay of a train shed spanning lateral d_from..d_to, with columns at both springings.
+    Generic placeholder structure, not the Union shed."""
+    arched_roof(pb, alignment, s0, s1, 0.5 * (d_from + d_to), abs(d_to - d_from), z_spring, rise, thickness,
+                role="canopy_roof", segments=16, ds=min(10.0, s1 - s0))
+    for s in _frames(alignment, s0 + 0.3, s1 - 0.3, column_spacing):
+        for d in (d_from, d_to):
+            pb.add("steel_dark", lambda bm, s=s, d=d: add_cylinder(bm, 0.15, z_spring + 0.1, center=loc(alignment, s, d, (z_spring + 0.1) / 2), segments=8))
+
+
+def berth_markers(pb, alignment, plat: PlatformSpec, berths_along: list[tuple[float, float]], z=None):
+    """Blank train-stop markers (no text) at each berth's two ends, on the platform behind the tactile strip."""
+    z = plat.height if z is None else z
+    d = plat.track_centre_offset + plat.side * (plat.edge_offset + plat.edge_strip_width + 0.4)
+    for a, b in berths_along:
+        for s in (plat.s0 + a, plat.s0 + b):
+            pb.add("sign_blank_neutral", lambda bm, s=s: box_at(bm, alignment, s, d, z + 0.75, (0.05, 0.4, 0.3)))
+            pb.add("pole_black", lambda bm, s=s: add_cylinder(bm, 0.03, 0.6, center=loc(alignment, s, d, z + 0.3), segments=6))

@@ -21,10 +21,10 @@ Platform-edge gaps: `PLATFORM_GAPS.md` (kinematic only).
   sizes are photo estimates (about +-30%, no scale reference). See `specifications/stations/gta.brampton.json`.
 
 ## Known differences from the reference photograph (for the founder to accept or reject)
-1. **No raised blue mini-platform or its ramp.** The photograph shows one beside the entrance building. The model has a flat blue boarding strip on the south platform instead (position from the map, colour is an unbranded blue).
+1. **(Updated 2026-12-07: a raised pad and ramps are now modelled, but with placeholder length/depth/slope and unverified height/offset, and it is not placed where the photograph shows it; the blue strip remains.) Originally: no raised blue mini-platform or its ramp.** The photograph shows one beside the entrance building. The model has a flat blue boarding strip on the south platform instead (position from the map, colour is an unbranded blue).
 2. **The platform is wider and plainer.** The photographed deck looks narrower, with a painted yellow dashed hatch pattern; the model has a 4.9 m deck (DS-04 planning width) and a solid 610 mm yellow strip.
 3. **Entrance building is a simplified brick box with a plain hipped roof.** The real one has a gabled hipped roof with a dormer, an arched doorway and signage. The south one is a flat-roofed box.
-4. **Shelters are flat-roofed glass boxes.** The photographed shelters have curved green roofs.
+4. **(Updated 2026-12-07: roofs are now curved, rise estimated.) Originally: shelters were flat-roofed glass boxes.** The photographed shelters have curved green roofs.
 5. **Railings and fences are simplified.** The white railing has two rails instead of the multi-rail aluminium panels with mesh; the fence between the tracks is three galvanised rails, not wire mesh.
 6. **Light poles are generic** (tapered pole, single arm); the photographed luminaires and signage clusters differ. No wayfinding lettering or logos exist: signs are blank panels (neutral grey; a dark-blue option exists).
 7. **No surroundings.** The photograph has overhead wires, utility poles, trees, a parking lot with cars, towers; the model has grass, a plain asphalt lot with painted stalls behind the north platform, and no trees or cars.
@@ -33,3 +33,8 @@ Platform-edge gaps: `PLATFORM_GAPS.md` (kinematic only).
 10. **Straight track only.** The kit follows curves (tested) but Brampton is modelled straight.
 11. **Recency.** Photographs are from 2022-2025; construction near the station was photographed in July 2026 and the current layout may differ.
 12. **Trainset position is illustrative.** It stands centred on the VIA boarding area; the real stopping position and door alignment are unknown.
+
+## Changes since the first review (2026-12-07)
+Renders 11 and 12 and a re-render of 01-10 show: a raised accessible boarding pad with ramps and a guard rail on the south platform (533 mm / 1,988 mm are
+founder-provided, unverified; pad length, depth and 1:12 slope are placeholders), and curved shelter roofs (rise estimated). Still not done: entrance-building
+accuracy, photo-matched cameras, improved materials/lighting, accurate signage. Because the exports changed, the previous visual review does not carry over.
