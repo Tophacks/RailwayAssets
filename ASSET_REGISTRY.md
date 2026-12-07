@@ -6,7 +6,7 @@
 | via-rail.siemens-venture-coach | coach | ✔ | generators/vehicles/venture.py | FOUNDER APPROVED (2026-12-06) | GENERATED (dimension checks pass) | ✔ (mass 50.8 t, founder-confirmed) | renders/venture-coach/REVIEW.md |
 | via-rail.siemens-venture-cab-car | cab car | ✔ | generators/vehicles/venture.py | FOUNDER APPROVED (2026-12-06) | GENERATED (dimension checks pass) | ✔ (mass 50,802 kg, founder-supplied) | cab = SCV-42 nose; renders/venture-cab-car/REVIEW.md |
 | track.ballasted-standard | infrastructure | — | generators/infrastructure/track.py | GENERATED | GENERATED | n/a | generic 115RE-class rail, concrete ties |
-| via-rail.ottawa-station-generic | station | ✔ (counts sourced; all dimensions ESTIMATED or BLOCKED) | generators/stations/ottawa.py | AWAITING VISUAL REVIEW | GENERATED (dimension checks pass) | n/a | generic unbranded kit after the Tremblay Rd layout; docs/STATIONS_OTTAWA.md |
+| via-rail.ottawa-station-generic | station | ✔ (counts sourced; all dimensions ESTIMATED or BLOCKED) | generators/stations/ottawa.py | FOUNDER APPROVED (2026-12-07) | GENERATED (dimension checks pass) | n/a | generic unbranded kit after the Tremblay Rd layout; docs/STATIONS_OTTAWA.md |
 
 Machine-readable: `assets/manifest.json`. Per-asset metadata: `assets/vehicles/<id>/metadata.json`.
 

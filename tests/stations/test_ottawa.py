@@ -158,7 +158,10 @@ def meta():
 
 def test_metadata_schema_status_and_checks(meta):
     assert not list(schema_validator("asset-metadata.schema.json").iter_errors(meta))
-    assert meta["validation"]["visual"] != "FOUNDER APPROVED"
+    if meta["validation"]["visual"] == "FOUNDER APPROVED":      # only legitimate with matching digests
+        from railwayassets.glb import content_digest
+        appr = json.loads((REPO / "assets" / "stations" / ASSET / "approval.json").read_text())
+        assert {str(l["level"]): content_digest((REPO / l["file"]).read_bytes()) for l in meta["lods"]} == appr["approved_content_digest"]
     assert meta["dimension_checks"] and all(c["passed"] for c in meta["dimension_checks"])
     assert "unbranded" in meta["branding"].lower()
     assert meta["physical_spec"] == f"specifications/stations/{ASSET}.json"

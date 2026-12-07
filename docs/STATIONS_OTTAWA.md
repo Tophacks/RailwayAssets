@@ -1,6 +1,6 @@
 # Generic Ottawa station (Tremblay Road): notes
 
-Branch `claude/stations-ottawa`. Asset id `via-rail.ottawa-station-generic`. Status: **AWAITING VISUAL REVIEW** (not founder approved).
+Branch `claude/stations-ottawa`. Asset id `via-rail.ottawa-station-generic`. Status: **FOUNDER APPROVED** 2026-12-07 (digest-bound, `approval.json`). Dimensions are still ESTIMATED/BLOCKED; approval covers the look, not accuracy.
 
 This is a **generic, parametric, unbranded** station kit modelled on the layout described for VIA Rail's Ottawa station.
 It is not a copy of the real station. The only facts about the real station come from one encyclopedia article

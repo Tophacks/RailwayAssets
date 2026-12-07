@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
-### Added — generic Ottawa station kit (AWAITING VISUAL REVIEW, branch claude/stations-ottawa)
+### Added — generic Ottawa station kit (FOUNDER APPROVED 2026-12-07, branch claude/stations-ottawa)
 - `generators/stations/` (pure-Python layout + Blender builder), `scripts/build_station_ottawa.py`, `scripts/render_station_ottawa.py`:
   five tracks; one standard-level side platform and three low-level islands; underground walkway with a spiral ramp; stair heads and
   elevators; generic canopies; massing of the glass-and-steel building with Vierendeel trusses on piers. Unbranded. GLB LOD0–2 (8,772 / 4,296 / 1,380 triangles).

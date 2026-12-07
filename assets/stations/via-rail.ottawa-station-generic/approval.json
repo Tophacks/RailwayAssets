@@ -1,0 +1,19 @@
+{
+  "asset_id": "via-rail.ottawa-station-generic",
+  "status": "FOUNDER APPROVED",
+  "approved_by": "founder",
+  "date": "2026-12-07",
+  "scope": "Generic Ottawa station exterior/platform/walkway model (renders/ottawa-station, generator v0.1). Founder replied 'Approved all' after the report listing the known differences in renders/ottawa-station/REVIEW.md; accepted as-is. Interior was not part of the scope.",
+  "approved_commit": "a0778823eec1b261a2b996ddfa0c683e49dd3a02",
+  "approved_glb_sha256": {
+    "0": "38e8cebb17ee81a64ef441ab3d63e19a7de7fbdbc2849bd089c93b960e799d84",
+    "1": "10997b271285e4f935e6497058aced0e3f28a62cc5296070a0b7ccb23bba3447",
+    "2": "bf36e86f809cee7153d332bbefb38b4c31b9dc21b78c6f32ae86186ffa03e279"
+  },
+  "rule": "scripts/build_station_ottawa.py reports FOUNDER APPROVED only while every exported LOD has the approved content digest (railwayassets.glb.content_digest). Any geometry/material change reverts the asset to AWAITING VISUAL REVIEW until re-approved.",
+  "approved_content_digest": {
+    "0": "cddb20965f350fe387036c9133c7e051d1ad78b851e2373e36fc8ae04be9b8db",
+    "1": "5c243c0e1a076148767fe183c7a6c35d741ec7d93da2e0bc6f5119497ceb161a",
+    "2": "a391e948c68527848e5c17a88b326de9eedb518018fc43133998e19596fd2fda"
+  }
+}

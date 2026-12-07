@@ -1,6 +1,6 @@
 # Generic Ottawa station: visual review
 
-Status: **AWAITING VISUAL REVIEW** (not founder approved). Rendered by `scripts/render_station_ottawa.py` (Cycles CPU, 48 samples,
+Status: **FOUNDER APPROVED** 2026-12-07 (reply "Approved all"; known differences accepted as-is; interior not in scope). Bound to the export digests in `assets/stations/via-rail.ottawa-station-generic/approval.json`; any geometry change needs re-approval. Rendered by `scripts/render_station_ottawa.py` (Cycles CPU, 48 samples,
 OIDN, AgX; settings in `render_manifest.json`). The generating agent looked at 01, 02, 03, 04, 05 and 06; 07 was rendered but not inspected.
 This is a generic parametric model; all dimensions are ESTIMATED or BLOCKED (see `docs/STATIONS_OTTAWA.md`). It was not compared with any photograph.
 

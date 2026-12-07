@@ -6,8 +6,8 @@
   "prototype_manufacturer": "n/a (generic parametric kit; prototype architect John B. Parkin & Associates per Wikipedia)",
   "operator": "VIA Rail Canada",
   "model_version": "0.1.0",
-  "status": "AWAITING VISUAL REVIEW",
-  "status_note": "Generated and rendered; not founder approved. Generic parametric model: topology sourced from one article, all dimensions ESTIMATED.",
+  "status": "FOUNDER APPROVED",
+  "status_note": "Founder approved 2026-12-07 (approval.json); dimensions remain ESTIMATED.",
   "dimensions": {
     "length": 160.0,
     "width": 113.585,
@@ -298,7 +298,7 @@
   "commercial_use": "Not permitted without a separate written licence from Tophacks (COMMERCIAL-LICENSING.md).",
   "branding": "No signage, wordmarks, logos or trademarks; unbranded by construction.",
   "validation": {
-    "visual": "AWAITING VISUAL REVIEW",
+    "visual": "FOUNDER APPROVED",
     "geometric": "GENERATED",
     "physical": "NOT STARTED"
   },
@@ -314,6 +314,6 @@
     "Platform-to-track assignment is illustrative; the real station's arrangement is BLOCKED.",
     "Ground is not modelled in the GLB; the walkway and ramp well are shown exposed (cutaway)."
   ],
-  "generated_utc": "2026-12-07T14:18:29+00:00",
+  "generated_utc": "2026-12-07T15:13:03+00:00",
   "blender": "5.3.0"
 }

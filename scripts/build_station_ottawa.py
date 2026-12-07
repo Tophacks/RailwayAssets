@@ -7,7 +7,7 @@ Usage: .venv/bin/python scripts/build_station_ottawa.py
 Outputs
   exports/glb/via-rail.ottawa-station-generic.lod{0,1,2}.glb
   assets/stations/via-rail.ottawa-station-generic/metadata.json
-Status is AWAITING VISUAL REVIEW at most; only the founder sets FOUNDER APPROVED.
+Status is FOUNDER APPROVED only while approval.json digests match the exports.
 """
 from __future__ import annotations
 
@@ -107,12 +107,19 @@ def main():
         "Platform-to-track assignment is illustrative; the real station's arrangement is BLOCKED.",
         "Ground is not modelled in the GLB; the walkway and ramp well are shown exposed (cutaway).",
     ]
+    visual, note = "AWAITING VISUAL REVIEW", "Generated and rendered; not founder approved. Generic parametric model: topology sourced from one article, all dimensions ESTIMATED."
+    ap = REPO / "assets" / "stations" / ASSET_ID / "approval.json"
+    if ap.exists():
+        appr = json.loads(ap.read_text())
+        if all(appr["approved_content_digest"].get(k[3:]) == v["content_digest"] for k, v in lods.items()):
+            visual, note = "FOUNDER APPROVED", f"Founder approved {appr['date']} (approval.json); dimensions remain ESTIMATED."
+        else:
+            note = "Exports differ from the founder-approved version (approval.json); re-review required."
     meta = {
         "schema_version": "0.1.0", "asset_id": ASSET_ID, "name": spec["name"], "category": "station",
         "prototype_manufacturer": "n/a (generic parametric kit; prototype architect John B. Parkin & Associates per Wikipedia)",
         "operator": "VIA Rail Canada", "model_version": "0.1.0",
-        "status": "AWAITING VISUAL REVIEW",
-        "status_note": "Generated and rendered; not founder approved. Generic parametric model: topology sourced from one article, all dimensions ESTIMATED.",
+        "status": visual, "status_note": note,
         "dimensions": {"length": round(float(b1[0] - b0[0]), 4), "width": round(float(b1[1] - b0[1]), 4), "height": round(float(b1[2]), 4)},
         "track_gauge": 1.435,
         "coordinate_system": {"units": "m", "forward": "+X = along the tracks (Blender); glTF +X", "up": "+Z (Blender); glTF +Y",
@@ -131,7 +138,7 @@ def main():
         "attribution": "RailwayAssets by Tophacks - https://github.com/Tophacks/railwayassets (CC BY-NC-SA 4.0)",
         "commercial_use": "Not permitted without a separate written licence from Tophacks (COMMERCIAL-LICENSING.md).",
         "branding": "No signage, wordmarks, logos or trademarks; unbranded by construction.",
-        "validation": {"visual": "AWAITING VISUAL REVIEW", "geometric": "GENERATED", "physical": "NOT STARTED"},
+        "validation": {"visual": visual, "geometric": "GENERATED", "physical": "NOT STARTED"},
         "known_limitations": limitations,
         "generated_utc": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
         "blender": bpy.app.version_string,
