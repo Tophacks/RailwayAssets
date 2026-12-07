@@ -86,3 +86,7 @@ Double berthing is implemented from the founder's observation (assumed rule, doc
 ## H-027 corridor -> founder: Ottawa ladder and yard layout inputs
 Status: OPEN
 NRWN evidence is in docs/CORRIDOR_SIM.md ("Ottawa ladder and yard") and docs/ottawa_nrwn_overlay.png. Please tell me: number of yard/stabling tracks and which platform tracks they continue from; where the platforms sit relative to the building; which tracks hold double berths. Then I will rebuild the Ottawa CP.
+
+## H-028 corridor -> founder: Ottawa centring needs a curved ladder
+Status: OPEN
+Founder: yard has 3 tracks; platforms centred on the building. Centring is not achievable with straight-only crossovers (details in docs/CORRIDOR_SIM.md). Options: curved-track crossovers in geometry/network.py, or accept the offset.

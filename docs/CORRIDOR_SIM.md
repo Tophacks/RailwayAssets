@@ -68,3 +68,10 @@ Founder-observed practice, implemented as an assumed rule (`cp.berth2`, `corrido
 - Beyond about 600 m east of the station the real main line curves away to the south-east; the modelled tracks stay straight (the ASSUMED extension), so they drift about 150 m from NRWN at their east end. This only affects the empty tail east of the platforms.
 - The model's platforms start about 180 m east of the station point; where the real platforms lie relative to the building is not sourced.
 Not changed because nothing here gives a track count, positions or switch layout. Needed from the founder: how many yard/stabling tracks exist and which platform tracks they continue from; where the platforms sit relative to the building; where the double berths are.
+
+## Founder input on Ottawa (2026-12): yard has 3 tracks; platforms centred on the building
+Checked against the fitted alignment before building:
+- The building (Wikipedia coordinates) projects to about 200 m WEST of the alignment end, about 40 m north of track 1. The modelled platforms (centre about 430 m east of the alignment end) are therefore about 630 m east of the building.
+- The fitted line is straight only for the last 300 m before its end (straightness check: 0.17 m over 300 m, 4.8 m over 400 m, 25 m over 500 m). Centring 500 m platforms on the building needs the throat ladder on the curve west of the station.
+- The track library (`geometry.network.insert_crossover`) builds crossovers on straight track only. A compact No. 8 ladder on the straight part moves the platforms only about 60 m west, so it does not meet the request.
+Decision pending (H-028): extend the library to curved-track crossovers, or accept an offset.
