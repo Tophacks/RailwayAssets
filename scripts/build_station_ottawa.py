@@ -28,7 +28,7 @@ from generators.stations import ottawa  # noqa: E402
 from generators.stations import ottawa_layout as L  # noqa: E402
 from railwayassets.glb import content_digest  # noqa: E402
 
-ASSET_ID = ottawa.SPEC_ID
+ASSET_ID = ottawa.SPEC_ID   # overridden by --spec (spec['id'])
 
 
 def world_verts(ob):
@@ -88,7 +88,9 @@ def build_lod(lod, spec):
 
 
 def main():
-    spec = L.load_spec()
+    global ASSET_ID
+    spec = L.load_spec(Path(sys.argv[sys.argv.index('--spec') + 1])) if '--spec' in sys.argv else L.load_spec()
+    ASSET_ID = spec['id']
     lods, checks, lay = {}, None, None
     for lod in (0, 1, 2):
         st, chk, lay0 = build_lod(lod, spec)
@@ -131,9 +133,9 @@ def main():
         "components": components, "sockets": sockets,
         "physical_spec": f"specifications/stations/{ASSET_ID}.json",
         "generator": "generators/stations/ottawa.py", "layout": "generators/stations/ottawa_layout.py",
-        "build_script": "scripts/build_station_ottawa.py",
+        "build_script": "scripts/build_station_ottawa.py" + (f" --spec specifications/stations/{ASSET_ID}.json" if ASSET_ID != ottawa.SPEC_ID else ""),
         "dimension_checks": checks,
-        "sources": ["wikipedia-ottawa-station", "commons-ottawa-station-category", "siemens-via-venture-datasheet-2024"],
+        "sources": sorted(set(["wikipedia-ottawa-station", "commons-ottawa-station-category", "siemens-via-venture-datasheet-2024"]) | set(spec["prototype"]["sources"])),
         "licence": "CC-BY-NC-SA-4.0", "copyright": "(c) 2026 Tophacks",
         "attribution": "RailwayAssets by Tophacks - https://github.com/Tophacks/railwayassets (CC BY-NC-SA 4.0)",
         "commercial_use": "Not permitted without a separate written licence from Tophacks (COMMERCIAL-LICENSING.md).",
