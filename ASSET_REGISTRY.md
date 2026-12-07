@@ -16,5 +16,6 @@ Machine-readable: `assets/manifest.json`. Per-asset metadata: `assets/vehicles/<
 | go-transit.bilevel-coach | coach | ✔ | generators/vehicles/bilevel.py | AWAITING VISUAL REVIEW | GENERATED (dimension checks pass) | ✔ (Wikipedia values; truck centres estimated) | renders/go-bilevel-coach/REVIEW.md |
 
 
-| track.turnout-up-no8-136lb-lh / -no15-136-141lb-lh / -no20-136-141lb-lh | turnouts | — | generators/infrastructure/track/turnout_model.py | AWAITING VISUAL REVIEW | GENERATED | partly ESTIMATED | UP standard drawings (not AREMA); docs/TRACK_AND_SIGNALLING.md |
-| signal.generic-mast-3 / signal.generic-dwarf-2 | signals | — | generators/infrastructure/signals/signal_model.py | AWAITING VISUAL REVIEW | GENERATED | ESTIMATED | generic, unbranded |
+| track.turnout-up-no8-136lb-lh / -no15-136-141lb-lh / -no20-136-141lb-lh | turnouts | — | generators/infrastructure/track/turnout_model.py | FOUNDER APPROVED (2026-12-07) | GENERATED | partly ESTIMATED | UP standard drawings (not AREMA); docs/TRACK_AND_SIGNALLING.md |
+| gta.brampton | station | ✔ | generators/infrastructure/station_brampton.py | FOUNDER APPROVED (2026-12-07) | GENERATED (dimension checks pass) | — (Metrolinx standards; layout ESTIMATED) | renders/stations/gta.brampton |
+| signal.generic-mast-3 / signal.generic-dwarf-2 | signals | — | generators/infrastructure/signals/signal_model.py | FOUNDER APPROVED (2026-12-07) | GENERATED | ESTIMATED | generic, unbranded |

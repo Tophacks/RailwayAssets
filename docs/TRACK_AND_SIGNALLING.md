@@ -1,7 +1,8 @@
 # Track network, turnouts and signalling
 
-Branch `claude/turnouts-signalling`. Status of everything here: **GENERATED / AWAITING VISUAL REVIEW**. Nothing is
-FOUNDER APPROVED, MATHEMATICALLY VERIFIED beyond the tests listed, or EMPIRICALLY VALIDATED.
+Branch `claude/turnouts-signalling`. The No. 8/15/20 turnout and mast/dwarf signal models are
+**FOUNDER APPROVED 2026-12-07** (digest-bound, `assets/track/*/approval.json`). Nothing is MATHEMATICALLY VERIFIED beyond the
+tests listed, or EMPIRICALLY VALIDATED. Founder decisions still open: rulebook text, default signal style, No. 20 sheet discrepancy.
 
 ## 1. Sources (and what they are not)
 AREMA turnout tables are not openly available, so they were **not** used. Values come from Union Pacific standard

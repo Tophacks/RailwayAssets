@@ -1,6 +1,13 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
+### Integration (2026-12-07)
+- Merged claude/physics-advanced, claude/go-rolling-stock, claude/stations-gta and claude/turnouts-signalling.
+  Shared files reconciled by keeping both sides; sources.json and manifest.json merged by id (no conflicting ids).
+### Approved
+- Founder approved 2026-12-07, digest-bound: Brampton station (`gta.brampton`), turnouts No. 8/15/20 and the
+  mast and dwarf signals (`assets/stations/gta.brampton/approval.json`, `assets/track/*/approval.json`).
+  `tests/assets/test_approvals.py` checks every approval against the exported GLBs, metadata and manifest.
 ### Added — GO Transit BiLevel coach (AWAITING VISUAL REVIEW)
 - Spec (Wikipedia values, estimated truck centres), generator, GLB LOD0–2, renders, photo comparison; MP40PH-3C founder approved 2026-12-07.
 ### Added — GO Transit MP40PH-3C (FOUNDER APPROVED)

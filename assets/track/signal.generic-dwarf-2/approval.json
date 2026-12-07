@@ -1,0 +1,19 @@
+{
+  "asset_id": "signal.generic-dwarf-2",
+  "status": "FOUNDER APPROVED",
+  "approved_by": "founder",
+  "date": "2026-12-07",
+  "scope": "signal.generic-dwarf-2 visual model (renders/track/). Known limitations in metadata.json accepted as-is.",
+  "approved_commit": "2fe0b130a188823b223bb8768d7910386166de28",
+  "approved_glb_sha256": {
+    "0": "4129094efe723fa61cce764748bdb67c5957e3f6b5e99b9f2d9c3b28182d8dff",
+    "1": "7b5784a1aabd58003f7aeceb04123cb47a5c4ed89b681d978e7cb88e0a303fba",
+    "2": "21a8e589f13fe2dae27835d77cc35545ef5bfc7b1cd0ed79c0a69ef5c1ecd69f"
+  },
+  "rule": "Approval holds only while every exported LOD has the approved content digest (railwayassets.glb.content_digest); checked by tests/assets/test_approvals.py and, for stations, by scripts/build_track*.py. Any geometry/material change reverts the asset to AWAITING VISUAL REVIEW.",
+  "approved_content_digest": {
+    "0": "7f7a9665c0cc125c5397da84f2f31e83c09a313baa9f2b70f650fb4bda5f952d",
+    "1": "e184d1a1a40cc0c959a958a42259d86bdbaba75815664c4c27c912c9cbf603df",
+    "2": "cd1f39c605d90817bf9d7fcb73e9dd549dc8fbf13cd5027f4b195b96f05b4716"
+  }
+}

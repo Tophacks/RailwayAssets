@@ -1,6 +1,7 @@
 # Stations (GTA infrastructure for VIA Rail and GO Transit)
 
-Status: **AWAITING VISUAL REVIEW** for the Brampton baseline (`gta.brampton`). Nothing here is FOUNDER APPROVED,
+Status: Brampton baseline (`gta.brampton`) **FOUNDER APPROVED 2026-12-07** (digest-bound,
+`assets/stations/gta.brampton/approval.json`). The other stations are AWAITING VISUAL REVIEW. Nothing here is
 EMPIRICALLY VALIDATED or compared with a survey.
 
 ## Layout of the work

@@ -50,7 +50,7 @@ consists; turnout geometry and terminal/platform infrastructure (Experiment F).
 ## Stations (stations session; updated 2026-12-07)
 | item | status |
 |---|---|
-| Station kit + Brampton baseline `gta.brampton` | AWAITING VISUAL REVIEW (development baseline approved; final visual approval pending) |
+| Station kit + Brampton baseline `gta.brampton` | FOUNDER APPROVED (2026-12-07, approval.json) |
 | Brampton: raised accessible boarding pad + ramps, curved shelter roofs (provisional founder values) | GENERATED |
 | Brampton: entrance-building accuracy, accurate signage, photo-matched cameras, improved materials/lighting | NOT STARTED (OPEN_ISSUES OI-4) |
 | Toronto Union: research, `union_layout.py`, schematic shed/islands/double berthing | IN PROGRESS (assumed dimensions; not the as-built shed) |
@@ -61,5 +61,6 @@ Coordination documents: SESSION_OWNERSHIP.md, HANDOFFS.md, OPEN_ISSUES.md, ENGIN
 | Acton and remaining GTA stations | NOT STARTED (Acton: no infobox data) |
 
 ## Track network and signalling (claude/turnouts-signalling)
+* Turnout (No. 8/15/20) and signal (mast, dwarf) models FOUNDER APPROVED 2026-12-07 (approval.json).
 * Done (GENERATED): turnout geometry from UP drawings, crossovers, network graph with route chainage, generic interlocking and aspects, turnout and signal GLBs.
 * Next: viewer/physics use of `Route.to_alignment()`; rulebook-specific signalling if text is supplied; No. 20 sheet discrepancy.

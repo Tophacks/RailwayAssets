@@ -1,0 +1,19 @@
+{
+  "asset_id": "track.turnout-up-no15-136-141lb-lh",
+  "status": "FOUNDER APPROVED",
+  "approved_by": "founder",
+  "date": "2026-12-07",
+  "scope": "track.turnout-up-no15-136-141lb-lh visual model (renders/track/). Known limitations in metadata.json accepted as-is.",
+  "approved_commit": "2fe0b130a188823b223bb8768d7910386166de28",
+  "approved_glb_sha256": {
+    "0": "5a864d436c38d12573968960f7c2e40de5cc1e2a9dda74aea185e335e9e24e40",
+    "1": "63eade79f1a308e8cc85fb3f333ee43a0965cef3c74b3c94337c5d34cb1ec02f",
+    "2": "07c864c30935d2ec084db7ae003b7fd6c1dea73522641985664dfb3611379b65"
+  },
+  "rule": "Approval holds only while every exported LOD has the approved content digest (railwayassets.glb.content_digest); checked by tests/assets/test_approvals.py and, for stations, by scripts/build_track*.py. Any geometry/material change reverts the asset to AWAITING VISUAL REVIEW.",
+  "approved_content_digest": {
+    "0": "ed95e14fbd9c57f247280681e6d870c8247b4c320dd4424d156915546b709ec4",
+    "1": "c9562ba15b5cf69544838cdbf7dc9f9d24c848fb016f4c40f0657eb6bf69fc5c",
+    "2": "3bf7f59a97f0dc2d2358fe775448a72ce3f484f3554acf9f533849ee5302d051"
+  }
+}
