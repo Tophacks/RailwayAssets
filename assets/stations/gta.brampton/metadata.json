@@ -1,0 +1,332 @@
+{
+  "schema_version": "0.1.0",
+  "asset_id": "gta.brampton",
+  "name": "Brampton GO / VIA station (Brampton Innovation District GO) - procedural, unbranded",
+  "category": "station",
+  "prototype_manufacturer": "n/a (infrastructure)",
+  "operator": "GO Transit; VIA Rail Canada",
+  "model_version": "0.1.0",
+  "status": "AWAITING VISUAL REVIEW",
+  "status_note": "Generated and rendered; not founder approved. Layout from one station map and photographs; platform values from Metrolinx standards.",
+  "dimensions": {
+    "length": 475.0,
+    "width": 137.564,
+    "height": 7.127
+  },
+  "track_gauge": 1.435,
+  "coordinate_system": {
+    "units": "m",
+    "forward": "+X (Blender, along the tracks); glTF +X",
+    "up": "+Z (Blender); glTF +Y",
+    "origin": "top of rail, on the line midway between the two tracks' platform middles (x = 0 at the middle of the platforms, y = 0 midway between the tracks)",
+    "reference": "docs/COORDINATES.md; docs/STATIONS.md"
+  },
+  "lods": [
+    {
+      "level": 0,
+      "triangles": 13278,
+      "objects": 5,
+      "per_object_triangles": {
+        "station_access": 284,
+        "station_furniture": 9612,
+        "station_ground": 1274,
+        "station_platforms": 2012,
+        "station_tunnels": 96
+      },
+      "materials": [
+        "stn_asphalt",
+        "stn_boarding_blue",
+        "stn_brick",
+        "stn_fence_wire",
+        "stn_glass",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_paint_line_white",
+        "stn_paint_white",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_roof_shingle",
+        "stn_sign_blank_neutral",
+        "stn_steel_dark",
+        "stn_tactile_yellow",
+        "stn_tunnel_concrete"
+      ],
+      "bbox_min": [
+        -237.5,
+        -68.782,
+        -3.5
+      ],
+      "bbox_max": [
+        237.5,
+        68.782,
+        7.127
+      ],
+      "file": "exports/glb/stations/gta.brampton.lod0.glb",
+      "bytes": 647000,
+      "sha256": "48ea8661c8aef20d20f8433e8b9b3d03560025a3a2b037032990300ec8185cd6",
+      "content_digest": "0087a1fc96c0498aea19d6a07c9987f802e235a6fa3330bd7c8aa87207c97c08"
+    },
+    {
+      "level": 1,
+      "triangles": 10270,
+      "objects": 5,
+      "per_object_triangles": {
+        "station_access": 284,
+        "station_furniture": 7716,
+        "station_ground": 1274,
+        "station_platforms": 900,
+        "station_tunnels": 96
+      },
+      "materials": [
+        "stn_asphalt",
+        "stn_boarding_blue",
+        "stn_brick",
+        "stn_fence_wire",
+        "stn_glass",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_paint_line_white",
+        "stn_paint_white",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_roof_shingle",
+        "stn_steel_dark",
+        "stn_tactile_yellow",
+        "stn_tunnel_concrete"
+      ],
+      "bbox_min": [
+        -237.5,
+        -68.782,
+        -3.5
+      ],
+      "bbox_max": [
+        237.5,
+        68.782,
+        7.127
+      ],
+      "file": "exports/glb/stations/gta.brampton.lod1.glb",
+      "bytes": 529468,
+      "sha256": "2c08f5e8f5f0dc1e3224a3a354fa2d35e9f7d426f694ec67995234b763cc7b6d",
+      "content_digest": "ec778bbfbeed641e30106f090b7371b23a2efe689c19d4822bed4cf93bfa04a0"
+    },
+    {
+      "level": 2,
+      "triangles": 1332,
+      "objects": 4,
+      "per_object_triangles": {
+        "station_access": 284,
+        "station_furniture": 588,
+        "station_ground": 48,
+        "station_platforms": 412
+      },
+      "materials": [
+        "stn_boarding_blue",
+        "stn_brick",
+        "stn_glass",
+        "stn_ground_grass",
+        "stn_paint_white",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_roof_shingle",
+        "stn_steel_dark",
+        "stn_tactile_yellow"
+      ],
+      "bbox_min": [
+        -237.5,
+        -68.782,
+        -0.75
+      ],
+      "bbox_max": [
+        237.5,
+        68.782,
+        3.727
+      ],
+      "file": "exports/glb/stations/gta.brampton.lod2.glb",
+      "bytes": 76152,
+      "sha256": "c8b1398b8d3a3726c9c14ab96afa3aeaefd95a9bc478fa24e33aceaf9c10b86d",
+      "content_digest": "f64a5a48df7e7428cce4208ac1c46ae359b4f68e1f9032e607f375bb1edd4a27"
+    }
+  ],
+  "materials": [
+    "stn_asphalt",
+    "stn_boarding_blue",
+    "stn_brick",
+    "stn_fence_wire",
+    "stn_glass",
+    "stn_ground_grass",
+    "stn_lamp_white_off",
+    "stn_paint_line_white",
+    "stn_paint_white",
+    "stn_platform_concrete",
+    "stn_pole_black",
+    "stn_roof_metal",
+    "stn_roof_shingle",
+    "stn_sign_blank_neutral",
+    "stn_steel_dark",
+    "stn_tactile_yellow",
+    "stn_tunnel_concrete"
+  ],
+  "liveries": [
+    "generic-unbranded"
+  ],
+  "signage_option": "neutral",
+  "components": [
+    {
+      "id": "station_platforms",
+      "kind": "platforms_and_stairs"
+    },
+    {
+      "id": "station_furniture",
+      "kind": "shelters_fences_poles_signs"
+    },
+    {
+      "id": "station_access",
+      "kind": "entrance_buildings_elevators"
+    },
+    {
+      "id": "station_tunnels",
+      "kind": "tunnels_lod0_1"
+    },
+    {
+      "id": "station_ground",
+      "kind": "ground_and_parking"
+    }
+  ],
+  "sockets": [
+    {
+      "id": "track1_north_centreline",
+      "position": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "note": "origin on the line; straight along +X"
+    },
+    {
+      "id": "track2_south_centreline",
+      "position": [
+        0.0,
+        -2.25,
+        0.0
+      ]
+    },
+    {
+      "id": "platform_north_edge_mid",
+      "position": [
+        0.0,
+        3.8819999999999997,
+        0.127
+      ]
+    },
+    {
+      "id": "platform_south_edge_mid",
+      "position": [
+        0.0,
+        -3.8819999999999997,
+        0.127
+      ]
+    },
+    {
+      "id": "west_tunnel",
+      "position": [
+        -78.75,
+        0.0,
+        -3.2
+      ]
+    },
+    {
+      "id": "east_tunnel",
+      "position": [
+        69.3,
+        0.0,
+        -3.2
+      ]
+    },
+    {
+      "id": "via_boarding_area_start",
+      "position": [
+        -63.0,
+        -3.8819999999999997,
+        0.127
+      ]
+    },
+    {
+      "id": "via_boarding_area_end",
+      "position": [
+        -6.3,
+        -3.8819999999999997,
+        0.127
+      ]
+    }
+  ],
+  "physical_spec": "specifications/stations/gta.brampton.json",
+  "generator": "generators/infrastructure/station_brampton.py (kit: station_kit.py, station_layout.py)",
+  "build_script": "scripts/build_station.py",
+  "dimension_checks": [
+    {
+      "name": "platform_height_atr",
+      "spec": 0.127,
+      "model": 0.127,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "metrolinx-level-boarding-part1-rev01"
+    },
+    {
+      "name": "platform_edge_offset",
+      "spec": 1.632,
+      "model": 1.632,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "metrolinx-level-boarding-part1-rev01"
+    },
+    {
+      "name": "tactile_strip_width",
+      "spec": 0.61,
+      "model": 0.61,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "metrolinx-ds04-v2-2025"
+    },
+    {
+      "name": "platform_length",
+      "spec": 315.0,
+      "model": 315.0,
+      "tolerance": 0.01,
+      "passed": true,
+      "note": "DS-04 planning length; as-built unknown"
+    }
+  ],
+  "sources": [
+    "metrolinx-level-boarding-part1-rev01",
+    "metrolinx-gts-3004-sheet2",
+    "metrolinx-ds04-v2-2025",
+    "wikipedia-brampton-go-station",
+    "via-station-brampton",
+    "commons-brampton-station-map"
+  ],
+  "licence": "CC-BY-NC-SA-4.0",
+  "copyright": "(c) 2026 Tophacks",
+  "attribution": "RailwayAssets by Tophacks - https://github.com/Tophacks/railwayassets (CC BY-NC-SA 4.0)",
+  "commercial_use": "Not permitted without a separate written licence from Tophacks (COMMERCIAL-LICENSING.md).",
+  "branding": "No trademarks, wordmarks or logos reproduced; blank signage only.",
+  "validation": {
+    "visual": "AWAITING VISUAL REVIEW",
+    "geometric": "GENERATED",
+    "physical": "NOT STARTED"
+  },
+  "known_limitations": [
+    "As-built Brampton platform length, width, height and edge offset are not known: the Metrolinx standard values are used (see specifications/stations/gta.brampton.json).",
+    "Track spacing (4.5 m) is an assumed placeholder; the platform-gap result does not depend on it.",
+    "Positions of tunnels, entrance buildings and the VIA boarding area are read from a schematic map photograph and are indicative only.",
+    "Building, shelter, stair, elevator, pole and fence sizes are estimated from photographs without a scale reference (about +-30%).",
+    "The raised blue mini-platform, the heritage station building, the bus terminal, signals and overhead wires are not modelled.",
+    "Straight track only; the kit follows curves but Brampton is modelled straight.",
+    "Photographs are from 2022-2025; construction near the station was photographed in July 2026 and the current layout may differ.",
+    "Signs are blank panels; no GO, VIA or Metrolinx logos or lettering."
+  ],
+  "generated_utc": "2026-12-07T00:36:06+00:00",
+  "blender": "5.3.0"
+}
