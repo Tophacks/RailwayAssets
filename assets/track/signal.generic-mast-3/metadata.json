@@ -1,0 +1,243 @@
+{
+  "schema_version": "0.1.0",
+  "asset_id": "signal.generic-mast-3",
+  "name": "Generic colour-light signal (mast, 3 lamps) - unbranded",
+  "category": "signal",
+  "prototype_manufacturer": "generic (no manufacturer)",
+  "operator": "generic (unbranded)",
+  "model_version": "0.1.0",
+  "status": "AWAITING VISUAL REVIEW",
+  "status_note": "Generated and rendered; not founder approved.",
+  "dimensions": {
+    "length": 0.705,
+    "width": 0.6,
+    "height": 5.08
+  },
+  "track_gauge": 1.435,
+  "coordinate_system": {
+    "units": "m",
+    "forward": "+X (Blender) = straight route / direction of travel; glTF +X",
+    "up": "+Z (Blender); glTF +Y",
+    "origin": "see sockets; top of rail",
+    "reference": "docs/COORDINATES.md"
+  },
+  "lods": [
+    {
+      "level": 0,
+      "triangles": 800,
+      "file": "exports/glb/track/signal.generic-mast-3.lod0.glb",
+      "bytes": 46592,
+      "sha256": "f1a2e38cae106d58cb91f8941e6e2c2e019db7737dd67786f7ae2e9ecacb427a",
+      "content_digest": "c2a42254beb62103e9626475b77866478c930793df6d2b656697e779cac77b01",
+      "bbox_min": [
+        -0.405,
+        -0.3,
+        -0.2
+      ],
+      "bbox_max": [
+        0.3,
+        0.3,
+        5.08
+      ]
+    },
+    {
+      "level": 1,
+      "triangles": 440,
+      "file": "exports/glb/track/signal.generic-mast-3.lod1.glb",
+      "bytes": 29808,
+      "sha256": "dfc20bc8ea79190634d69917d570dc9928796d07755181a1be116429ecbf07cc",
+      "content_digest": "ff32c6234df103e24909bbb472af1308c811b8640b2e472133b2365b18b3953b",
+      "bbox_min": [
+        -0.405,
+        -0.3,
+        -0.2
+      ],
+      "bbox_max": [
+        0.3,
+        0.3,
+        5.08
+      ]
+    },
+    {
+      "level": 2,
+      "triangles": 116,
+      "file": "exports/glb/track/signal.generic-mast-3.lod2.glb",
+      "bytes": 11956,
+      "sha256": "58b4e42634a9d67bc618f631c645b0db61b10efff8049911a84cc1b0350ccc05",
+      "content_digest": "43da7a772eb6c65f3e599a39b02608dd9f4a58d8b395167ab6b92259134bdf89",
+      "bbox_min": [
+        -0.3,
+        -0.3,
+        -0.2
+      ],
+      "bbox_max": [
+        0.3,
+        0.3,
+        5.08
+      ]
+    }
+  ],
+  "materials": [
+    "base",
+    "head",
+    "hood",
+    "ladder",
+    "lamp_green",
+    "lamp_red",
+    "lamp_yellow",
+    "mast",
+    "plate"
+  ],
+  "components": [
+    {
+      "id": "signal_generic-mast-3",
+      "kind": "signal"
+    }
+  ],
+  "sockets": [
+    {
+      "id": "foot",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "note": "lineside foot, y = 0 in the asset; place at y = offset from the track centre"
+    },
+    {
+      "id": "default_offset",
+      "position": [
+        0.0,
+        3.2,
+        0.0
+      ],
+      "note": "ESTIMATED default lineside offset (m)"
+    }
+  ],
+  "physical_spec": "signalling/ (aspects: signalling/aspects.py)",
+  "generator": "generators/infrastructure/signals/signal_model.py",
+  "build_script": "scripts/build_track_models.py",
+  "dimension_checks": [
+    {
+      "name": "head_centre_height",
+      "spec": 4.5,
+      "model": 5.08,
+      "tolerance": 0.6,
+      "passed": true,
+      "note": "ESTIMATED design value; model top is head centre + half head"
+    },
+    {
+      "name": "default_offset_outside_clearance_envelope_above_1219mm",
+      "spec": 2.591,
+      "model": 2.9,
+      "tolerance": 0.0,
+      "passed": true,
+      "note": "Metrolinx GTS-3004 (superseded copy) tangent-track envelope 2591 mm; secondary source"
+    }
+  ],
+  "sources": [
+    "standard-gauge"
+  ],
+  "licence": "CC-BY-NC-SA-4.0",
+  "copyright": "(c) 2026 Tophacks",
+  "attribution": "RailwayAssets by Tophacks - https://github.com/Tophacks/railwayassets (CC BY-NC-SA 4.0)",
+  "commercial_use": "Not permitted without a separate written licence from Tophacks (COMMERCIAL-LICENSING.md).",
+  "branding": "No logos, wordmarks or operator marks; generic unbranded geometry.",
+  "validation": {
+    "visual": "AWAITING VISUAL REVIEW",
+    "geometric": "GENERATED",
+    "physical": "NOT STARTED"
+  },
+  "known_limitations": [
+    "Generic design; no operator drawing used. All dimensions are ESTIMATED (generators/infrastructure/signals/signal_model.py DIMENSIONS).",
+    "Lamps are separate materials (lamp_red/lamp_yellow/lamp_green) exported in the OFF state; set emission at runtime. 'On' finishes are in the metadata.",
+    "No number plates (blank only), no ladder detail at LOD2, no foundation below ground."
+  ],
+  "generated_utc": "2026-12-07T01:14:30+00:00",
+  "blender": "5.3.0",
+  "lamp_states": {
+    "lamp_red": {
+      "on": {
+        "color": [
+          0.6,
+          0.02,
+          0.01
+        ],
+        "metallic": 0.0,
+        "roughness": 0.2,
+        "emission": [
+          1.0,
+          0.03,
+          0.01
+        ],
+        "emission_strength": 30.0
+      },
+      "off": {
+        "color": [
+          0.2,
+          0.01,
+          0.01
+        ],
+        "metallic": 0.0,
+        "roughness": 0.15
+      }
+    },
+    "lamp_yellow": {
+      "on": {
+        "color": [
+          0.7,
+          0.45,
+          0.02
+        ],
+        "metallic": 0.0,
+        "roughness": 0.2,
+        "emission": [
+          1.0,
+          0.55,
+          0.02
+        ],
+        "emission_strength": 30.0
+      },
+      "off": {
+        "color": [
+          0.22,
+          0.14,
+          0.01
+        ],
+        "metallic": 0.0,
+        "roughness": 0.15
+      }
+    },
+    "lamp_green": {
+      "on": {
+        "color": [
+          0.02,
+          0.5,
+          0.15
+        ],
+        "metallic": 0.0,
+        "roughness": 0.2,
+        "emission": [
+          0.02,
+          1.0,
+          0.25
+        ],
+        "emission_strength": 30.0
+      },
+      "off": {
+        "color": [
+          0.01,
+          0.16,
+          0.05
+        ],
+        "metallic": 0.0,
+        "roughness": 0.15
+      }
+    }
+  },
+  "aspect_lamps": {
+    "stop": "lamp_red",
+    "approach": "lamp_yellow",
+    "clear": "lamp_green"
+  }
+}

@@ -94,3 +94,6 @@ Their renders were inspected by the generating agent and compared side-by-side w
 | Mesh dimension checks, metadata schema, GLB validity, LOD monotonic, digests | built assets | pass |
 | Resemblance to the real station | none attempted: not measured from photos; dimensions ESTIMATED | NOT VALIDATED |
 | Functional model: graph connectivity, ramp edge = layout path length, step-free routes avoid stairs, boarding step/gap vs coach, berth fit | tests/stations/test_ottawa_function.py | verified (arithmetic on ESTIMATED inputs; not validated against real flows) |
+
+## Turnouts, network and signalling (tests/geometry/test_turnouts.py, tests/signalling) — GENERATED
+Closed-form and drawing-table checks only (frog angle to 5″; spread tables No. 8 0.15″, No. 15 0.024″, No. 20 3.7″ with a recorded source discrepancy); interlocking route-conflict cases; GLB structure. No empirical validation.

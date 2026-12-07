@@ -49,3 +49,7 @@ consists; turnout geometry and terminal/platform infrastructure (Experiment F).
 * Generic Ottawa (Tremblay Road) station kit — built, AWAITING VISUAL REVIEW; see `docs/STATIONS_OTTAWA.md`.
 * Real platform lengths/heights, track assignment and building dimensions stay BLOCKED until a source supplies them.
 * Next if approved: reuse the platform/canopy/access kit for other stations; connect the throat to the turnout network (needs the turnouts branch merged).
+
+## Track network and signalling (claude/turnouts-signalling)
+* Done (GENERATED): turnout geometry from UP drawings, crossovers, network graph with route chainage, generic interlocking and aspects, turnout and signal GLBs.
+* Next: viewer/physics use of `Route.to_alignment()`; rulebook-specific signalling if text is supplied; No. 20 sheet discrepancy.
