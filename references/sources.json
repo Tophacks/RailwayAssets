@@ -243,6 +243,7 @@
       "notes": "Founder-supplied value; consistent with the unattributed per-car figure on Wikipedia (50,802 kg). Not a manufacturer document."
     },
     "wikipedia-ottawa-station": {
+      "publisher": "Wikimedia Foundation",
       "title": "Ottawa station (Wikipedia)",
       "url": "https://en.wikipedia.org/wiki/Ottawa_station",
       "type": "encyclopedia",
@@ -258,6 +259,7 @@
       ]
     },
     "commons-ottawa-station-category": {
+      "publisher": "Wikimedia Foundation",
       "title": "Wikimedia Commons - Category:Ottawa Train Station",
       "url": "https://commons.wikimedia.org/wiki/Category:Ottawa_Train_Station",
       "type": "photo_archive",
