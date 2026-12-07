@@ -18,9 +18,9 @@
       2400,
       1300
     ],
-    "samples": 32,
+    "samples": 24,
     "engine": "Cycles CPU + OpenImageDenoise",
-    "render_seconds": 40.2,
+    "render_seconds": 42.0,
     "blender": "5.3.0",
     "asset": "track.turnout-up-no15-136-141lb-lh"
   },
@@ -43,9 +43,9 @@
       1920,
       1080
     ],
-    "samples": 32,
+    "samples": 24,
     "engine": "Cycles CPU + OpenImageDenoise",
-    "render_seconds": 23.8,
+    "render_seconds": 26.2,
     "blender": "5.3.0",
     "asset": "track.turnout-up-no15-136-141lb-lh"
   },
@@ -68,9 +68,9 @@
       1800,
       1200
     ],
-    "samples": 32,
+    "samples": 24,
     "engine": "Cycles CPU + OpenImageDenoise",
-    "render_seconds": 32.1,
+    "render_seconds": 44.0,
     "blender": "5.3.0",
     "asset": "track.turnout-up-no15-136-141lb-lh"
   },
@@ -93,9 +93,59 @@
       1800,
       1200
     ],
-    "samples": 32,
+    "samples": 24,
     "engine": "Cycles CPU + OpenImageDenoise",
-    "render_seconds": 27.3,
+    "render_seconds": 39.9,
+    "blender": "5.3.0",
+    "asset": "track.turnout-up-no15-136-141lb-lh"
+  },
+  "low_along": {
+    "camera": {
+      "location": [
+        -10.0,
+        0.0,
+        1.2
+      ],
+      "target": [
+        33.7072311488338,
+        0.8,
+        0.0
+      ],
+      "ortho_scale": null,
+      "lens_mm": 35
+    },
+    "resolution": [
+      1920,
+      1080
+    ],
+    "samples": 24,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "render_seconds": 37.5,
+    "blender": "5.3.0",
+    "asset": "track.turnout-up-no15-136-141lb-lh"
+  },
+  "with_train": {
+    "camera": {
+      "location": [
+        47.7072311488338,
+        -9.0,
+        3.0
+      ],
+      "target": [
+        15.707231148833799,
+        1.0,
+        1.6
+      ],
+      "ortho_scale": null,
+      "lens_mm": 30
+    },
+    "resolution": [
+      1920,
+      1080
+    ],
+    "samples": 24,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "render_seconds": 22.6,
     "blender": "5.3.0",
     "asset": "track.turnout-up-no15-136-141lb-lh"
   }
