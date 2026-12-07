@@ -41,7 +41,7 @@ def test_sourcing_rules(sid):
             assert not p["sources"], path
     assert s["layout"]["arrangement"]["status"] == "assumed"          # order is not in the sources
     assert s["layout"]["track_spacing"]["status"] == "assumed"
-    assert s["layout"]["platform_counts"]["status"] == "sourced"
+    assert s["layout"]["platform_counts"]["status"] == ("assumed" if sid in ("gta.acton", "gta.courtice") else "sourced")
     assert "branding" in s and "logos" in s["branding"]
 
 

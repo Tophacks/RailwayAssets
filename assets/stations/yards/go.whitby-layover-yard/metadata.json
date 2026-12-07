@@ -1,0 +1,294 @@
+{
+  "schema_version": "0.1.0",
+  "asset_id": "go.whitby-layover-yard",
+  "name": "Whitby Layover Yard - GENERIC LAYOUT, PLANNING MODEL",
+  "category": "yard",
+  "prototype_manufacturer": "n/a (infrastructure)",
+  "operator": "GO Transit",
+  "model_version": "0.1.0",
+  "status": "AWAITING VISUAL REVIEW",
+  "status_note": "Generated from the yard spec: sourced facts about what the facility has and does; the track plan is an assumed generic ladder; not founder approved.",
+  "dimensions": {
+    "length": 699.212,
+    "width": 69.65,
+    "height": 14.1
+  },
+  "track_gauge": 1.435,
+  "coordinate_system": {
+    "units": "m",
+    "forward": "+X (Blender, the yard lead); glTF +X",
+    "up": "+Z (Blender); glTF +Y",
+    "origin": "x = 0 at the start of the lead ladder; y = 0 on the lead; top of rail z = 0",
+    "reference": "docs/YARDS.md"
+  },
+  "lods": [
+    {
+      "level": 0,
+      "triangles": 15184,
+      "objects": 3,
+      "per_object_triangles": {
+        "yard_facilities": 1160,
+        "yard_ground": 12,
+        "yard_tracks": 14012
+      },
+      "materials": [
+        "stn_brick",
+        "stn_canopy_roof",
+        "stn_fence_wire",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tunnel_concrete",
+        "yrd_ballast",
+        "yrd_concrete_sleeper",
+        "yrd_rail_head"
+      ],
+      "bbox_min": [
+        -35.0,
+        -38.5,
+        -0.77
+      ],
+      "bbox_max": [
+        664.2116,
+        31.15,
+        14.1
+      ],
+      "file": "exports/glb/stations/yards/go.whitby-layover-yard.lod0.glb",
+      "bytes": 631836,
+      "content_digest": "6a1e85e27558aae7ff381eccfea61151ab8193599f9d8496cbb67fff016effcc"
+    },
+    {
+      "level": 1,
+      "triangles": 6540,
+      "objects": 3,
+      "per_object_triangles": {
+        "yard_facilities": 544,
+        "yard_ground": 12,
+        "yard_tracks": 5984
+      },
+      "materials": [
+        "stn_brick",
+        "stn_canopy_roof",
+        "stn_fence_wire",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tunnel_concrete",
+        "yrd_ballast",
+        "yrd_concrete_sleeper",
+        "yrd_rail_head"
+      ],
+      "bbox_min": [
+        -35.0,
+        -38.5,
+        -0.77
+      ],
+      "bbox_max": [
+        664.2116,
+        31.15,
+        14.1
+      ],
+      "file": "exports/glb/stations/yards/go.whitby-layover-yard.lod1.glb",
+      "bytes": 227488,
+      "content_digest": "a6bd6473ba7396929be7dc8b08a4a3683c864c88d4bc30faba2b407a1264e055"
+    },
+    {
+      "level": 2,
+      "triangles": 404,
+      "objects": 3,
+      "per_object_triangles": {
+        "yard_facilities": 24,
+        "yard_ground": 12,
+        "yard_tracks": 368
+      },
+      "materials": [
+        "stn_brick",
+        "stn_canopy_roof",
+        "stn_fence_wire",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tunnel_concrete",
+        "yrd_ballast",
+        "yrd_concrete_sleeper",
+        "yrd_rail_head"
+      ],
+      "bbox_min": [
+        -35.0,
+        -38.5,
+        -0.77
+      ],
+      "bbox_max": [
+        664.2116,
+        31.15,
+        3.4
+      ],
+      "file": "exports/glb/stations/yards/go.whitby-layover-yard.lod2.glb",
+      "bytes": 19440,
+      "content_digest": "d616949a8917786767930e82bdd646010350b873e37b20900fb3b93822af1993"
+    }
+  ],
+  "materials": [
+    "stn_brick",
+    "stn_canopy_roof",
+    "stn_fence_wire",
+    "stn_ground_grass",
+    "stn_lamp_white_off",
+    "stn_platform_concrete",
+    "stn_pole_black",
+    "stn_roof_metal",
+    "stn_steel_dark",
+    "stn_tunnel_concrete",
+    "yrd_ballast",
+    "yrd_concrete_sleeper",
+    "yrd_rail_head"
+  ],
+  "liveries": [
+    "generic-unbranded"
+  ],
+  "signage_option": "neutral",
+  "components": [
+    {
+      "id": "yard_tracks",
+      "kind": "lead_and_branch_tracks"
+    },
+    {
+      "id": "yard_facilities",
+      "kind": "sheds_wash_fuel_fence_lights"
+    },
+    {
+      "id": "yard_ground",
+      "kind": "ground"
+    }
+  ],
+  "sockets": [
+    {
+      "id": "origin",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "note": "see coordinate_system"
+    }
+  ],
+  "physical_spec": "specifications/stations/yards/go.whitby-layover-yard.json",
+  "generator": "generators/infrastructure/yard_builder.py (yard_kit.py, yard_layout.py)",
+  "build_script": "scripts/build_yard.py",
+  "dimension_checks": [
+    {
+      "name": "track_count",
+      "spec": 3,
+      "model": 3,
+      "tolerance": 0,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.whitby-layover-yard.T1]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.whitby-layover-yard.T1]",
+      "spec": -7.35,
+      "model": -7.35,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.whitby-layover-yard.T1]",
+      "spec": 363.321,
+      "model": 363.321,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.whitby-layover-yard.T2]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.whitby-layover-yard.T2]",
+      "spec": 7.35,
+      "model": 7.35,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.whitby-layover-yard.T2]",
+      "spec": 363.321,
+      "model": 363.321,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.whitby-layover-yard.T3]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.whitby-layover-yard.T3]",
+      "spec": -14.7,
+      "model": -14.7,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.whitby-layover-yard.T3]",
+      "spec": 363.321,
+      "model": 363.321,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    }
+  ],
+  "sources": [
+    "metrolinx-layover-article-2025",
+    "metrolinx-rmf-std-001",
+    "wikipedia-go-rail-services"
+  ],
+  "licence": "CC-BY-NC-SA-4.0",
+  "copyright": "(c) 2026 Tophacks",
+  "attribution": "RailwayAssets by Tophacks - https://github.com/Tophacks/railwayassets (CC BY-NC-SA 4.0)",
+  "commercial_use": "Not permitted without a separate written licence from Tophacks (COMMERCIAL-LICENSING.md).",
+  "branding": "No trademarks, wordmarks or logos reproduced; blank signage only.",
+  "validation": {
+    "visual": "AWAITING VISUAL REVIEW",
+    "geometric": "GENERATED",
+    "physical": "NOT STARTED"
+  },
+  "known_limitations": [
+    "Track counts, spacing (apart from the sourced 7.35 m service-road value), frog number, radii and lengths are assumptions; the real yard differs.",
+    "Turnouts are drawn as S-curves with a curvature step (planning geometry), not turnout components with frogs and switches.",
+    "Facilities are generic sheds, a wash portal and a fuel stand; no real building outlines.",
+    "No photograph or map was used; do not treat the geometry as a depiction.",
+    "Signs are blank; no operator logos or lettering.",
+    "Not modelled: signalling and interlocking; crossovers and the real turnout ladder; buildings other than generic sheds; roads, parking and the exact yard outline; grades and drainage; overhead/wayside power equipment details"
+  ],
+  "generated_utc": "2026-12-07T14:24:21+00:00",
+  "blender": "5.3.0"
+}

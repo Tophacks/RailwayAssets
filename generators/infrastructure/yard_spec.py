@@ -55,5 +55,5 @@ def capacity_report(spec, y: yl.Yard | None = None) -> dict:
     y = y or yard_from_spec(spec)
     u, g = v(spec, "layout", "unit_length"), v(spec, "layout", "unit_gap")
     model = y.total_capacity("stabling", u, g)
-    src = spec["facts"].get("storage_capacity")
+    src = spec["facts"].get("storage_capacity") or spec["facts"].get("trains_stored") or spec["facts"].get("trains_planned")
     return dict(model=model, sourced=src["value"] if src else None, ok=(src is None) or model >= src["value"])

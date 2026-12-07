@@ -1267,6 +1267,72 @@
         "Opened 1985; operational turntable at the west end; wye built from an industrial spur on the east",
         "Bisected by the Islington Avenue flyover; GO's Lakeshore West line separates it from Willowbrook"
       ]
+    },
+    "wikipedia-kennedy-go": {
+        "title": "Kennedy GO station (Wikipedia: Kennedy station)",
+        "publisher": "Wikipedia (CC BY-SA 4.0)",
+        "year": 2026,
+        "url": "https://en.wikipedia.org/wiki/Kennedy_station",
+        "type": "encyclopedia",
+        "accessed": "2026-12-07",
+        "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+        "key_facts": [
+            "1 side platform(s)",
+            "0 island platform(s)",
+            "1 track(s) modelled"
+        ]
+    },
+    "wikipedia-acton-go": {
+        "title": "Acton GO station (Wikipedia: Acton GO station)",
+        "publisher": "Wikipedia (CC BY-SA 4.0)",
+        "year": 2026,
+        "url": "https://en.wikipedia.org/wiki/Acton_GO_station",
+        "type": "encyclopedia",
+        "accessed": "2026-12-07",
+        "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+        "key_facts": [
+            "no platform/track counts stated; layout counts are assumptions"
+        ]
+    },
+    "wikipedia-courtice-go": {
+        "title": "Courtice GO (planned) station (Wikipedia: Courtice GO station)",
+        "publisher": "Wikipedia (CC BY-SA 4.0)",
+        "year": 2026,
+        "url": "https://en.wikipedia.org/wiki/Courtice_GO_station",
+        "type": "encyclopedia",
+        "accessed": "2026-12-07",
+        "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+        "key_facts": [
+            "no platform/track counts stated; layout counts are assumptions"
+        ]
+    },
+    "wikipedia-bowmanville-go": {
+        "title": "Bowmanville GO (planned) station (Wikipedia: Bowmanville GO station)",
+        "publisher": "Wikipedia (CC BY-SA 4.0)",
+        "year": 2026,
+        "url": "https://en.wikipedia.org/wiki/Bowmanville_GO_station",
+        "type": "encyclopedia",
+        "accessed": "2026-12-07",
+        "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+        "key_facts": [
+            "0 side platform(s)",
+            "1 island platform(s)",
+            "2 track(s) modelled"
+        ]
+    },
+    "wikipedia-go-rail-services": {
+      "title": "GO Transit rail services (Wikipedia), section 'Train layovers'",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/GO_Transit_rail_services",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw)",
+      "key_facts": [
+        "Table of 14 layover facilities with address and number of trains stored (undated, partly marked 'as of September 2023')",
+        "Stouffville Yard (Old Elm GO) consists of 6 tracks and stores 6 trains",
+        "Planned: a storage facility on the Richmond Hill line south of Oriole GO near York Mills Road; a layover for five trains parallel to Lakeshore East just east of Midland Avenue"
+      ]
     }
   }
 }

@@ -16,3 +16,5 @@ live state. The lead integration session owns this file.
 | Spec-driven GTA stations: 42 more (Lakeshore, Barrie, Richmond Hill, Stouffville, Milton lines) | GENERATED (AWAITING VISUAL REVIEW; layouts assumed, not surveyed) |
 | GO and VIA yards (8): specs, planning model, GLB LOD0-2, renders | GENERATED (AWAITING VISUAL REVIEW; track plan assumed; facts sourced) |
 | Not built: Kennedy, Acton, Courtice, Bowmanville; other layovers | NOT STARTED |
+| gta.brampton | FOUNDER APPROVED (visual, 2026-12-07); engineering NOT VALIDATED |
+| Stations Kennedy, Acton, Courtice, Bowmanville; 19 yards in total | GENERATED (AWAITING VISUAL REVIEW) |

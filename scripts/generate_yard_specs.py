@@ -16,7 +16,13 @@ SRC = REPO / "references" / "sources.json"
 
 STD, ART, WW, WH, WV = ("metrolinx-rmf-std-001", "metrolinx-layover-article-2025", "wikipedia-willowbrook-rmf",
                         "wikipedia-whitby-rmf", "wikipedia-via-tmc")
+GRS = "wikipedia-go-rail-services"
 NEW_SOURCES = {
+    GRS: dict(title="GO Transit rail services (Wikipedia), section 'Train layovers'", publisher="Wikipedia (CC BY-SA 4.0)", year=2026,
+              url="https://en.wikipedia.org/wiki/GO_Transit_rail_services", type="encyclopedia", accessed="2026-12-07", retrieval="raw wikitext (index.php action=raw)",
+              key_facts=["Table of 14 layover facilities with address and number of trains stored (undated, partly marked 'as of September 2023')",
+                         "Stouffville Yard (Old Elm GO) consists of 6 tracks and stores 6 trains",
+                         "Planned: a storage facility on the Richmond Hill line south of Oriole GO near York Mills Road; a layover for five trains parallel to Lakeshore East just east of Midland Avenue"]),
     STD: dict(title="Rail Maintenance & Storage Facilities Standard MX-RMF-STD-001, Rev 00", publisher="Metrolinx", year=2023,
               url="https://assets.metrolinx.com/image/upload/v1738255786/Documents/Engineering/Rail_maintenance_and_storage_facilities_standard.pdf",
               type="owner_standard", accessed="2026-12-07", retrieval="full_text (text search)",
@@ -133,29 +139,55 @@ via = yard("via.toronto-maintenance-centre", "VIA Rail Toronto Maintenance Centr
            not_modelled=["the wye", "Islington Avenue flyover that bisects the yard", "training complex", "wheel lathe and other shops not verified in a retrieved source"])
 
 
-def layover(yid, name, tracks, unit, facts, fns, extra_groups=(), per_track=1, notes=(), mun="Greater Toronto Area, ON"):
-    return yard(yid, name, "GO Transit", "layover", facts, fns, [("stabling", tracks)] + list(extra_groups), unit, per_track=per_track, not_modelled=notes, municipality=mun)
+def layover(yid, name, trains, unit, facts, fns, extra_groups=(), notes=(), mun="Greater Toronto Area, ON", operator="GO Transit"):
+    """One train per stabling track (the Stouffville Yard row gives 6 tracks / 6 trains); track count = trains stored."""
+    return yard(yid, name, operator, "layover", facts, fns, [("stabling", trains)] + list(extra_groups), unit, per_track=1, not_modelled=notes, municipality=mun)
 
 
 wayside = fn("wayside-power", "stabling", "Wayside power keeps onboard systems running so engines can be shut off overnight.", S, [ART], "Stated for layover yards in general; whether this yard has it is not stated.")
 common_facts = {"layover_system": P(14, "layover yards", S, [ART], "System-wide count; this yard is one of them.")}
+GO12 = P(UNIT_GO, "m", S, [STD], "Maximum length of a 2L + 12-car train; the length of train actually stored here is not stated.")
+store = lambda trains, addr, note="": {"trains_stored": P(trains, "trains", S, [GRS], "Wikipedia layover table (undated)." + note), "address": P(addr, "-", S, [GRS])}
+stor_fn = lambda: fn("storage", "stabling", "Stores trains between trips.", S, [GRS, ART])
 lay = [
-    layover("go.bathurst-north-yard", "Bathurst North Yard", 4, P(UNIT_GO, "m", S, [STD]), dict(common_facts, role=P("downtown layover, busy on weekdays after the morning peak", "-", S, [ART])),
+    layover("go.bathurst-north-yard", "Bathurst North Yard", 7, GO12, dict(common_facts, **store(7, "355 Front Street West, Toronto", " Originally CN; transferred to GO in the 1980s and opened 1987."),
+            role=P("downtown layover, busy on weekdays after the morning peak", "-", S, [ART])),
             [fn("midday-storage", "stabling", "Stores trains after the morning peak, close to Union Station, ready for afternoon trips.", S, [ART]), wayside]),
-    layover("go.don-yard", "Don Yard", 4, P(UNIT_GO, "m", S, [STD]), dict(common_facts, role=P("downtown layover, busy on weekdays after the morning peak", "-", S, [ART])),
+    layover("go.don-yard", "Don Yard", 10, GO12, dict(common_facts, **store(10, "470 Lake Shore Boulevard East, Toronto"), role=P("downtown layover, busy on weekdays after the morning peak", "-", S, [ART])),
             [fn("midday-storage", "stabling", "Stores trains after the morning peak, close to Union Station, ready for afternoon trips.", S, [ART]), wayside]),
-    layover("go.barrie-layover", "Barrie Layover", 4, P(UNIT_GO, "m", S, [STD]), dict(common_facts, role=P("outlying layover, busier overnight", "-", S, [ART])),
-            [fn("overnight-storage", "stabling", "Stores trains overnight for the morning service.", S, [ART]), wayside], mun="Barrie, ON (outside the GTA proper)"),
-    layover("go.georgetown-layover", "Georgetown Layover", 3, P(200.0, "m", A, (), "Cannot store 12-car trains (Metrolinx article); the length of train it does hold is not stated, so a shorter unit is assumed."),
-            dict(common_facts, **{"twelve_car_storage": P(False, "-", S, [ART], "The article says Heritage Road can store 12-car trains, which Georgetown cannot.")}),
+    layover("go.barrie-layover", "Barrie Layover (Allandale)", 6, GO12, dict(common_facts, **store(6, "24 Essa Road, Barrie", " The Wikipedia row is 'Allandale GO Station'; that it is the Metrolinx 'Barrie Layover' is an assumption."),
+            role=P("outlying layover, busier overnight (Metrolinx article)", "-", S, [ART])),
+            [fn("overnight-storage", "stabling", "Stores trains overnight for the morning service.", S, [ART]), wayside], mun="Barrie, ON"),
+    layover("go.georgetown-layover", "Georgetown Layover", 4, P(200.0, "m", A, (), "Cannot store 12-car trains (Metrolinx article); the length of train it does hold is not stated, so a shorter unit is assumed."),
+            dict(common_facts, **store(4, "55 Queen Street, Georgetown"), **{"twelve_car_storage": P(False, "-", S, [ART], "The article says Heritage Road can store 12-car trains, which Georgetown cannot.")}),
             [fn("overnight-storage", "stabling", "Stores trains on the Kitchener line; superseded in part by Heritage Road.", S, [ART]), wayside], mun="Georgetown, ON"),
-    layover("go.heritage-road-layover", "Heritage Road Layover (under construction)", 4, P(UNIT_GO, "m", S, [STD], "Sized for 12-car trains."),
+    layover("go.heritage-road-layover", "Heritage Road Layover (under construction)", 4, GO12,
             dict(common_facts, **{"status": P("under construction (2025)", "-", S, [ART]), "max_cars": P(12, "cars", S, [ART])}),
             [fn("storage", "stabling", "Stores trains up to 12 cars for the Kitchener line, near Mount Pleasant GO.", S, [ART]),
              fn("fuelling", "fuelling", "Fuelling infrastructure to avoid midday trips to maintenance yards.", S, [ART]),
              fn("toilet-servicing", "stabling", "Toilet tank servicing.", S, [ART]), fn("light-cleaning", "stabling", "Light cleaning and minor maintenance.", S, [ART]), wayside],
-            extra_groups=[("fuelling", 1)], mun="Brampton, ON",
-            notes=["the real design (published only as an artist's rendering)"]),
+            extra_groups=[("fuelling", 1)], mun="Brampton, ON", notes=["the real design (published only as an artist's rendering)"]),
+    layover("go.bradford-layover", "Bradford Layover (temporary)", 3, GO12, dict(common_facts, **store(3, "300 Holland Street East, Bradford", " Marked temporary; an EA for a permanent facility was in progress.")),
+            [stor_fn(), wayside], mun="Bradford, ON"),
+    layover("go.hamilton-go-centre-layover", "Hamilton GO Centre Layover", 4, GO12, dict(common_facts, **store(4, "36 Hunter Street East, Hamilton")), [stor_fn(), wayside], mun="Hamilton, ON (outside the GTA proper)"),
+    layover("go.kitchener-park-street-layover", "Kitchener (Park Street) Layover", 2, GO12, dict(common_facts, **store(2, "575 King Street West, Kitchener", " Both Kitchener yards were in use as of September 2023.")),
+            [stor_fn(), wayside], mun="Kitchener, ON (outside the GTA)"),
+    layover("go.kitchener-shirley-layover", "Kitchener (Shirley Avenue) Layover", 4, GO12, dict(common_facts, **store(4, "200 Shirley Avenue, Kitchener")), [stor_fn(), wayside], mun="Kitchener, ON (outside the GTA)"),
+    layover("go.lewis-road-layover", "Lewis Road Layover", 4, GO12, dict(common_facts, **store(4, "Lewis Road, Hamilton"), role=P("outlying layover, busier overnight (Metrolinx article)", "-", S, [ART])),
+            [fn("overnight-storage", "stabling", "Stores trains overnight for the morning service.", S, [ART]), wayside], mun="Hamilton, ON (outside the GTA proper)"),
+    layover("go.stouffville-yard", "Stouffville Yard (Old Elm)", 6, GO12, dict(common_facts, **store(6, "6840 Bethesda Road, Stouffville", " The table notes the yard consists of 6 tracks.")),
+            [stor_fn(), wayside], mun="Whitchurch-Stouffville, ON"),
+    layover("go.milton-yard", "Milton Yard", 10, GO12, dict(common_facts, **store(10, "7374 5th Line, Milton")), [stor_fn(), wayside], mun="Milton, ON"),
+    layover("go.whitby-layover-yard", "Whitby Layover Yard", 3, GO12, dict(common_facts, **store(3, "1300 Henry Street, Whitby")), [stor_fn(), wayside], mun="Whitby, ON"),
+    layover("up.express-storage-track", "UP Express Storage Track", 1, P(100.0, "m", A, (), "UP Express train length is not stated in a source read; an assumed placeholder."),
+            {"trains_stored": P(1, "trains", S, [GRS], "Wikipedia layover table: for use by UP Express."), "address": P("175 City View Drive, Toronto", "-", S, [GRS])},
+            [fn("storage", "stabling", "Storage track for UP Express.", S, [GRS])], mun="Toronto, ON", operator="UP Express"),
+    layover("go.richmond-hill-storage-planned", "Richmond Hill line storage facility (planned)", 4, GO12,
+            {"status": P("planned: south of Oriole GO near York Mills Road", "-", S, [GRS], "Track count is an assumption; Wikipedia gives no size.")},
+            [fn("storage", "stabling", "Planned storage facility on the Richmond Hill line.", S, [GRS])], mun="Toronto, ON", notes=["the real design (not published in a source read)"]),
+    layover("go.lakeshore-east-layover-planned", "Lakeshore East layover (planned, 5 trains)", 5, GO12,
+            {"status": P("planned: parallel to Lakeshore East just east of Midland Avenue", "-", S, [GRS]), "trains_planned": P(5, "trains", S, [GRS])},
+            [fn("storage", "stabling", "Planned layover for five trains.", S, [GRS])], mun="Toronto, ON", notes=["the real design (not published in a source read)"]),
 ]
 ALL = [willow, wh, via] + lay
 

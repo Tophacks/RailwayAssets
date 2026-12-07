@@ -27,6 +27,24 @@
    ],
    "note": "System-wide count; this yard is one of them."
   },
+  "trains_stored": {
+   "value": 4,
+   "unit": "trains",
+   "status": "sourced",
+   "sources": [
+    "wikipedia-go-rail-services"
+   ],
+   "note": "Wikipedia layover table (undated)."
+  },
+  "address": {
+   "value": "55 Queen Street, Georgetown",
+   "unit": "-",
+   "status": "sourced",
+   "sources": [
+    "wikipedia-go-rail-services"
+   ],
+   "note": ""
+  },
   "twelve_car_storage": {
    "value": false,
    "unit": "-",
@@ -64,7 +82,7 @@
    "value": [
     [
      "stabling",
-     3
+     4
     ]
    ],
    "unit": "sequence outward from the lead",

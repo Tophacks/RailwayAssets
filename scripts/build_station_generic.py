@@ -34,7 +34,8 @@ BARRIE = ["gta.downsview-park", "gta.rutherford", "gta.maple", "gta.king-city", 
 RICHMOND_HILL = ["gta.oriole", "gta.old-cummer", "gta.langstaff", "gta.richmond-hill", "gta.gormley"]
 STOUFFVILLE = ["gta.agincourt", "gta.milliken", "gta.unionville", "gta.centennial", "gta.markham", "gta.mount-joy", "gta.stouffville", "gta.old-elm"]
 MILTON = ["gta.kipling", "gta.dixie", "gta.cooksville", "gta.erindale", "gta.streetsville", "gta.meadowvale", "gta.lisgar", "gta.milton"]
-ALL = KITCHENER_LINE + LAKESHORE + BARRIE + RICHMOND_HILL + STOUFFVILLE + MILTON
+MISSING = ["gta.kennedy", "gta.acton", "gta.courtice", "gta.bowmanville"]   # Acton/Courtice counts are assumed (no data); Courtice/Bowmanville are planned
+ALL = KITCHENER_LINE + LAKESHORE + BARRIE + RICHMOND_HILL + STOUFFVILLE + MILTON + MISSING
 WIKI = lambda sid: f"wikipedia-{sid.split('.')[1]}-go"
 
 

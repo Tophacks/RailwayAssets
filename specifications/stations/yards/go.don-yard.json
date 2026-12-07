@@ -27,6 +27,24 @@
    ],
    "note": "System-wide count; this yard is one of them."
   },
+  "trains_stored": {
+   "value": 10,
+   "unit": "trains",
+   "status": "sourced",
+   "sources": [
+    "wikipedia-go-rail-services"
+   ],
+   "note": "Wikipedia layover table (undated)."
+  },
+  "address": {
+   "value": "470 Lake Shore Boulevard East, Toronto",
+   "unit": "-",
+   "status": "sourced",
+   "sources": [
+    "wikipedia-go-rail-services"
+   ],
+   "note": ""
+  },
   "role": {
    "value": "downtown layover, busy on weekdays after the morning peak",
    "unit": "-",
@@ -64,7 +82,7 @@
    "value": [
     [
      "stabling",
-     4
+     10
     ]
    ],
    "unit": "sequence outward from the lead",
@@ -116,7 +134,7 @@
    "sources": [
     "metrolinx-rmf-std-001"
    ],
-   "note": ""
+   "note": "Maximum length of a 2L + 12-car train; the length of train actually stored here is not stated."
   },
   "unit_gap": {
    "value": 5.0,

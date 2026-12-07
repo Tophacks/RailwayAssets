@@ -9,8 +9,8 @@
   "status": "AWAITING VISUAL REVIEW",
   "status_note": "Generated from the yard spec: sourced facts about what the facility has and does; the track plan is an assumed generic ladder; not founder approved.",
   "dimensions": {
-    "length": 744.212,
-    "width": 77.0,
+    "length": 996.352,
+    "width": 99.05,
     "height": 14.1
   },
   "track_gauge": 1.435,
@@ -24,12 +24,12 @@
   "lods": [
     {
       "level": 0,
-      "triangles": 20224,
+      "triangles": 37652,
       "objects": 3,
       "per_object_triangles": {
-        "yard_facilities": 1232,
+        "yard_facilities": 1680,
         "yard_ground": 12,
-        "yard_tracks": 18980
+        "yard_tracks": 35960
       },
       "materials": [
         "stn_brick",
@@ -48,26 +48,26 @@
       ],
       "bbox_min": [
         -35.0,
-        -38.5,
+        -53.2,
         -0.77
       ],
       "bbox_max": [
-        709.2116,
-        38.5,
+        961.3522,
+        45.85,
         14.1
       ],
       "file": "exports/glb/stations/yards/go.bathurst-north-yard.lod0.glb",
-      "bytes": 834492,
-      "content_digest": "fe135437c5c405e9ddd309073f5fcb9d36c433b0e0b19fdec43829dfef6eb566"
+      "bytes": 1536012,
+      "content_digest": "a8107728d4d61868ce7bf4c96f734978fa2b475076c77d21170dffaa43d0221c"
     },
     {
       "level": 1,
-      "triangles": 8676,
+      "triangles": 16052,
       "objects": 3,
       "per_object_triangles": {
-        "yard_facilities": 568,
+        "yard_facilities": 768,
         "yard_ground": 12,
-        "yard_tracks": 8096
+        "yard_tracks": 15272
       },
       "materials": [
         "stn_brick",
@@ -86,26 +86,26 @@
       ],
       "bbox_min": [
         -35.0,
-        -38.5,
+        -53.2,
         -0.77
       ],
       "bbox_max": [
-        709.2116,
-        38.5,
+        961.3522,
+        45.85,
         14.1
       ],
       "file": "exports/glb/stations/yards/go.bathurst-north-yard.lod1.glb",
-      "bytes": 295792,
-      "content_digest": "467c440cf25d66ee97018b3d7381b3ee7687fbe88dfe464b82d54c3c3c4bb3a4"
+      "bytes": 532464,
+      "content_digest": "75a4cddf3f4e2b3c4b67fd2620cd0ac9ce23dd372163183ab2bfbb9bed008078"
     },
     {
       "level": 2,
-      "triangles": 532,
+      "triangles": 952,
       "objects": 3,
       "per_object_triangles": {
         "yard_facilities": 24,
         "yard_ground": 12,
-        "yard_tracks": 496
+        "yard_tracks": 916
       },
       "materials": [
         "stn_brick",
@@ -124,17 +124,17 @@
       ],
       "bbox_min": [
         -35.0,
-        -38.5,
+        -53.2,
         -0.77
       ],
       "bbox_max": [
-        709.2116,
-        38.5,
+        961.3522,
+        45.85,
         3.4
       ],
       "file": "exports/glb/stations/yards/go.bathurst-north-yard.lod2.glb",
-      "bytes": 24236,
-      "content_digest": "87a32b5984f4cbddfa0a2013c16488d4f203a7c5ffaff560dd78df3bf4826308"
+      "bytes": 39748,
+      "content_digest": "71599753434315063839a46f38be721076b9aca4f71c190034b117af24dd2b3e"
     }
   ],
   "materials": [
@@ -187,8 +187,8 @@
   "dimension_checks": [
     {
       "name": "track_count",
-      "spec": 4,
-      "model": 4,
+      "spec": 7,
+      "model": 7,
       "tolerance": 0,
       "passed": true,
       "source": "spec (assumed)"
@@ -288,11 +288,84 @@
       "tolerance": 0.01,
       "passed": true,
       "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.bathurst-north-yard.T5]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.bathurst-north-yard.T5]",
+      "spec": -22.05,
+      "model": -22.05,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.bathurst-north-yard.T5]",
+      "spec": 363.321,
+      "model": 363.321,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.bathurst-north-yard.T6]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.bathurst-north-yard.T6]",
+      "spec": 22.05,
+      "model": 22.05,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.bathurst-north-yard.T6]",
+      "spec": 363.321,
+      "model": 363.321,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.bathurst-north-yard.T7]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.bathurst-north-yard.T7]",
+      "spec": -29.4,
+      "model": -29.4,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.bathurst-north-yard.T7]",
+      "spec": 363.321,
+      "model": 363.321,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
     }
   ],
   "sources": [
     "metrolinx-layover-article-2025",
-    "metrolinx-rmf-std-001"
+    "metrolinx-rmf-std-001",
+    "wikipedia-go-rail-services"
   ],
   "licence": "CC-BY-NC-SA-4.0",
   "copyright": "(c) 2026 Tophacks",
@@ -312,6 +385,6 @@
     "Signs are blank; no operator logos or lettering.",
     "Not modelled: signalling and interlocking; crossovers and the real turnout ladder; buildings other than generic sheds; roads, parking and the exact yard outline; grades and drainage; overhead/wayside power equipment details"
   ],
-  "generated_utc": "2026-12-07T14:16:57+00:00",
+  "generated_utc": "2026-12-07T14:24:15+00:00",
   "blender": "5.3.0"
 }

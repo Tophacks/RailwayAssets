@@ -27,7 +27,7 @@ def params(d, path=()):
 
 
 def test_all_yards_present():
-    assert len(IDS) == 8
+    assert len(IDS) == 19
     assert {"go.willowbrook-rmf", "go.whitby-rmf", "via.toronto-maintenance-centre"} <= set(IDS)
 
 
@@ -150,7 +150,7 @@ def test_yard_from_spec_and_capacity(yid):
     assert all(t.length == pytest.approx(ys.v(s, "layout", "track_length")) for t in y.tracks)
     rep = ys.capacity_report(s, y)
     assert rep["ok"]
-    r = yl.service_plan(y, ys.units(s, 3), ys.dwell(s), ys.v(s, "service", "speed"), ys.v(s, "layout", "unit_gap"))
+    r = yl.service_plan(y, ys.units(s, min(3, rep["model"])), ys.dwell(s), ys.v(s, "service", "speed"), ys.v(s, "layout", "unit_gap"))
     assert r["unserved"] == []
 
 
@@ -211,3 +211,10 @@ def test_built_geometry_matches_spec(yid):
         sel = co[(np.abs(co[:, 0] - xe) < 0.5) & (np.abs(co[:, 1] - t.side * t.offset) < 3.0)]
         assert len(sel) and abs(0.5 * (sel[:, 1].min() + sel[:, 1].max()) - t.side * t.offset) < 0.05
     assert co[:, 0].max() == pytest.approx(y.x_end, abs=1.0)
+
+
+def test_layover_capacity_equals_sourced_trains():
+    for yid in IDS:
+        s = ys.load_yard_spec(yid)
+        if s["yard_kind"] == "layover" and "trains_stored" in s["facts"]:
+            assert ys.capacity_report(s)["model"] == s["facts"]["trains_stored"]["value"], yid

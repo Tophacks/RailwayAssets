@@ -159,7 +159,7 @@
    "sources": [
     "metrolinx-rmf-std-001"
    ],
-   "note": "Sized for 12-car trains."
+   "note": "Maximum length of a 2L + 12-car train; the length of train actually stored here is not stated."
   },
   "unit_gap": {
    "value": 5.0,

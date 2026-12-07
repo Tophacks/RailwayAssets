@@ -69,3 +69,9 @@ VISUAL REVIEW, engineering PROVISIONAL, NOT VALIDATED. The schema's category is 
 Status: OPEN
 The yard service model uses unit lengths only (353.321 m GO 12-car from MX-RMF-STD-001; 6 x 25.908 m assumed for VIA). Locomotive and car vehicles for GO would let yards be populated; no
 dynamics (acceleration, braking, coupling) is modelled.
+
+## H-011 stations -> integration: register 4 stations, 11 more yards, Brampton approved
+Status: OPEN
+Stations gta.kennedy, gta.acton, gta.courtice, gta.bowmanville (same shape as H-008; Acton/Courtice counts assumed; Courtice/Bowmanville planned). Yards: add to H-009 the 11 further ids under
+`specifications/stations/yards/` (19 in total, listed in docs/YARDS.md). **gta.brampton is now FOUNDER APPROVED (visual only)** via `assets/stations/gta.brampton/approval.json` dated 2026-12-07,
+digest-bound to the current exports; the registry row should change from AWAITING VISUAL REVIEW accordingly. Engineering validation stays NOT VALIDATED (OI-3, OI-4).

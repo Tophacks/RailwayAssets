@@ -536,6 +536,391 @@
    "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
   },
   {
+   "station": "gta.acton",
+   "parameter": "layout.arrangement",
+   "value": [
+    "P:side",
+    "T"
+   ],
+   "unit": "sequence north to south (T track, P platform)",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Counts of platforms and tracks are sourced; their ORDER and which tracks each platform serves are not stated in the sources read. Chosen so that every counted platform serves at least one counted track."
+  },
+  {
+   "station": "gta.acton",
+   "parameter": "layout.platform_counts",
+   "value": {
+    "side": 1
+   },
+   "unit": "count",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Wikipedia gives no platform or track data for Acton; one side platform and one track are assumed."
+  },
+  {
+   "station": "gta.acton",
+   "parameter": "layout.track_count",
+   "value": 1,
+   "unit": "count",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Wikipedia gives no platform or track data for Acton; one side platform and one track are assumed."
+  },
+  {
+   "station": "gta.acton",
+   "parameter": "layout.track_spacing",
+   "value": 4.5,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Placeholder, as for Brampton. No source."
+  },
+  {
+   "station": "gta.acton",
+   "parameter": "layout.platform_length",
+   "value": 315.0,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "DS-04 planning length (not as-built). Real platform lengths are not known."
+  },
+  {
+   "station": "gta.acton",
+   "parameter": "layout.side_platform_width",
+   "value": 4.9,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "DS-04 planning width (not as-built)."
+  },
+  {
+   "station": "gta.acton",
+   "parameter": "layout.island_platform_width",
+   "value": 7.8,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "DS-04 R02 Table 5-1 minimum, used as a placeholder (not as-built)."
+  },
+  {
+   "station": "gta.acton",
+   "parameter": "platform.height_atr",
+   "value": 0.127,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-level-boarding-part1-rev01",
+    "metrolinx-gts-3004-sheet2"
+   ],
+   "source_documents": [
+    "Level Boarding - Part 1: Passive Protection, Revision 01",
+    "GO Track Standard GTS-3004, curved platform adjustments (sheet 2: tables and worked example)"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2020
+   ],
+   "document_revision": [
+    "Revision 01",
+    "sheet 2 (revision not recorded)"
+   ],
+   "page_or_section": [
+    "section not recorded (text search)",
+    "tables not transcribed"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "gta.acton",
+   "parameter": "platform.edge_offset_tangent",
+   "value": 1.632,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-level-boarding-part1-rev01",
+    "metrolinx-gts-3004-sheet2"
+   ],
+   "source_documents": [
+    "Level Boarding - Part 1: Passive Protection, Revision 01",
+    "GO Track Standard GTS-3004, curved platform adjustments (sheet 2: tables and worked example)"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2020
+   ],
+   "document_revision": [
+    "Revision 01",
+    "sheet 2 (revision not recorded)"
+   ],
+   "page_or_section": [
+    "section not recorded (text search)",
+    "tables not transcribed"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "gta.acton",
+   "parameter": "platform.edge_strip_width",
+   "value": 0.61,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-level-boarding-part1-rev01"
+   ],
+   "source_documents": [
+    "Level Boarding - Part 1: Passive Protection, Revision 01"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2020
+   ],
+   "document_revision": [
+    "Revision 01"
+   ],
+   "page_or_section": [
+    "section not recorded (text search)"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "gta.acton",
+   "parameter": "furniture.shelter_spacing",
+   "value": 40.0,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Generic: curved shelters every 40 m. No station-specific source."
+  },
+  {
+   "station": "gta.acton",
+   "parameter": "furniture.light_pole_spacing",
+   "value": 25.0,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Generic."
+  },
+  {
+   "station": "gta.acton",
+   "parameter": "furniture.canopy_underside_atr",
+   "value": 3.483,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-level-boarding-part1-rev01"
+   ],
+   "source_documents": [
+    "Level Boarding - Part 1: Passive Protection, Revision 01"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2020
+   ],
+   "document_revision": [
+    "Revision 01"
+   ],
+   "page_or_section": [
+    "section not recorded (text search)"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
    "station": "gta.agincourt",
    "parameter": "layout.arrangement",
    "value": [
@@ -3092,6 +3477,396 @@
   },
   {
    "station": "gta.bloor",
+   "parameter": "furniture.canopy_underside_atr",
+   "value": 3.483,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-level-boarding-part1-rev01"
+   ],
+   "source_documents": [
+    "Level Boarding - Part 1: Passive Protection, Revision 01"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2020
+   ],
+   "document_revision": [
+    "Revision 01"
+   ],
+   "page_or_section": [
+    "section not recorded (text search)"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "gta.bowmanville",
+   "parameter": "layout.arrangement",
+   "value": [
+    "T",
+    "P:island",
+    "T"
+   ],
+   "unit": "sequence north to south (T track, P platform)",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Counts of platforms and tracks are sourced; their ORDER and which tracks each platform serves are not stated in the sources read. Chosen so that every counted platform serves at least one counted track."
+  },
+  {
+   "station": "gta.bowmanville",
+   "parameter": "layout.platform_counts",
+   "value": {
+    "island": 1
+   },
+   "unit": "count",
+   "evidence_class": 5,
+   "class_name": "Engineering estimate",
+   "status": "sourced",
+   "source_ids": [
+    "wikipedia-bowmanville-go"
+   ],
+   "source_documents": [
+    "Bowmanville GO (planned) station (Wikipedia: Bowmanville GO station)"
+   ],
+   "issuing_organization": [
+    "Wikipedia (CC BY-SA 4.0)"
+   ],
+   "publication_year": [
+    2026
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Secondary web text; may be out of date."
+  },
+  {
+   "station": "gta.bowmanville",
+   "parameter": "layout.track_count",
+   "value": 2,
+   "unit": "count",
+   "evidence_class": 5,
+   "class_name": "Engineering estimate",
+   "status": "sourced",
+   "source_ids": [
+    "wikipedia-bowmanville-go"
+   ],
+   "source_documents": [
+    "Bowmanville GO (planned) station (Wikipedia: Bowmanville GO station)"
+   ],
+   "issuing_organization": [
+    "Wikipedia (CC BY-SA 4.0)"
+   ],
+   "publication_year": [
+    2026
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Secondary web text; may be out of date."
+  },
+  {
+   "station": "gta.bowmanville",
+   "parameter": "layout.track_spacing",
+   "value": 4.5,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Placeholder, as for Brampton. No source."
+  },
+  {
+   "station": "gta.bowmanville",
+   "parameter": "layout.platform_length",
+   "value": 315.0,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "DS-04 planning length (not as-built). Real platform lengths are not known."
+  },
+  {
+   "station": "gta.bowmanville",
+   "parameter": "layout.side_platform_width",
+   "value": 4.9,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "DS-04 planning width (not as-built)."
+  },
+  {
+   "station": "gta.bowmanville",
+   "parameter": "layout.island_platform_width",
+   "value": 7.8,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "DS-04 R02 Table 5-1 minimum, used as a placeholder (not as-built)."
+  },
+  {
+   "station": "gta.bowmanville",
+   "parameter": "platform.height_atr",
+   "value": 0.127,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-level-boarding-part1-rev01",
+    "metrolinx-gts-3004-sheet2"
+   ],
+   "source_documents": [
+    "Level Boarding - Part 1: Passive Protection, Revision 01",
+    "GO Track Standard GTS-3004, curved platform adjustments (sheet 2: tables and worked example)"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2020
+   ],
+   "document_revision": [
+    "Revision 01",
+    "sheet 2 (revision not recorded)"
+   ],
+   "page_or_section": [
+    "section not recorded (text search)",
+    "tables not transcribed"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "gta.bowmanville",
+   "parameter": "platform.edge_offset_tangent",
+   "value": 1.632,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-level-boarding-part1-rev01",
+    "metrolinx-gts-3004-sheet2"
+   ],
+   "source_documents": [
+    "Level Boarding - Part 1: Passive Protection, Revision 01",
+    "GO Track Standard GTS-3004, curved platform adjustments (sheet 2: tables and worked example)"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2020
+   ],
+   "document_revision": [
+    "Revision 01",
+    "sheet 2 (revision not recorded)"
+   ],
+   "page_or_section": [
+    "section not recorded (text search)",
+    "tables not transcribed"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "gta.bowmanville",
+   "parameter": "platform.edge_strip_width",
+   "value": 0.61,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-level-boarding-part1-rev01"
+   ],
+   "source_documents": [
+    "Level Boarding - Part 1: Passive Protection, Revision 01"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2020
+   ],
+   "document_revision": [
+    "Revision 01"
+   ],
+   "page_or_section": [
+    "section not recorded (text search)"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "gta.bowmanville",
+   "parameter": "furniture.shelter_spacing",
+   "value": 40.0,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Generic: curved shelters every 40 m. No station-specific source."
+  },
+  {
+   "station": "gta.bowmanville",
+   "parameter": "furniture.light_pole_spacing",
+   "value": 25.0,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Generic."
+  },
+  {
+   "station": "gta.bowmanville",
    "parameter": "furniture.canopy_underside_atr",
    "value": 3.483,
    "unit": "m",
@@ -7037,6 +7812,394 @@
    "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
   },
   {
+   "station": "gta.courtice",
+   "parameter": "layout.arrangement",
+   "value": [
+    "T",
+    "P:island",
+    "T"
+   ],
+   "unit": "sequence north to south (T track, P platform)",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Counts of platforms and tracks are sourced; their ORDER and which tracks each platform serves are not stated in the sources read. Chosen so that every counted platform serves at least one counted track."
+  },
+  {
+   "station": "gta.courtice",
+   "parameter": "layout.platform_counts",
+   "value": {
+    "island": 1
+   },
+   "unit": "count",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "The infobox gives 2 tracks but no platform; one island platform is assumed."
+  },
+  {
+   "station": "gta.courtice",
+   "parameter": "layout.track_count",
+   "value": 2,
+   "unit": "count",
+   "evidence_class": 5,
+   "class_name": "Engineering estimate",
+   "status": "sourced",
+   "source_ids": [
+    "wikipedia-courtice-go"
+   ],
+   "source_documents": [
+    "Courtice GO (planned) station (Wikipedia: Courtice GO station)"
+   ],
+   "issuing_organization": [
+    "Wikipedia (CC BY-SA 4.0)"
+   ],
+   "publication_year": [
+    2026
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Secondary web text; may be out of date."
+  },
+  {
+   "station": "gta.courtice",
+   "parameter": "layout.track_spacing",
+   "value": 4.5,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Placeholder, as for Brampton. No source."
+  },
+  {
+   "station": "gta.courtice",
+   "parameter": "layout.platform_length",
+   "value": 315.0,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "DS-04 planning length (not as-built). Real platform lengths are not known."
+  },
+  {
+   "station": "gta.courtice",
+   "parameter": "layout.side_platform_width",
+   "value": 4.9,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "DS-04 planning width (not as-built)."
+  },
+  {
+   "station": "gta.courtice",
+   "parameter": "layout.island_platform_width",
+   "value": 7.8,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "DS-04 R02 Table 5-1 minimum, used as a placeholder (not as-built)."
+  },
+  {
+   "station": "gta.courtice",
+   "parameter": "platform.height_atr",
+   "value": 0.127,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-level-boarding-part1-rev01",
+    "metrolinx-gts-3004-sheet2"
+   ],
+   "source_documents": [
+    "Level Boarding - Part 1: Passive Protection, Revision 01",
+    "GO Track Standard GTS-3004, curved platform adjustments (sheet 2: tables and worked example)"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2020
+   ],
+   "document_revision": [
+    "Revision 01",
+    "sheet 2 (revision not recorded)"
+   ],
+   "page_or_section": [
+    "section not recorded (text search)",
+    "tables not transcribed"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "gta.courtice",
+   "parameter": "platform.edge_offset_tangent",
+   "value": 1.632,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-level-boarding-part1-rev01",
+    "metrolinx-gts-3004-sheet2"
+   ],
+   "source_documents": [
+    "Level Boarding - Part 1: Passive Protection, Revision 01",
+    "GO Track Standard GTS-3004, curved platform adjustments (sheet 2: tables and worked example)"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2020
+   ],
+   "document_revision": [
+    "Revision 01",
+    "sheet 2 (revision not recorded)"
+   ],
+   "page_or_section": [
+    "section not recorded (text search)",
+    "tables not transcribed"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "gta.courtice",
+   "parameter": "platform.edge_strip_width",
+   "value": 0.61,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-level-boarding-part1-rev01"
+   ],
+   "source_documents": [
+    "Level Boarding - Part 1: Passive Protection, Revision 01"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2020
+   ],
+   "document_revision": [
+    "Revision 01"
+   ],
+   "page_or_section": [
+    "section not recorded (text search)"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "gta.courtice",
+   "parameter": "furniture.shelter_spacing",
+   "value": 40.0,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Generic: curved shelters every 40 m. No station-specific source."
+  },
+  {
+   "station": "gta.courtice",
+   "parameter": "furniture.light_pole_spacing",
+   "value": 25.0,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Generic."
+  },
+  {
+   "station": "gta.courtice",
+   "parameter": "furniture.canopy_underside_atr",
+   "value": 3.483,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-level-boarding-part1-rev01"
+   ],
+   "source_documents": [
+    "Level Boarding - Part 1: Passive Protection, Revision 01"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2020
+   ],
+   "document_revision": [
+    "Revision 01"
+   ],
+   "page_or_section": [
+    "section not recorded (text search)"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
    "station": "gta.danforth",
    "parameter": "layout.arrangement",
    "value": [
@@ -11819,6 +12982,395 @@
   },
   {
    "station": "gta.guildwood",
+   "parameter": "furniture.canopy_underside_atr",
+   "value": 3.483,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-level-boarding-part1-rev01"
+   ],
+   "source_documents": [
+    "Level Boarding - Part 1: Passive Protection, Revision 01"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2020
+   ],
+   "document_revision": [
+    "Revision 01"
+   ],
+   "page_or_section": [
+    "section not recorded (text search)"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "gta.kennedy",
+   "parameter": "layout.arrangement",
+   "value": [
+    "P:side",
+    "T"
+   ],
+   "unit": "sequence north to south (T track, P platform)",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Counts of platforms and tracks are sourced; their ORDER and which tracks each platform serves are not stated in the sources read. Chosen so that every counted platform serves at least one counted track."
+  },
+  {
+   "station": "gta.kennedy",
+   "parameter": "layout.platform_counts",
+   "value": {
+    "side": 1
+   },
+   "unit": "count",
+   "evidence_class": 5,
+   "class_name": "Engineering estimate",
+   "status": "sourced",
+   "source_ids": [
+    "wikipedia-kennedy-go"
+   ],
+   "source_documents": [
+    "Kennedy GO station (Wikipedia: Kennedy station)"
+   ],
+   "issuing_organization": [
+    "Wikipedia (CC BY-SA 4.0)"
+   ],
+   "publication_year": [
+    2026
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Secondary web text; may be out of date."
+  },
+  {
+   "station": "gta.kennedy",
+   "parameter": "layout.track_count",
+   "value": 1,
+   "unit": "count",
+   "evidence_class": 5,
+   "class_name": "Engineering estimate",
+   "status": "sourced",
+   "source_ids": [
+    "wikipedia-kennedy-go"
+   ],
+   "source_documents": [
+    "Kennedy GO station (Wikipedia: Kennedy station)"
+   ],
+   "issuing_organization": [
+    "Wikipedia (CC BY-SA 4.0)"
+   ],
+   "publication_year": [
+    2026
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Secondary web text; may be out of date."
+  },
+  {
+   "station": "gta.kennedy",
+   "parameter": "layout.track_spacing",
+   "value": 4.5,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Placeholder, as for Brampton. No source."
+  },
+  {
+   "station": "gta.kennedy",
+   "parameter": "layout.platform_length",
+   "value": 315.0,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "DS-04 planning length (not as-built). Real platform lengths are not known."
+  },
+  {
+   "station": "gta.kennedy",
+   "parameter": "layout.side_platform_width",
+   "value": 4.9,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "DS-04 planning width (not as-built)."
+  },
+  {
+   "station": "gta.kennedy",
+   "parameter": "layout.island_platform_width",
+   "value": 7.8,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "DS-04 R02 Table 5-1 minimum, used as a placeholder (not as-built)."
+  },
+  {
+   "station": "gta.kennedy",
+   "parameter": "platform.height_atr",
+   "value": 0.127,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-level-boarding-part1-rev01",
+    "metrolinx-gts-3004-sheet2"
+   ],
+   "source_documents": [
+    "Level Boarding - Part 1: Passive Protection, Revision 01",
+    "GO Track Standard GTS-3004, curved platform adjustments (sheet 2: tables and worked example)"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2020
+   ],
+   "document_revision": [
+    "Revision 01",
+    "sheet 2 (revision not recorded)"
+   ],
+   "page_or_section": [
+    "section not recorded (text search)",
+    "tables not transcribed"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "gta.kennedy",
+   "parameter": "platform.edge_offset_tangent",
+   "value": 1.632,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-level-boarding-part1-rev01",
+    "metrolinx-gts-3004-sheet2"
+   ],
+   "source_documents": [
+    "Level Boarding - Part 1: Passive Protection, Revision 01",
+    "GO Track Standard GTS-3004, curved platform adjustments (sheet 2: tables and worked example)"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2020
+   ],
+   "document_revision": [
+    "Revision 01",
+    "sheet 2 (revision not recorded)"
+   ],
+   "page_or_section": [
+    "section not recorded (text search)",
+    "tables not transcribed"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "gta.kennedy",
+   "parameter": "platform.edge_strip_width",
+   "value": 0.61,
+   "unit": "m",
+   "evidence_class": 2,
+   "class_name": "Verified engineering standard",
+   "status": "sourced",
+   "source_ids": [
+    "metrolinx-level-boarding-part1-rev01"
+   ],
+   "source_documents": [
+    "Level Boarding - Part 1: Passive Protection, Revision 01"
+   ],
+   "issuing_organization": [
+    "Metrolinx"
+   ],
+   "publication_year": [
+    2020
+   ],
+   "document_revision": [
+    "Revision 01"
+   ],
+   "page_or_section": [
+    "section not recorded (text search)"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Design standard; does not prove the as-built station matches it. Corridor owner (CN/VIA/Metrolinx) rules may govern."
+  },
+  {
+   "station": "gta.kennedy",
+   "parameter": "furniture.shelter_spacing",
+   "value": 40.0,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Generic: curved shelters every 40 m. No station-specific source."
+  },
+  {
+   "station": "gta.kennedy",
+   "parameter": "furniture.light_pole_spacing",
+   "value": 25.0,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not verified; as-built owner/corridor of the station not confirmed",
+   "method": "not recorded",
+   "known_limitations": "Generic."
+  },
+  {
+   "station": "gta.kennedy",
    "parameter": "furniture.canopy_underside_atr",
    "value": 3.483,
    "unit": "m",

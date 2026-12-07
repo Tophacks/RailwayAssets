@@ -1,13 +1,13 @@
 {
  "schema_version": "1",
  "id": "go.barrie-layover",
- "name": "Barrie Layover - GENERIC LAYOUT, PLANNING MODEL",
+ "name": "Barrie Layover (Allandale) - GENERIC LAYOUT, PLANNING MODEL",
  "kind": "yard",
  "yard_kind": "layover",
  "operators": [
   "GO Transit"
  ],
- "municipality": "Barrie, ON (outside the GTA proper)",
+ "municipality": "Barrie, ON",
  "status": "IN PROGRESS",
  "status_values": [
   "sourced",
@@ -27,8 +27,26 @@
    ],
    "note": "System-wide count; this yard is one of them."
   },
+  "trains_stored": {
+   "value": 6,
+   "unit": "trains",
+   "status": "sourced",
+   "sources": [
+    "wikipedia-go-rail-services"
+   ],
+   "note": "Wikipedia layover table (undated). The Wikipedia row is 'Allandale GO Station'; that it is the Metrolinx 'Barrie Layover' is an assumption."
+  },
+  "address": {
+   "value": "24 Essa Road, Barrie",
+   "unit": "-",
+   "status": "sourced",
+   "sources": [
+    "wikipedia-go-rail-services"
+   ],
+   "note": ""
+  },
   "role": {
-   "value": "outlying layover, busier overnight",
+   "value": "outlying layover, busier overnight (Metrolinx article)",
    "unit": "-",
    "status": "sourced",
    "sources": [
@@ -64,7 +82,7 @@
    "value": [
     [
      "stabling",
-     4
+     6
     ]
    ],
    "unit": "sequence outward from the lead",
@@ -116,7 +134,7 @@
    "sources": [
     "metrolinx-rmf-std-001"
    ],
-   "note": ""
+   "note": "Maximum length of a 2L + 12-car train; the length of train actually stored here is not stated."
   },
   "unit_gap": {
    "value": 5.0,
