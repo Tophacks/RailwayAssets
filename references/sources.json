@@ -338,6 +338,25 @@
       "accessed": "2026-12-07",
       "retrieval": "see references/go-transit/photos.json",
       "notes": "Openly licensed (CC BY-SA 4.0 for the Suvajac photographs). Linked, not committed."
+    },
+    "transit-toronto-bilevel": {
+      "title": "The Bi-Level Coaches (1977-?) - Transit Toronto",
+      "url": "https://transittoronto.ca/regional/2507.shtml",
+      "type": "fan_site",
+      "accessed": "2026-12-07",
+      "retrieval": "search_snippet_only",
+      "key_facts": [
+        "Search-result summary only (the host is not reachable from this environment): empty weight about 49.5 t for an early BiLevel coach; ~85 ft long"
+      ],
+      "notes": "Page itself not read. Cited by Wikipedia for the 61,000 kg figure in the article body, which this snippet does not support (GO-2)."
+    },
+    "commons-go-bilevel-photos": {
+      "title": "Commons photographs of GO Transit BiLevel coaches and cab cars",
+      "url": "https://commons.wikimedia.org/wiki/Category:GO_Transit_BiLevel_coaches",
+      "type": "photograph",
+      "accessed": "2026-12-07",
+      "retrieval": "see references/go-transit/photos.json",
+      "notes": "Openly licensed photographs, linked and attributed in references/go-transit/photos.json; none stored in the repository."
     }
   }
 }

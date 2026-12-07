@@ -1,7 +1,6 @@
 # GO Transit rolling stock (branch `claude/go-rolling-stock`)
 
-Status: **MP40PH-3C — FOUNDER APPROVED 2026-12-07** (approval.json, digest-bound). BiLevel coach, cab car and the standard GO
-consist are NOT STARTED (they follow founder approval of the MP40, per the task order).
+Status: **MP40PH-3C — FOUNDER APPROVED 2026-12-07** (approval.json, digest-bound). **BiLevel coach — AWAITING VISUAL REVIEW** (task 2). Cab car and the standard GO consist are NOT STARTED.
 
 ## What exists
 | item | file |
@@ -16,7 +15,22 @@ consist are NOT STARTED (they follow founder approval of the MP40, per the task 
 
 Triangles: LOD0 148,088 / LOD1 53,700 / LOD2 13,897 (locomotive budgets 250k / 60k / 15k).
 
-## Sourced vs estimated
+## BiLevel coach (go-transit.bilevel-coach)
+Files: `specifications/vehicles/go-transit.bilevel-coach.json`, `generators/vehicles/bilevel.py`,
+`scripts/build_go_bilevel.py`, `scripts/render_go_bilevel.py`, `exports/glb/go-transit.bilevel-coach.lod{0,1,2}.glb`
+(110k / 43k / 12.8k triangles), `renders/go-bilevel-coach/` (REVIEW.md), `references/go-transit/bilevel-reference-sheet.md`.
+* **Sourced (Wikipedia, itself citing a model-maker article, not a manufacturer):** length 25.908 m, width 3.0 m,
+  height 4.851 m, floor heights 18 / 51 in, truck wheelbase 2.59 m, mass 49,450 kg, 136-162 seats, 480/575 V AC supply.
+* **Estimated:** truck centres 19.5 m (range 18-21, from one photograph), wheel diameter 36 in (assumed), hotel load
+  40 kW per coach, all body layout, brake/coupler/Davis values.
+* **GO-2 (mass):** infobox 49,450 kg (agrees with a Transit Toronto snippet, ~49.5 t) versus 'about 61,000 kg' in the
+  article body. 49,450 kg used; range 49,450-61,000 kg recorded.
+* **Power source:** coaches are unpowered; hotel power comes from the locomotive's head-end power (480/575 V AC).
+  The MP40's HEP rating is BLOCKED, so the per-coach 40 kW is an estimate with no tested supply margin.
+* One candidate Commons photo (Agincourt cab car) was **not used**: tagged CC0 but carries another
+  photographer's watermark, so its licence is unclear.
+
+## Sourced vs estimated (MP40PH-3C)
 No manufacturer or operator document (MPI/Wabtec, Metrolinx) could be reached, so **nothing is marked
 `manufacturer_verified`**; a test enforces this.
 * **Independently documented** (Wikipedia MPXpress family page, agreeing with the fan data sheet where both give

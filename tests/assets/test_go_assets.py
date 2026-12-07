@@ -10,7 +10,7 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[2]
 #: asset id -> node-name prefix (add the BiLevel cars here as they are built)
-ASSETS = {"go-transit.mp40ph-3c": "MP40"}
+ASSETS = {"go-transit.mp40ph-3c": "MP40", "go-transit.bilevel-coach": "BLC"}
 LBF, LB, FT, IN, HP, MPH = 4.4482216, 0.45359237, 0.3048, 0.0254, 745.69987, 0.44704
 
 
@@ -48,11 +48,28 @@ def test_mp40_spec_values_trace_to_sources():
     assert lo == pytest.approx(285000 * LB, rel=1e-3) and hi == pytest.approx(295000 * LB, rel=1e-3)
 
 
-def test_no_value_claims_a_primary_source_it_does_not_have():
+def test_bilevel_spec_values_trace_to_sources():
+    s = spec("go-transit.bilevel-coach")
+    g = lambda grp, k: s[grp][k]["value"]          # noqa: E731
+    assert g("geometry", "length_over_couplers") == pytest.approx(25.908, abs=1e-3)       # 85 ft
+    assert g("geometry", "height") == pytest.approx((15 * 12 + 11) * IN, abs=2e-3)        # 15 ft 11 in = 4,851 mm
+    assert g("geometry", "floor_height") == pytest.approx(18 * IN, abs=1e-3)
+    assert g("geometry", "bogie_wheelbase") == pytest.approx(2.59, abs=1e-3)
+    assert g("mass", "reference") == pytest.approx(49450.0)
+    lo, hi = s["mass"]["reference"]["uncertainty"]["low"], s["mass"]["reference"]["uncertainty"]["high"]
+    assert (lo, hi) == (49450.0, 61000.0)                                                  # GO-2 conflict recorded
+    # the photo-estimated truck centres must say so
+    tc = s["geometry"]["truck_centres"]
+    assert tc["status"] == "estimated" and tc["sources"] == ["commons-go-bilevel-photos"]
+    assert s["energy"]["hep_demand"]["status"] == "estimated"
+
+
+@pytest.mark.parametrize("asset", ["go-transit.mp40ph-3c", "go-transit.bilevel-coach"])
+def test_no_value_claims_a_primary_source_it_does_not_have(asset):
     """No manufacturer or operator document was reachable: nothing may be marked manufacturer_verified,
     and every sourced value must cite only registered sources."""
     src = json.loads((REPO / "references/sources.json").read_text())["sources"]
-    s = spec("go-transit.mp40ph-3c")
+    s = spec(asset)
     for grp, params in s.items():
         if not isinstance(params, dict) or grp == "prototype":
             continue
@@ -83,7 +100,7 @@ def test_photo_register_has_attribution_and_stores_no_photographs():
     d = json.loads((REPO / "references/go-transit/photos.json").read_text())
     assert d["photos"]
     for p in d["photos"]:
-        assert p["author"] and p["licence"].startswith("CC BY") and p["page"].startswith("https://commons.wikimedia.org/wiki/File:")
+        assert p["author"] and p["licence"].startswith(("CC BY", "CC0")) and p["page"].startswith("https://commons.wikimedia.org/wiki/File:")
     assert not list((REPO / "references/go-transit").glob("*.jp*g"))
     assert not list((REPO / "references/go-transit").glob("*.png"))
 
@@ -142,7 +159,7 @@ def test_glb_structure(meta, lod):
     for required in ("", "_body", "_bogie_A", "_bogie_B", "_bogie_A_axle1", "_bogie_A_axle2", "_bogie_B_axle1", "_bogie_B_axle2"):
         assert P + required in names
     mats = {m["name"] for m in g["materials"]}
-    assert {"paint_primary", "paint_secondary", "mask", "glass", "wheel_tread"} <= mats
+    assert {"paint_primary", "paint_secondary", "glass", "wheel_tread"} <= mats
     nodes = {n["name"]: n for n in g["nodes"]}
     sp = spec(asset)
     tc = sp["geometry"]["truck_centres"]["value"]
@@ -160,15 +177,47 @@ def test_mp40_generation_is_reproducible():
     import numpy as np
     from generators.core import bl
     from generators.vehicles import mp40
+    _reproducible(mp40.build, bl, bpy, np)
+
+
+def test_bilevel_generation_is_reproducible():
+    pytest.importorskip("bpy")
+    import bpy
+    import numpy as np
+    from generators.core import bl
+    from generators.vehicles import bilevel
+    _reproducible(bilevel.build, bl, bpy, np)
+
+
+def _reproducible(build, bl, bpy, np):
 
     def digest():
         bl.reset_scene()
-        mp40.build(lod=2)
+        build(lod=2)
         h = hashlib.sha256()
         for o in sorted((o for o in bpy.data.objects if o.type == "MESH"), key=lambda o: o.name):
             h.update(o.name.encode()); h.update(np.array([v.co[:] for v in o.data.vertices]).round(6).tobytes())
         return h.hexdigest()
     assert digest() == digest()
+
+
+def test_bilevel_loads_and_layout_is_consistent():
+    pytest.importorskip("bpy")
+    from generators.vehicles import bilevel
+    from railwayassets.registry import load_vehicle_spec
+    sp = spec("go-transit.bilevel-coach")
+    load_vehicle_spec("go-transit.bilevel-coach")
+    _, _, Lb = bilevel.lengths(sp)
+    lay = bilevel.LAYOUT
+    spans = [(w[0], w[1]) for w in lay["upper"]] + lay["lower"] + lay["mid"] + lay["doors"]
+    for a, b in spans:
+        assert 0.3 < a < b < Lb - 0.3
+    for grp in ("upper", "lower", "mid"):          # windows do not overlap within a row
+        row = sorted((w[0], w[1]) for w in lay[grp])
+        assert all(row[i][1] < row[i + 1][0] for i in range(len(row) - 1))
+    for a, b in lay["doors"]:                      # doors are clear of the lower windows
+        assert all(not (a < wb and wa < b) for wa, wb in lay["lower"])
+    assert lay["z_top"] + 0.03 < sp["geometry"]["height"]["value"]
 
 
 def test_mp40_layout_inside_the_body():

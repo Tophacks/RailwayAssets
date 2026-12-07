@@ -1,0 +1,310 @@
+{
+  "01_end_ortho": {
+    "camera": {
+      "location": [
+        40,
+        0,
+        2.6
+      ],
+      "target": [
+        0,
+        0,
+        2.6
+      ],
+      "ortho_scale": 5.6,
+      "lens_mm": 50
+    },
+    "resolution": [
+      1200,
+      1200
+    ],
+    "samples": 48,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "livery": "go-transit-inspired",
+    "environment": false,
+    "weathering": false,
+    "build_seconds": 37.4,
+    "render_seconds": 26.9,
+    "blender": "5.3.0"
+  },
+  "02_side_ortho": {
+    "camera": {
+      "location": [
+        0,
+        -40,
+        2.4
+      ],
+      "target": [
+        0,
+        0,
+        2.4
+      ],
+      "ortho_scale": 28.0,
+      "lens_mm": 50
+    },
+    "resolution": [
+      2400,
+      620
+    ],
+    "samples": 48,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "livery": "go-transit-inspired",
+    "environment": false,
+    "weathering": false,
+    "build_seconds": 37.4,
+    "render_seconds": 33.0,
+    "blender": "5.3.0"
+  },
+  "03_end_ortho_rear": {
+    "camera": {
+      "location": [
+        -40,
+        0,
+        2.6
+      ],
+      "target": [
+        0,
+        0,
+        2.6
+      ],
+      "ortho_scale": 5.6,
+      "lens_mm": 50
+    },
+    "resolution": [
+      1200,
+      1200
+    ],
+    "samples": 48,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "livery": "go-transit-inspired",
+    "environment": false,
+    "weathering": false,
+    "build_seconds": 37.4,
+    "render_seconds": 22.1,
+    "blender": "5.3.0"
+  },
+  "04_top_ortho": {
+    "camera": {
+      "location": [
+        0,
+        0,
+        40
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "ortho_scale": 28.0,
+      "lens_mm": 50
+    },
+    "resolution": [
+      2400,
+      620
+    ],
+    "samples": 48,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "livery": "go-transit-inspired",
+    "environment": false,
+    "weathering": false,
+    "build_seconds": 37.4,
+    "render_seconds": 41.1,
+    "blender": "5.3.0"
+  },
+  "05_three_quarter_a": {
+    "camera": {
+      "location": [
+        24.0,
+        -11.0,
+        2.9
+      ],
+      "target": [
+        5.0,
+        0,
+        2.4
+      ],
+      "ortho_scale": null,
+      "lens_mm": 40
+    },
+    "resolution": [
+      1800,
+      1200
+    ],
+    "samples": 48,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "livery": "go-transit-inspired",
+    "environment": false,
+    "weathering": false,
+    "build_seconds": 37.4,
+    "render_seconds": 42.2,
+    "blender": "5.3.0"
+  },
+  "06_three_quarter_b": {
+    "camera": {
+      "location": [
+        -24.0,
+        -11.0,
+        2.9
+      ],
+      "target": [
+        -5.0,
+        0,
+        2.4
+      ],
+      "ortho_scale": null,
+      "lens_mm": 40
+    },
+    "resolution": [
+      1800,
+      1200
+    ],
+    "samples": 48,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "livery": "go-transit-inspired",
+    "environment": false,
+    "weathering": false,
+    "build_seconds": 37.4,
+    "render_seconds": 39.8,
+    "blender": "5.3.0"
+  },
+  "07_bogie_closeup": {
+    "camera": {
+      "location": [
+        12.0,
+        -5.0,
+        0.9
+      ],
+      "target": [
+        9.75,
+        0,
+        0.7
+      ],
+      "ortho_scale": null,
+      "lens_mm": 45
+    },
+    "resolution": [
+      1800,
+      1200
+    ],
+    "samples": 48,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "livery": "go-transit-inspired",
+    "environment": false,
+    "weathering": false,
+    "build_seconds": 37.4,
+    "render_seconds": 72.9,
+    "blender": "5.3.0"
+  },
+  "08_door_closeup": {
+    "camera": {
+      "location": [
+        8.0,
+        -5.5,
+        1.6
+      ],
+      "target": [
+        6.0,
+        0,
+        1.7
+      ],
+      "ortho_scale": null,
+      "lens_mm": 45
+    },
+    "resolution": [
+      1800,
+      1200
+    ],
+    "samples": 48,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "livery": "go-transit-inspired",
+    "environment": false,
+    "weathering": false,
+    "build_seconds": 37.4,
+    "render_seconds": 72.8,
+    "blender": "5.3.0"
+  },
+  "09_undercarriage_closeup": {
+    "camera": {
+      "location": [
+        3.5,
+        -5.4,
+        0.25
+      ],
+      "target": [
+        -1.0,
+        0,
+        0.9
+      ],
+      "ortho_scale": null,
+      "lens_mm": 28
+    },
+    "resolution": [
+      1800,
+      1200
+    ],
+    "samples": 48,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "livery": "go-transit-inspired",
+    "environment": false,
+    "weathering": false,
+    "build_seconds": 37.4,
+    "render_seconds": 63.9,
+    "blender": "5.3.0"
+  },
+  "10_environment": {
+    "camera": {
+      "location": [
+        21.0,
+        -12.0,
+        2.0
+      ],
+      "target": [
+        2.0,
+        0,
+        2.6
+      ],
+      "ortho_scale": null,
+      "lens_mm": 35
+    },
+    "resolution": [
+      1920,
+      1080
+    ],
+    "samples": 48,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "livery": "go-transit-inspired",
+    "environment": true,
+    "weathering": true,
+    "build_seconds": 38.4,
+    "render_seconds": 41.4,
+    "blender": "5.3.0"
+  },
+  "cmp_a": {
+    "camera": {
+      "location": [
+        33.0,
+        -9.0,
+        1.9
+      ],
+      "target": [
+        4.0,
+        0,
+        2.4
+      ],
+      "ortho_scale": null,
+      "lens_mm": 70
+    },
+    "resolution": [
+      1280,
+      768
+    ],
+    "samples": 48,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "livery": "go-transit-inspired",
+    "environment": true,
+    "weathering": true,
+    "build_seconds": 38.4,
+    "render_seconds": 20.5,
+    "blender": "5.3.0"
+  }
+}

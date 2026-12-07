@@ -1,6 +1,8 @@
 {
   "schema_version": "0.1.0",
   "asset": [
+    "go-transit.bilevel-cab-car",
+    "go-transit.bilevel-coach",
     "go-transit.mp40ph-3c"
   ],
   "policy": "Photographs are NOT stored in this repository. They were viewed from Wikimedia Commons (upload.wikimedia.org, 1280 px thumbnails) for estimation and comparison. Comparison sheets that embed a photograph are derivative works and carry that photograph's licence and attribution.",
@@ -150,6 +152,23 @@
       "used_for": [
         "nose V, bumper plate, pilot"
       ]
+    },
+    {
+      "id": "commons-go-bl1",
+      "file": "File:GO Transit Series III Bilevel Coach 2200 - 2025-01-27.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:GO_Transit_Series_III_Bilevel_Coach_2200_-_2025-01-27.jpg",
+      "author": "My-wiki-photos (Commons user)",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-01-27 12:15:33",
+      "pixels": "3128x1877",
+      "view": "side_oblique_from_end",
+      "notes": "Series III riveted coach 2200, near-side view from one end; used for window, door, band and sill layout (perspective-corrected).",
+      "used_for": [
+        "side layout",
+        "livery band heights",
+        "sill/belly profile"
+      ]
     }
-  ]
+  ],
+  "licence_note": "Candidate Commons file 'Bombardier (Alstom) BiLevel Restyled picking up passengers at Agincourt GO Station.jpg' is tagged CC0 but the image carries a different photographer's watermark; it was NOT used because the licence is not clearly the uploader's to give."
 }

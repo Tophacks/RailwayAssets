@@ -25,6 +25,7 @@ REPO = Path(__file__).resolve().parents[1]
 SETS = {
     "mp40": ([("009", "go-mp40ph-3c/cmp_a"), ("006", "go-mp40ph-3c/cmp_b"), ("010", "go-mp40ph-3c/cmp_c")],
              "renders/go-comparisons"),
+    "bilevel": ([("bl1", "go-bilevel-coach/cmp_a")], "renders/go-comparisons"),
 }
 
 
@@ -93,7 +94,7 @@ def main():
         d.text((10, h + 60), f"Photo: {ref['author']}, {ref['licence']}, via Wikimedia Commons - {ref['page']}", fill=(60, 60, 60), font=font(15))
         d.text((10, h + 82), "Operator branding in the photograph is not reproduced in the model. This sheet is licensed "
                f"{ref['licence']} (derivative of the photograph).", fill=(60, 60, 60), font=font(15))
-        name = f"compare_mp40_{shot.split('/')[-1][4:]}.png"
+        name = f"compare_{a.set}_{shot.split('/')[-1][4:]}.png"
         sheet.save(out / name)
         print("wrote", out / name)
 
