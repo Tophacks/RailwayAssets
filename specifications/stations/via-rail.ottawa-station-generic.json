@@ -413,6 +413,98 @@
         "method": "Design assumption for a generic functional model; no measurement and no source value. Six-unit set: 21.793 + 5 x 25.908 m over couplers (sourced vehicle lengths).",
         "confidence": "low"
       }
+    },
+    "operations_sim": {
+      "ladder_crossover_spec": {
+        "value": "up.no15-136-141lb",
+        "unit": "id",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic operations sandbox; no source and no operator document. Turnout table id from specifications/track/turnouts.json (UP No. 15, secondary source) reused as a stand-in; the real station's switches are unknown.",
+        "confidence": "low"
+      },
+      "throat_side": {
+        "value": "west",
+        "unit": "",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic operations sandbox; no source and no operator document. Trains enter from the west end of track 1 and leave through the east end of their track; the real station's approach layout and directions are unknown (BLOCKED).",
+        "confidence": "low"
+      },
+      "approach_speed": {
+        "value": 40.0,
+        "unit": "km/h",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic operations sandbox; no source and no operator document. Assumed station-area speed on the lead.",
+        "confidence": "low"
+      },
+      "diverging_speed_limit": {
+        "value": 25.0,
+        "unit": "km/h",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic operations sandbox; no source and no operator document. Designer-supplied assumption required by the interlocking for diverging routes; not a rule.",
+        "confidence": "low"
+      },
+      "departure_speed": {
+        "value": 40.0,
+        "unit": "km/h",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic operations sandbox; no source and no operator document. Assumed.",
+        "confidence": "low"
+      },
+      "brake_plan_fraction": {
+        "value": 0.55,
+        "unit": "1",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic operations sandbox; no source and no operator document. Controller plans braking at 55 % of the coach spec's (ESTIMATED) service brake rate.",
+        "confidence": "low"
+      },
+      "brake_lag": {
+        "value": 2.5,
+        "unit": "s",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic operations sandbox; no source and no operator document. Assumed brake build-up allowance in the stopping controller.",
+        "confidence": "low"
+      },
+      "standing_gap": {
+        "value": 5.0,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic operations sandbox; no source and no operator document. Gap kept between a train and a standing train ahead on the same track.",
+        "confidence": "low"
+      },
+      "ladder_throat_blocked": {
+        "status": "blocked",
+        "sources": [],
+        "notes": "Real track layout, switch positions, signalling and operating rules at the station are not available; routes here are a generic ladder."
+      },
+      "timetable": {
+        "status": "blocked",
+        "sources": [],
+        "notes": "No timetable or operating document was supplied or found; scenarios use generated arrivals clearly labelled as such."
+      },
+      "ladder_first_crossover_chainage": {
+        "value": 30.0,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "confidence": "low",
+        "method": "Design assumption for a generic operations sandbox; no source and no operator document. Chainage from x = -450 m of the first crossover (T1-T2); the others follow one after another."
+      },
+      "ladder_gap_between_crossovers": {
+        "value": 30.0,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "confidence": "low",
+        "method": "Design assumption for a generic operations sandbox; no source and no operator document. Clear length between one crossover's far points and the next one's start."
+      }
     }
   },
   "limitations": [
@@ -424,6 +516,7 @@
     "No signage, wordmarks or logos; the model is unbranded by construction.",
     "Photographs were listed but not used for scaling; no dimension was measured from any image.",
     "Functional model (routes, times, boarding geometry, berths) is derived from ESTIMATED dimensions and assumed speeds; it compares options, it does not predict real passenger flows or meet any accessibility standard.",
-    "Elevators sit at x = +9 m, beside the 5 m wide walkway; their link to the walkway is an assumed, unmodelled spur."
+    "Elevators sit at x = +9 m, beside the 5 m wide walkway; their link to the walkway is an assumed, unmodelled spur.",
+    "Operations sandbox (ottawa_ops.py) uses a generic crossover ladder, assumed speeds and generated arrivals; parked/waiting behaviour is a scenario parameter, not observed practice."
   ]
 }

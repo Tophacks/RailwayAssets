@@ -111,3 +111,4 @@ Closed-form and drawing-table checks only (frog angle to 5″; spread tables No.
 Experiments E, G, M1-M3 are model outputs with ESTIMATED parameters (cant deficiency, duty cycles, brake-pipe, creep and thermal
 constants are scenario or estimated values). **Nothing in this block is empirically validated**; no regulatory cant limit has been sourced.
 
+| Operations sandbox: network consistent, ladder west of platforms, interlocking conflicts, stops within the berth margin, parked sets remove platform faces, queue release after a platform clears, determinism | tests/stations/test_ottawa_ops.py | verified (logic on a generic layout with ESTIMATED speeds; not validated against real operations) |

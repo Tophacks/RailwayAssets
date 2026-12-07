@@ -82,3 +82,28 @@ elevator 25 s dwell + 0.5 m/s, 4 m berth margin, design consist 151.3 m).
   Values only; no accessibility standard was applied.
 * **Berths**: the six-unit set (151.3 m) fits all seven platform faces with only 0.7 m spare at the 4 m end margins.
 * Not modelled: passenger flow, queues, timetable, door/dwell behaviour, signalling to the platforms (see the turnouts/signalling branch).
+
+## Operations sandbox (added 2026-12-07, founder gave authority to take it to simulation)
+No operating documents are available (the founder noted Union and Ottawa trains are sometimes parked back to back or wait on a track; that
+practice is not documented in anything I could source). So operations are **generic scenarios, not observed practice**, and the real throat,
+signalling, rules and timetable are BLOCKED (spec group `operations_sim`, all values ESTIMATED).
+
+`generators/stations/ottawa_ops.py` (pure Python) combines: the station layout; a generic west-end crossover ladder 1-2-3-4-5 built with
+`geometry/network.py` (UP No. 15 turnout table as a stand-in) and `signalling/interlocking.py` route locking (merged from `claude/turnouts-signalling`);
+and the longitudinal train model (merged from `claude/physics-advanced`) driving the real Venture standard set to a berth with a simple braking controller.
+Trains arrive from the west, are routed to a platform track, stop (the stop error is reported, within about 1-2 m here), dwell, and leave east.
+Trains can be **parked** (stabled, standing back to back) or **wait outside** until a track is free. 1 s tick; runs in seconds.
+`scripts/run_station_ops.py` -> `experiments/results/station_ottawa_ops.{json,md}`; tests `tests/stations/test_ottawa_ops.py`.
+
+Results (generated arrivals): baseline 5 trains, no waits; back-to-back sets on T3 and a set at the east end of T5 take those faces out (trains use T1, T2, T4);
+six arrivals with 30 min dwells fill all five tracks and the sixth waits ~1351 s; a stabled set ahead of the berth on a through track blocks departure and
+the queue (deliberate deadlock demonstration).
+
+Limits: occupancy is edge-based except on the platform track (x intervals); one consist type; one cruise speed per route; no signal aspects/ATC,
+no reverse moves, no shunting, no coupling/uncoupling, no passenger flow; the 700 m ladder length follows from the stand-in turnouts and is not Ottawa's.
+
+### Requests to other sessions / founder
+* Real operating information would turn BLOCKED items into data: track plan and switch layout at the station, direction of running, where sets are
+  stabled and for how long, dwell times, and any timetable (public timetables show times but not track use or stabling).
+* Decide whether the sandbox should model through running only (as now) or reversing/shunting moves.
+* The merges of the turnouts and physics branches into this branch conflicted only in append-only files (kept both sides).
