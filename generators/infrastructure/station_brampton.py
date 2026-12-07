@@ -98,7 +98,7 @@ def build(lod=0, signage="neutral", station_id="gta.brampton", parking=True):
     for A, P in ((A1, N), (A2, S)):
         for s_end, yaw_s in ((N.s1, 0.0), (N.s0, math.pi)):
             kit.stair_flight(plat, A, s_end if yaw_s == 0.0 else s_end, P.side * (P.edge_offset + P.width / 2), h, n_st, riser, tread,
-                             min(stair_w, 2.4), yaw=yaw_s, handrails=D["rails"])
+                             min(stair_w, 2.4), yaw=yaw_s, handrails=D["rails"], fit_to_ground=True)
 
     furn = PartBuilder("station_furniture")
     furn.role_index("paint_white"); furn.role_index("pole_black")
@@ -125,17 +125,17 @@ def build(lod=0, signage="neutral", station_id="gta.brampton", parking=True):
     acc.role_index("brick")
     # entrance buildings (tunnel mouths): hipped brick on the north platform at both tunnels, flat roof on the south
     for s_t in (s_w, s_e):
-        kit.entrance_building(acc, A1, s_t, N.side * (N.edge_offset + clear + ent[1] / 2), h, tuple(ent), roof="hipped")
-        kit.entrance_building(acc, A2, s_t, S.side * (S.edge_offset + clear + ent[1] / 2), h, tuple(ent), roof="flat")
+        kit.entrance_building(acc, A1, s_t, N.side * (N.edge_offset + N.width - ent[1] / 2), h, tuple(ent), roof="hipped")
+        kit.entrance_building(acc, A2, s_t, S.side * (S.edge_offset + S.width - ent[1] / 2), h, tuple(ent), roof="flat")
     # elevator towers at the east tunnel, one per platform, beside the entrance
     for P, A in ((N, A1), (S, A2)):
-        kit.elevator_tower(acc, A, s_e + ent[0] / 2 + lift[0] / 2 + 0.6, P.side * (P.edge_offset + clear + lift[1] / 2), h, tuple(lift))
+        kit.elevator_tower(acc, A, s_e + ent[0] / 2 + lift[0] / 2 + 0.6, P.side * (P.edge_offset + P.width - lift[1] / 2), h, tuple(lift))
 
     tun = PartBuilder("station_tunnels")
     tun.role_index("tunnel_concrete")
     if lod <= 1:
-        d_n = N.side * (N.edge_offset + clear + ent[1] / 2)
-        d_s = S.side * (S.edge_offset + clear + ent[1] / 2)
+        d_n = N.side * (N.edge_offset + N.width - ent[1] / 2)
+        d_s = S.side * (S.edge_offset + S.width - ent[1] / 2)
         tf = -val(spec, "access", "tunnel_floor_depth_below_rail")
         for s_t in (s_w, s_e):
             kit.tunnel(tun, A1, s_t, d_n, d_s - sp, val(spec, "access", "stair_width") + 0.4, val(spec, "access", "tunnel_clear_height"), tf)

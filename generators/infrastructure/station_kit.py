@@ -118,9 +118,14 @@ def shelter(pb, alignment, plat: PlatformSpec, s, size=(3.0, 1.8, 2.5), back_cle
 
 
 # --------------------------------------------------------------------------- stairs, ramps, elevators
-def stair_flight(pb, alignment, s, d, z_top, n_steps, riser, tread, width, yaw=0.0, handrails=True, ground=GROUND_Z):
+def stair_flight(pb, alignment, s, d, z_top, n_steps, riser, tread, width, yaw=0.0, handrails=True, ground=GROUND_Z,
+                 fit_to_ground=False):
     """Straight descending flight starting at (s, d) with its top edge at ``z_top``, running along local +x
-    (rotated by ``yaw`` from the track direction). Solid concrete steps down to ``ground``."""
+    (rotated by ``yaw`` from the track direction). Solid concrete steps down to ``ground``. With
+    ``fit_to_ground`` the riser is set to (z_top - ground) / n_steps so all risers are equal and the last
+    one meets the ground; the riser actually used is returned."""
+    if fit_to_ground:
+        riser = (z_top - ground) / n_steps
     for i in range(n_steps):
         top = z_top - (i + 1) * riser
         h = top - ground
@@ -141,6 +146,7 @@ def stair_flight(pb, alignment, s, d, z_top, n_steps, riser, tread, width, yaw=0
             for t in (0.0, 1.0):
                 pp = p0 + (p1 - p0) * t
                 pb.add("paint_white", lambda bm, pp=pp: add_cylinder(bm, 0.03, 0.95, center=(pp.x, pp.y, pp.z - 0.475), segments=6))
+    return riser
 
 
 def _rail_between(bm, a, b, r=0.025, segments=6):

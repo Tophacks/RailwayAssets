@@ -1,0 +1,58 @@
+{
+  "03_east_view": {
+    "camera": {
+      "location": [
+        -62.05000000000001,
+        -4.9,
+        1.85
+      ],
+      "target": [
+        -0.05000000000001137,
+        3.75,
+        2.3
+      ],
+      "ortho_scale": null,
+      "lens_mm": 30
+    },
+    "resolution": [
+      1280,
+      854
+    ],
+    "samples": 32,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "environment": true,
+    "trainset_at_platform": false,
+    "signage": "neutral",
+    "build_seconds": 1.6,
+    "render_seconds": 9.1,
+    "blender": "5.3.0"
+  },
+  "02_end_ortho": {
+    "camera": {
+      "location": [
+        -230,
+        0,
+        3.5
+      ],
+      "target": [
+        0,
+        0,
+        3.5
+      ],
+      "ortho_scale": 24.0,
+      "lens_mm": 50
+    },
+    "resolution": [
+      1400,
+      800
+    ],
+    "samples": 32,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "environment": false,
+    "trainset_at_platform": false,
+    "signage": "neutral",
+    "build_seconds": 1.9,
+    "render_seconds": 5.8,
+    "blender": "5.3.0"
+  }
+}

@@ -63,9 +63,9 @@
         7.127
       ],
       "file": "exports/glb/stations/gta.brampton.lod0.glb",
-      "bytes": 647000,
-      "sha256": "48ea8661c8aef20d20f8433e8b9b3d03560025a3a2b037032990300ec8185cd6",
-      "content_digest": "0087a1fc96c0498aea19d6a07c9987f802e235a6fa3330bd7c8aa87207c97c08"
+      "bytes": 647004,
+      "sha256": "2ccb230c3c2b25e21148a81f4855261ea274708d1d57a25bedd927b13fd3af32",
+      "content_digest": "a92044394d6b7bdac965eafc9ad8caffb05e95f6334efa4761fb4e4cd59f8062"
     },
     {
       "level": 1,
@@ -108,8 +108,8 @@
       ],
       "file": "exports/glb/stations/gta.brampton.lod1.glb",
       "bytes": 529468,
-      "sha256": "2c08f5e8f5f0dc1e3224a3a354fa2d35e9f7d426f694ec67995234b763cc7b6d",
-      "content_digest": "ec778bbfbeed641e30106f090b7371b23a2efe689c19d4822bed4cf93bfa04a0"
+      "sha256": "ad9960f2ae9f511ca1be63b74ded26f7d6aacc0248a8705c83f2cebaf9968f70",
+      "content_digest": "634cdcf3db9e459e1e2e4cb3f6b0fc66a482d7df63747b4ef85455e7e9fd8fa9"
     },
     {
       "level": 2,
@@ -146,8 +146,8 @@
       ],
       "file": "exports/glb/stations/gta.brampton.lod2.glb",
       "bytes": 76152,
-      "sha256": "c8b1398b8d3a3726c9c14ab96afa3aeaefd95a9bc478fa24e33aceaf9c10b86d",
-      "content_digest": "f64a5a48df7e7428cce4208ac1c46ae359b4f68e1f9032e607f375bb1edd4a27"
+      "sha256": "6fe851c7ce858671953ca987ea4870961c7033aa177b33e64929aa1802b10f5b",
+      "content_digest": "30f499590ceaa80c885c66cadf18f3762b71a464bedbb27683777e53fce335ba"
     }
   ],
   "materials": [
@@ -327,6 +327,6 @@
     "Photographs are from 2022-2025; construction near the station was photographed in July 2026 and the current layout may differ.",
     "Signs are blank panels; no GO, VIA or Metrolinx logos or lettering."
   ],
-  "generated_utc": "2026-12-07T00:36:06+00:00",
+  "generated_utc": "2026-12-07T00:39:34+00:00",
   "blender": "5.3.0"
 }
