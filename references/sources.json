@@ -241,6 +241,31 @@
         "Siemens Venture coach mass 50.8 t per coach"
       ],
       "notes": "Founder-supplied value; consistent with the unattributed per-car figure on Wikipedia (50,802 kg). Not a manufacturer document."
+    },
+    "wikipedia-ottawa-station": {
+      "title": "Ottawa station (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Ottawa_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text_via_subagent",
+      "key_facts": [
+        "200 Tremblay Road, Ottawa; coordinates 45.41639, -75.65167; opened 31 July 1966",
+        "Five tracks: one standard-level side platform and three low-level island platforms",
+        "Platforms joined to the main building by an underground walkway, reached by a circular ramp, elevator or escalator; elevators added at the ramp and at tracks 3 and 4",
+        "International-style glass and steel building: exposed cantilevered Vierendeel trusses on massive concrete piers, non-loadbearing glass skin, powerful roofline",
+        "Architect John B. Parkin & Associates with a Montreal firm",
+        "NOT stated: platform lengths, platform heights (mm), number of storeys, building dimensions"
+      ]
+    },
+    "commons-ottawa-station-category": {
+      "title": "Wikimedia Commons - Category:Ottawa Train Station",
+      "url": "https://commons.wikimedia.org/wiki/Category:Ottawa_Train_Station",
+      "type": "photo_archive",
+      "accessed": "2026-12-07",
+      "retrieval": "listing_only",
+      "key_facts": [
+        "Freely licensed photographs; individual files recorded in references/ottawa-station/photos.json (linked, not committed). Only two exterior/platform shots found; others are interiors."
+      ]
     }
   }
 }

@@ -1,0 +1,369 @@
+{
+  "schema_version": "0.1.0",
+  "id": "via-rail.ottawa-station-generic",
+  "name": "Ottawa station (VIA Rail, Tremblay Road) - generic parametric model, unbranded",
+  "prototype": {
+    "station": "Ottawa station, 200 Tremblay Road, Ottawa, Ontario",
+    "operator": "VIA Rail Canada",
+    "sources": [
+      "wikipedia-ottawa-station",
+      "commons-ottawa-station-category"
+    ],
+    "notes": "Layout facts are sourced from a single encyclopedia article. All dimensions are generic ESTIMATED values; nothing was measured."
+  },
+  "groups": {
+    "layout": {
+      "track_count": {
+        "value": 5,
+        "status": "sourced",
+        "sources": [
+          "wikipedia-ottawa-station"
+        ]
+      },
+      "side_platform_count": {
+        "value": 1,
+        "status": "sourced",
+        "sources": [
+          "wikipedia-ottawa-station"
+        ],
+        "notes": "standard-level"
+      },
+      "island_platform_count": {
+        "value": 3,
+        "status": "sourced",
+        "sources": [
+          "wikipedia-ottawa-station"
+        ],
+        "notes": "low-level"
+      },
+      "platform_to_track_assignment": {
+        "status": "blocked",
+        "sources": [
+          "wikipedia-ottawa-station"
+        ],
+        "notes": "Wikipedia gives the counts but not which tracks each platform serves. The model uses an illustrative arrangement (side platform on track 1; islands between tracks 2|3, 3|4 and 4|5) that must not be read as the real one."
+      },
+      "illustrative_island_gaps": {
+        "value": [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "unit": "track pairs",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic model; no measurement and no source value. Chosen so that every track 2-5 has a platform face and track 1 has the side platform.",
+        "confidence": "low"
+      },
+      "track_centre_spacing_no_platform": {
+        "value": 4.5,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic model; no measurement and no source value. Generic spacing between adjacent tracks with no platform between them.",
+        "confidence": "low"
+      },
+      "access": {
+        "value": "underground walkway under the tracks, reached from the platforms by stairs/escalator/elevator and from the building side by a circular ramp",
+        "status": "sourced",
+        "sources": [
+          "wikipedia-ottawa-station"
+        ],
+        "notes": "elevators at the ramp and at tracks 3 and 4"
+      }
+    },
+    "platforms": {
+      "modelled_length": {
+        "value": 160.0,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [
+          "siemens-via-venture-datasheet-2024",
+          "siemens-marc-charger-datasheet-2024"
+        ],
+        "method": "Covers a six-unit VIA set: 21.793 m Charger + 5 x 25.908 m coaches = 151.3 m over couplers (both sourced, siemens datasheets), rounded up to 160 m. NOT the real platform length.",
+        "confidence": "low"
+      },
+      "actual_length": {
+        "status": "blocked",
+        "sources": [
+          "wikipedia-ottawa-station"
+        ],
+        "notes": "Platform lengths are not stated by the sources found."
+      },
+      "standard_level_top_height": {
+        "value": 1.22,
+        "unit": "m above top of rail",
+        "status": "estimated",
+        "sources": [
+          "siemens-via-venture-datasheet-2024"
+        ],
+        "method": "Venture floor height 1.296 m (sourced, data sheet) less an assumed 0.076 m so that rising suspension does not strike the platform. Convention assumed, not measured.",
+        "confidence": "low"
+      },
+      "low_level_top_height": {
+        "value": 0.15,
+        "unit": "m above top of rail",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic model; no measurement and no source value. Low-level platforms are near rail level; the value is a placeholder.",
+        "confidence": "low"
+      },
+      "actual_heights": {
+        "status": "blocked",
+        "sources": [
+          "wikipedia-ottawa-station"
+        ],
+        "notes": "Real platform heights (mm) are not stated by the sources found."
+      },
+      "edge_offset_from_track_centre": {
+        "value": 1.76,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [
+          "siemens-via-venture-datasheet-2024"
+        ],
+        "method": "Venture coach half-width 3.201/2 = 1.6005 m (sourced) + 0.15 m assumed margin, rounded up to 0.01 m. Checked in tests against geometry.clearance.platform_extent on the approved coach GLB (tangent track and R = 300 m inside the curve).",
+        "confidence": "low"
+      },
+      "island_width": {
+        "value": 6.0,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic model; no measurement and no source value. Wide enough for a stair/elevator core and a walking lane each side.",
+        "confidence": "low"
+      },
+      "side_platform_width": {
+        "value": 5.0,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic model; no measurement and no source value. ",
+        "confidence": "low"
+      },
+      "tactile_strip_width": {
+        "value": 0.6,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic model; no measurement and no source value. Generic yellow edge band, no markings.",
+        "confidence": "low"
+      }
+    },
+    "canopy": {
+      "canopy_exists_in_prototype": {
+        "status": "blocked",
+        "sources": [
+          "wikipedia-ottawa-station"
+        ],
+        "notes": "Whether and how the real platforms are covered is not stated by the sources found; the canopy is a generic kit part."
+      },
+      "canopy_length": {
+        "value": 80.0,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic model; no measurement and no source value. ",
+        "confidence": "low"
+      },
+      "canopy_soffit_height": {
+        "value": 5.0,
+        "unit": "m above top of rail",
+        "status": "estimated",
+        "sources": [
+          "siemens-via-venture-datasheet-2024"
+        ],
+        "method": "Venture overall height 4.268 m (sourced) + 0.73 m assumed clearance. Checked in tests.",
+        "confidence": "low"
+      },
+      "column_spacing": {
+        "value": 12.0,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic model; no measurement and no source value. ",
+        "confidence": "low"
+      }
+    },
+    "building": {
+      "style": {
+        "value": "International style; glass-and-steel; exposed cantilevered Vierendeel trusses on massive concrete piers; non-loadbearing glass skin; powerful roofline",
+        "status": "sourced",
+        "sources": [
+          "wikipedia-ottawa-station"
+        ]
+      },
+      "opened": {
+        "value": "1966-07-31",
+        "status": "sourced",
+        "sources": [
+          "wikipedia-ottawa-station"
+        ]
+      },
+      "footprint_length": {
+        "value": 72.0,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic model; no measurement and no source value. Eyeballed proportion only; building dimensions are not stated by the sources found.",
+        "confidence": "low"
+      },
+      "footprint_width": {
+        "value": 26.0,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic model; no measurement and no source value. ",
+        "confidence": "low"
+      },
+      "glass_skin_height": {
+        "value": 7.5,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic model; no measurement and no source value. Number of storeys is not stated by the sources found.",
+        "confidence": "low"
+      },
+      "truss_depth": {
+        "value": 2.4,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic model; no measurement and no source value. ",
+        "confidence": "low"
+      },
+      "truss_spacing": {
+        "value": 9.0,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic model; no measurement and no source value. ",
+        "confidence": "low"
+      },
+      "truss_cantilever_each_side": {
+        "value": 6.5,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic model; no measurement and no source value. ",
+        "confidence": "low"
+      },
+      "pier_size": {
+        "value": [
+          2.2,
+          1.2
+        ],
+        "unit": "m (x, y)",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic model; no measurement and no source value. ",
+        "confidence": "low"
+      },
+      "actual_dimensions": {
+        "status": "blocked",
+        "sources": [
+          "wikipedia-ottawa-station"
+        ],
+        "notes": "Real building dimensions, storeys and floor plan are not stated by the sources found."
+      },
+      "offset_from_platforms": {
+        "value": 40.0,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic model; no measurement and no source value. Clear distance from the side platform to the building face; actual relationship not determined.",
+        "confidence": "low"
+      }
+    },
+    "walkway": {
+      "underground_walkway": {
+        "value": true,
+        "status": "sourced",
+        "sources": [
+          "wikipedia-ottawa-station"
+        ]
+      },
+      "walkway_clear_width": {
+        "value": 5.0,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic model; no measurement and no source value. ",
+        "confidence": "low"
+      },
+      "walkway_clear_height": {
+        "value": 3.0,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic model; no measurement and no source value. ",
+        "confidence": "low"
+      },
+      "walkway_roof_depth_below_rail": {
+        "value": 1.5,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic model; no measurement and no source value. ",
+        "confidence": "low"
+      },
+      "ramp_type": {
+        "value": "circular (spiral) ramp",
+        "status": "sourced",
+        "sources": [
+          "wikipedia-ottawa-station"
+        ]
+      },
+      "ramp_centreline_radius": {
+        "value": 5.5,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic model; no measurement and no source value. ",
+        "confidence": "low"
+      },
+      "ramp_width": {
+        "value": 2.2,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic model; no measurement and no source value. ",
+        "confidence": "low"
+      },
+      "ramp_gradient": {
+        "value": 0.0833,
+        "unit": "1 (rise/run)",
+        "status": "estimated",
+        "sources": [],
+        "method": "1:12 assumed as a typical accessible maximum; real value not stated.",
+        "confidence": "low"
+      },
+      "actual_ramp_dimensions": {
+        "status": "blocked",
+        "sources": [
+          "wikipedia-ottawa-station"
+        ],
+        "notes": "Real ramp radius, width and gradient are not stated by the sources found."
+      }
+    }
+  },
+  "limitations": [
+    "Only counts and topology are sourced (5 tracks, 1 standard-level side + 3 low-level island platforms, underground walkway, circular ramp, elevators); every dimension is an assumption.",
+    "Which tracks each platform serves is BLOCKED; the arrangement is illustrative.",
+    "Platform lengths and heights, building dimensions, storeys and ramp geometry are BLOCKED (not stated by the sources found).",
+    "Building is a massing study of the described structural idea (Vierendeel trusses on piers, glass skin); not a copy of the real facade, roof profile or interior.",
+    "Canopies, benches, lamps, stair/elevator cores are generic kit parts and are not claimed to exist at the real station.",
+    "No signage, wordmarks or logos; the model is unbranded by construction.",
+    "Photographs were listed but not used for scaling; no dimension was measured from any image."
+  ]
+}

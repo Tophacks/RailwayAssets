@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://railwayassets/schemas/station-spec.schema.json",
+  "title": "Station specification (v0.1.0)",
+  "type": "object",
+  "required": ["schema_version", "id", "name", "prototype", "groups", "limitations"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "id": {"type": "string", "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$"},
+    "name": {"type": "string"},
+    "prototype": {"type": "object", "required": ["station", "sources"]},
+    "groups": {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": {"$ref": "#/$defs/param"}}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "param": {
+      "type": "object",
+      "required": ["status", "sources"],
+      "properties": {
+        "value": {},
+        "unit": {"type": "string"},
+        "status": {"enum": ["sourced", "estimated", "blocked"]},
+        "sources": {"type": "array", "items": {"type": "string"}},
+        "method": {"type": "string"},
+        "confidence": {"enum": ["low", "medium"]},
+        "notes": {"type": "string"}
+      },
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "estimated"}}}, "then": {"required": ["value", "unit", "method", "confidence"]}},
+        {"if": {"properties": {"status": {"const": "sourced"}}}, "then": {"required": ["value", "sources"], "properties": {"sources": {"minItems": 1}}}},
+        {"if": {"properties": {"status": {"const": "blocked"}}}, "then": {"not": {"required": ["value"]}, "required": ["notes"]}}
+      ]
+    }
+  }
+}
