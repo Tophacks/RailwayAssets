@@ -1,0 +1,270 @@
+{
+  "schema_version": "0.1.0",
+  "asset_id": "gta.malton",
+  "name": "Malton GO station - GENERIC LAYOUT FROM PLATFORM/TRACK COUNTS",
+  "category": "station",
+  "prototype_manufacturer": "n/a (infrastructure)",
+  "operator": "GO Transit",
+  "model_version": "0.1.0",
+  "status": "AWAITING VISUAL REVIEW",
+  "status_note": "Generated from the kit using platform/track counts and stated features only; not founder approved.",
+  "dimensions": {
+    "length": 475.0,
+    "width": 82.096,
+    "height": 7.127
+  },
+  "track_gauge": 1.435,
+  "coordinate_system": {
+    "units": "m",
+    "forward": "+X (Blender, along the tracks); glTF +X",
+    "up": "+Z (Blender); glTF +Y",
+    "origin": "x = 0 at the middle of the platforms; y = 0 at the northernmost element's north edge/centre; top of rail z = 0",
+    "reference": "docs/COORDINATES.md; docs/STATIONS.md"
+  },
+  "lods": [
+    {
+      "level": 0,
+      "triangles": 9078,
+      "objects": 5,
+      "per_object_triangles": {
+        "station_access": 72,
+        "station_furniture": 7044,
+        "station_ground": 12,
+        "station_platforms": 1902,
+        "station_tunnels": 48
+      },
+      "materials": [
+        "stn_brick",
+        "stn_canopy_roof",
+        "stn_glass",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_paint_white",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tactile_yellow",
+        "stn_tunnel_concrete"
+      ],
+      "bbox_min": [
+        -237.5,
+        -52.096,
+        -3.5
+      ],
+      "bbox_max": [
+        237.5,
+        30.0,
+        7.127
+      ],
+      "file": "exports/glb/stations/gta.malton.lod0.glb",
+      "bytes": 414292,
+      "content_digest": "ce0f8f03f9d2ee2c5fc1f8bf5671430b80b2487b29eeecbc601400741d1af921"
+    },
+    {
+      "level": 1,
+      "triangles": 6100,
+      "objects": 5,
+      "per_object_triangles": {
+        "station_access": 72,
+        "station_furniture": 4996,
+        "station_ground": 12,
+        "station_platforms": 972,
+        "station_tunnels": 48
+      },
+      "materials": [
+        "stn_brick",
+        "stn_canopy_roof",
+        "stn_glass",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_paint_white",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tactile_yellow",
+        "stn_tunnel_concrete"
+      ],
+      "bbox_min": [
+        -237.5,
+        -52.096,
+        -3.5
+      ],
+      "bbox_max": [
+        237.5,
+        30.0,
+        7.127
+      ],
+      "file": "exports/glb/stations/gta.malton.lod1.glb",
+      "bytes": 303336,
+      "content_digest": "4fbdfbce6dbf89d4b1c66433d4b565daef2fcf687ac4e2cc3db65ee718d0fa4c"
+    },
+    {
+      "level": 2,
+      "triangles": 1452,
+      "objects": 4,
+      "per_object_triangles": {
+        "station_access": 72,
+        "station_furniture": 1116,
+        "station_ground": 12,
+        "station_platforms": 252
+      },
+      "materials": [
+        "stn_brick",
+        "stn_canopy_roof",
+        "stn_glass",
+        "stn_ground_grass",
+        "stn_paint_white",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tactile_yellow"
+      ],
+      "bbox_min": [
+        -237.5,
+        -52.096,
+        -0.77
+      ],
+      "bbox_max": [
+        237.5,
+        30.0,
+        3.79
+      ],
+      "file": "exports/glb/stations/gta.malton.lod2.glb",
+      "bytes": 75508,
+      "content_digest": "394cb1094ad8f9c0afdc65bbd73e1d425cd933579f7ea6b358cf14fe6ad77b92"
+    }
+  ],
+  "materials": [
+    "stn_brick",
+    "stn_canopy_roof",
+    "stn_glass",
+    "stn_ground_grass",
+    "stn_lamp_white_off",
+    "stn_paint_white",
+    "stn_platform_concrete",
+    "stn_pole_black",
+    "stn_roof_metal",
+    "stn_steel_dark",
+    "stn_tactile_yellow",
+    "stn_tunnel_concrete"
+  ],
+  "liveries": [
+    "generic-unbranded"
+  ],
+  "signage_option": "neutral",
+  "components": [
+    {
+      "id": "station_platforms",
+      "kind": "platforms"
+    },
+    {
+      "id": "station_furniture",
+      "kind": "shelters_canopies_poles_fences"
+    },
+    {
+      "id": "station_access",
+      "kind": "entrances_elevators"
+    },
+    {
+      "id": "station_tunnels",
+      "kind": "tunnels_lod0_1"
+    },
+    {
+      "id": "station_ground",
+      "kind": "ground"
+    }
+  ],
+  "sockets": [
+    {
+      "id": "origin",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "note": "see coordinate_system"
+    }
+  ],
+  "physical_spec": "specifications/stations/gta.malton.json",
+  "generator": "generators/infrastructure/station_generic.py (kit: station_kit.py)",
+  "build_script": "scripts/build_station_generic.py",
+  "dimension_checks": [
+    {
+      "name": "platform_height_atr[P0]",
+      "spec": 0.127,
+      "model": 0.127,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "metrolinx-level-boarding-part1-rev01"
+    },
+    {
+      "name": "platform_height_atr[P1n]",
+      "spec": 0.127,
+      "model": 0.127,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "metrolinx-level-boarding-part1-rev01"
+    },
+    {
+      "name": "platform_height_atr[P1s]",
+      "spec": 0.127,
+      "model": 0.127,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "metrolinx-level-boarding-part1-rev01"
+    },
+    {
+      "name": "side_platform_count",
+      "spec": 1,
+      "model": 1,
+      "tolerance": 0,
+      "passed": true,
+      "source": "wikipedia-malton-go"
+    },
+    {
+      "name": "island_platform_count",
+      "spec": 1,
+      "model": 1,
+      "tolerance": 0,
+      "passed": true,
+      "source": "wikipedia-malton-go"
+    },
+    {
+      "name": "track_count",
+      "spec": 3,
+      "model": 3,
+      "tolerance": 0,
+      "passed": true,
+      "source": "wikipedia-malton-go"
+    }
+  ],
+  "sources": [
+    "metrolinx-level-boarding-part1-rev01",
+    "metrolinx-gts-3004-sheet2",
+    "metrolinx-ds04-v2-2025",
+    "wikipedia-malton-go"
+  ],
+  "licence": "CC-BY-NC-SA-4.0",
+  "copyright": "(c) 2026 Tophacks",
+  "attribution": "RailwayAssets by Tophacks - https://github.com/Tophacks/railwayassets (CC BY-NC-SA 4.0)",
+  "commercial_use": "Not permitted without a separate written licence from Tophacks (COMMERCIAL-LICENSING.md).",
+  "branding": "No trademarks, wordmarks or logos reproduced; blank signage only.",
+  "validation": {
+    "visual": "AWAITING VISUAL REVIEW",
+    "geometric": "GENERATED",
+    "physical": "NOT STARTED"
+  },
+  "known_limitations": [
+    "Only platform and track COUNTS and a few features come from sources; the plan order, spacings, lengths and widths are assumptions (specs say which).",
+    "Platform height 127 mm and edge offset 1,632 mm are Metrolinx standard values, not verified as built here.",
+    "Station buildings, stairs, bridges, parking, signals and wires are not modelled unless the spec lists them.",
+    "No photograph or map of this station was used; do not treat the geometry as a depiction.",
+    "Straight track only. Signs are blank; no operator logos or lettering.",
+    "Not modelled: station building; VIA service ended 2026-10-25 (not relevant to geometry); track curvature; signals, overhead wire, parking and buses"
+  ],
+  "generated_utc": "2026-12-07T04:45:13+00:00",
+  "blender": "5.3.0"
+}

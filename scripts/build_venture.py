@@ -39,6 +39,62 @@ def _v(spec, g, n):
     return spec[g][n]["value"]
 
 
+def _gltf(v):
+    """Blender vehicle frame (x, y, z) -> glTF (x, z, -y)."""
+    return [round(v[0], 4), round(v[2], 4), round(-v[1], 4)]
+
+
+def build_doors_variant(kind, livery, spec, asset_id, P):
+    """Articulated doors variant: same car with each door leaf as its own node (<P>_door_<L|R>_<n>).
+    Exported next to the approved exports as <asset_id>.doors.lod{0,1,2}.glb; the approved files are untouched."""
+    dg = spec["doors"]
+    dv = lambda k: dg[k]["value"]
+    lods = []
+    for lod in (0, 1, 2):
+        bl.reset_scene()
+        root, info = venture.build(kind, livery_id=livery, lod=lod, separate_doors=True)
+        bpy.context.view_layer.update()
+        st = mesh_stats(root)
+        glb = REPO / "exports" / "glb" / f"{asset_id}.doors.lod{lod}.glb"
+        sha = export_glb(glb)
+        lods.append(dict(level=lod, file=str(glb.relative_to(REPO)), triangles=st["triangles"], bytes=glb.stat().st_size,
+                         sha256=sha, content_digest=content_digest(glb.read_bytes())))
+        if lod == 0:
+            rest = {o.name: tuple(o.location) for o in bpy.data.objects if o.name.startswith(f"{P}_door_") and not o.name.endswith("_trim")}
+        print(f"[build] {kind} doors lod{lod}: {st['triangles']} tris", flush=True)
+    leaves = []
+    for lf in venture.door_leaves(spec, kind):
+        d1 = venture.door_open_offset(1.0, lf["sign"], dv("slide_travel"), dv("plug_out_travel"), dv("plug_phase_fraction"))
+        dp = venture.door_open_offset(dv("plug_phase_fraction"), lf["sign"], dv("slide_travel"), dv("plug_out_travel"), dv("plug_phase_fraction"))
+        r = lf["rest"]
+        assert max(abs(a - b) for a, b in zip(r, rest[lf["id"]])) < 1e-4, "door node origin differs from door_leaves()"
+        leaves.append(dict(node=lf["id"], side=lf["side"], index=lf["index"], socket="door_left" if lf["side"] == "L" else "door_right",
+                           x_range=[round(lf["x0"], 4), round(lf["x1"], 4)], z_range=[lf["z0"], lf["z1"]],
+                           rest_translation_blender=[round(c, 4) for c in r], rest_translation_gltf=_gltf(r),
+                           plug_delta_blender=[round(c, 4) for c in dp], plug_delta_gltf=_gltf(dp),
+                           open_delta_blender=[round(c, 4) for c in d1], open_delta_gltf=_gltf(d1)))
+    contract = {
+        "contract_version": "1.0.0",
+        "status": "AWAITING VISUAL REVIEW (doors variant); kinematics and timings ESTIMATED/ASSUMED (see spec doors group)",
+        "glb": [l["file"] for l in lods],
+        "passenger_door_sides": ["L", "R"],
+        "side_convention": "L = +Y Blender / -Z glTF = left when facing the No. 1 (+X) end; R = the other side",
+        "parameter": "open fraction p in [0, 1]: 0 = closed (node at rest_translation), 1 = fully open",
+        "motion": ("translation = rest + plug_delta * min(p / f, 1) + (open_delta - plug_delta) * max(0, (p - f) / (1 - f)), "
+                   "f = plug_phase_fraction: the leaf first moves straight out, then slides along +X"),
+        "plug_phase_fraction": dv("plug_phase_fraction"),
+        "nominal_open_time_s": dv("nominal_open_time"), "nominal_close_time_s": dv("nominal_close_time"),
+        "timing_status": "ASSUMED (no published value)",
+        "clear_width": dv("clear_width"), "sill_height_above_rail": dv("sill_height"), "leaf_height": dv("leaf_height"),
+        "spec": f"specifications/vehicles/{asset_id}.json#doors",
+        "leaves": leaves,
+    }
+    variant = dict(id="doors", status="AWAITING VISUAL REVIEW",
+                   description="Same car with passenger door leaves as separate animatable nodes; closed pose matches the approved model except at the leaf edges.",
+                   lods=lods)
+    return dict(contract=contract, variant=variant)
+
+
 def build_one(kind, livery):
     asset_id = venture.SPEC_IDS[kind]
     P = venture.PREFIX[kind]
@@ -78,6 +134,7 @@ def build_one(kind, livery):
                      passed=bool(floor_body < _v(spec, "geometry", "floor_height"))),
             ]
         print(f"[build] {kind} lod{lod}: {st['triangles']} tris, {st['bytes'] / 1e6:.2f} MB", flush=True)
+    doors = build_doors_variant(kind, livery, spec, asset_id, P)
     L = _v(spec, "geometry", "length_over_couplers")
     zc = _v(spec, "couplers", "height_above_rail")
     tc = _v(spec, "geometry", "truck_centres")
@@ -97,6 +154,8 @@ def build_one(kind, livery):
     if kind == "cab_car":
         components.append({"id": f"{P}_cab_interior", "kind": "interior_proxy", "lods": [0, 1]})
     components += [{"id": f"{P}_bogie_{b}", "kind": "bogie_pivot", "rotation_axis": "Blender Z / glTF Y"} for b in "AB"]
+    components += [{"id": lf["node"], "kind": "door_leaf", "variant": "doors", "side": lf["side"], "index": lf["index"],
+                    "animation": "translation; see doors.leaves"} for lf in doors["contract"]["leaves"]]
     components += [{"id": f"{P}_bogie_{b}_axle{i}", "kind": "wheelset_pivot", "rotation_axis": "Blender Y / glTF -Z",
                     "rolling_radius": _v(spec, "geometry", "wheel_diameter_new") / 2} for b in "AB" for i in (1, 2)]
     d0, d1 = venture.door_x(spec)
@@ -143,6 +202,8 @@ def build_one(kind, livery):
         "branding": "No trademarks, wordmarks or logos reproduced; operator colours only (livery file).",
         "validation": {"visual": visual_status, "geometric": "GENERATED", "physical": "NOT STARTED"},
         "known_limitations": limitations,
+        "doors": doors["contract"],
+        "variants": [doors["variant"]],
         "generated_utc": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
         "blender": bpy.app.version_string,
     }

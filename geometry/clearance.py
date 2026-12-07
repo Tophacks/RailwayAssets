@@ -340,18 +340,30 @@ def platform_extent(geom: VehicleGeometry, truck_centres: float, z_top: float, r
                     side: str = "inside", z_bottom: float = 0.05) -> float:
     """Largest lateral distance from the track centreline reached by any rigid part between ``z_bottom``
     and ``z_top`` (platform height), with the vehicle on a curve of ``radius``; ``side`` = which side of
-    the curve the platform is on. Bogies are treated as fixed to the body (their outline lies well inside
-    the body sides, so their rotation does not change the result at platform heights used here).
-    A platform edge closer to the track centre than this value would be struck."""
-    v = np.vstack([geom.body_rigid] + [bv + np.array([x0, 0.0, 0.0]) for x0, bv in geom.bogies.values()])
-    v = v[(v[:, 2] >= z_bottom) & (v[:, 2] <= z_top)]
-    if len(v) < 3:
-        return 0.0
-    h = plan_hull(v)
+    the curve the platform is on. A platform edge closer to the track centre than this value would be struck.
+
+    The body sits on the chord between its pivots (``throw_on_radius``); each bogie sits with its pivot on the
+    curve and its axis along the tangent, so its point (u, v) (v toward the curve centre) lies at radius
+    sqrt(u^2 + (R - v)^2). (Before 2026-12-07 bogies were swung rigidly with the body, which understated the
+    gap by up to 0.27 m at platform heights where only bogie parts are below; stations HANDOFFS H-002.)"""
+    def below(v):
+        return v[(v[:, 2] >= z_bottom) & (v[:, 2] <= z_top)]
+    body = below(geom.body_rigid)
+    bogies = [below(bv) for _, bv in geom.bogies.values()]
     if not math.isfinite(radius):
-        return float(np.abs(h[:, 1]).max())
-    t = throw_on_radius(h, truck_centres, radius)
-    return t["inside"] if side == "inside" else t["outside"]
+        pts = [p[:, 1] for p in [body] + bogies if len(p)]
+        return float(max(np.abs(p).max() for p in pts)) if pts else 0.0
+    reach = []
+    if len(body) >= 3:
+        t = throw_on_radius(plan_hull(body), truck_centres, radius)
+        reach.append(t["inside"] if side == "inside" else t["outside"])
+    R = radius
+    for b in bogies:
+        if len(b) >= 3:
+            h = plan_hull(b)
+            r = np.sqrt(h[:, 0] ** 2 + (R - h[:, 1]) ** 2)
+            reach.append(float((R - r).max() if side == "inside" else (r - R).max()))
+    return max(reach) if reach else 0.0
 
 
 def max_half_width_below(geom: VehicleGeometry, z_top: float, z_bottom: float = 0.05) -> float:

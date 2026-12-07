@@ -1,0 +1,19 @@
+{
+  "asset_id": "gta.brampton",
+  "status": "FOUNDER APPROVED",
+  "approved_by": "founder",
+  "date": "2026-12-07",
+  "scope": "Brampton GO/VIA baseline station (renders/stations/gta.brampton, station kit). Known differences in renders/stations/gta.brampton/REVIEW.md accepted as-is.",
+  "approved_commit": "2fe0b130a188823b223bb8768d7910386166de28",
+  "approved_glb_sha256": {
+    "0": "1a0faefe51d9f1833e881e0fffc1510fd0a32127c228d76dcc7771b1d7e3f72b",
+    "1": "d97fd08f6a9f33f52df4dac5098910e1722a0e906b770d78162f677b9db28275",
+    "2": "b628e681df7e57388b0c3c0084a08901681e93db7e872f40b860f262d4b30eb0"
+  },
+  "rule": "Approval holds only while every exported LOD has the approved content digest (railwayassets.glb.content_digest); checked by tests/assets/test_approvals.py and, for stations, by scripts/build_station.py. Any geometry/material change reverts the asset to AWAITING VISUAL REVIEW.",
+  "approved_content_digest": {
+    "0": "b657c955cf9e3bd973b329a80908c75152722a62c23f9ab802ff304e477b0f40",
+    "1": "832b148ae0bdaa222ee5ba39972128e7f9e50c7e62de54483a98fdd78c2c0091",
+    "2": "f67cdf51a25dd684a2cf18012b39aa0ea9008c32932579b39be9a561a0068c33"
+  }
+}

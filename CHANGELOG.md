@@ -11,6 +11,39 @@
 - Functional model `generators/stations/ottawa_function.py` + `scripts/build_station_function.py` → `functional.json` (routes, boarding step/gap vs the approved coach, berths); GLBs unchanged.
 - Operations sandbox `generators/stations/ottawa_ops.py` + `scripts/run_station_ops.py` (generic crossover ladder, interlocking, physics stop-at-berth, parked/waiting scenarios) and merged `claude/turnouts-signalling` and `claude/physics-advanced` into this branch.
 - `tests/stations/test_ottawa.py` (15 tests incl. platform-edge clearance against the approved coach). Notes: `docs/STATIONS_OTTAWA.md`.
+
+### Added — TransitOps interface 4-6
+- Standard track segment GLB `track.standard-ballasted.straight-50m` and `specifications/track/standard_track_section.json`.
+- `TrainL1JS` options `gradient` as a function of chainage (per vehicle), `speedLimit`, `payload`; `withPayload`;
+  `viewer/js/profile.js`; optional lab-data keys `payload`, `davis_a_per_kg`; cab-car-leading lab data.
+- Georeferenced alignment export BLOCKED (no corridor dataset); format proposed.
+### Added — TransitOps interface 3: turnout and throat alignments
+- `assets/track/turnout_alignments.json` (through and diverging track.js alignments per turnout and hand) and
+  `throat.n6.json` (ladder from one approach to N platform tracks: routes, switch positions, speed-limit breakpoints,
+  network edges); computed diverging speeds (`specifications/track/diverging_speed.json`, ASSUMED cant deficiency).
+### Added — TransitOps interface 2: platforms and terminal layout
+- `platform.generic-side.{metrolinx-127,level-610}` GLBs (nodes `platform_body`, `platform_tactile_strip`, `platform_canopy`)
+  and data; `terminal.generic-union-style` N-track layout (`layout.n6.json`, schema terminal-layout/1.0.0, track.js
+  elements, platform faces, berths) and GLB; `viewer/js/platform.js` and `terminal_layout.door_at_platform` positioning.
+### Added — TransitOps interface 1: Venture doors (docs/TRANSITOPS_INTERFACE.md)
+- Doors variant exports `exports/glb/<venture id>.doors.lod{0,1,2}.glb`: door leaves cut from the body as nodes
+  `<P>_door_<L|R>_1`; metadata `doors` contract v1.0.0 (0..1 open parameter, plug-then-slide translation, nominal
+  times), `variants`, `door_leaf` components; spec `doors` group; `viewer/js/doors.js`. Approved exports unchanged.
+### Integration (2026-12-07)
+- Merged claude/physics-advanced, claude/go-rolling-stock, claude/stations-gta and claude/turnouts-signalling.
+  Shared files reconciled by keeping both sides; sources.json and manifest.json merged by id (no conflicting ids).
+### Approved
+- Founder approved 2026-12-07, digest-bound: Brampton station (`gta.brampton`), turnouts No. 8/15/20 and the
+  mast and dwarf signals (`assets/stations/gta.brampton/approval.json`, `assets/track/*/approval.json`).
+  `tests/assets/test_approvals.py` checks every approval against the exported GLBs, metadata and manifest.
+### Fixed — clearance (HANDOFFS H-002)
+- `geometry.clearance.platform_extent` keeps each bogie on the curve (pivot on the track, axis on the tangent)
+  instead of swinging it with the body. Low-platform values on curves drop to the wheel/bogie reach (coach R150
+  inside below 0.30 m: 1.091 → 0.817 m). Clearance study and Brampton gap report regenerated.
+### Added — GO Transit BiLevel coach (AWAITING VISUAL REVIEW)
+- Spec (Wikipedia values, estimated truck centres), generator, GLB LOD0–2, renders, photo comparison; MP40PH-3C founder approved 2026-12-07.
+### Added — GO Transit MP40PH-3C (FOUNDER APPROVED)
+- Sourced spec (secondary sources only), procedural model with GLB LOD0–2, metadata, review renders, photo comparisons, tests; docs/GO_TRANSIT.md.
 ### Changed — numerical accuracy (Experiment H finding)
 - L1/L2 step with Strang splitting of actuator and mechanical updates (`splitting="strang"`, default; `"lie"`
   kept for comparison); brake cylinders integrate the delayed command exactly between command arrivals.
@@ -79,8 +112,28 @@
 ## Track network and signalling (claude/turnouts-signalling, unreleased)
 - Added turnout and crossover geometry, track network graph, generic signalling package, turnout and signal models, docs/TRACK_AND_SIGNALLING.md.
 
+
 ## Advanced physics (claude/physics-advanced, unreleased)
 - Experiments E (curving, speed from cant, articulation, curve resistance bounds) and G (parametric duty cycles with sensitivity and seeded Monte Carlo).
 - Optional brake-pipe pressure model (L2), wheel slip/slide model, traction-motor thermal derating, with tests and Experiments M1-M3.
 - Browser L1 port: per-vehicle curve resistance, cross-checked on curved track; docs/PHYSICS.md with the calibration plan.
 
+
+
+### Added — stations
+- Parametric GTA station kit (`generators/infrastructure/station_kit.py`, `station_layout.py`): platforms with tactile edge strip, canopies,
+  shelters, stairs, ramps, elevators, entrance buildings, tunnels, footbridges, fences, light poles, blank signs and parking edges, placed on a
+  `geometry.Alignment` so they follow curves.
+- Brampton GO / VIA baseline station `gta.brampton` (AWAITING VISUAL REVIEW): spec with per-value status and sources, LOD0-2 GLB exports,
+  metadata, review renders including the approved Venture trainset at the platform, platform-edge gap report (kinematic only), tests.
+- Sources: Metrolinx Level Boarding Part 1 Rev 01, GTS-3004 sheet 2, DS-04 v2.0 (values cited, documents not redistributed).
+- Station kit: curved (barrel) roofs and `curved_shelter`, `raised_boarding_platform` with ramps, `island_platform` (faces with different height/offset),
+  `shed_bay`, `berth_markers`; `union_layout.py` (platform numbering rule, categories, double berthing); preliminary Toronto Union schematic
+  (`gta.toronto-union`, assumed dimensions, IN PROGRESS); `specifications/stations/baselines.json`; station evidence registry (7 classes);
+  Brampton rebuilt with a raised boarding pad (provisional 533 mm / 1,988 mm) and curved shelter roofs. Coordination documents added (SESSION_OWNERSHIP,
+  HANDOFFS, OPEN_ISSUES, ENGINEERING_DECISIONS, DEPENDENCIES, INTEGRATION_STATUS).
+- Spec-driven GTA stations (`station_generic.py`): Bloor, Weston, Etobicoke North, Malton, Bramalea, Mount Pleasant, Georgetown, Guelph Central, Kitchener, Guildwood, Oakville,
+  Aldershot, Oshawa, Burlington, Pickering - LOD0-2 GLB, metadata, plan/aerial renders, tests. Layout from platform/track counts (Wikipedia); arrangement and dimensions assumed.
+
+## Track network and signalling (claude/turnouts-signalling, unreleased)
+- Added turnout and crossover geometry, track network graph, generic signalling package, turnout and signal models, docs/TRACK_AND_SIGNALLING.md.

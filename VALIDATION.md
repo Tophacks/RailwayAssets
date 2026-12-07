@@ -98,6 +98,7 @@ Their renders were inspected by the generating agent and compared side-by-side w
 ## Turnouts, network and signalling (tests/geometry/test_turnouts.py, tests/signalling) — GENERATED
 Closed-form and drawing-table checks only (frog angle to 5″; spread tables No. 8 0.15″, No. 15 0.024″, No. 20 3.7″ with a recorded source discrepancy); interlocking route-conflict cases; GLB structure. No empirical validation.
 
+
 ## Advanced physics (branch claude/physics-advanced; tests/physics, tests/viewer) — MATHEMATICALLY VERIFIED / GENERATED
 | check | method | tolerance | status |
 |---|---|---|---|
@@ -112,3 +113,32 @@ Experiments E, G, M1-M3 are model outputs with ESTIMATED parameters (cant defici
 constants are scenario or estimated values). **Nothing in this block is empirically validated**; no regulatory cant limit has been sourced.
 
 | Operations sandbox: network consistent, ladder west of platforms, interlocking conflicts, stops within the berth margin, parked sets remove platform faces, queue release after a platform clears, determinism | tests/stations/test_ottawa_ops.py | verified (logic on a generic layout with ESTIMATED speeds; not validated against real operations) |
+
+
+## GO Transit discrepancies (go-rolling-stock; detail in docs/GO_TRANSIT.md)
+* **GO-1 — MP40PH-3C mass.** Figures found range 285,000–295,000 lb; the spec uses 288,000 lb with that range. Open.
+* **GO-2 — BiLevel coach mass.** Wikipedia infobox 49,450 kg (agrees with Transit Toronto snippet ~49.5 t) vs about 61,000 kg in the article body. 49,450 kg used, range to 61,000 kg. Open.
+* **GO-3 — MP40 HEP.** Separate C27 head-end engine, so `hep_demand_default` = 0; dynamic-brake rating is BLOCKED (placeholder 0).
+
+## Stations (stations session)
+* `gta.brampton`: dimension checks measured on the built LOD0 mesh pass (platform height, edge offset, tactile strip, length, raised-pad height and edge
+  offset); the spec values are Metrolinx standards or founder-directed provisional values, not as-built measurements. Status: MATHEMATICALLY consistent
+  with its spec; **NOT EMPIRICALLY VALIDATED**.
+* Platform-edge gaps (`renders/stations/gta.brampton/PLATFORM_GAPS.md`) are **kinematic only** (no suspension, play, sway, cant, tolerance); a negative
+  gap would mean the standard offset is struck in the model, not a verified real-world collision risk. Closed form and placement now agree (bogies kept on the
+  track in `platform_extent` since 2026-12-07; HANDOFFS H-002).
+* Evidence classes for every station parameter: `specifications/stations/evidence_registry.json` (no class-1 as-built measurement exists).
+* Union schematic: geometry self-consistency tests only (`tests/infrastructure/test_union_*.py`); dimensions are assumed.
+
+## Turnouts, network and signalling (tests/geometry/test_turnouts.py, tests/signalling) — GENERATED
+Closed-form and drawing-table checks only (frog angle to 5″; spread tables No. 8 0.15″, No. 15 0.024″, No. 20 3.7″ with a recorded source discrepancy); interlocking route-conflict cases; GLB structure. No empirical validation.
+
+## TransitOps interface (docs/TRANSITOPS_INTERFACE.md)
+| item | check | label |
+|---|---|---|
+| Venture doors variant | node names, rest translations, leaf width = clear width, open/plug deltas vs spec, JS contract = Python formula, approved exports byte-identical (tests/assets/test_doors.py, test_approvals.py) | software validated; door kinematics and timings ASSUMED — not empirically validated |
+| Platform asset and terminal layout | GLB node bounds = data (height, edge offset, width, length, canopy), spacing = width + offsets for N = 1, 2, 6, 14, export = generator (tests/infrastructure/test_terminal.py) | software validated; not empirically validated |
+| Door-to-platform positioning | straight: exact s and gap; curve R 300: gap = offset − (R(1−cos(tc/2R)) + y); JS = Python to 1e-6 | mathematically verified (cases tested), software validated |
+| Turnout and throat routes | routes coincide with platform tracks (1e-9 m), exact parallel return, hands mirror, route elements = network edges, speed sections = reverse switches, JS Track/vehiclePose = Python (tests/geometry/test_throat.py) | software validated; diverging speed computed from an ASSUMED cant deficiency — not empirically validated |
+| Standard track segment | GLB bounds, rail centres, gauge, tie pitch vs the section spec (tests/assets/test_track_segment.py) | software validated; generic dimensions, not empirically validated |
+| Browser physics profiles and payload | JS = Python with grade profile, curve, speed limits, payload, cab-car leading (tests/viewer/test_js_profile_payload.py) | software validated; not empirically validated |

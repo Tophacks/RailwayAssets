@@ -1,0 +1,49 @@
+{
+  "schema": "railwayassets.platform-asset/1.0.0",
+  "id": "platform.generic-side.metrolinx-127",
+  "category": "mixed_use",
+  "frame": "Blender: +X along the serving track (chainage s = x), +Y left, +Z up, origin on the track centreline at top of rail at the platform start (s0 = 0). The platform lies on the +Y (left) side; mirror in Y for a right-hand platform. glTF: (x, z, -y).",
+  "length": 315.0,
+  "height_above_rail": 0.127,
+  "edge_offset": 1.632,
+  "width": 4.9,
+  "edge_strip_width": 0.61,
+  "canopy": {
+    "underside_above_platform": 3.483,
+    "underside_above_rail": 3.61,
+    "column_line_offset": 4.072,
+    "depth": 3.2,
+    "s0": 0.0,
+    "s1": 315.0,
+    "column_spacing": 7.5,
+    "roof_centre_z": 3.7,
+    "roof_front_offset": 3.672
+  },
+  "evidence": {
+    "height_above_rail": "sourced",
+    "edge_offset": "sourced",
+    "length": "estimated",
+    "width": "sourced",
+    "canopy_underside": "sourced",
+    "canopy_depth": "assumed"
+  },
+  "ground_z": -0.75,
+  "glb": {
+    "file": "exports/glb/stations/platform.generic-side.metrolinx-127.glb",
+    "bytes": 95336,
+    "triangles": 2194,
+    "content_digest": "8ff71e4d37b9ed40187c8f133a6da00d57ca19de1f911a0f15c757987cd05987",
+    "nodes": [
+      "platform_body",
+      "platform_canopy",
+      "platform_tactile_strip"
+    ]
+  },
+  "nodes": {
+    "platform_body": "concrete deck, edge at +edge_offset, top at height_above_rail",
+    "platform_tactile_strip": "tactile strip, 4 mm above the deck",
+    "platform_canopy": "optional: hide or delete this node for an open platform"
+  },
+  "status": "GENERATED",
+  "validation": "software validated (dimension tests); not empirically validated"
+}

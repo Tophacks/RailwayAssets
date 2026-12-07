@@ -1,0 +1,270 @@
+{
+  "schema_version": "0.1.0",
+  "asset_id": "gta.oshawa",
+  "name": "Oshawa GO station - GENERIC LAYOUT FROM PLATFORM/TRACK COUNTS",
+  "category": "station",
+  "prototype_manufacturer": "n/a (infrastructure)",
+  "operator": "GO Transit; VIA Rail Canada",
+  "model_version": "0.1.0",
+  "status": "AWAITING VISUAL REVIEW",
+  "status_note": "Generated from the kit using platform/track counts and stated features only; not founder approved.",
+  "dimensions": {
+    "length": 475.0,
+    "width": 97.66,
+    "height": 7.127
+  },
+  "track_gauge": 1.435,
+  "coordinate_system": {
+    "units": "m",
+    "forward": "+X (Blender, along the tracks); glTF +X",
+    "up": "+Z (Blender); glTF +Y",
+    "origin": "x = 0 at the middle of the platforms; y = 0 at the northernmost element's north edge/centre; top of rail z = 0",
+    "reference": "docs/COORDINATES.md; docs/STATIONS.md"
+  },
+  "lods": [
+    {
+      "level": 0,
+      "triangles": 18414,
+      "objects": 3,
+      "per_object_triangles": {
+        "station_furniture": 15232,
+        "station_ground": 12,
+        "station_platforms": 3170
+      },
+      "materials": [
+        "stn_glass",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_paint_white",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tactile_yellow"
+      ],
+      "bbox_min": [
+        -237.5,
+        -67.66,
+        -0.77
+      ],
+      "bbox_max": [
+        237.5,
+        30.0,
+        7.127
+      ],
+      "file": "exports/glb/stations/gta.oshawa.lod0.glb",
+      "bytes": 824864,
+      "content_digest": "d4996befbb8458817c895b9e8cabbee5d2611b117a24ea04d688de2d4aa4cb8b"
+    },
+    {
+      "level": 1,
+      "triangles": 14576,
+      "objects": 3,
+      "per_object_triangles": {
+        "station_furniture": 12944,
+        "station_ground": 12,
+        "station_platforms": 1620
+      },
+      "materials": [
+        "stn_glass",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_paint_white",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tactile_yellow"
+      ],
+      "bbox_min": [
+        -237.5,
+        -67.66,
+        -0.77
+      ],
+      "bbox_max": [
+        237.5,
+        30.0,
+        7.127
+      ],
+      "file": "exports/glb/stations/gta.oshawa.lod1.glb",
+      "bytes": 670704,
+      "content_digest": "0a14ac0426150c10c2b2a5e2eae34bef00a6e0ee5c214819339fbf63d84a38c3"
+    },
+    {
+      "level": 2,
+      "triangles": 8352,
+      "objects": 3,
+      "per_object_triangles": {
+        "station_furniture": 7920,
+        "station_ground": 12,
+        "station_platforms": 420
+      },
+      "materials": [
+        "stn_glass",
+        "stn_ground_grass",
+        "stn_paint_white",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tactile_yellow"
+      ],
+      "bbox_min": [
+        -237.5,
+        -67.66,
+        -0.77
+      ],
+      "bbox_max": [
+        237.5,
+        30.0,
+        2.977
+      ],
+      "file": "exports/glb/stations/gta.oshawa.lod2.glb",
+      "bytes": 372740,
+      "content_digest": "01f62bd4a455a8343950a0c1c34338c33aea90568fbf06736418caf7af5d270c"
+    }
+  ],
+  "materials": [
+    "stn_glass",
+    "stn_ground_grass",
+    "stn_lamp_white_off",
+    "stn_paint_white",
+    "stn_platform_concrete",
+    "stn_pole_black",
+    "stn_roof_metal",
+    "stn_steel_dark",
+    "stn_tactile_yellow"
+  ],
+  "liveries": [
+    "generic-unbranded"
+  ],
+  "signage_option": "neutral",
+  "components": [
+    {
+      "id": "station_platforms",
+      "kind": "platforms"
+    },
+    {
+      "id": "station_furniture",
+      "kind": "shelters_canopies_poles_fences"
+    },
+    {
+      "id": "station_access",
+      "kind": "entrances_elevators"
+    },
+    {
+      "id": "station_tunnels",
+      "kind": "tunnels_lod0_1"
+    },
+    {
+      "id": "station_ground",
+      "kind": "ground"
+    }
+  ],
+  "sockets": [
+    {
+      "id": "origin",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "note": "see coordinate_system"
+    }
+  ],
+  "physical_spec": "specifications/stations/gta.oshawa.json",
+  "generator": "generators/infrastructure/station_generic.py (kit: station_kit.py)",
+  "build_script": "scripts/build_station_generic.py",
+  "dimension_checks": [
+    {
+      "name": "platform_height_atr[P0n]",
+      "spec": 0.127,
+      "model": 0.127,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "metrolinx-level-boarding-part1-rev01"
+    },
+    {
+      "name": "platform_height_atr[P0s]",
+      "spec": 0.127,
+      "model": 0.127,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "metrolinx-level-boarding-part1-rev01"
+    },
+    {
+      "name": "platform_height_atr[P1n]",
+      "spec": 0.127,
+      "model": 0.127,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "metrolinx-level-boarding-part1-rev01"
+    },
+    {
+      "name": "platform_height_atr[P1s]",
+      "spec": 0.127,
+      "model": 0.127,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "metrolinx-level-boarding-part1-rev01"
+    },
+    {
+      "name": "platform_height_atr[P2]",
+      "spec": 0.127,
+      "model": 0.127,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "metrolinx-level-boarding-part1-rev01"
+    },
+    {
+      "name": "side_platform_count",
+      "spec": 1,
+      "model": 1,
+      "tolerance": 0,
+      "passed": true,
+      "source": "wikipedia-oshawa-go"
+    },
+    {
+      "name": "island_platform_count",
+      "spec": 2,
+      "model": 2,
+      "tolerance": 0,
+      "passed": true,
+      "source": "wikipedia-oshawa-go"
+    },
+    {
+      "name": "track_count",
+      "spec": 5,
+      "model": 5,
+      "tolerance": 0,
+      "passed": true,
+      "source": "wikipedia-oshawa-go"
+    }
+  ],
+  "sources": [
+    "metrolinx-level-boarding-part1-rev01",
+    "metrolinx-gts-3004-sheet2",
+    "metrolinx-ds04-v2-2025",
+    "wikipedia-oshawa-go"
+  ],
+  "licence": "CC-BY-NC-SA-4.0",
+  "copyright": "(c) 2026 Tophacks",
+  "attribution": "RailwayAssets by Tophacks - https://github.com/Tophacks/railwayassets (CC BY-NC-SA 4.0)",
+  "commercial_use": "Not permitted without a separate written licence from Tophacks (COMMERCIAL-LICENSING.md).",
+  "branding": "No trademarks, wordmarks or logos reproduced; blank signage only.",
+  "validation": {
+    "visual": "AWAITING VISUAL REVIEW",
+    "geometric": "GENERATED",
+    "physical": "NOT STARTED"
+  },
+  "known_limitations": [
+    "Only platform and track COUNTS and a few features come from sources; the plan order, spacings, lengths and widths are assumptions (specs say which).",
+    "Platform height 127 mm and edge offset 1,632 mm are Metrolinx standard values, not verified as built here.",
+    "Station buildings, stairs, bridges, parking, signals and wires are not modelled unless the spec lists them.",
+    "No photograph or map of this station was used; do not treat the geometry as a depiction.",
+    "Straight track only. Signs are blank; no operator logos or lettering.",
+    "Not modelled: VIA station building; which platforms are GO and which are VIA; track curvature; signals, overhead wire, parking and buses"
+  ],
+  "generated_utc": "2026-12-07T04:46:43+00:00",
+  "blender": "5.3.0"
+}

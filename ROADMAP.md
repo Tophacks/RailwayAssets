@@ -52,6 +52,31 @@ consists; turnout geometry and terminal/platform infrastructure (Experiment F).
 * Real platform lengths/heights, track assignment and building dimensions stay BLOCKED until a source supplies them.
 * Next if approved: reuse the platform/canopy/access kit for other stations; connect the throat to the turnout network (needs the turnouts branch merged).
 
+## Stations (stations session; updated 2026-12-07)
+| item | status |
+|---|---|
+| Station kit + Brampton baseline `gta.brampton` | FOUNDER APPROVED (2026-12-07, approval.json) |
+| Brampton: raised accessible boarding pad + ramps, curved shelter roofs (provisional founder values) | GENERATED |
+| Brampton: entrance-building accuracy, accurate signage, photo-matched cameras, improved materials/lighting | NOT STARTED (OPEN_ISSUES OI-4) |
+| Toronto Union: research, `union_layout.py`, schematic shed/islands/double berthing | IN PROGRESS (assumed dimensions; not the as-built shed) |
+| Station evidence registry (7 classes) | GENERATED |
+| Next: Union per-platform data once Track Standards Table 19-7 and as-built sources are read; further GTA stations from the kit | NOT STARTED |
+Coordination documents: SESSION_OWNERSHIP.md, HANDOFFS.md, OPEN_ISSUES.md, ENGINEERING_DECISIONS.md, DEPENDENCIES.md, INTEGRATION_STATUS.md.
+| Spec-driven GTA stations: Kitchener line (9) and Lakeshore (6) from platform/track counts | GENERATED (AWAITING VISUAL REVIEW; layouts assumed, not surveyed) |
+| Acton and remaining GTA stations | NOT STARTED (Acton: no infobox data) |
+
 ## Track network and signalling (claude/turnouts-signalling)
+* Turnout (No. 8/15/20) and signal (mast, dwarf) models FOUNDER APPROVED 2026-12-07 (approval.json).
 * Done (GENERATED): turnout geometry from UP drawings, crossovers, network graph with route chainage, generic interlocking and aspects, turnout and signal GLBs.
 * Next: viewer/physics use of `Route.to_alignment()`; rulebook-specific signalling if text is supplied; No. 20 sheet discrepancy.
+
+## TransitOps interface requests (2026-12-07; docs/TRANSITOPS_INTERFACE.md)
+| item | status |
+|---|---|
+| 1. Venture door nodes, door metadata and 0..1 animation contract (doors variant GLBs) | GENERATED, AWAITING VISUAL REVIEW; software validated |
+| 2. Platform asset (127 / 610 mm, canopy node), N-track terminal layout (data + GLB), door-to-platform positioning | GENERATED; software validated, not empirically validated |
+| 3. Turnout alignments (No. 8/15/20, both hands), terminal throat ladder routes to N tracks, computed diverging speeds, JS vehiclePose through turnouts | GENERATED; software validated; diverging speed ASSUMED |
+| 4. Standard ballasted track GLB (tileable 50.02 m) + published cross-section spec | GENERATED; software validated |
+| 5. Browser physics: per-vehicle chainage gradient, speed-limit lookup, per-vehicle payload | done; software validated (JS = Python) |
+| 6a. Lab data for the cab-car-leading Venture consist | done; software validated |
+| 6b. Georeferenced alignment export (lat/lon, curvature, elevation) | BLOCKED: no corridor dataset; format proposed in docs/TRANSITOPS_INTERFACE.md |

@@ -1,0 +1,185 @@
+{
+  "id": "gta.toronto-union.schematic",
+  "status": "GENERATED",
+  "note": "PRELIMINARY layout test bed; assumed dimensions; not the as-built Union shed and not an approved asset.",
+  "mesh": {
+    "triangles": 23164,
+    "objects": 4,
+    "per_object_triangles": {
+      "station_access": 288,
+      "station_furniture": 512,
+      "station_platforms": 3324,
+      "station_shed": 19040
+    },
+    "materials": [
+      "stn_brick",
+      "stn_canopy_roof",
+      "stn_glass",
+      "stn_paint_white",
+      "stn_platform_concrete",
+      "stn_pole_black",
+      "stn_roof_metal",
+      "stn_sign_blank_neutral",
+      "stn_steel_dark",
+      "stn_tactile_yellow"
+    ],
+    "bbox_min": [
+      -157.5,
+      -50.362,
+      -0.75
+    ],
+    "bbox_max": [
+      157.5,
+      4.15,
+      9.0
+    ],
+    "file": "exports/glb/stations/gta.toronto-union.schematic.lod0.glb",
+    "bytes": 881680,
+    "content_digest": "7b155f54b8cf298fc5cfaa931d6a79719d3daa943fec6c051c1c7d93b6da6509"
+  },
+  "islands": [
+    {
+      "platform_faces": [
+        4,
+        5
+      ],
+      "tracks": [
+        2,
+        3
+      ],
+      "face_heights_m": [
+        0.127,
+        0.127
+      ],
+      "face_edge_offsets_m": [
+        1.632,
+        1.632
+      ],
+      "face_categories": [
+        "mixed_use",
+        "mixed_use"
+      ],
+      "width_m": 7.8,
+      "required_track_spacing_m": 11.064,
+      "berths_m": [
+        [
+          2.5,
+          152.5
+        ],
+        [
+          162.5,
+          312.5
+        ]
+      ]
+    },
+    {
+      "platform_faces": [
+        6,
+        7
+      ],
+      "tracks": [
+        3,
+        4
+      ],
+      "face_heights_m": [
+        0.254,
+        0.127
+      ],
+      "face_edge_offsets_m": [
+        1.632,
+        1.632
+      ],
+      "face_categories": [
+        "metrolinx_only",
+        "mixed_use"
+      ],
+      "width_m": 7.8,
+      "required_track_spacing_m": 11.064,
+      "berths_m": [
+        [
+          2.5,
+          152.5
+        ],
+        [
+          162.5,
+          312.5
+        ]
+      ]
+    },
+    {
+      "platform_faces": [
+        8,
+        9
+      ],
+      "tracks": [
+        4,
+        5
+      ],
+      "face_heights_m": [
+        0.127,
+        0.127
+      ],
+      "face_edge_offsets_m": [
+        1.632,
+        1.632
+      ],
+      "face_categories": [
+        "mixed_use",
+        "mixed_use"
+      ],
+      "width_m": 9.4,
+      "required_track_spacing_m": 12.664,
+      "berths_m": [
+        [
+          2.5,
+          152.5
+        ],
+        [
+          162.5,
+          312.5
+        ]
+      ]
+    },
+    {
+      "platform_faces": [
+        10,
+        11
+      ],
+      "tracks": [
+        5,
+        6
+      ],
+      "face_heights_m": [
+        0.127,
+        0.533
+      ],
+      "face_edge_offsets_m": [
+        1.632,
+        1.988
+      ],
+      "face_categories": [
+        "mixed_use",
+        "accessibility_mini_platform"
+      ],
+      "width_m": 7.8,
+      "required_track_spacing_m": 11.42,
+      "berths_m": [
+        [
+          2.5,
+          152.5
+        ],
+        [
+          162.5,
+          312.5
+        ]
+      ]
+    }
+  ],
+  "track_y_m": {
+    "2": 0.0,
+    "3": -11.064,
+    "4": -22.128,
+    "5": -34.792,
+    "6": -46.212
+  }
+}

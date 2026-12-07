@@ -1,0 +1,19 @@
+{
+  "asset_id": "signal.generic-mast-3",
+  "status": "FOUNDER APPROVED",
+  "approved_by": "founder",
+  "date": "2026-12-07",
+  "scope": "signal.generic-mast-3 visual model (renders/track/). Known limitations in metadata.json accepted as-is.",
+  "approved_commit": "2fe0b130a188823b223bb8768d7910386166de28",
+  "approved_glb_sha256": {
+    "0": "f1a2e38cae106d58cb91f8941e6e2c2e019db7737dd67786f7ae2e9ecacb427a",
+    "1": "dfc20bc8ea79190634d69917d570dc9928796d07755181a1be116429ecbf07cc",
+    "2": "58b4e42634a9d67bc618f631c645b0db61b10efff8049911a84cc1b0350ccc05"
+  },
+  "rule": "Approval holds only while every exported LOD has the approved content digest (railwayassets.glb.content_digest); checked by tests/assets/test_approvals.py and, for stations, by scripts/build_track*.py. Any geometry/material change reverts the asset to AWAITING VISUAL REVIEW.",
+  "approved_content_digest": {
+    "0": "c2a42254beb62103e9626475b77866478c930793df6d2b656697e779cac77b01",
+    "1": "ff32c6234df103e24909bbb472af1308c811b8640b2e472133b2365b18b3953b",
+    "2": "43da7a772eb6c65f3e599a39b02608dd9f4a58d8b395167ab6b92259134bdf89"
+  }
+}

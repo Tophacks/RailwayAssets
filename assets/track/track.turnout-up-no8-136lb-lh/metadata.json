@@ -6,8 +6,8 @@
   "prototype_manufacturer": "generic (no manufacturer)",
   "operator": "generic (unbranded)",
   "model_version": "0.1.0",
-  "status": "AWAITING VISUAL REVIEW",
-  "status_note": "Generated and rendered; not founder approved.",
+  "status": "FOUNDER APPROVED",
+  "status_note": "Founder approved 2026-12-07 (approval.json).",
   "dimensions": {
     "length": 44.0,
     "width": 7.47,
@@ -174,7 +174,7 @@
   "commercial_use": "Not permitted without a separate written licence from Tophacks (COMMERCIAL-LICENSING.md).",
   "branding": "No logos, wordmarks or operator marks; generic unbranded geometry.",
   "validation": {
-    "visual": "AWAITING VISUAL REVIEW",
+    "visual": "FOUNDER APPROVED",
     "geometric": "GENERATED",
     "physical": "NOT STARTED"
   },

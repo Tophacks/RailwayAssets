@@ -1,0 +1,29 @@
+{
+  "schema_version": "0.1.0",
+  "station": "gta.brampton",
+  "policy": "Photographs are NOT stored in this repository. They were viewed from Wikimedia Commons (upload.wikimedia.org) for estimation and comparison. Google Street View and proprietary game assets are not used.",
+  "photos": [
+    {"id": "brampton-2025-09-29", "file": "File:Brampton ON Via-Rail-and-GO-Transit-Station-Brampton 2025-09-29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_Via-Rail-and-GO-Transit-Station-Brampton_2025-09-29.jpg",
+     "author": "Milan Suvajac", "licence": "CC BY-SA 4.0", "date": "2025-09-29 09:44:18", "viewed": true,
+     "view": "looking east along the north platform and both tracks",
+     "notes": "Primary reference. Low concrete platform with yellow tactile strip, brick tunnel-entrance building with hipped roof, raised blue mini-platform, white railings, slim light poles, glass shelters on the south platform, wire fence between the tracks.",
+     "used_for": ["platform proportions", "edge strip", "tunnel-entrance building", "fence and light-pole style", "comparison cmp_east"]},
+    {"id": "brampton-station-map-2024-06-17-13", "file": "File:Brampton ON Via-Rail-and-GO-Transit-Station-Brampton 2024-06-17 (13).jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_Via-Rail-and-GO-Transit-Station-Brampton_2024-06-17_(13).jpg",
+     "author": "Milan Suvajac", "licence": "CC BY-SA 4.0", "date": "2024-06-17 18:06:36", "viewed": true,
+     "view": "photograph of the on-site schematic map",
+     "notes": "Gives the layout topology: two tracks, a platform each side, west and east tunnels, VIA boarding area on the west part of the south platform. Not to scale.",
+     "used_for": ["layout topology", "tunnel and stair positions (ESTIMATED fractions)"]},
+    {"id": "brampton-construction-2026-07-29", "file": "File:Brampton ON Brampton-GO-Station Construction 2026-07-29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_Brampton-GO-Station_Construction_2026-07-29.jpg",
+     "author": "Milan Suvajac", "licence": "CC BY-SA 4.0", "date": "2026-07-29 18:49:22", "viewed": true,
+     "view": "level crossing and fenced work site near the station",
+     "notes": "Evidence of construction near the station in July 2026. It does not show the platforms, so the scope is unknown.", "used_for": ["recency caveat"]},
+    {"id": "brampton-construction-2026-07-08", "file": "File:Construction at Brampton GO Station - 20260708.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Construction_at_Brampton_GO_Station_-_20260708.jpg",
+     "author": "Sikander", "licence": "CC BY-SA 4.0", "date": "2026-07-07 20:01:55", "viewed": true,
+     "view": "fenced work site and tunnel-entrance kiosk, with a tower crane",
+     "notes": "Same caveat: station-area construction in July 2026, platforms not visible.", "used_for": ["recency caveat"]}
+  ]
+}

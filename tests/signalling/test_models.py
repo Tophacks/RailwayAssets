@@ -47,7 +47,11 @@ def test_lods_valid_and_decreasing(aid):
 @pytest.mark.parametrize("aid", IDS)
 def test_metadata_honest_status(aid):
     md = json.loads((ASSETS / aid / "metadata.json").read_text())
-    assert md["status"] in ("AWAITING VISUAL REVIEW", "GENERATED")     # only the founder sets FOUNDER APPROVED
+    # only the founder sets FOUNDER APPROVED: allowed only with a digest-bound approval.json (tests/assets/test_approvals.py)
+    if (ASSETS / aid / "approval.json").exists():
+        assert md["status"] == "FOUNDER APPROVED"
+    else:
+        assert md["status"] in ("AWAITING VISUAL REVIEW", "GENERATED")
     assert md["branding"] and md["known_limitations"]
     assert [l["triangles"] for l in md["lods"]] == sorted((l["triangles"] for l in md["lods"]), reverse=True)
     for l in md["lods"]:

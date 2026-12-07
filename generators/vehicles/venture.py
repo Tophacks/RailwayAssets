@@ -251,7 +251,7 @@ def _chamfer_outline(x0, x1, z0, z1, c):
     return [(x0 + c, z0), (x1 - c, z0), (x1, z0 + c), (x1, z1 - c), (x1 - c, z1), (x0 + c, z1), (x0, z1 - c), (x0, z0 + c)]
 
 
-def build_side_details(spec, kind, prof, pb):
+def build_side_details(spec, kind, prof, pb, separate_doors: bool = False):
     dx = cab_shift(spec) if kind == "cab_car" else 0.0
     w0, w1 = VLAYOUT["window"]
     c = VLAYOUT["window_chamfer"]
@@ -261,11 +261,15 @@ def build_side_details(spec, kind, prof, pb):
     for s in (1, -1):
         for x in window_xs(kind, dx):
             _side_ribbon(pb, prof, _chamfer_outline(x, x + VLAYOUT["window_w"], w0, w1, c), 0.035, s, "rubber")
-        _side_ribbon(pb, prof, _chamfer_outline(d0 + dw["dx"], d1 - dw["dx"], dw["z0"], dw["z1"], 0.06), 0.03, s, "rubber")
+        if not separate_doors:   # original part order (keeps the founder-approved exports byte-identical)
+            _side_ribbon(pb, prof, _chamfer_outline(d0 + dw["dx"], d1 - dw["dx"], dw["z0"], dw["z1"], 0.06), 0.03, s, "rubber")
         # door leaf seam (plug door) + handle + step
         _side_ribbon(pb, prof, _chamfer_outline(d0 - 0.012, d1 + 0.012, dz0, dz1, 0.05), 0.012, s, "seam")
         b = prof.side_y(2.0)
-        pb.add("handrail", add_box, (0.03, 0.03, 0.30), center=(d1 - 0.10, s * (b + 0.02), 2.05), bevel=0.01)
+        if not separate_doors:
+            pb.add("handrail", add_box, (0.03, 0.03, 0.30), center=(d1 - 0.10, s * (b + 0.02), 2.05), bevel=0.01)
+        else:   # dark door well behind the leaf (seen when open; LOD2 has no interior proxy)
+            pb.add("interior", add_box, (d1 - d0, 0.02, dz1 - dz0), center=(0.5 * (d0 + d1), s * (prof.side_y(2.3) - 0.06), 0.5 * (dz0 + dz1)))
         for x in (d0 - 0.09, d1 + 0.09):
             path = np.array([(x, s * prof.side_y(1.45), 1.40), (x, s * (prof.side_y(1.5) + 0.06), 1.45),
                              (x, s * (b + 0.06), 2.85), (x, s * b, 2.90)])
@@ -283,6 +287,86 @@ def build_side_details(spec, kind, prof, pb):
             pb.add("paint_primary", add_box, (0.10, 0.07, 0.55), center=(xm, s * (prof.side_y(3.5) + 0.045), 3.45), bevel=0.015)
             pb.add("seam", add_box, (0.010, 0.004, 2.60), center=(7.25 + dx, s * (prof.side_y(2.4) + 0.002), 2.45))
     return pb
+
+
+def build_door_trim(prof, pb, s, d0, d1):
+    """Door-window rubber and handle: part of the door leaf (moves with it in the doors variant)."""
+    dw = VLAYOUT["door_window"]
+    _side_ribbon(pb, prof, _chamfer_outline(d0 + dw["dx"], d1 - dw["dx"], dw["z0"], dw["z1"], 0.06), 0.03, s, "rubber")
+    b = prof.side_y(2.0)
+    pb.add("handrail", add_box, (0.03, 0.03, 0.30), center=(d1 - 0.10, s * (b + 0.02), 2.05), bevel=0.01)
+
+
+# ----------------------------------------------------------------------------- doors (articulated variant)
+DOOR_SIDES = (("L", 1), ("R", -1))      # L = +Y (left when facing the No. 1 / +X end), R = -Y
+
+
+def door_leaves(spec, kind):
+    """Passenger door leaves of the model: one plug-sliding leaf per side at the No. 2 (-X) end.
+
+    Positions in the vehicle frame (Blender: +X No. 1 end, +Y left, +Z up, origin top of rail midway
+    between bogie centres). ``open_offset(p)`` gives the leaf translation for the 0..1 open parameter."""
+    d0, d1 = door_x(spec)
+    z0, z1 = VLAYOUT["door_z"]
+    prof = body_profile(spec, kind)
+    out = []
+    for side, s in DOOR_SIDES:
+        out.append(dict(id=f"{PREFIX[kind]}_door_{side}_1", side=side, sign=s, index=1, x0=d0, x1=d1, z0=z0, z1=z1,
+                        y_surface=s * prof.side_y(0.5 * (z0 + z1)),
+                        rest=(0.5 * (d0 + d1), s * prof.side_y(0.5 * (z0 + z1)), 0.5 * (z0 + z1))))   # node origin
+    return out
+
+
+def door_open_offset(p: float, sign: int, width: float, plug_out: float, plug_fraction: float):
+    """Leaf translation (dx, dy, dz) in the vehicle frame for open parameter p in [0, 1]: the leaf first
+    moves straight out by ``plug_out`` (0 <= p <= plug_fraction), then slides along +X by ``width``."""
+    p = min(max(p, 0.0), 1.0)
+    out = plug_out * min(p / plug_fraction, 1.0)
+    slide = width * max(0.0, (p - plug_fraction) / (1.0 - plug_fraction))
+    return (slide, sign * out, 0.0)
+
+
+def split_doors(body, spec, kind, prof, col, mats, P):
+    """Cut each door leaf out of the body shell (exact planes at the leaf edges) into its own object named
+    ``<P>_door_<L|R>_1``, origin at the leaf centre so its node translation is the animation channel."""
+    import bpy
+    d0, d1 = door_x(spec)
+    z0, z1 = VLAYOUT["door_z"]
+    bm = bmesh.new(); bm.from_mesh(body.data)
+    for co, no in (((d0, 0, 0), (1, 0, 0)), ((d1, 0, 0), (1, 0, 0)), ((0, 0, z0), (0, 0, 1)), ((0, 0, z1), (0, 0, 1))):
+        geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=co, plane_no=no, dist=1e-6)
+    bm.faces.ensure_lookup_table()
+
+    def in_leaf(f, s):
+        c = f.calc_center_median()
+        return d0 < c.x < d1 and z0 < c.z < z1 and s * c.y > 1.0
+    leaves = []
+    for side, s in DOOR_SIDES:
+        lb = bm.copy()
+        bmesh.ops.delete(lb, geom=[f for f in lb.faces if not in_leaf(f, s)], context="FACES")
+        cen = np.array([0.5 * (d0 + d1), s * prof.side_y(0.5 * (z0 + z1)), 0.5 * (z0 + z1)])   # LOD-independent pivot
+        for v in lb.verts:
+            v.co -= type(v.co)(cen)
+        me = bpy.data.meshes.new(f"{P}_door_{side}_1")
+        lb.to_mesh(me); lb.free()
+        for m in body.data.materials:
+            me.materials.append(m)
+        ob = bpy.data.objects.new(f"{P}_door_{side}_1", me)
+        col.objects.link(ob)
+        ob.location = tuple(cen)
+        sol = ob.modifiers.new("solidify", "SOLIDIFY")
+        sol.thickness, sol.offset = 0.03, -1.0
+        bl.apply_modifier(ob, sol)
+        trim = PartBuilder(f"{P}_door_{side}_1_trim")
+        build_door_trim(prof, trim, s, d0, d1)
+        t_ob = trim.to_object(col, mats, smooth_angle=40)
+        t_ob.parent = ob
+        t_ob.matrix_parent_inverse = ob.matrix_world.inverted()
+        leaves.append(ob)
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if in_leaf(f, 1) or in_leaf(f, -1)], context="FACES")
+    bm.to_mesh(body.data); bm.free()
+    return leaves
 
 
 def build_roof(spec, kind, prof, pb):
@@ -389,8 +473,11 @@ def build_interior(spec, kind, prof, col, mats, name):
 
 # ----------------------------------------------------------------------------- assembly
 def build(kind: str = "coach", livery_id: str = "via-rail-venture-2022-inspired", weathering: bool = False, lod: int = 0,
-          name: str | None = None, x_offset: float = 0.0, flip: bool = False):
-    """Build a Venture car in the current scene; returns (root, info)."""
+          name: str | None = None, x_offset: float = 0.0, flip: bool = False, separate_doors: bool = False):
+    """Build a Venture car in the current scene; returns (root, info).
+
+    ``separate_doors`` builds the articulated doors variant (exported as ``<asset>.doors.lod*.glb``): door
+    leaves are cut out of the body as their own nodes. The default (False) is the founder-approved geometry."""
     spec_id = SPEC_IDS[kind]
     spec = json.loads(vehicle_spec_path(spec_id).read_text())
     P = name or PREFIX[kind]
@@ -406,11 +493,14 @@ def build(kind: str = "coach", livery_id: str = "via-rail-venture-2022-inspired"
     if lod <= 1:
         objs += build_interior(spec, kind, prof, col, mats, f"{P}_interior")
     det = PartBuilder(f"{P}_details")
-    build_side_details(spec, kind, prof, det)
+    build_side_details(spec, kind, prof, det, separate_doors)
     build_roof(spec, kind, prof, det)
     if kind == "cab_car":
         build_cab_front(prof, det)
     d_ob = det.to_object(col, mats, smooth_angle=40)
+    leaves = split_doors(body, spec, kind, prof, col, mats, P) if separate_doors else []
+    for lf in leaves:
+        lf.parent = root
     ufr = PartBuilder(f"{P}_underframe")
     build_underframe(spec, kind, prof, ufr)
     build_gangway_end(spec, ufr, -1)
@@ -431,7 +521,7 @@ def build(kind: str = "coach", livery_id: str = "via-rail-venture-2022-inspired"
     if lod > 0:
         ratio = {1: 0.45, 2: 0.12}[lod]
         for o in list(col.all_objects):
-            if o.type == "MESH" and o.name != body.name:
+            if o.type == "MESH" and o.name != body.name and o not in leaves:
                 m = o.modifiers.new("decimate", "DECIMATE")
                 m.ratio = ratio
                 m.use_collapse_triangulate = True
