@@ -334,6 +334,122 @@ def experiment_e():
                 meta=meta())
 
 
+# --------------------------------------------------------------------------- G
+#: PARAMETRIC duty cycles (not timetables): station spacing, line-speed cap and dwell are free parameters.
+DUTY_CYCLES = {
+    "short-hop (8 km, 100 km/h cap, 120 s dwell)": dict(distance=8000.0, vcap=100 * KMH, dwell=120.0),
+    "regional (30 km, 130 km/h cap, 180 s dwell)": dict(distance=30000.0, vcap=130 * KMH, dwell=180.0),
+    "intercity (90 km, 160 km/h cap, 300 s dwell)": dict(distance=90000.0, vcap=160 * KMH, dwell=300.0),
+}
+G_BRAKE_RATE = 0.4       # m/s^2, scenario: braking rate of the speed profile follower (below the ESTIMATED 0.9 service rate)
+
+#: ESTIMATED inputs varied in the sensitivity analysis: (spec group.key, label). Bounds are the spec's own uncertainty records.
+G_PARAMS = [("energy.bsfc_rated", "brake specific fuel consumption"), ("energy.idle_fuel_rate", "idle fuel rate"),
+            ("propulsion.transmission_efficiency", "transmission efficiency"), ("propulsion.auxiliary_power", "engine auxiliary power"),
+            ("propulsion.hep_demand_per_car", "head-end power per car"), ("resistance.davis_a", "Davis A (all vehicles)"),
+            ("resistance.davis_b", "Davis B (all vehicles)"), ("resistance.davis_c_lead", "Davis C lead"),
+            ("resistance.davis_c_trailing", "Davis C trailing")]
+
+
+def _bounded_consist(overrides: dict | None, payload=0.0):
+    """Standard set with some spec parameters replaced. ``overrides`` maps 'group.key' -> multiplier of the nominal value
+    (applied to every vehicle spec that has the parameter, e.g. Davis terms on all vehicles)."""
+    c = consist(4, 1, payload)
+    if overrides:
+        for v in c.vehicles:
+            ov = {k.replace(".", "__"): v.spec.get(k) * f for k, f in overrides.items() if v.spec.has(k)}
+            if ov:
+                v.spec = v.spec.with_overrides(**ov)
+    return c
+
+
+def _duty_run(cyc, overrides=None, payload=0.0, dynamic_brake=False, dt=0.2):
+    c = _bounded_consist(overrides, payload)
+    D, vcap, dwell = cyc["distance"], cyc["vcap"], cyc["dwell"]
+    tr = TrainL1(c, Alignment.straight(D + 5000.0), Environment(), dt=dt, integrator="rk4")
+    tr.set_reverser(1)
+    t_move = None
+    while tr.t < 20000.0:
+        d_left = max(D - tr.position, 0.0)
+        vt = min(vcap, (2.0 * G_BRAKE_RATE * d_left) ** 0.5)
+        err = vt - tr.velocity
+        tr.set_throttle(max(0.0, min(1.0, err / 2.0)))
+        braking = err < -0.3 or (d_left < 30.0 and tr.velocity > 0.05)
+        tr.set_train_brake(max(0.0, min(1.0, (-err) / 1.5)) if braking else 0.0)
+        tr.set_dynamic_brake(1.0 if (dynamic_brake and braking) else 0.0)
+        tr.step()
+        if tr.velocity < 0.05 and d_left < 60.0:
+            t_move = tr.t
+            break
+    e1 = tr.energy()
+    stop_err = D - tr.position
+    tr.set_throttle(0.0); tr.set_dynamic_brake(0.0); tr.set_train_brake(1.0)
+    n = int(round(dwell / dt))
+    for _ in range(n):
+        tr.step()
+    e2 = tr.energy()
+    mt = c.mass / 1000.0
+    fuel_L = lambda m: m / DIESEL_DENSITY * 1000
+    leg_km = D / 1000.0
+    return dict(move_time_s=round(t_move or tr.t, 1), stop_error_m=round(stop_err, 1), fuel_move_L=fuel_L(e1["fuel_mass"]),
+                fuel_dwell_L=fuel_L(e2["fuel_mass"] - e1["fuel_mass"]), fuel_total_L=fuel_L(e2["fuel_mass"]),
+                fuel_L_per_100_train_km=100 * fuel_L(e2["fuel_mass"]) / leg_km, fuel_MJ_per_tonne_km=e2["fuel_mass"] * 42.8 / (mt * leg_km),
+                wheel_energy_MJ=e2["traction"] / 1e6, dynamic_brake_energy_MJ=e2["dynamic_brake"] / 1e6,
+                db_energy_reused_MJ=e2["db_to_hotel"] / 1e6, friction_brake_energy_MJ=e2["friction_brake"] / 1e6)
+
+
+def _param_bounds():
+    from railwayassets.registry import load_vehicle_spec
+    sp = load_vehicle_spec("via-rail.siemens-scv42")
+    out = {}
+    for key, label in G_PARAMS:
+        p = sp.param(key)
+        lo, hi = p.bounds()
+        out[key] = (label, lo / p.value, hi / p.value, p.status)
+    return out
+
+
+def experiment_g(n_mc=24, seed=2026):
+    rng = np.random.default_rng(seed)
+    bounds = _param_bounds()
+    tables, sens, mc = [], [], []
+    for name, cyc in DUTY_CYCLES.items():
+        base = _duty_run(cyc)
+        full = _duty_run(cyc, payload=COACH_SEATS * PAX_MASS)
+        dbk = _duty_run(cyc, dynamic_brake=True)
+        for case, r in (("tare, friction braking", base), ("full load (66 x 80 kg per car, assumption)", full),
+                        ("tare, dynamic brake blended", dbk)):
+            tables.append(dict(cycle=name, case=case, **{k: round(v, 3) if isinstance(v, float) else v for k, v in r.items()}))
+        # one-at-a-time sensitivity (tare, friction braking): each estimated input at its low / high bound
+        for key, (label, flo, fhi, status) in bounds.items():
+            lo = _duty_run(cyc, {key: flo})["fuel_total_L"]
+            hi = _duty_run(cyc, {key: fhi})["fuel_total_L"]
+            sens.append(dict(cycle=name, parameter=key, label=label, status=status, factor_low=round(flo, 3), factor_high=round(fhi, 3),
+                             fuel_total_L_low_input=round(lo, 2), fuel_total_L_high_input=round(hi, 2),
+                             delta_pct_low=round(100 * (lo / base["fuel_total_L"] - 1), 2),
+                             delta_pct_high=round(100 * (hi / base["fuel_total_L"] - 1), 2)))
+        # seeded Monte Carlo: every input uniform within its recorded range, independent
+        vals = []
+        for _ in range(n_mc):
+            ov = {k: float(rng.uniform(v[1], v[2])) for k, v in bounds.items()}
+            vals.append(_duty_run(cyc, ov)["fuel_total_L"])
+        vals = np.array(vals)
+        mc.append(dict(cycle=name, nominal_L=round(base["fuel_total_L"], 2), samples=n_mc, seed=seed, min_L=round(float(vals.min()), 2),
+                       p05_L=round(float(np.percentile(vals, 5)), 2), median_L=round(float(np.median(vals)), 2),
+                       p95_L=round(float(np.percentile(vals, 95)), 2), max_L=round(float(vals.max()), 2)))
+    note = ("Fuel and energy of the standard set (1 SCV-42 + 4 Venture coaches + cab car, level tangent track, dry rail) over three "
+            "PARAMETRIC duty cycles: one station-to-station leg (full-throttle acceleration to a speed cap, speed-profile follower "
+            "braking at a scenario 0.4 m/s^2) followed by a dwell with the engine supplying head-end power. These are free parameters "
+            "chosen to span short-hop to intercity running; they are NOT timetables and no operator service is represented. The speed cap "
+            "is a parameter, not a stated line speed. Sensitivity: each ESTIMATED / literature-derived input is moved alone to the lower "
+            "and upper bound recorded in its specification (Parameter.uncertainty); the Monte Carlo draws all inputs together, uniformly and "
+            "independently within those ranges (seeded; a spread, not a confidence interval - the ranges are themselves estimates). Fuel "
+            "uses the ESTIMATED Willans line (the prototype engine's fuel map is unpublished), so absolute litres are indicative only. "
+            "Load case uses 66 seats x 80 kg per car (assumed, not verified).")
+    return dict(id="G", title="Fleet energy and fuel over parametric duty cycles", note=note, results=tables, results_sensitivity=sens,
+                results_monte_carlo=mc, meta=meta())
+
+
 # --------------------------------------------------------------------------- output
 def _md_table(rows):
     if not rows:
@@ -399,9 +515,11 @@ def main(which):
         write(experiment_d()); print("D done", round(time.time() - t0, 1))
     if "E" in which:
         write(experiment_e()); print("E done", round(time.time() - t0, 1))
+    if "G" in which:
+        write(experiment_g()); print("G done", round(time.time() - t0, 1))
     if "H" in which:
         r = experiment_h(); write(r); plot_h(r); print("H done", round(time.time() - t0, 1))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or ["A", "B", "D", "E", "H"])
+    main(sys.argv[1:] or ["A", "B", "D", "E", "G", "H"])
