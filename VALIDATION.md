@@ -106,8 +106,8 @@ constants are scenario or estimated values). **Nothing in this block is empirica
   offset); the spec values are Metrolinx standards or founder-directed provisional values, not as-built measurements. Status: MATHEMATICALLY consistent
   with its spec; **NOT EMPIRICALLY VALIDATED**.
 * Platform-edge gaps (`renders/stations/gta.brampton/PLATFORM_GAPS.md`) are **kinematic only** (no suspension, play, sway, cant, tolerance); a negative
-  gap would mean the standard offset is struck in the model, not a verified real-world collision risk. Closed form vs placement differ by up to 0.27 m
-  where bogie parts set the reach (see HANDOFFS H-002).
+  gap would mean the standard offset is struck in the model, not a verified real-world collision risk. Closed form and placement now agree (bogies kept on the
+  track in `platform_extent` since 2026-12-07; HANDOFFS H-002).
 * Evidence classes for every station parameter: `specifications/stations/evidence_registry.json` (no class-1 as-built measurement exists).
 * Union schematic: geometry self-consistency tests only (`tests/infrastructure/test_union_*.py`); dimensions are assumed.
 

@@ -39,18 +39,18 @@ Method: the vehicle outline is placed on the alignment (body on the chord betwee
 
 | case | radius | platform | vehicle | gap | gap_closed_form |
 |---|---|---|---|---|---|
-| 127 mm ATR (Metrolinx GO standard, as modelled) | 300.0 | inside of curve | SCV-42 | 0.815 | 0.750 |
-| 127 mm ATR (Metrolinx GO standard, as modelled) | 300.0 | outside of curve | SCV-42 | 0.810 | 0.772 |
-| 127 mm ATR (Metrolinx GO standard, as modelled) | 300.0 | inside of curve | Venture coach | 0.815 | 0.678 |
-| 127 mm ATR (Metrolinx GO standard, as modelled) | 300.0 | outside of curve | Venture coach | 0.811 | 0.763 |
-| 127 mm ATR (Metrolinx GO standard, as modelled) | 300.0 | inside of curve | Venture cab car | 0.815 | 0.678 |
-| 127 mm ATR (Metrolinx GO standard, as modelled) | 300.0 | outside of curve | Venture cab car | 0.811 | 0.763 |
-| 127 mm ATR (Metrolinx GO standard, as modelled) | 150.0 | inside of curve | SCV-42 | 0.815 | 0.686 |
-| 127 mm ATR (Metrolinx GO standard, as modelled) | 150.0 | outside of curve | SCV-42 | 0.804 | 0.731 |
-| 127 mm ATR (Metrolinx GO standard, as modelled) | 150.0 | inside of curve | Venture coach | 0.815 | 0.541 |
-| 127 mm ATR (Metrolinx GO standard, as modelled) | 150.0 | outside of curve | Venture coach | 0.807 | 0.713 |
-| 127 mm ATR (Metrolinx GO standard, as modelled) | 150.0 | inside of curve | Venture cab car | 0.815 | 0.541 |
-| 127 mm ATR (Metrolinx GO standard, as modelled) | 150.0 | outside of curve | Venture cab car | 0.807 | 0.713 |
+| 127 mm ATR (Metrolinx GO standard, as modelled) | 300.0 | inside of curve | SCV-42 | 0.815 | 0.815 |
+| 127 mm ATR (Metrolinx GO standard, as modelled) | 300.0 | outside of curve | SCV-42 | 0.810 | 0.810 |
+| 127 mm ATR (Metrolinx GO standard, as modelled) | 300.0 | inside of curve | Venture coach | 0.815 | 0.815 |
+| 127 mm ATR (Metrolinx GO standard, as modelled) | 300.0 | outside of curve | Venture coach | 0.811 | 0.811 |
+| 127 mm ATR (Metrolinx GO standard, as modelled) | 300.0 | inside of curve | Venture cab car | 0.815 | 0.815 |
+| 127 mm ATR (Metrolinx GO standard, as modelled) | 300.0 | outside of curve | Venture cab car | 0.811 | 0.811 |
+| 127 mm ATR (Metrolinx GO standard, as modelled) | 150.0 | inside of curve | SCV-42 | 0.815 | 0.815 |
+| 127 mm ATR (Metrolinx GO standard, as modelled) | 150.0 | outside of curve | SCV-42 | 0.804 | 0.804 |
+| 127 mm ATR (Metrolinx GO standard, as modelled) | 150.0 | inside of curve | Venture coach | 0.815 | 0.815 |
+| 127 mm ATR (Metrolinx GO standard, as modelled) | 150.0 | outside of curve | Venture coach | 0.807 | 0.807 |
+| 127 mm ATR (Metrolinx GO standard, as modelled) | 150.0 | inside of curve | Venture cab car | 0.815 | 0.815 |
+| 127 mm ATR (Metrolinx GO standard, as modelled) | 150.0 | outside of curve | Venture cab car | 0.807 | 0.807 |
 | 610 mm ATR (Metrolinx future level boarding) | 300.0 | inside of curve | SCV-42 | 0.252 | 0.252 |
 | 610 mm ATR (Metrolinx future level boarding) | 300.0 | outside of curve | SCV-42 | 0.229 | 0.229 |
 | 610 mm ATR (Metrolinx future level boarding) | 300.0 | inside of curve | Venture coach | 0.124 | 0.124 |
@@ -65,27 +65,27 @@ Method: the vehicle outline is placed on the alignment (body on the chord betwee
 | 610 mm ATR (Metrolinx future level boarding) | 150.0 | outside of curve | Venture cab car | 0.148 | 0.148 |
 | 254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED) | 300.0 | inside of curve | SCV-42 | 0.207 | 0.207 |
 | 254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED) | 300.0 | outside of curve | SCV-42 | 0.154 | 0.154 |
-| 254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED) | 300.0 | inside of curve | Venture coach | 0.815 | 0.678 |
-| 254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED) | 300.0 | outside of curve | Venture coach | 0.810 | 0.760 |
-| 254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED) | 300.0 | inside of curve | Venture cab car | 0.397 | 0.345 |
+| 254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED) | 300.0 | inside of curve | Venture coach | 0.815 | 0.815 |
+| 254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED) | 300.0 | outside of curve | Venture coach | 0.810 | 0.810 |
+| 254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED) | 300.0 | inside of curve | Venture cab car | 0.397 | 0.397 |
 | 254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED) | 300.0 | outside of curve | Venture cab car | 0.148 | 0.148 |
 | 254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED) | 150.0 | inside of curve | SCV-42 | 0.143 | 0.143 |
 | 254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED) | 150.0 | outside of curve | SCV-42 | 0.038 | 0.039 |
-| 254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED) | 150.0 | inside of curve | Venture coach | 0.815 | 0.541 |
-| 254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED) | 150.0 | outside of curve | Venture coach | 0.805 | 0.705 |
-| 254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED) | 150.0 | inside of curve | Venture cab car | 0.524 | 0.249 |
+| 254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED) | 150.0 | inside of curve | Venture coach | 0.815 | 0.815 |
+| 254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED) | 150.0 | outside of curve | Venture coach | 0.805 | 0.805 |
+| 254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED) | 150.0 | inside of curve | Venture cab car | 0.524 | 0.524 |
 | 254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED) | 150.0 | outside of curve | Venture cab car | 0.027 | 0.027 |
 | 533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED) | 300.0 | inside of curve | SCV-42 | 0.487 | 0.487 |
 | 533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED) | 300.0 | outside of curve | SCV-42 | 0.464 | 0.464 |
-| 533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED) | 300.0 | inside of curve | Venture coach | 0.768 | 0.631 |
-| 533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED) | 300.0 | outside of curve | Venture coach | 0.765 | 0.723 |
-| 533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED) | 300.0 | inside of curve | Venture cab car | 0.753 | 0.562 |
+| 533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED) | 300.0 | inside of curve | Venture coach | 0.768 | 0.768 |
+| 533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED) | 300.0 | outside of curve | Venture coach | 0.765 | 0.765 |
+| 533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED) | 300.0 | inside of curve | Venture cab car | 0.753 | 0.753 |
 | 533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED) | 300.0 | outside of curve | Venture cab car | 0.504 | 0.504 |
 | 533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED) | 150.0 | inside of curve | SCV-42 | 0.426 | 0.426 |
 | 533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED) | 150.0 | outside of curve | SCV-42 | 0.395 | 0.395 |
-| 533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED) | 150.0 | inside of curve | Venture coach | 0.768 | 0.494 |
-| 533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED) | 150.0 | outside of curve | Venture coach | 0.761 | 0.680 |
-| 533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED) | 150.0 | inside of curve | Venture cab car | 0.768 | 0.427 |
+| 533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED) | 150.0 | inside of curve | Venture coach | 0.768 | 0.768 |
+| 533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED) | 150.0 | outside of curve | Venture coach | 0.761 | 0.761 |
+| 533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED) | 150.0 | inside of curve | Venture cab car | 0.768 | 0.768 |
 | 533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED) | 150.0 | outside of curve | Venture cab car | 0.383 | 0.383 |
 
 ## 610 mm sensitivity

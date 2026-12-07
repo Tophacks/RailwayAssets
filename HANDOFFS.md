@@ -16,7 +16,9 @@ and an `ASSET_REGISTRY.md` row: `gta.brampton | station | spec yes | generators/
 Check whether the manifest schema/tests accept the extra `engineering_status` / `empirical_validation` fields before adding them.
 
 ## H-002 stations -> physics: bogie independence, curvature, cant (workstream B)
-Status: OPEN
+Status: PARTLY RESOLVED 2026-12-07 (integration): `platform_extent` now keeps each bogie on the curve with its
+pivot on the track and its axis on the tangent; closed form and `gap_by_placement` agree to 1e-4 m at 127 mm
+(tests/infrastructure/test_layout_and_gap.py). Cant, suspension, sway and play remain open (OI-6).
 `geometry.clearance.platform_extent` keeps bogie outlines rigid with the carbody. Where only bogie parts are below the
 platform (127 mm), it understates the gap by up to 0.27 m (Venture coach, R150, inside platform). `generators/infrastructure/platform_gap.py::gap_by_placement`
 places body and bogies on the alignment independently and can serve as a reference oracle for the fix (tests compare both).

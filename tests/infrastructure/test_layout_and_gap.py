@@ -109,16 +109,16 @@ def test_placement_agrees_with_closed_form_where_body_parts_set_the_reach(veh, R
 
 
 @pytest.mark.parametrize("R", [300.0, 150.0])
-def test_closed_form_is_conservative_where_only_bogie_parts_are_below(veh, R):
-    """At 127 mm only wheels are below the platform: placed on the rails they stay 0.817 m out, while the closed
-    form (bogie rigid with the body) swings them with the carbody, so it can only under-state the gap."""
+def test_closed_form_agrees_where_only_bogie_parts_are_below(veh, R):
+    """At 127 mm only wheels are below the platform: placed on the rails they stay 0.817 m out. Since 2026-12-07
+    the closed form also keeps bogies on the track (H-002 resolved), so the two methods agree."""
     name, g, tc = veh
     al = curve_alignment(R, arc_length=400.0, tangent=160.0, left=True)
     for where, side in (("inside", 1), ("outside", -1)):
         placed = gap_by_placement(al, g, tc, 0.127, 1.632, 360.0, side)
         # within 20 mm of the tangent value: on a curve the track bends under the ~2.5 m long bogie outline (up to ~11 mm at R150)
         assert placed == pytest.approx(1.632 - 0.817, abs=0.02)
-        assert gap_closed_form(g, tc, 0.127, 1.632, R, where).gap <= placed + 1e-6
+        assert gap_closed_form(g, tc, 0.127, 1.632, R, where).gap == pytest.approx(placed, abs=1e-4)
 
 
 def test_gap_closed_form_equals_offset_minus_clearance_table_row(veh):

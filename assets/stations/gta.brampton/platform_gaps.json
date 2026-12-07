@@ -253,7 +253,7 @@
       "height": 0.127,
       "offset": 1.632,
       "gap": 0.815,
-      "gap_closed_form": 0.7505
+      "gap_closed_form": 0.815
     },
     {
       "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
@@ -263,7 +263,7 @@
       "height": 0.127,
       "offset": 1.632,
       "gap": 0.8096,
-      "gap_closed_form": 0.7725
+      "gap_closed_form": 0.8096
     },
     {
       "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
@@ -273,7 +273,7 @@
       "height": 0.127,
       "offset": 1.632,
       "gap": 0.815,
-      "gap_closed_form": 0.6779
+      "gap_closed_form": 0.815
     },
     {
       "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
@@ -283,7 +283,7 @@
       "height": 0.127,
       "offset": 1.632,
       "gap": 0.8108,
-      "gap_closed_form": 0.7635
+      "gap_closed_form": 0.8108
     },
     {
       "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
@@ -293,7 +293,7 @@
       "height": 0.127,
       "offset": 1.632,
       "gap": 0.815,
-      "gap_closed_form": 0.6779
+      "gap_closed_form": 0.815
     },
     {
       "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
@@ -303,7 +303,7 @@
       "height": 0.127,
       "offset": 1.632,
       "gap": 0.8108,
-      "gap_closed_form": 0.7635
+      "gap_closed_form": 0.8108
     },
     {
       "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
@@ -313,7 +313,7 @@
       "height": 0.127,
       "offset": 1.632,
       "gap": 0.815,
-      "gap_closed_form": 0.686
+      "gap_closed_form": 0.815
     },
     {
       "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
@@ -323,7 +323,7 @@
       "height": 0.127,
       "offset": 1.632,
       "gap": 0.8042,
-      "gap_closed_form": 0.7306
+      "gap_closed_form": 0.8042
     },
     {
       "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
@@ -333,7 +333,7 @@
       "height": 0.127,
       "offset": 1.632,
       "gap": 0.815,
-      "gap_closed_form": 0.5407
+      "gap_closed_form": 0.815
     },
     {
       "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
@@ -343,7 +343,7 @@
       "height": 0.127,
       "offset": 1.632,
       "gap": 0.8067,
-      "gap_closed_form": 0.7131
+      "gap_closed_form": 0.8067
     },
     {
       "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
@@ -353,7 +353,7 @@
       "height": 0.127,
       "offset": 1.632,
       "gap": 0.815,
-      "gap_closed_form": 0.5407
+      "gap_closed_form": 0.815
     },
     {
       "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
@@ -363,7 +363,7 @@
       "height": 0.127,
       "offset": 1.632,
       "gap": 0.8067,
-      "gap_closed_form": 0.7131
+      "gap_closed_form": 0.8067
     },
     {
       "case": "610 mm ATR (Metrolinx future level boarding)",
@@ -513,7 +513,7 @@
       "height": 0.254,
       "offset": 1.632,
       "gap": 0.815,
-      "gap_closed_form": 0.6779
+      "gap_closed_form": 0.815
     },
     {
       "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
@@ -523,7 +523,7 @@
       "height": 0.254,
       "offset": 1.632,
       "gap": 0.8102,
-      "gap_closed_form": 0.7596
+      "gap_closed_form": 0.8102
     },
     {
       "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
@@ -533,7 +533,7 @@
       "height": 0.254,
       "offset": 1.632,
       "gap": 0.3969,
-      "gap_closed_form": 0.3455
+      "gap_closed_form": 0.3969
     },
     {
       "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
@@ -573,7 +573,7 @@
       "height": 0.254,
       "offset": 1.632,
       "gap": 0.815,
-      "gap_closed_form": 0.5407
+      "gap_closed_form": 0.815
     },
     {
       "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
@@ -583,7 +583,7 @@
       "height": 0.254,
       "offset": 1.632,
       "gap": 0.8055,
-      "gap_closed_form": 0.7053
+      "gap_closed_form": 0.8055
     },
     {
       "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
@@ -593,7 +593,7 @@
       "height": 0.254,
       "offset": 1.632,
       "gap": 0.5244,
-      "gap_closed_form": 0.2491
+      "gap_closed_form": 0.524
     },
     {
       "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
@@ -633,7 +633,7 @@
       "height": 0.533,
       "offset": 1.988,
       "gap": 0.768,
-      "gap_closed_form": 0.6309
+      "gap_closed_form": 0.768
     },
     {
       "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
@@ -643,7 +643,7 @@
       "height": 0.533,
       "offset": 1.988,
       "gap": 0.7647,
-      "gap_closed_form": 0.7232
+      "gap_closed_form": 0.7647
     },
     {
       "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
@@ -653,7 +653,7 @@
       "height": 0.533,
       "offset": 1.988,
       "gap": 0.7529,
-      "gap_closed_form": 0.5616
+      "gap_closed_form": 0.7529
     },
     {
       "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
@@ -693,7 +693,7 @@
       "height": 0.533,
       "offset": 1.988,
       "gap": 0.768,
-      "gap_closed_form": 0.4937
+      "gap_closed_form": 0.768
     },
     {
       "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
@@ -703,7 +703,7 @@
       "height": 0.533,
       "offset": 1.988,
       "gap": 0.7615,
-      "gap_closed_form": 0.6798
+      "gap_closed_form": 0.7615
     },
     {
       "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
@@ -713,7 +713,7 @@
       "height": 0.533,
       "offset": 1.988,
       "gap": 0.768,
-      "gap_closed_form": 0.4271
+      "gap_closed_form": 0.768
     },
     {
       "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",

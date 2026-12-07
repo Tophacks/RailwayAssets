@@ -49,7 +49,7 @@ Suspension travel, wheel/rail play, cant lean, sway and construction tolerance a
 The VIA Venture floor is 1.296 m above rail, so a 127 mm or 610 mm platform is not level boarding for these cars.
 
 ## Requests to the vehicle/physics session
-1. `geometry.clearance.platform_extent` keeps bogie outlines rigid with the carbody. At platform heights where only
+1. RESOLVED 2026-12-07 (bogies now stay on the track; both methods agree). Was: `geometry.clearance.platform_extent` keeps bogie outlines rigid with the carbody. At platform heights where only
    bogie parts are below the platform (e.g. 127 mm) this swings the wheels with the carbody on curves and understates the
    gap by up to 0.27 m (coach, R150, inside). `platform_gap.gap_by_placement` places bogies on the track instead and is
    used as the primary result here. A fix or a flag in `platform_extent` would remove the discrepancy; nothing was changed.
