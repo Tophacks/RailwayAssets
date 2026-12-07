@@ -30,6 +30,7 @@ import numpy as np
 from ..core.consist import Consist
 from ..core.constants import G, RHO_REF
 from ..braking.pneumatic import PneumaticBrakeSystem
+from ..braking.brake_pipe import BrakePipeParams, BrakePipeSystem
 from ..environment.conditions import Environment
 from ..numerical.integrators import INTEGRATORS
 from ..resistance.curve import curve_resistance
@@ -96,7 +97,7 @@ class _TrainBase:
     def __init__(self, consist: Consist, alignment, environment: Environment | None = None,
                  s0: float = 0.0, v0: float = 0.0, dt: float = 0.05, integrator: str = "rk4",
                  curve_model: str = "rockl", adhesion_utilisation: float = 0.95, splitting: str = "strang",
-                 curve_scale: float = 1.0):
+                 curve_scale: float = 1.0, brake_model: str = "simple", brake_pipe_params=None):
         self.consist = consist
         self.alignment = alignment
         self.env = environment or Environment()
@@ -115,8 +116,18 @@ class _TrainBase:
         self.units = consist.propulsion_units()
         bp = consist.brake_params()
         ref = consist.vehicles[consist.controlling_vehicle].spec
-        self.brakes = PneumaticBrakeSystem(bp, consist.brake_distances(),
-                                           ref.get("braking.propagation_speed"), ref.get("braking.initial_delay"))
+        if brake_model == "simple":
+            self.brakes = PneumaticBrakeSystem(bp, consist.brake_distances(),
+                                               ref.get("braking.propagation_speed"), ref.get("braking.initial_delay"))
+        elif brake_model == "pipe":
+            # brake-pipe pressure model (physics/braking/brake_pipe.py): delay, wave speed and graduation emerge from the pipe
+            lens = [v.length for v in consist.vehicles]
+            self.brakes = BrakePipeSystem(bp, consist.brake_distances(), ref.get("braking.propagation_speed"),
+                                          ref.get("braking.initial_delay"), spacing=[(a + b) / 2 for a, b in zip(lens, lens[1:])],
+                                          params=brake_pipe_params or BrakePipeParams(), head_index=consist.controlling_vehicle)
+        else:
+            raise ValueError("brake_model must be 'simple' or 'pipe'")
+        self.brake_model = brake_model
         self._service_ratio = min(b.service_ratio for b in bp)
         self._davis = consist.davis()
         self._mass = np.array([v.mass for v in consist.vehicles])
