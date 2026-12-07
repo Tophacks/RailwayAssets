@@ -26,7 +26,18 @@
         "exports/glb/via-rail.siemens-venture-coach.lod2.glb"
       ],
       "review": "renders/venture-coach/REVIEW.md",
-      "approval": "assets/vehicles/via-rail.siemens-venture-coach/approval.json"
+      "approval": "assets/vehicles/via-rail.siemens-venture-coach/approval.json",
+      "variants": {
+        "doors": {
+          "glb": [
+            "exports/glb/via-rail.siemens-venture-coach.doors.lod0.glb",
+            "exports/glb/via-rail.siemens-venture-coach.doors.lod1.glb",
+            "exports/glb/via-rail.siemens-venture-coach.doors.lod2.glb"
+          ],
+          "status": "AWAITING VISUAL REVIEW",
+          "review": "renders/venture-doors/"
+        }
+      }
     },
     {
       "id": "via-rail.siemens-venture-cab-car",
@@ -40,7 +51,18 @@
         "exports/glb/via-rail.siemens-venture-cab-car.lod2.glb"
       ],
       "review": "renders/venture-cab-car/REVIEW.md",
-      "approval": "assets/vehicles/via-rail.siemens-venture-cab-car/approval.json"
+      "approval": "assets/vehicles/via-rail.siemens-venture-cab-car/approval.json",
+      "variants": {
+        "doors": {
+          "glb": [
+            "exports/glb/via-rail.siemens-venture-cab-car.doors.lod0.glb",
+            "exports/glb/via-rail.siemens-venture-cab-car.doors.lod1.glb",
+            "exports/glb/via-rail.siemens-venture-cab-car.doors.lod2.glb"
+          ],
+          "status": "AWAITING VISUAL REVIEW",
+          "review": "renders/venture-doors/"
+        }
+      }
     },
     {
       "id": "go-transit.mp40ph-3c",

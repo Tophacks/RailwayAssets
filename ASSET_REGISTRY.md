@@ -19,3 +19,8 @@ Machine-readable: `assets/manifest.json`. Per-asset metadata: `assets/vehicles/<
 | track.turnout-up-no8-136lb-lh / -no15-136-141lb-lh / -no20-136-141lb-lh | turnouts | — | generators/infrastructure/track/turnout_model.py | FOUNDER APPROVED (2026-12-07) | GENERATED | partly ESTIMATED | UP standard drawings (not AREMA); docs/TRACK_AND_SIGNALLING.md |
 | gta.brampton | station | ✔ | generators/infrastructure/station_brampton.py | FOUNDER APPROVED (2026-12-07) | GENERATED (dimension checks pass) | — (Metrolinx standards; layout ESTIMATED) | renders/stations/gta.brampton |
 | signal.generic-mast-3 / signal.generic-dwarf-2 | signals | — | generators/infrastructure/signals/signal_model.py | FOUNDER APPROVED (2026-12-07) | GENERATED | ESTIMATED | generic, unbranded |
+
+## Variants
+| asset id | variant | files | status | notes |
+|---|---|---|---|---|
+| via-rail.siemens-venture-coach / -cab-car | doors | exports/glb/<id>.doors.lod{0,1,2}.glb | AWAITING VISUAL REVIEW | door leaves as nodes `<P>_door_<L\|R>_1`; contract in metadata `doors` (v1.0.0); approved exports unchanged |

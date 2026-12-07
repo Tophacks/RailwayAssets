@@ -20,6 +20,7 @@
     "adhesion": {"$ref": "#/$defs/group", "required": ["driven_axle_fraction"]},
     "couplers": {"$ref": "#/$defs/group", "required": ["stiffness", "damping", "slack", "draft_gear_travel", "force_limit"]},
     "energy": {"$ref": "#/$defs/group"},
+    "doors": { "$ref": "#/$defs/group", "description": "Passenger doors (optional, added 2026-12-07)" },
     "suspension": {"$ref": "#/$defs/group"},
     "limitations": {"type": "array", "items": {"type": "string"}}
   },

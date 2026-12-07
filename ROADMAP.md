@@ -64,3 +64,8 @@ Coordination documents: SESSION_OWNERSHIP.md, HANDOFFS.md, OPEN_ISSUES.md, ENGIN
 * Turnout (No. 8/15/20) and signal (mast, dwarf) models FOUNDER APPROVED 2026-12-07 (approval.json).
 * Done (GENERATED): turnout geometry from UP drawings, crossovers, network graph with route chainage, generic interlocking and aspects, turnout and signal GLBs.
 * Next: viewer/physics use of `Route.to_alignment()`; rulebook-specific signalling if text is supplied; No. 20 sheet discrepancy.
+
+## TransitOps interface requests (2026-12-07; docs/TRANSITOPS_INTERFACE.md)
+| item | status |
+|---|---|
+| 1. Venture door nodes, door metadata and 0..1 animation contract (doors variant GLBs) | GENERATED, AWAITING VISUAL REVIEW; software validated |

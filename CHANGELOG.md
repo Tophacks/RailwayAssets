@@ -1,6 +1,10 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
+### Added — TransitOps interface 1: Venture doors (docs/TRANSITOPS_INTERFACE.md)
+- Doors variant exports `exports/glb/<venture id>.doors.lod{0,1,2}.glb`: door leaves cut from the body as nodes
+  `<P>_door_<L|R>_1`; metadata `doors` contract v1.0.0 (0..1 open parameter, plug-then-slide translation, nominal
+  times), `variants`, `door_leaf` components; spec `doors` group; `viewer/js/doors.js`. Approved exports unchanged.
 ### Integration (2026-12-07)
 - Merged claude/physics-advanced, claude/go-rolling-stock, claude/stations-gta and claude/turnouts-signalling.
   Shared files reconciled by keeping both sides; sources.json and manifest.json merged by id (no conflicting ids).

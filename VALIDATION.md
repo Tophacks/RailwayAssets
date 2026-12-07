@@ -113,3 +113,8 @@ constants are scenario or estimated values). **Nothing in this block is empirica
 
 ## Turnouts, network and signalling (tests/geometry/test_turnouts.py, tests/signalling) — GENERATED
 Closed-form and drawing-table checks only (frog angle to 5″; spread tables No. 8 0.15″, No. 15 0.024″, No. 20 3.7″ with a recorded source discrepancy); interlocking route-conflict cases; GLB structure. No empirical validation.
+
+## TransitOps interface (docs/TRANSITOPS_INTERFACE.md)
+| item | check | label |
+|---|---|---|
+| Venture doors variant | node names, rest translations, leaf width = clear width, open/plug deltas vs spec, JS contract = Python formula, approved exports byte-identical (tests/assets/test_doors.py, test_approvals.py) | software validated; door kinematics and timings ASSUMED — not empirically validated |
