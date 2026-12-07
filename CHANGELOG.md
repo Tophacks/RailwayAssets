@@ -90,3 +90,6 @@
   HANDOFFS, OPEN_ISSUES, ENGINEERING_DECISIONS, DEPENDENCIES, INTEGRATION_STATUS).
 - Spec-driven GTA stations (`station_generic.py`): Bloor, Weston, Etobicoke North, Malton, Bramalea, Mount Pleasant, Georgetown, Guelph Central, Kitchener, Guildwood, Oakville,
   Aldershot, Oshawa, Burlington, Pickering - LOD0-2 GLB, metadata, plan/aerial renders, tests. Layout from platform/track counts (Wikipedia); arrangement and dimensions assumed.
+
+## Track network and signalling (claude/turnouts-signalling, unreleased)
+- Added turnout and crossover geometry, track network graph, generic signalling package, turnout and signal models, docs/TRACK_AND_SIGNALLING.md.

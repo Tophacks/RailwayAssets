@@ -59,3 +59,7 @@ consists; turnout geometry and terminal/platform infrastructure (Experiment F).
 Coordination documents: SESSION_OWNERSHIP.md, HANDOFFS.md, OPEN_ISSUES.md, ENGINEERING_DECISIONS.md, DEPENDENCIES.md, INTEGRATION_STATUS.md.
 | Spec-driven GTA stations: Kitchener line (9) and Lakeshore (6) from platform/track counts | GENERATED (AWAITING VISUAL REVIEW; layouts assumed, not surveyed) |
 | Acton and remaining GTA stations | NOT STARTED (Acton: no infobox data) |
+
+## Track network and signalling (claude/turnouts-signalling)
+* Done (GENERATED): turnout geometry from UP drawings, crossovers, network graph with route chainage, generic interlocking and aspects, turnout and signal GLBs.
+* Next: viewer/physics use of `Route.to_alignment()`; rulebook-specific signalling if text is supplied; No. 20 sheet discrepancy.

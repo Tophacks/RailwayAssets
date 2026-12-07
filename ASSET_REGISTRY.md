@@ -14,3 +14,7 @@ Machine-readable: `assets/manifest.json`. Per-asset metadata: `assets/vehicles/<
   The published trainset weight (524.9 t) is still not reproduced by them and is recorded, not used.
 | go-transit.mp40ph-3c | locomotive | ✔ | generators/vehicles/mp40.py | FOUNDER APPROVED (2026-12-07) | GENERATED (dimension checks pass) | ✔ (secondary sources; HEP/dynamic brake BLOCKED) | renders/go-mp40ph-3c/REVIEW.md |
 | go-transit.bilevel-coach | coach | ✔ | generators/vehicles/bilevel.py | AWAITING VISUAL REVIEW | GENERATED (dimension checks pass) | ✔ (Wikipedia values; truck centres estimated) | renders/go-bilevel-coach/REVIEW.md |
+
+
+| track.turnout-up-no8-136lb-lh / -no15-136-141lb-lh / -no20-136-141lb-lh | turnouts | — | generators/infrastructure/track/turnout_model.py | AWAITING VISUAL REVIEW | GENERATED | partly ESTIMATED | UP standard drawings (not AREMA); docs/TRACK_AND_SIGNALLING.md |
+| signal.generic-mast-3 / signal.generic-dwarf-2 | signals | — | generators/infrastructure/signals/signal_model.py | AWAITING VISUAL REVIEW | GENERATED | ESTIMATED | generic, unbranded |

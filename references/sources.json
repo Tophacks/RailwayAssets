@@ -718,6 +718,70 @@
         "station building, tunnels and elevators to platforms",
         "accessible"
       ]
+    },
+    "up-std-5008": {
+      "title": "UP Engineering Standards std dwg 5008: No. 8 Turnout, 136 lb rail (adopted 2020-09-21)",
+      "publisher": "Union Pacific Railroad",
+      "year": 2020,
+      "url": "https://www.up.com/emp/engineering/mapcontent/standards/track%20standard%20drawings/5008.pdf",
+      "type": "railroad_standard_drawing",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text",
+      "key_facts": [
+        "Frog angle 7-09-10",
+        "Switch 16'-6\" (26'-10\" rail), heel spread 6 1/4\", switch angle 1-46-19",
+        "Actual lead 69'-0 1/2\"",
+        "Radius of centre line 530.925', central angle 5-22-51",
+        "Gauge-line offsets 10/20/30/40 ft from heel"
+      ],
+      "notes": "Public standard drawing (copyright Union Pacific Railroad; cited, not redistributed). Sheet 4 holds the theoretical design data. Values read from the drawing images and transcribed in scripts/build_track_specs.py. This is a US railroad's standard, not an AREMA table."
+    },
+    "up-std-5015a": {
+      "title": "UP Common Standards std dwg 5015A: No. 15 Turnout, 136/141 lb (adopted 2020-09-21, revised 2024-08-16)",
+      "publisher": "Union Pacific Railroad",
+      "year": 2020,
+      "url": "https://www.up.com/emp/engineering/mapcontent/standards/track%20standard%20drawings/5015.pdf",
+      "type": "railroad_standard_drawing",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text",
+      "key_facts": [
+        "Frog angle 3-49-06",
+        "Switch 26'-0\", heel spread 6 1/4\", switch angle 0-44-47, heel angle 1-33-02",
+        "Actual lead 111'-2 3/4\"",
+        "Centre-line radius 1853.42', closure-curve radius 1855.77', central angle 3-04-16",
+        "Spread layout every 10 ft from the heel"
+      ],
+      "notes": "Public standard drawing (copyright Union Pacific Railroad; cited, not redistributed). Sheet 5 holds layout and data tables. Values read from the drawing images and transcribed in scripts/build_track_specs.py. This is a US railroad's standard, not an AREMA table."
+    },
+    "up-std-5020a": {
+      "title": "UP Common Standards std dwg 5020A: No. 20 Turnout, 136/141 lb (adopted 2020-09-21, revised 2024-08-16)",
+      "publisher": "Union Pacific Railroad",
+      "year": 2020,
+      "url": "https://www.up.com/emp/engineering/mapcontent/standards/track%20standard%20drawings/5020.pdf",
+      "type": "railroad_standard_drawing",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text",
+      "key_facts": [
+        "Frog angle 2-51-51",
+        "Switch 39'-0\", heel spread 6 1/4\", switch angle 0-32-45",
+        "Actual lead 156'-0 11/16\"",
+        "Switch curve radius 5103.26', 0-26-16; turnout centre-line radius 3329.66', 1-47-21",
+        "Spread layout every 10 ft from the heel to 190 ft"
+      ],
+      "notes": "Public standard drawing (copyright Union Pacific Railroad; cited, not redistributed). Sheet 6 holds layout and data tables. Values read from the drawing images and transcribed in scripts/build_track_specs.py. This is a US railroad's standard, not an AREMA table."
+    },
+    "wikipedia-railroad-switch": {
+      "title": "Railroad switch (Wikipedia)",
+      "publisher": "Wikimedia Foundation",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Railroad_switch",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text",
+      "key_facts": [
+        "Crossovers overlapping in an X are called a double crossover, a scissors crossover or scissors"
+      ],
+      "notes": "Terminology only; no dimensions taken from it."
     }
   }
 }

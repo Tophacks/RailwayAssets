@@ -110,3 +110,6 @@ constants are scenario or estimated values). **Nothing in this block is empirica
   where bogie parts set the reach (see HANDOFFS H-002).
 * Evidence classes for every station parameter: `specifications/stations/evidence_registry.json` (no class-1 as-built measurement exists).
 * Union schematic: geometry self-consistency tests only (`tests/infrastructure/test_union_*.py`); dimensions are assumed.
+
+## Turnouts, network and signalling (tests/geometry/test_turnouts.py, tests/signalling) — GENERATED
+Closed-form and drawing-table checks only (frog angle to 5″; spread tables No. 8 0.15″, No. 15 0.024″, No. 20 3.7″ with a recorded source discrepancy); interlocking route-conflict cases; GLB structure. No empirical validation.
