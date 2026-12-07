@@ -1,6 +1,6 @@
 # GO Transit rolling stock (branch `claude/go-rolling-stock`)
 
-Status: **MP40PH-3C — FOUNDER APPROVED 2026-12-07** (approval.json, digest-bound). **BiLevel coach — FOUNDER APPROVED 2026-12-07.** **BiLevel cab car — AWAITING VISUAL REVIEW.** Standard GO consists: GENERATED (physics smoke-tested only).
+Status: **MP40PH-3C — FOUNDER APPROVED 2026-12-07** (approval.json, digest-bound). **BiLevel coach — FOUNDER APPROVED 2026-12-07.** **BiLevel cab car — FOUNDER APPROVED 2026-12-07.** Standard GO consists: GENERATED (physics smoke-tested only).
 
 ## What exists
 | item | file |

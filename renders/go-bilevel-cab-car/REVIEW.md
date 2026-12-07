@@ -1,4 +1,4 @@
-# BiLevel cab car review sheet — AWAITING VISUAL REVIEW
+# BiLevel cab car review sheet — FOUNDER APPROVED 2026-12-07
 
 Not founder approved. Built on the founder-approved BiLevel coach body (identical behind the cab block); only the
 cab end is new. Inspected by the generating agent only: orthographic front/side/rear/top (01-04), perspective

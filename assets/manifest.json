@@ -74,14 +74,15 @@
       "id": "go-transit.bilevel-cab-car",
       "kind": "cab_car",
       "spec": "specifications/vehicles/go-transit.bilevel-cab-car.json",
-      "status": "AWAITING VISUAL REVIEW",
+      "status": "FOUNDER APPROVED",
       "metadata": "assets/vehicles/go-transit.bilevel-cab-car/metadata.json",
       "glb": [
         "exports/glb/go-transit.bilevel-cab-car.lod0.glb",
         "exports/glb/go-transit.bilevel-cab-car.lod1.glb",
         "exports/glb/go-transit.bilevel-cab-car.lod2.glb"
       ],
-      "review": "renders/go-bilevel-cab-car/REVIEW.md"
+      "review": "renders/go-bilevel-cab-car/REVIEW.md",
+      "approval": "assets/vehicles/go-transit.bilevel-cab-car/approval.json"
     }
   ]
 }
