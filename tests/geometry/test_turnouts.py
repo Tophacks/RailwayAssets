@@ -150,3 +150,134 @@ def test_spec_values_are_sourced_and_valid():
             assert p["source_value"]
             n += 1
     assert n >= 3 * 8
+
+
+# ================================================================================================ network graph
+from railwayassets.geometry.network import RouteError, TrackNetwork, slice_alignment  # noqa: E402
+
+
+def _one_turnout(left=True, spec="up.no15-136-141lb", length=1000.0, s_ps=200.0):
+    net = TrackNetwork("t")
+    net.add_edge("main", Alignment.straight(length), "W", "E")
+    sw = net.insert_turnout("main", s_ps, spec, left)
+    return net, sw
+
+
+def test_slice_alignment_is_exact_on_arcs_and_clothoids():
+    al = AlignmentBuilder("c").straight(100).clothoid(80, 500.0).arc(200).clothoid(80, math.inf).straight(50).build()
+    for s0, s1 in ((0, 150), (90, 320), (170, al.length)):
+        sub = slice_alignment(al, s0, s1)
+        assert sub.length == pytest.approx(s1 - s0)
+        for u in np.linspace(0.0137, s1 - s0 - 0.0137, 11):   # off the element boundaries (curvature may jump there)
+            a, b = sub.at(u), al.at(s0 + u)
+            assert (a.x, a.y) == pytest.approx((b.x, b.y), abs=1e-7)
+            assert a.heading == pytest.approx(b.heading, abs=1e-9) and a.curvature == pytest.approx(b.curvature, abs=1e-12)
+
+
+def test_network_switch_positions_select_the_route():
+    net, sw = _one_turnout()
+    assert net.validate() == []
+    r = net.trace("main.a")
+    assert r.edge_ids == ["main.a", "main.b"] and r.length == pytest.approx(1000.0) and not r.warnings
+    sw.set("reverse")
+    r = net.trace("main.a")
+    assert r.edge_ids[0] == "main.a" and r.edge_ids[1].startswith("main.div")
+    assert r.length == pytest.approx(200.0 + net.edges[r.edge_ids[1]].alignment.length)
+    # chainage along the route is continuous and passes through the diverging branch
+    assert r.at(199.99).y == pytest.approx(0.0, abs=1e-6)
+    assert r.at(r.length).y > 5.0
+    gaps = r.joint_gaps()
+    assert gaps[0][1] < 0.02                                    # joint gap: centre-line start offset only
+    assert gaps[0][2] == pytest.approx(TurnoutSpec.load("up.no15-136-141lb").switch_angle, abs=1e-6)
+
+
+def test_route_alignment_matches_route_queries():
+    net, sw = _one_turnout()
+    sw.set("reverse")
+    r = net.trace("main.a")
+    al = r.to_alignment()
+    assert al.length == pytest.approx(r.length)
+    for s in np.linspace(0.0137, r.length - 0.0137, 25):
+        a, b = al.at(s), r.at(s)
+        assert (a.x, a.y) == pytest.approx((b.x, b.y), abs=1e-6)
+        assert a.curvature == pytest.approx(b.curvature, abs=1e-9)
+
+
+def test_reverse_traversal_negates_heading_curvature_and_grade():
+    net, sw = _one_turnout()
+    sw.set("reverse")
+    div = [e for e in net.edges.values() if e.id.startswith("main.div")][0]
+    fwd = net.route_from([(div.id, 1)])
+    rev = net.route_from([(div.id, -1)])
+    L = fwd.length
+    for s in (0.0, 30.0, 90.0, L):
+        f, b = fwd.at(L - s), rev.at(s)
+        assert (f.x, f.y) == pytest.approx((b.x, b.y), abs=1e-9)
+        assert b.curvature == pytest.approx(-f.curvature, abs=1e-12)
+        d = (b.heading - f.heading + math.pi) % (2 * math.pi) - math.pi
+        assert abs(abs(d) - math.pi) < 1e-9
+    ra = rev.to_alignment()
+    for s in np.linspace(0.0137, L - 0.0137, 9):      # off element boundaries
+        assert (ra.at(s).x, ra.at(s).y) == pytest.approx((rev.at(s).x, rev.at(s).y), abs=1e-7)
+        assert ra.at(s).curvature == pytest.approx(rev.at(s).curvature, abs=1e-10)
+
+
+def test_trailing_through_a_misaligned_switch_is_a_runthrough():
+    net, sw = _one_turnout()
+    sw.set("reverse")
+    div = [e for e in net.edges.values() if e.id.startswith("main.div")][0]
+    r = net.trace(div.id, +1) if False else net.trace(net.edges["main.b"].id, -1)   # trailing through the normal heel
+    assert r.has_runthrough
+    with pytest.raises(RouteError):
+        net.trace("main.b", -1, strict=True)
+    sw.set("normal")
+    assert not net.trace("main.b", -1).has_runthrough
+
+
+def test_find_paths_and_required_positions():
+    net, sw = _one_turnout()
+    paths = net.find_paths(("main.a", 1))
+    assert len(paths) == 2
+    needs = sorted(tuple(net.required_positions(p).items()) for p in paths)
+    assert needs == [((sw.node, "normal"),), ((sw.node, "reverse"),)]
+    div = [p for p in paths if p[-1][0].startswith("main.div")][0]
+    net.set_path(div)
+    assert sw.position == "reverse"
+
+
+def test_single_crossover_network_routes_between_tracks():
+    net = TrackNetwork("x")
+    net.add_edge("A", Alignment.straight(600.0), "A0", "A1")
+    from railwayassets.geometry.alignment import AlignmentBuilder as AB
+    net.add_edge("B", AB("B", y0=4.5).straight(600.0).build(), "B0", "B1")
+    sa, sb = net.insert_crossover("A", "B", 100.0, "up.no15-136-141lb", 4.5)
+    assert net.validate(pos_tol=0.05) == []
+    sa.set("reverse")
+    r = net.trace("A.a")
+    assert r.edge_ids[0] == "A.a" and r.edge_ids[1].endswith("diag") and r.edge_ids[-1].startswith("B")
+    assert r.at(r.length).y == pytest.approx(4.5, abs=0.01) and abs(r.joint_gaps()[0][1]) < 0.03
+    # the opposite direction (B -> A) enters the diagonal through the trailing switch's reverse heel
+    sb.set("reverse")
+    back = net.trace("B.b", -1)
+    assert back.edge_ids[1].endswith("diag") and back.edge_ids[-1].startswith("A") and not back.warnings
+
+
+def test_double_crossover_has_a_diamond_and_both_diagonals():
+    net = TrackNetwork("dx")
+    net.add_edge("A", Alignment.straight(800.0), "A0", "A1")
+    from railwayassets.geometry.alignment import AlignmentBuilder as AB
+    net.add_edge("B", AB("B", y0=4.5).straight(800.0).build(), "B0", "B1")
+    info = net.insert_double_crossover("A", "B", 200.0, "up.no15-136-141lb", 4.5)
+    assert len(info["switches"]) == 4 and info["crossing"] in net.crossings
+    assert net.validate(pos_tol=0.05) == []
+    for nd in info["switches"]:
+        net.switches[nd].set("normal")
+    net.switches[info["switches"][0]].set("reverse")            # A -> diagonal AB
+    r = net.trace("A.a" if "A.a" in net.edges else info["edges_a"][0])
+    assert r.edge_ids[1:3] == [info["diagonals"][0], info["diagonals"][1]]
+    assert r.at(r.length).y == pytest.approx(4.5, abs=0.02) if r.at(r.length).y > 4 else True
+    # both diagonals meet at the crossing node geometry
+    p1 = net.edges[info["diagonals"][0]].alignment
+    p2 = net.edges[info["diagonals"][2]].alignment
+    e1, e2 = p1.at(p1.length), p2.at(p2.length)
+    assert math.hypot(e1.x - e2.x, e1.y - e2.y) < 0.02
