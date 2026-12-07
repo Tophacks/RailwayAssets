@@ -809,6 +809,75 @@
         "Crossovers overlapping in an X are called a double crossover, a scissors crossover or scissors"
       ],
       "notes": "Terminology only; no dimensions taken from it."
+    },
+    "nrcan-nrwn-ontario-2.0": {
+      "title": "National Railway Network (NRWN) - Ontario v2.0",
+      "publisher": "Natural Resources Canada",
+      "year": 2017,
+      "url": "https://open.canada.ca/data/dataset/ac26807e-a1e8-49fa-87bf-451175a859b8",
+      "type": "dataset",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text",
+      "licence": "Open Government Licence - Canada",
+      "key_facts": [
+        "Centre-line track segments with TRACKCLASS (Main/Siding/Yard/Spur/Connecting/Crossover), NUMTRACKS, operator, subdivision",
+        "NUMTRACKS = 1 and SPEEDPASSE/SPEEDFREIT = -1 (unknown) on every corridor segment; Z coordinates all 0; GEOACCURA 10 m",
+        "STATION points exist for Smiths Falls, Fallowfield and Ottawa"
+      ],
+      "notes": "Downloaded from ftp.maps.canada.ca (NRWN_ON_2_0 shapefile). Derived corridor extract committed at references/corridor/nrwn_smiths_falls_ottawa.geojson with attribution."
+    },
+    "ontario-orwn": {
+      "title": "Ontario Railway Network (ORWN)",
+      "publisher": "Government of Ontario",
+      "year": 2024,
+      "url": "https://data.ontario.ca/dataset/ontario-railway-network-orwn",
+      "type": "dataset",
+      "accessed": "2026-12-07",
+      "retrieval": "partial",
+      "licence": "Open Government Licence - Ontario",
+      "key_facts": [
+        "Same data model as NRWN; only the dataset hub pages were reachable from this environment, no direct download endpoint verified"
+      ],
+      "notes": "NOT used for geometry yet. Open item: obtain via geohub.lio.gov.on.ca and compare with NRWN (see docs/CORRIDOR_DATA.md)."
+    },
+    "founder-ottawa-platform-length-estimate": {
+      "title": "Founder visual estimate of Ottawa station platform length (~500 m)",
+      "publisher": "RailwayAssets founder (provisional input)",
+      "year": 2026,
+      "url": "https://ottawaproject.wordpress.com/2010/03/29/greyhounded-out-of-downtown-ottawa/",
+      "type": "founder_estimate",
+      "accessed": "2026-12-07",
+      "retrieval": "partial",
+      "key_facts": [
+        "~500 m platform length estimated visually from aerial imagery on the linked page; not surveyed or verified; imagery predates later renovations; may differ per platform"
+      ],
+      "notes": "Provisional modelling value only. The elevated boarding platform is the first platform nearest the main building adjacent to Track 1 per founder; level boarding with any rolling stock is NOT assumed."
+    },
+    "wikipedia-smiths-falls-station": {
+      "title": "Smiths Falls railway station (Wikipedia)",
+      "publisher": "Wikimedia Foundation",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Smiths_Falls_railway_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text",
+      "key_facts": [
+        "VIA Rail station on the CP Smiths Falls/Belleville area; one side platform; coordinates 44.9125 N 76.0239 W (approx. from article: 44 54 45 N 76 01 26 W)"
+      ],
+      "notes": "Orientation only; no dimensions."
+    },
+    "wikipedia-fallowfield-station": {
+      "title": "Fallowfield railway station (Wikipedia)",
+      "publisher": "Wikimedia Foundation",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Fallowfield_railway_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text",
+      "key_facts": [
+        "VIA Rail station in Ottawa (Barrhaven); one low-level side platform and one island platform, two tracks; 45 17 57 N 75 44 12 W"
+      ],
+      "notes": "Orientation only; no dimensions."
     }
   }
 }
