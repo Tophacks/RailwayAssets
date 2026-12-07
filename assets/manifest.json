@@ -41,6 +41,19 @@
       ],
       "review": "renders/venture-cab-car/REVIEW.md",
       "approval": "assets/vehicles/via-rail.siemens-venture-cab-car/approval.json"
+    },
+    {
+      "id": "via-rail.ottawa-station-generic",
+      "kind": "station",
+      "spec": "specifications/stations/via-rail.ottawa-station-generic.json",
+      "status": "AWAITING VISUAL REVIEW",
+      "metadata": "assets/stations/via-rail.ottawa-station-generic/metadata.json",
+      "glb": [
+        "exports/glb/via-rail.ottawa-station-generic.lod0.glb",
+        "exports/glb/via-rail.ottawa-station-generic.lod1.glb",
+        "exports/glb/via-rail.ottawa-station-generic.lod2.glb"
+      ],
+      "review": "renders/ottawa-station/REVIEW.md"
     }
   ]
 }

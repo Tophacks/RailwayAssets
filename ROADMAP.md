@@ -44,3 +44,8 @@ consists; turnout geometry and terminal/platform infrastructure (Experiment F).
 
 ## Decisions pending from the founder
 * Whether reference photographs may be bundled (currently linked only).
+
+## Stations (claude/stations-ottawa)
+* Generic Ottawa (Tremblay Road) station kit — built, AWAITING VISUAL REVIEW; see `docs/STATIONS_OTTAWA.md`.
+* Real platform lengths/heights, track assignment and building dimensions stay BLOCKED until a source supplies them.
+* Next if approved: reuse the platform/canopy/access kit for other stations; connect the throat to the turnout network (needs the turnouts branch merged).

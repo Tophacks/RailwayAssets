@@ -1,0 +1,319 @@
+{
+  "schema_version": "0.1.0",
+  "asset_id": "via-rail.ottawa-station-generic",
+  "name": "Ottawa station (VIA Rail, Tremblay Road) - generic parametric model, unbranded",
+  "category": "station",
+  "prototype_manufacturer": "n/a (generic parametric kit; prototype architect John B. Parkin & Associates per Wikipedia)",
+  "operator": "VIA Rail Canada",
+  "model_version": "0.1.0",
+  "status": "AWAITING VISUAL REVIEW",
+  "status_note": "Generated and rendered; not founder approved. Generic parametric model: topology sourced from one article, all dimensions ESTIMATED.",
+  "dimensions": {
+    "length": 160.0,
+    "width": 113.585,
+    "height": 10.4
+  },
+  "track_gauge": 1.435,
+  "coordinate_system": {
+    "units": "m",
+    "forward": "+X = along the tracks (Blender); glTF +X",
+    "up": "+Z (Blender); glTF +Y",
+    "origin": "x = middle of the platforms; y = centreline of track 3; z = top of rail; main building on the -Y side",
+    "reference": "docs/COORDINATES.md"
+  },
+  "lods": [
+    {
+      "level": 0,
+      "triangles": 8772,
+      "objects": 7,
+      "per_object_triangles": {
+        "OTT_access": 360,
+        "OTT_building": 3192,
+        "OTT_canopy": 384,
+        "OTT_furniture": 1152,
+        "OTT_platforms": 132,
+        "OTT_ramp": 3492,
+        "OTT_walkway": 60
+      },
+      "materials": [
+        "OTT_concrete",
+        "OTT_glass",
+        "OTT_interior",
+        "OTT_lamp",
+        "OTT_platform_yellow",
+        "OTT_steel_dark",
+        "OTT_steel_light"
+      ],
+      "bbox_min": [
+        -80.0,
+        -93.305,
+        -5.1
+      ],
+      "bbox_max": [
+        80.0,
+        20.28,
+        10.4
+      ],
+      "file": "exports/glb/via-rail.ottawa-station-generic.lod0.glb",
+      "bytes": 484728,
+      "sha256": "38e8cebb17ee81a64ef441ab3d63e19a7de7fbdbc2849bd089c93b960e799d84",
+      "content_digest": "cddb20965f350fe387036c9133c7e051d1ad78b851e2373e36fc8ae04be9b8db"
+    },
+    {
+      "level": 1,
+      "triangles": 4296,
+      "objects": 6,
+      "per_object_triangles": {
+        "OTT_access": 360,
+        "OTT_building": 2184,
+        "OTT_canopy": 384,
+        "OTT_platforms": 132,
+        "OTT_ramp": 1176,
+        "OTT_walkway": 60
+      },
+      "materials": [
+        "OTT_concrete",
+        "OTT_glass",
+        "OTT_interior",
+        "OTT_platform_yellow",
+        "OTT_steel_dark"
+      ],
+      "bbox_min": [
+        -80.0,
+        -93.305,
+        -5.1
+      ],
+      "bbox_max": [
+        80.0,
+        20.28,
+        10.4
+      ],
+      "file": "exports/glb/via-rail.ottawa-station-generic.lod1.glb",
+      "bytes": 241320,
+      "sha256": "10997b271285e4f935e6497058aced0e3f28a62cc5296070a0b7ccb23bba3447",
+      "content_digest": "5c243c0e1a076148767fe183c7a6c35d741ec7d93da2e0bc6f5119497ceb161a"
+    },
+    {
+      "level": 2,
+      "triangles": 1380,
+      "objects": 6,
+      "per_object_triangles": {
+        "OTT_access": 120,
+        "OTT_building": 516,
+        "OTT_canopy": 48,
+        "OTT_platforms": 48,
+        "OTT_ramp": 600,
+        "OTT_walkway": 48
+      },
+      "materials": [
+        "OTT_concrete",
+        "OTT_glass",
+        "OTT_steel_dark"
+      ],
+      "bbox_min": [
+        -80.0,
+        -93.28,
+        -5.1
+      ],
+      "bbox_max": [
+        80.0,
+        20.28,
+        10.4
+      ],
+      "file": "exports/glb/via-rail.ottawa-station-generic.lod2.glb",
+      "bytes": 80084,
+      "sha256": "bf36e86f809cee7153d332bbefb38b4c31b9dc21b78c6f32ae86186ffa03e279",
+      "content_digest": "a391e948c68527848e5c17a88b326de9eedb518018fc43133998e19596fd2fda"
+    }
+  ],
+  "materials": [
+    "concrete",
+    "glass",
+    "interior",
+    "lamp",
+    "platform_yellow",
+    "steel_dark",
+    "steel_light"
+  ],
+  "liveries": [
+    "generic-unbranded"
+  ],
+  "components": [
+    {
+      "id": "OTT_platforms",
+      "kind": "platforms"
+    },
+    {
+      "id": "OTT_walkway",
+      "kind": "underground_walkway"
+    },
+    {
+      "id": "OTT_ramp",
+      "kind": "spiral_ramp"
+    },
+    {
+      "id": "OTT_access",
+      "kind": "stair_heads_and_elevators"
+    },
+    {
+      "id": "OTT_canopy",
+      "kind": "platform_canopies"
+    },
+    {
+      "id": "OTT_furniture",
+      "kind": "benches_and_lamps"
+    },
+    {
+      "id": "OTT_building",
+      "kind": "main_building_massing"
+    }
+  ],
+  "sockets": [
+    {
+      "id": "track_1_centre",
+      "position": [
+        0.0,
+        -14.02,
+        0.0
+      ]
+    },
+    {
+      "id": "track_2_centre",
+      "position": [
+        0.0,
+        -9.52,
+        0.0
+      ]
+    },
+    {
+      "id": "track_3_centre",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "track_4_centre",
+      "position": [
+        0.0,
+        9.52,
+        0.0
+      ]
+    },
+    {
+      "id": "track_5_centre",
+      "position": [
+        0.0,
+        19.04,
+        0.0
+      ]
+    },
+    {
+      "id": "ramp_axis",
+      "position": [
+        -5.5,
+        -31.38,
+        0.0
+      ]
+    },
+    {
+      "id": "building_centre",
+      "position": [
+        0.0,
+        -73.78,
+        0.0
+      ]
+    }
+  ],
+  "physical_spec": "specifications/stations/via-rail.ottawa-station-generic.json",
+  "generator": "generators/stations/ottawa.py",
+  "layout": "generators/stations/ottawa_layout.py",
+  "build_script": "scripts/build_station_ottawa.py",
+  "dimension_checks": [
+    {
+      "name": "platform_length",
+      "spec": 160.0,
+      "model": 160.0,
+      "tolerance": 0.001,
+      "passed": true,
+      "note": "modelled length (ESTIMATED generic), not the real platform length"
+    },
+    {
+      "name": "standard_level_top_height",
+      "spec": 1.22,
+      "model": 1.22,
+      "tolerance": 0.001,
+      "passed": true,
+      "note": "ESTIMATED value; model max z less the 12 mm tactile band"
+    },
+    {
+      "name": "low_level_top_height",
+      "spec": 0.15,
+      "model": 0.15,
+      "tolerance": 0.001,
+      "passed": true,
+      "note": "ESTIMATED value; model max z less the 12 mm tactile band"
+    },
+    {
+      "name": "platform_edge_offset_from_track_centre",
+      "spec": 1.76,
+      "model": 1.76,
+      "tolerance": 0.001,
+      "passed": true,
+      "note": "closest platform vertex to any track centreline"
+    },
+    {
+      "name": "canopy_clear_height_above_top_of_rail",
+      "spec": 4.268,
+      "model": 4.8,
+      "tolerance": 0,
+      "passed": true,
+      "note": "underside of canopy must clear Venture height 4.268 m (sourced) by >= 0.3 m"
+    },
+    {
+      "name": "walkway_clear_height",
+      "spec": 3.0,
+      "model": 3.0,
+      "tolerance": 0.001,
+      "passed": true
+    },
+    {
+      "name": "ramp_bottom_meets_walkway_floor",
+      "spec": -4.8,
+      "model": -4.7953,
+      "tolerance": 0.2,
+      "passed": true,
+      "note": "lowest ramp deck surface vs walkway floor top (segment thickness 0.25 m)"
+    }
+  ],
+  "sources": [
+    "wikipedia-ottawa-station",
+    "commons-ottawa-station-category",
+    "siemens-via-venture-datasheet-2024"
+  ],
+  "licence": "CC-BY-NC-SA-4.0",
+  "copyright": "(c) 2026 Tophacks",
+  "attribution": "RailwayAssets by Tophacks - https://github.com/Tophacks/railwayassets (CC BY-NC-SA 4.0)",
+  "commercial_use": "Not permitted without a separate written licence from Tophacks (COMMERCIAL-LICENSING.md).",
+  "branding": "No signage, wordmarks, logos or trademarks; unbranded by construction.",
+  "validation": {
+    "visual": "AWAITING VISUAL REVIEW",
+    "geometric": "GENERATED",
+    "physical": "NOT STARTED"
+  },
+  "known_limitations": [
+    "Only counts and topology are sourced (5 tracks, 1 standard-level side + 3 low-level island platforms, underground walkway, circular ramp, elevators); every dimension is an assumption.",
+    "Which tracks each platform serves is BLOCKED; the arrangement is illustrative.",
+    "Platform lengths and heights, building dimensions, storeys and ramp geometry are BLOCKED (not stated by the sources found).",
+    "Building is a massing study of the described structural idea (Vierendeel trusses on piers, glass skin); not a copy of the real facade, roof profile or interior.",
+    "Canopies, benches, lamps, stair/elevator cores are generic kit parts and are not claimed to exist at the real station.",
+    "No signage, wordmarks or logos; the model is unbranded by construction.",
+    "Photographs were listed but not used for scaling; no dimension was measured from any image.",
+    "Track is not part of this asset; place generators/infrastructure/track.py at the tracks' y positions (sockets track_N_centre).",
+    "Platform-to-track assignment is illustrative; the real station's arrangement is BLOCKED.",
+    "Ground is not modelled in the GLB; the walkway and ramp well are shown exposed (cutaway)."
+  ],
+  "generated_utc": "2026-12-07T14:18:29+00:00",
+  "blender": "5.3.0"
+}

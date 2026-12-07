@@ -81,3 +81,15 @@ Their renders were inspected by the generating agent and compared side-by-side w
   2026-12-06** — the founder confirmed 50.8 t per coach (source `founder-2026-12-06-coach-mass`). Model inputs are
   therefore settled. With these masses the set is ~374 t, so the 524.9 t data-sheet figure stays unexplained (it may
   include payload, fuel or another basis); it is recorded here but not used.
+
+## Stations — generic Ottawa station (tests/stations)
+| check | method | status |
+|---|---|---|
+| Spec provenance: every value sourced / estimated (with method) / blocked; sources exist | schema + test | verified |
+| BLOCKED values cannot be read as inputs | test | verified |
+| 5 tracks; 1 standard-level side + 3 low-level islands; tracks 3 and 4 have elevators | layout test | verified |
+| Platform edge clears the approved Venture coach at every platform height (tangent, R = 300 m inside), margin ≥ 0.05 m | `geometry/clearance.platform_extent` on the coach GLB | GENERATED (kinematic check; not a gauge standard) |
+| Canopy underside ≥ Venture height 4.268 m + 0.3 m; modelled platform ≥ six-unit set length | arithmetic on sourced vehicle values | verified |
+| Spiral ramp: path length × gradient = drop; exits on the walkway axis | closed form | verified |
+| Mesh dimension checks, metadata schema, GLB validity, LOD monotonic, digests | built assets | pass |
+| Resemblance to the real station | none attempted: not measured from photos; dimensions ESTIMATED | NOT VALIDATED |
