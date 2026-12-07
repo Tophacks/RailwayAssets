@@ -1,0 +1,102 @@
+{
+  "plan_ortho": {
+    "camera": {
+      "location": [
+        19.951325,
+        2.0,
+        60.0
+      ],
+      "target": [
+        19.951325,
+        2.0,
+        0
+      ],
+      "ortho_scale": 65.90265,
+      "lens_mm": 50
+    },
+    "resolution": [
+      2400,
+      1300
+    ],
+    "samples": 32,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "render_seconds": 40.2,
+    "blender": "5.3.0",
+    "asset": "track.turnout-up-no15-136-141lb-lh"
+  },
+  "oblique": {
+    "camera": {
+      "location": [
+        -9.0,
+        -6.0,
+        7.0
+      ],
+      "target": [
+        15.16825401697521,
+        2.0,
+        0.0
+      ],
+      "ortho_scale": null,
+      "lens_mm": 28
+    },
+    "resolution": [
+      1920,
+      1080
+    ],
+    "samples": 32,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "render_seconds": 23.8,
+    "blender": "5.3.0",
+    "asset": "track.turnout-up-no15-136-141lb-lh"
+  },
+  "frog_closeup": {
+    "camera": {
+      "location": [
+        27.7072311488338,
+        -2.6,
+        1.6
+      ],
+      "target": [
+        33.7072311488338,
+        0.3,
+        -0.1
+      ],
+      "ortho_scale": null,
+      "lens_mm": 40
+    },
+    "resolution": [
+      1800,
+      1200
+    ],
+    "samples": 32,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "render_seconds": 32.1,
+    "blender": "5.3.0",
+    "asset": "track.turnout-up-no15-136-141lb-lh"
+  },
+  "switch_closeup": {
+    "camera": {
+      "location": [
+        -3.0,
+        -2.8,
+        1.5
+      ],
+      "target": [
+        5.0,
+        0.4,
+        -0.1
+      ],
+      "ortho_scale": null,
+      "lens_mm": 40
+    },
+    "resolution": [
+      1800,
+      1200
+    ],
+    "samples": 32,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "render_seconds": 27.3,
+    "blender": "5.3.0",
+    "asset": "track.turnout-up-no15-136-141lb-lh"
+  }
+}
