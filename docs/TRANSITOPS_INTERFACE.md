@@ -60,3 +60,37 @@ additive JSON keys. Validation labels: *mathematically verified* (closed-form ch
   N = 1, 2, 6, 14, JS = Python on a curve and a straight, closed-form chord offset on R 300 m); the positioning
   geometry is mathematically verified for the straight and circular cases tested; nothing is empirically validated
   and the terminal is not any real station. Visual status GENERATED (not rendered or reviewed).
+
+## 3. Turnouts and the terminal throat
+* Files (all new): `assets/track/turnout_alignments.json` (schema `railwayassets.turnout-alignments/1.0.0`),
+  `assets/stations/terminal.generic-union-style/throat.n6.json` (schema `railwayassets.track-routes/1.0.0`),
+  `specifications/track/diverging_speed.json`, `generators/infrastructure/throat.py`,
+  `scripts/export_transitops_track.py [--tracks N] [--turnout id]`. Existing turnout specs, GLBs and the
+  `geometry.turnouts` / `geometry.network` APIs are unchanged and used as they are.
+* **Turnout alignments.** For each published turnout (UP No. 8, No. 15, No. 20) and each hand: the through route and the
+  diverging centre line (P.S. at the origin, facing +x, 50 m tangent tail) as track.js `elements`, plus lead, curve
+  length, frog chainage, switch angle and curve-end heading. Load an entry with `new Track(entry.diverging)`.
+* **Throat.** Approach track `A` on the T1 line → right-hand turnout `SW1` at s = 200 m starts a ladder at the turnout's
+  curve-end angle; on the ladder, left-hand turnouts `SW2…SWN` of the same type return each route exactly parallel at
+  the platform track's y (both turn by the same curve-end heading), with a straight tail ending at x = 0 where T_k
+  starts. Default turnout No. 8 (an assumed choice for a low-speed terminal; `--turnout` changes it; No. 15 is tested).
+  Each route `R<k>` runs from the approach start to T_k's stub end and gives `elements` (load with `new Track(route)`),
+  `edges` (network edge ids), `switch_positions` (normal/reverse per switch, for TransitOps' interlocking),
+  `platform_track_chainage_offset` (s_track = s_route − offset; add it to a face's `s0`/`s1` from section 2) and
+  `speed_limits`. The network `edges` (with nodes) are also exported for consumers that route themselves.
+* **Joints.** As in `geometry.network`, the turnout model's diverging centre line starts at `centre_start()`, 22.19 mm
+  from the P.S. for No. 8 (9.35 mm No. 15, 6.84 mm No. 20), and the heading steps by the switch angle (1.772° for No. 8)
+  at the P.S.; `joint_gaps` lists them. Elements carry their own start poses, so track.js reproduces this exactly.
+  The tail-to-platform-track joint is exact (< 1 µm, 0 rad).
+* **Diverging speed.** No published diverging speed exists in the drawings used. The limit is **computed and ASSUMED**:
+  v = √(g·E_u·R_min/G_c) with an assumed 76 mm cant deficiency, no cant, and G_c = 1.5 m, rounded down to 1 km/h:
+  **No. 8 32 km/h, No. 15 60 km/h, No. 20 80 km/h**. It is an upper bound from lateral acceleration alone (switch entry,
+  frog and rule-book limits are not considered) and is not any operator's authorised speed: TransitOps should override
+  it with a timetable value where one exists. In routes it applies from each reverse-leg P.S. over the turnout curve
+  length; elsewhere `null` (no limit from this geometry).
+* **vehiclePose through a turnout.** The existing `Track` and `vehiclePose` (track.js) evaluate the route elements; they
+  agree with Python `vehicle_pose` to 1e-7 m / 1e-10 rad through all switches and the ladder (tests/geometry/test_throat.py).
+* Labels: geometry software validated and mathematically verified for the properties tested (routes coincide with the
+  platform tracks to 1e-9 m, exact parallel return, mirror symmetry of hands, route = network edges, JS = Python);
+  turnout geometry itself is as checked against the drawings in docs/TRACK_AND_SIGNALLING.md; diverging speed ASSUMED;
+  nothing empirically validated.

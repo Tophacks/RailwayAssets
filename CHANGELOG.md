@@ -1,6 +1,10 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
+### Added — TransitOps interface 3: turnout and throat alignments
+- `assets/track/turnout_alignments.json` (through and diverging track.js alignments per turnout and hand) and
+  `throat.n6.json` (ladder from one approach to N platform tracks: routes, switch positions, speed-limit breakpoints,
+  network edges); computed diverging speeds (`specifications/track/diverging_speed.json`, ASSUMED cant deficiency).
 ### Added — TransitOps interface 2: platforms and terminal layout
 - `platform.generic-side.{metrolinx-127,level-610}` GLBs (nodes `platform_body`, `platform_tactile_strip`, `platform_canopy`)
   and data; `terminal.generic-union-style` N-track layout (`layout.n6.json`, schema terminal-layout/1.0.0, track.js

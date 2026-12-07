@@ -70,3 +70,4 @@ Coordination documents: SESSION_OWNERSHIP.md, HANDOFFS.md, OPEN_ISSUES.md, ENGIN
 |---|---|
 | 1. Venture door nodes, door metadata and 0..1 animation contract (doors variant GLBs) | GENERATED, AWAITING VISUAL REVIEW; software validated |
 | 2. Platform asset (127 / 610 mm, canopy node), N-track terminal layout (data + GLB), door-to-platform positioning | GENERATED; software validated, not empirically validated |
+| 3. Turnout alignments (No. 8/15/20, both hands), terminal throat ladder routes to N tracks, computed diverging speeds, JS vehiclePose through turnouts | GENERATED; software validated; diverging speed ASSUMED |
