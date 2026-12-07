@@ -47,8 +47,8 @@ def shots(spec):
         "05_south_shelters": dict(loc=(bx + 30, 6.0, 1.8), tgt=(bx - 6, -6.5, 1.4), lens=30, res=(1800, 1200), env=True),
         "06_platform_end_stairs": dict(loc=(L / 2 + 14, -13.0, 3.2), tgt=(L / 2, -6.2, 0.3), lens=35, res=(1800, 1200), env=True),
         "07_aerial":       dict(loc=(xe - 55, -48.0, 22.0), tgt=(xe - 5, 0, 1.0), lens=35, res=(1920, 1080), env=True),
-        "08_train_at_platform": dict(loc=(bx - 95, -26.0, 5.0), tgt=(bx, -3.0, 2.0), lens=30, res=(1920, 1080), env=True, train=bx),
-        "09_train_edge_closeup": dict(loc=(bx + 3.0, sp / 2 + 0.2, 0.9), tgt=(bx - 1.5, ys - 2.0, 0.35), lens=28, res=(1800, 1200), env=True, train=bx),
+        "08_train_at_platform": dict(loc=(bx - 80, 17.0, 9.0), tgt=(bx - 5, -3.0, 2.0), lens=28, res=(1920, 1080), env=True, train=bx),
+        "09_train_edge_closeup": dict(loc=(bx + 6.0, ys - 3.4, 0.62), tgt=(bx - 2.0, ys, 0.45), lens=24, res=(1800, 1200), env=True, train=bx),
         "10_train_end_three_quarter": dict(loc=(bx + 52, -20.0, 3.2), tgt=(bx + 18, -3.0, 2.0), lens=35, res=(1920, 1080), env=True, train=bx),
     }
     return S
