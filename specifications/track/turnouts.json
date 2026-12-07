@@ -1,0 +1,783 @@
+{
+ "schema_version": "0.1.0",
+ "kind": "turnout-set",
+ "description": "Turnout geometry from published railroad standard plan sheets. Values are as printed; no AREMA table was available to the project (AREMA manual is not openly published), so these are Union Pacific standards, not AREMA.",
+ "gauge": {
+  "value": 1.435,
+  "unit": "m",
+  "status": "independently_documented",
+  "sources": [
+   "standard-gauge"
+  ],
+  "source_value": "4 ft 8 1/2 in"
+ },
+ "gauge_line_note": "Spread-table offsets are gauge-line offsets of the outer diverging rail from the straight stock rail; the published 'radius of centre line' is that rail's radius minus half the gauge (checked: 1855.77' - 1853.42' = 2.35' = gauge/2 for No. 15).",
+ "turnouts": [
+  {
+   "id": "up.no8-136lb",
+   "number": {
+    "value": 8,
+    "unit": "count",
+    "status": "independently_documented",
+    "sources": [
+     "up-std-5008"
+    ],
+    "source_value": "8",
+    "applicability": "UP std dwg 5008, 'No. 8 Turnout 136 lb rail', sheet 4 'Theoretical turnout design data'"
+   },
+   "rail": "136 lb",
+   "frog_angle": {
+    "value": 0.12483952288570553,
+    "unit": "rad",
+    "status": "independently_documented",
+    "sources": [
+     "up-std-5008"
+    ],
+    "source_value": "7\u00b0-09'-10\"",
+    "applicability": "UP std dwg 5008, 'No. 8 Turnout 136 lb rail', sheet 4 'Theoretical turnout design data'"
+   },
+   "switch_length": {
+    "value": 5.0292,
+    "unit": "m",
+    "status": "independently_documented",
+    "sources": [
+     "up-std-5008"
+    ],
+    "source_value": "16'-6\" (26'-10\" rail)",
+    "applicability": "UP std dwg 5008, 'No. 8 Turnout 136 lb rail', sheet 4 'Theoretical turnout design data'",
+    "notes": "straight switch point"
+   },
+   "heel_spread": {
+    "value": 0.15875,
+    "unit": "m",
+    "status": "independently_documented",
+    "sources": [
+     "up-std-5008"
+    ],
+    "source_value": "6 1/4\"",
+    "applicability": "UP std dwg 5008, 'No. 8 Turnout 136 lb rail', sheet 4 'Theoretical turnout design data'"
+   },
+   "switch_angle": {
+    "value": 0.030926264717977298,
+    "unit": "rad",
+    "status": "independently_documented",
+    "sources": [
+     "up-std-5008"
+    ],
+    "source_value": "1\u00b0-46'-19\"",
+    "applicability": "UP std dwg 5008, 'No. 8 Turnout 136 lb rail', sheet 4 'Theoretical turnout design data'"
+   },
+   "lead": {
+    "value": 21.0439,
+    "unit": "m",
+    "status": "independently_documented",
+    "sources": [
+     "up-std-5008"
+    ],
+    "source_value": "69'-0 1/2\" (actual lead, P.S. to 1/2\" point of frog)",
+    "applicability": "UP std dwg 5008, 'No. 8 Turnout 136 lb rail', sheet 4 'Theoretical turnout design data'"
+   },
+   "switch_construction": "straight",
+   "curve_segments": [
+    {
+     "radius_centre_line": {
+      "value": 161.82594,
+      "unit": "m",
+      "status": "independently_documented",
+      "sources": [
+       "up-std-5008"
+      ],
+      "source_value": "530.925'",
+      "applicability": "UP std dwg 5008, 'No. 8 Turnout 136 lb rail', sheet 4 'Theoretical turnout design data'"
+     },
+     "central_angle": {
+      "value": 0.09391325816772822,
+      "unit": "rad",
+      "status": "independently_documented",
+      "sources": [
+       "up-std-5008"
+      ],
+      "source_value": "5\u00b0-22'-51\"",
+      "applicability": "UP std dwg 5008, 'No. 8 Turnout 136 lb rail', sheet 4 'Theoretical turnout design data'"
+     }
+    }
+   ],
+   "spread_table": [
+    {
+     "distance_from_heel": {
+      "value": 3.048,
+      "unit": "m",
+      "source_value": "10'-0\""
+     },
+     "offset": {
+      "value": 0.281781,
+      "unit": "m",
+      "source_value": "11 3/32\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 6.096,
+      "unit": "m",
+      "source_value": "20'-0\""
+     },
+     "offset": {
+      "value": 0.462756,
+      "unit": "m",
+      "source_value": "18 7/32\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 9.144,
+      "unit": "m",
+      "source_value": "30'-0\""
+     },
+     "offset": {
+      "value": 0.700087,
+      "unit": "m",
+      "source_value": "2'-3 9/16\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 12.192,
+      "unit": "m",
+      "source_value": "40'-0\""
+     },
+     "offset": {
+      "value": 0.995362,
+      "unit": "m",
+      "source_value": "3'-3 3/16\""
+     }
+    }
+   ]
+  },
+  {
+   "id": "up.no15-136-141lb",
+   "number": {
+    "value": 15,
+    "unit": "count",
+    "status": "independently_documented",
+    "sources": [
+     "up-std-5015a"
+    ],
+    "source_value": "15",
+    "applicability": "UP std dwg 5015A, 'No. 15 Turnout 136/141 lb', sheet 5 (general layout, spread layout, switch/frog/turnout data)"
+   },
+   "rail": "136/141 lb",
+   "frog_angle": {
+    "value": 0.06664248860531681,
+    "unit": "rad",
+    "status": "independently_documented",
+    "sources": [
+     "up-std-5015a"
+    ],
+    "source_value": "3\u00b0-49'-06\"",
+    "applicability": "UP std dwg 5015A, 'No. 15 Turnout 136/141 lb', sheet 5 (general layout, spread layout, switch/frog/turnout data)"
+   },
+   "switch_length": {
+    "value": 7.9248,
+    "unit": "m",
+    "status": "independently_documented",
+    "sources": [
+     "up-std-5015a"
+    ],
+    "source_value": "26'-0\" (curved switch)",
+    "applicability": "UP std dwg 5015A, 'No. 15 Turnout 136/141 lb', sheet 5 (general layout, spread layout, switch/frog/turnout data)"
+   },
+   "heel_spread": {
+    "value": 0.15875,
+    "unit": "m",
+    "status": "independently_documented",
+    "sources": [
+     "up-std-5015a"
+    ],
+    "source_value": "6 1/4\"",
+    "applicability": "UP std dwg 5015A, 'No. 15 Turnout 136/141 lb', sheet 5 (general layout, spread layout, switch/frog/turnout data)"
+   },
+   "switch_angle": {
+    "value": 0.013026943611413232,
+    "unit": "rad",
+    "status": "independently_documented",
+    "sources": [
+     "up-std-5015a"
+    ],
+    "source_value": "0\u00b0-44'-47\"",
+    "applicability": "UP std dwg 5015A, 'No. 15 Turnout 136/141 lb', sheet 5 (general layout, spread layout, switch/frog/turnout data)"
+   },
+   "lead": {
+    "value": 33.90265,
+    "unit": "m",
+    "status": "independently_documented",
+    "sources": [
+     "up-std-5015a"
+    ],
+    "source_value": "111'-2 3/4\" (actual lead, P.S. to 1/2\" point of frog)",
+    "applicability": "UP std dwg 5015A, 'No. 15 Turnout 136/141 lb', sheet 5 (general layout, spread layout, switch/frog/turnout data)"
+   },
+   "switch_construction": "curved_from_point",
+   "curve_segments": [
+    {
+     "radius_centre_line": {
+      "value": 564.922416,
+      "unit": "m",
+      "status": "independently_documented",
+      "sources": [
+       "up-std-5015a"
+      ],
+      "source_value": "1853.42' (turnout data: radius of centre line)",
+      "applicability": "UP std dwg 5015A, 'No. 15 Turnout 136/141 lb', sheet 5 (general layout, spread layout, switch/frog/turnout data)"
+     },
+     "central_angle": {
+      "value": 0.053601000583470296,
+      "unit": "rad",
+      "status": "independently_documented",
+      "sources": [
+       "up-std-5015a"
+      ],
+      "source_value": "3\u00b0-04'-16\"",
+      "applicability": "UP std dwg 5015A, 'No. 15 Turnout 136/141 lb', sheet 5 (general layout, spread layout, switch/frog/turnout data)",
+      "notes": "'Central angle - closure curve'; circular from the point of switch (checked against the spread table)"
+     }
+    }
+   ],
+   "spread_table": [
+    {
+     "distance_from_heel": {
+      "value": 0.0,
+      "unit": "m",
+      "source_value": "0"
+     },
+     "offset": {
+      "value": 0.15875,
+      "unit": "m",
+      "source_value": "6 1/4\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 3.048,
+      "unit": "m",
+      "source_value": "10'-0\""
+     },
+     "offset": {
+      "value": 0.249238,
+      "unit": "m",
+      "source_value": "9 13/16\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 6.096,
+      "unit": "m",
+      "source_value": "20'-0\""
+     },
+     "offset": {
+      "value": 0.356394,
+      "unit": "m",
+      "source_value": "1'-2 1/32\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 9.144,
+      "unit": "m",
+      "source_value": "30'-0\""
+     },
+     "offset": {
+      "value": 0.480219,
+      "unit": "m",
+      "source_value": "1'-6 29/32\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 12.192,
+      "unit": "m",
+      "source_value": "40'-0\""
+     },
+     "offset": {
+      "value": 0.619919,
+      "unit": "m",
+      "source_value": "2'-0 13/32\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 15.24,
+      "unit": "m",
+      "source_value": "50'-0\""
+     },
+     "offset": {
+      "value": 0.776288,
+      "unit": "m",
+      "source_value": "2'-6 9/16\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 18.288,
+      "unit": "m",
+      "source_value": "60'-0\""
+     },
+     "offset": {
+      "value": 0.949325,
+      "unit": "m",
+      "source_value": "3'-1 3/8\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 21.336,
+      "unit": "m",
+      "source_value": "70'-0\""
+     },
+     "offset": {
+      "value": 1.139031,
+      "unit": "m",
+      "source_value": "3'-8 27/32\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 24.384,
+      "unit": "m",
+      "source_value": "80'-0\""
+     },
+     "offset": {
+      "value": 1.341437,
+      "unit": "m",
+      "source_value": "4'-4 13/16\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 27.432,
+      "unit": "m",
+      "source_value": "90'-0\""
+     },
+     "offset": {
+      "value": 1.544637,
+      "unit": "m",
+      "source_value": "5'-13/16\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 30.48,
+      "unit": "m",
+      "source_value": "100'-0\""
+     },
+     "offset": {
+      "value": 1.747837,
+      "unit": "m",
+      "source_value": "5'-8 13/16\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 33.528,
+      "unit": "m",
+      "source_value": "110'-0\""
+     },
+     "offset": {
+      "value": 1.951831,
+      "unit": "m",
+      "source_value": "6'-4 27/32\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 36.576,
+      "unit": "m",
+      "source_value": "120'-0\""
+     },
+     "offset": {
+      "value": 2.155031,
+      "unit": "m",
+      "source_value": "7'-27/32\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 39.624,
+      "unit": "m",
+      "source_value": "130'-0\""
+     },
+     "offset": {
+      "value": 2.358231,
+      "unit": "m",
+      "source_value": "7'-8 27/32\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 42.672,
+      "unit": "m",
+      "source_value": "140'-0\""
+     },
+     "offset": {
+      "value": 2.562225,
+      "unit": "m",
+      "source_value": "8'-4 7/8\""
+     }
+    }
+   ]
+  },
+  {
+   "id": "up.no20-136-141lb",
+   "number": {
+    "value": 20,
+    "unit": "count",
+    "status": "independently_documented",
+    "sources": [
+     "up-std-5020a"
+    ],
+    "source_value": "20",
+    "applicability": "UP std dwg 5020A, 'No. 20 Turnout 136/141 lb', sheet 6 (general layout, spread layout, switch/frog/turnout data)"
+   },
+   "rail": "136/141 lb",
+   "frog_angle": {
+    "value": 0.049989138659204256,
+    "unit": "rad",
+    "status": "independently_documented",
+    "sources": [
+     "up-std-5020a"
+    ],
+    "source_value": "2\u00b0-51'-51\"",
+    "applicability": "UP std dwg 5020A, 'No. 20 Turnout 136/141 lb', sheet 6 (general layout, spread layout, switch/frog/turnout data)"
+   },
+   "switch_length": {
+    "value": 11.8872,
+    "unit": "m",
+    "status": "independently_documented",
+    "sources": [
+     "up-std-5020a"
+    ],
+    "source_value": "39'-0\" (curved switch)",
+    "applicability": "UP std dwg 5020A, 'No. 20 Turnout 136/141 lb', sheet 6 (general layout, spread layout, switch/frog/turnout data)"
+   },
+   "heel_spread": {
+    "value": 0.15875,
+    "unit": "m",
+    "status": "independently_documented",
+    "sources": [
+     "up-std-5020a"
+    ],
+    "source_value": "6 1/4\"",
+    "applicability": "UP std dwg 5020A, 'No. 20 Turnout 136/141 lb', sheet 6 (general layout, spread layout, switch/frog/turnout data)"
+   },
+   "switch_angle": {
+    "value": 0.009526588833802382,
+    "unit": "rad",
+    "status": "independently_documented",
+    "sources": [
+     "up-std-5020a"
+    ],
+    "source_value": "0\u00b0-32'-45\"",
+    "applicability": "UP std dwg 5020A, 'No. 20 Turnout 136/141 lb', sheet 6 (general layout, spread layout, switch/frog/turnout data)"
+   },
+   "lead": {
+    "value": 47.5662625,
+    "unit": "m",
+    "status": "independently_documented",
+    "sources": [
+     "up-std-5020a"
+    ],
+    "source_value": "156'-0 11/16\" (actual lead, P.S. to 1/2\" point of frog)",
+    "applicability": "UP std dwg 5020A, 'No. 20 Turnout 136/141 lb', sheet 6 (general layout, spread layout, switch/frog/turnout data)"
+   },
+   "switch_construction": "curved_from_point",
+   "curve_segments": [
+    {
+     "radius_centre_line": {
+      "value": 1555.4736480000001,
+      "unit": "m",
+      "status": "independently_documented",
+      "sources": [
+       "up-std-5020a"
+      ],
+      "source_value": "5103.26' (switch data: radius of centre line)",
+      "applicability": "UP std dwg 5020A, 'No. 20 Turnout 136/141 lb', sheet 6 (general layout, spread layout, switch/frog/turnout data)"
+     },
+     "central_angle": {
+      "value": 0.0076406636142862866,
+      "unit": "rad",
+      "status": "independently_documented",
+      "sources": [
+       "up-std-5020a"
+      ],
+      "source_value": "0\u00b0-26'-16\" (switch data: central angle)",
+      "applicability": "UP std dwg 5020A, 'No. 20 Turnout 136/141 lb', sheet 6 (general layout, spread layout, switch/frog/turnout data)"
+     }
+    },
+    {
+     "radius_centre_line": {
+      "value": 1014.880368,
+      "unit": "m",
+      "status": "independently_documented",
+      "sources": [
+       "up-std-5020a"
+      ],
+      "source_value": "3329.66' (turnout data: radius of centre line)",
+      "applicability": "UP std dwg 5020A, 'No. 20 Turnout 136/141 lb', sheet 6 (general layout, spread layout, switch/frog/turnout data)"
+     },
+     "central_angle": {
+      "value": 0.03122684920026521,
+      "unit": "rad",
+      "status": "independently_documented",
+      "sources": [
+       "up-std-5020a"
+      ],
+      "source_value": "1\u00b0-47'-21\" (turnout data: central angle - closure curve)",
+      "applicability": "UP std dwg 5020A, 'No. 20 Turnout 136/141 lb', sheet 6 (general layout, spread layout, switch/frog/turnout data)"
+     }
+    }
+   ],
+   "spread_table": [
+    {
+     "distance_from_heel": {
+      "value": 0.0,
+      "unit": "m",
+      "source_value": "0"
+     },
+     "offset": {
+      "value": 0.15875,
+      "unit": "m",
+      "source_value": "6 1/4\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 3.048,
+      "unit": "m",
+      "source_value": "10'-0\""
+     },
+     "offset": {
+      "value": 0.220662,
+      "unit": "m",
+      "source_value": "8 11/16\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 6.096,
+      "unit": "m",
+      "source_value": "20'-0\""
+     },
+     "offset": {
+      "value": 0.291306,
+      "unit": "m",
+      "source_value": "11 15/32\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 9.144,
+      "unit": "m",
+      "source_value": "30'-0\""
+     },
+     "offset": {
+      "value": 0.371475,
+      "unit": "m",
+      "source_value": "14 5/8\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 12.192,
+      "unit": "m",
+      "source_value": "40'-0\""
+     },
+     "offset": {
+      "value": 0.461169,
+      "unit": "m",
+      "source_value": "18 5/32\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 15.24,
+      "unit": "m",
+      "source_value": "50'-0\""
+     },
+     "offset": {
+      "value": 0.559594,
+      "unit": "m",
+      "source_value": "22 1/32\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 18.288,
+      "unit": "m",
+      "source_value": "60'-0\""
+     },
+     "offset": {
+      "value": 0.66675,
+      "unit": "m",
+      "source_value": "2'-2 1/4\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 21.336,
+      "unit": "m",
+      "source_value": "70'-0\""
+     },
+     "offset": {
+      "value": 0.784225,
+      "unit": "m",
+      "source_value": "2'-6 7/8\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 24.384,
+      "unit": "m",
+      "source_value": "80'-0\""
+     },
+     "offset": {
+      "value": 0.909637,
+      "unit": "m",
+      "source_value": "2'-11 13/16\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 27.432,
+      "unit": "m",
+      "source_value": "90'-0\""
+     },
+     "offset": {
+      "value": 1.045369,
+      "unit": "m",
+      "source_value": "3'-5 5/32\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 30.48,
+      "unit": "m",
+      "source_value": "100'-0\""
+     },
+     "offset": {
+      "value": 1.189037,
+      "unit": "m",
+      "source_value": "3'-10 13/16\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 33.528,
+      "unit": "m",
+      "source_value": "110'-0\""
+     },
+     "offset": {
+      "value": 1.341437,
+      "unit": "m",
+      "source_value": "4'-4 13/16\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 36.576,
+      "unit": "m",
+      "source_value": "120'-0\""
+     },
+     "offset": {
+      "value": 1.493837,
+      "unit": "m",
+      "source_value": "4'-10 13/16\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 39.624,
+      "unit": "m",
+      "source_value": "130'-0\""
+     },
+     "offset": {
+      "value": 1.646238,
+      "unit": "m",
+      "source_value": "5'-4 13/16\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 42.672,
+      "unit": "m",
+      "source_value": "140'-0\""
+     },
+     "offset": {
+      "value": 1.798637,
+      "unit": "m",
+      "source_value": "5'-10 13/16\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 45.72,
+      "unit": "m",
+      "source_value": "150'-0\""
+     },
+     "offset": {
+      "value": 1.951037,
+      "unit": "m",
+      "source_value": "6'-4 13/16\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 48.768,
+      "unit": "m",
+      "source_value": "160'-0\""
+     },
+     "offset": {
+      "value": 2.103438,
+      "unit": "m",
+      "source_value": "6'-10 13/16\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 51.816,
+      "unit": "m",
+      "source_value": "170'-0\""
+     },
+     "offset": {
+      "value": 2.255837,
+      "unit": "m",
+      "source_value": "7'-4 13/16\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 54.864,
+      "unit": "m",
+      "source_value": "180'-0\""
+     },
+     "offset": {
+      "value": 2.408237,
+      "unit": "m",
+      "source_value": "7'-10 13/16\""
+     }
+    },
+    {
+     "distance_from_heel": {
+      "value": 57.912,
+      "unit": "m",
+      "source_value": "190'-0\""
+     },
+     "offset": {
+      "value": 2.561431,
+      "unit": "m",
+      "source_value": "8'-4 27/32\""
+     }
+    }
+   ],
+   "source_discrepancy": "Switch angle 0-32-45 + switch-curve angle 0-26-16 + closure angle 1-47-21 = 2-46-22 on the sheet, 5'29\" short of the published frog angle 2-51-51; the spread table beyond the frog follows the frog angle. The model keeps the published central angles; residuals against the spread table are reported by the tests."
+  }
+ ]
+}
