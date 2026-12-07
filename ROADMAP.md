@@ -34,9 +34,11 @@ optional refinements (any change requires re-approval).
 
 ## v0.3 — physics depth
 * ~~Strang splitting so L1 trajectory accuracy follows the integrator order~~ — done (Experiment H: 0.81 m → 1.1 mm at dt 0.05 s).
-* Experiments C (freight dynamics — needs freight specs), E (curving and ride), G (fleet energy, with uncertainty ranges).
-* Brake-pipe pressure model (L2), wheel-slip dynamics, traction motor thermal limits.
-* Calibration plan against published or measured runs (requires data; would enable EMPIRICALLY VALIDATED).
+* Experiment C (freight dynamics) stays BLOCKED until freight specifications exist.
+* ~~Experiments E (curving and ride) and G (fleet energy, uncertainty ranges)~~ — done (GENERATED; ESTIMATED inputs, branch `claude/physics-advanced`).
+* ~~Brake-pipe pressure model (L2), wheel-slip dynamics, traction motor thermal limits~~ — done as optional / stand-alone models with limit-case tests and Experiments M1-M3; not calibrated.
+* ~~Curve resistance in the browser L1 port, cross-checked on curved track~~ — done.
+* Calibration plan against published or measured runs — written (docs/PHYSICS.md §5); needs data to execute; would enable EMPIRICALLY VALIDATED.
 
 ## v0.4 — fleet expansion (after approval)
 GO Transit (MP40PH-3C, BiLevel), Ontario Northland Northlander (SC-42 / Venture-based), freight reference

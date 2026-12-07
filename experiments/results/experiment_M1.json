@@ -1,0 +1,317 @@
+{
+  "id": "M1",
+  "title": "Brake-pipe pressure model",
+  "note": "Brake-pipe pressure model (physics/braking/brake_pipe.py) against the simple fixed-delay model. All pipe, reservoir, cylinder and valve parameters are ESTIMATED generic values (BrakePipeParams) tuned to give the same order of application time as the simple model; neither model is validated. Table 1: time to 50 % / 90 % of final cylinder pressure per vehicle of the standard set. Table 2: how head-to-rear delay scales with train length (25 m vehicles; the simple model's delay is d/c = 0.1 s per vehicle; the pipe model's front is attenuated by the pipe damping and the finite head-end flow, so its apparent speed is lower). Table 3: L2 stops with each model. Table 4: sensitivity of the pipe-model emergency and service stops from 160 km/h to its ESTIMATED parameters (one at a time, factor 2 / damping 0.2-0.6). Findings: with these parameters the pipe model's SERVICE application is slower than the simple model's (t90 about 11.5 s vs 5.1 s at the head) and its head-to-rear delay grows much faster with length (the head-end orifice has to drain a volume proportional to the length; delays of tens of seconds for 24-36 vehicles are an artefact of keeping the ESTIMATED head conductance fixed - a real brake valve and its settings are not modelled and the long-train rows must not be read as predictions); its EMERGENCY application is faster (the vent and quick action are quick). Emergency stops are insensitive to the pipe parameters because the application completes in about 2 s of a 40 s stop. The service-brake parameters are therefore the ones a calibration would have to fix first.",
+  "results_per_vehicle": [
+    {
+      "command": "service 70 %",
+      "vehicle": "SCV-42-1",
+      "t50_simple_s": 1.89,
+      "t50_pipe_s": 4.64,
+      "t90_simple_s": 5.11,
+      "t90_pipe_s": 11.5
+    },
+    {
+      "command": "service 70 %",
+      "vehicle": "coach-1",
+      "t50_simple_s": 1.99,
+      "t50_pipe_s": 5.0,
+      "t90_simple_s": 5.21,
+      "t90_pipe_s": 11.88
+    },
+    {
+      "command": "service 70 %",
+      "vehicle": "coach-2",
+      "t50_simple_s": 2.09,
+      "t50_pipe_s": 5.31,
+      "t90_simple_s": 5.31,
+      "t90_pipe_s": 12.2
+    },
+    {
+      "command": "service 70 %",
+      "vehicle": "coach-3",
+      "t50_simple_s": 2.19,
+      "t50_pipe_s": 5.53,
+      "t90_simple_s": 5.41,
+      "t90_pipe_s": 12.42
+    },
+    {
+      "command": "service 70 %",
+      "vehicle": "coach-4",
+      "t50_simple_s": 2.3,
+      "t50_pipe_s": 5.68,
+      "t90_simple_s": 5.52,
+      "t90_pipe_s": 12.56
+    },
+    {
+      "command": "service 70 %",
+      "vehicle": "cab-car",
+      "t50_simple_s": 2.4,
+      "t50_pipe_s": 5.75,
+      "t90_simple_s": 5.62,
+      "t90_pipe_s": 12.63
+    },
+    {
+      "command": "emergency",
+      "vehicle": "SCV-42-1",
+      "t50_simple_s": 1.89,
+      "t50_pipe_s": 0.65,
+      "t90_simple_s": 5.11,
+      "t90_pipe_s": 1.93
+    },
+    {
+      "command": "emergency",
+      "vehicle": "coach-1",
+      "t50_simple_s": 1.99,
+      "t50_pipe_s": 0.72,
+      "t90_simple_s": 5.21,
+      "t90_pipe_s": 2.0
+    },
+    {
+      "command": "emergency",
+      "vehicle": "coach-2",
+      "t50_simple_s": 2.09,
+      "t50_pipe_s": 0.8,
+      "t90_simple_s": 5.31,
+      "t90_pipe_s": 2.08
+    },
+    {
+      "command": "emergency",
+      "vehicle": "coach-3",
+      "t50_simple_s": 2.19,
+      "t50_pipe_s": 0.88,
+      "t90_simple_s": 5.41,
+      "t90_pipe_s": 2.16
+    },
+    {
+      "command": "emergency",
+      "vehicle": "coach-4",
+      "t50_simple_s": 2.3,
+      "t50_pipe_s": 0.96,
+      "t90_simple_s": 5.52,
+      "t90_pipe_s": 2.24
+    },
+    {
+      "command": "emergency",
+      "vehicle": "cab-car",
+      "t50_simple_s": 2.4,
+      "t50_pipe_s": 1.01,
+      "t90_simple_s": 5.62,
+      "t90_pipe_s": 2.29
+    }
+  ],
+  "results_length_scaling": [
+    {
+      "vehicles": 6,
+      "command": "service 70 %",
+      "head_t50_pipe_s": 4.64,
+      "rear_t50_pipe_s": 5.74,
+      "rear_t90_pipe_s": 12.62,
+      "rear_t50_simple_s": 2.39,
+      "rear_t90_simple_s": 5.61,
+      "rear_minus_head_t50_pipe_s": 1.1,
+      "rear_minus_head_t50_simple_s": 0.5
+    },
+    {
+      "vehicles": 6,
+      "command": "emergency",
+      "head_t50_pipe_s": 0.65,
+      "rear_t50_pipe_s": 1.0,
+      "rear_t90_pipe_s": 2.28,
+      "rear_t50_simple_s": 2.39,
+      "rear_t90_simple_s": 5.61,
+      "rear_minus_head_t50_pipe_s": 0.35,
+      "rear_minus_head_t50_simple_s": 0.5
+    },
+    {
+      "vehicles": 12,
+      "command": "service 70 %",
+      "head_t50_pipe_s": 5.63,
+      "rear_t50_pipe_s": 10.68,
+      "rear_t90_pipe_s": 23.39,
+      "rear_t50_simple_s": 2.99,
+      "rear_t90_simple_s": 6.21,
+      "rear_minus_head_t50_pipe_s": 5.05,
+      "rear_minus_head_t50_simple_s": 1.1
+    },
+    {
+      "vehicles": 12,
+      "command": "emergency",
+      "head_t50_pipe_s": 0.65,
+      "rear_t50_pipe_s": 1.45,
+      "rear_t90_pipe_s": 2.73,
+      "rear_t50_simple_s": 2.99,
+      "rear_t90_simple_s": 6.21,
+      "rear_minus_head_t50_pipe_s": 0.8,
+      "rear_minus_head_t50_simple_s": 1.1
+    },
+    {
+      "vehicles": 24,
+      "command": "service 70 %",
+      "head_t50_pipe_s": 5.79,
+      "rear_t50_pipe_s": 25.84,
+      "rear_t90_pipe_s": 62.45,
+      "rear_t50_simple_s": 4.19,
+      "rear_t90_simple_s": 7.41,
+      "rear_minus_head_t50_pipe_s": 20.05,
+      "rear_minus_head_t50_simple_s": 2.3
+    },
+    {
+      "vehicles": 24,
+      "command": "emergency",
+      "head_t50_pipe_s": 0.65,
+      "rear_t50_pipe_s": 2.35,
+      "rear_t90_pipe_s": 3.63,
+      "rear_t50_simple_s": 4.19,
+      "rear_t90_simple_s": 7.41,
+      "rear_minus_head_t50_pipe_s": 1.7,
+      "rear_minus_head_t50_simple_s": 2.3
+    },
+    {
+      "vehicles": 36,
+      "command": "service 70 %",
+      "head_t50_pipe_s": 5.79,
+      "rear_t50_pipe_s": 48.99,
+      "rear_t90_pipe_s": 123.36,
+      "rear_t50_simple_s": 5.39,
+      "rear_t90_simple_s": 8.61,
+      "rear_minus_head_t50_pipe_s": 43.2,
+      "rear_minus_head_t50_simple_s": 3.5
+    },
+    {
+      "vehicles": 36,
+      "command": "emergency",
+      "head_t50_pipe_s": 0.65,
+      "rear_t50_pipe_s": 3.25,
+      "rear_t90_pipe_s": 4.53,
+      "rear_t50_simple_s": 5.39,
+      "rear_t90_simple_s": 8.61,
+      "rear_minus_head_t50_pipe_s": 2.6,
+      "rear_minus_head_t50_simple_s": 3.5
+    }
+  ],
+  "results_stops": [
+    {
+      "v0_kmh": 100,
+      "mode": "service",
+      "brake_model": "simple",
+      "distance_m": 530.1,
+      "time_s": 35.9,
+      "max_coupler_force_kN": 36.8
+    },
+    {
+      "v0_kmh": 100,
+      "mode": "service",
+      "brake_model": "pipe",
+      "distance_m": 617.2,
+      "time_s": 39.2,
+      "max_coupler_force_kN": 21.7
+    },
+    {
+      "v0_kmh": 100,
+      "mode": "emergency",
+      "brake_model": "simple",
+      "distance_m": 403.8,
+      "time_s": 26.7,
+      "max_coupler_force_kN": 45.3
+    },
+    {
+      "v0_kmh": 100,
+      "mode": "emergency",
+      "brake_model": "pipe",
+      "distance_m": 360.7,
+      "time_s": 25.1,
+      "max_coupler_force_kN": 56.8
+    },
+    {
+      "v0_kmh": 160,
+      "mode": "service",
+      "brake_model": "simple",
+      "distance_m": 1262.3,
+      "time_s": 55.0,
+      "max_coupler_force_kN": 37.8
+    },
+    {
+      "v0_kmh": 160,
+      "mode": "service",
+      "brake_model": "pipe",
+      "distance_m": 1399.7,
+      "time_s": 58.2,
+      "max_coupler_force_kN": 25.2
+    },
+    {
+      "v0_kmh": 160,
+      "mode": "emergency",
+      "brake_model": "simple",
+      "distance_m": 951.4,
+      "time_s": 40.7,
+      "max_coupler_force_kN": 46.2
+    },
+    {
+      "v0_kmh": 160,
+      "mode": "emergency",
+      "brake_model": "pipe",
+      "distance_m": 883.2,
+      "time_s": 39.1,
+      "max_coupler_force_kN": 61.8
+    }
+  ],
+  "results_sensitivity": [
+    {
+      "case": "nominal",
+      "emergency_stop_160_kmh_m": 883.2,
+      "emergency_max_coupler_kN": 61.8,
+      "service_stop_160_kmh_m": 1399.7,
+      "service_max_coupler_kN": 25.2
+    },
+    {
+      "case": "damping ratio 0.2",
+      "emergency_stop_160_kmh_m": 883.1,
+      "emergency_max_coupler_kN": 59.3,
+      "service_stop_160_kmh_m": 1390.7,
+      "service_max_coupler_kN": 22.7
+    },
+    {
+      "case": "damping ratio 0.6",
+      "emergency_stop_160_kmh_m": 883.5,
+      "emergency_max_coupler_kN": 65.1,
+      "service_stop_160_kmh_m": 1414.6,
+      "service_max_coupler_kN": 27.3
+    },
+    {
+      "case": "head conductance x0.5",
+      "emergency_stop_160_kmh_m": 883.2,
+      "emergency_max_coupler_kN": 61.8,
+      "service_stop_160_kmh_m": 1483.6,
+      "service_max_coupler_kN": 21.1
+    },
+    {
+      "case": "head conductance x2",
+      "emergency_stop_160_kmh_m": 883.2,
+      "emergency_max_coupler_kN": 61.8,
+      "service_stop_160_kmh_m": 1356.5,
+      "service_max_coupler_kN": 28.5
+    },
+    {
+      "case": "emergency vent x0.5",
+      "emergency_stop_160_kmh_m": 887.5,
+      "emergency_max_coupler_kN": 61.9,
+      "service_stop_160_kmh_m": 1399.7,
+      "service_max_coupler_kN": 25.2
+    },
+    {
+      "case": "emergency vent x2",
+      "emergency_stop_160_kmh_m": 880.6,
+      "emergency_max_coupler_kN": 57.2,
+      "service_stop_160_kmh_m": 1399.7,
+      "service_max_coupler_kN": 25.2
+    }
+  ],
+  "meta": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "model": "railwayassets.physics L1 (aggregated) unless stated",
+    "disclaimer": "Model output with documented and ESTIMATED parameters; not validated against operational data."
+  }
+}

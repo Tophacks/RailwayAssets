@@ -3,7 +3,7 @@
 """Export resolved per-vehicle physics parameters for the browser physics lab (viewer/data/*.json).
 
 The browser model (viewer/js/physics_l1.js) is a port of railwayassets.physics TrainL1 restricted
-to tangent track with constant gradient and no wind. It consumes exactly these numbers, so the
+to a constant gradient, optional horizontal curvature (curve resistance) and no wind. It consumes exactly these numbers, so the
 JS and Python models can be cross-checked (tests/viewer/test_js_crosscheck.py).
 """
 import json

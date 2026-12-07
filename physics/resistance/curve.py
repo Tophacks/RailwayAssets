@@ -7,6 +7,7 @@ Two documented models are provided (both *literature derived*, uncertainty ~ +/-
 * ``rockl``: Röckl formula for standard gauge (DB practice, cited in Wende,
   *Fahrdynamik des Schienenverkehrs*, 2003):
   r = 650/(R-55) N/kN for R >= 300 m, r = 500/(R-30) N/kN for R < 300 m.
+* ``none``: curve resistance switched off (used by experiments to isolate its effect).
 * ``arema``: 0.8 lbf/short ton per degree of curvature (AREMA Manual Ch.16,
   degree of curve on a 100 ft chord). D = 2 asin(50 ft / R).
 """
@@ -21,6 +22,8 @@ from ..core.units import LBF, SHORT_TON, FOOT
 def curve_resistance(mass_kg: float, radius_m: float, model: str = "rockl") -> float:
     """Magnitude of curve resistance [N]. ``radius_m`` = inf (or 0 curvature) gives 0."""
     if radius_m is None or not math.isfinite(radius_m) or radius_m <= 0:
+        return 0.0
+    if model == "none":
         return 0.0
     if model == "rockl":
         if radius_m < 35.0:
