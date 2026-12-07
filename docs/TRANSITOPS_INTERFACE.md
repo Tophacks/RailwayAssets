@@ -94,3 +94,57 @@ additive JSON keys. Validation labels: *mathematically verified* (closed-form ch
   platform tracks to 1e-9 m, exact parallel return, mirror symmetry of hands, route = network edges, JS = Python);
   turnout geometry itself is as checked against the drawings in docs/TRACK_AND_SIGNALLING.md; diverging speed ASSUMED;
   nothing empirically validated.
+
+## 4. Standard ballasted track
+* Files (new): `exports/glb/track/track.standard-ballasted.straight-50m.glb` (one node `track_standard`),
+  `assets/infrastructure/track.standard-ballasted/metadata.json`, cross-section spec `specifications/track/standard_track_section.json`
+  (schema `railwayassets.track-section-spec/1.0.0`), `scripts/build_track_segment.py`. `generators/infrastructure/track.py`
+  is unchanged; the spec publishes its constants.
+* Frame as the vehicles: +X along the track, origin on the centreline at top of rail. The segment is 50.02 m = 82 tie
+  pitches of 0.61 m, ties at (i + 0.5)·0.61 m, so copies placed at x = k·50.02 m tile with a continuous tie pitch.
+  Gauge 1.435 m; rail centres ±0.7524 m; simplified 115RE-class rail (168.3 mm); ties 2.59 × 0.28 × 0.23 m; ballast crest
+  2.9 m at −0.25 m, toe ±2.9 m at −0.75 m (ground). For curves, sweep the same section along an alignment with
+  `build_track(alignment=...)`.
+* Labels: software validated (tests/assets/test_track_segment.py: bounds, top of rail, rail centres, gauge, tie pitch
+  against the spec); rail outline estimated, ties and ballast assumed generic values; not empirically validated.
+
+## 5. Browser physics (`viewer/js/physics_l1.js`, additive options)
+* `new TrainL1JS(data, { gradient, speedLimit, payload, ... })`; existing options and behaviour are unchanged
+  (a number for `gradient` behaves exactly as before).
+  * `gradient`: number or function s → grade, now evaluated **at each vehicle's centre** (gravity and the driven-axle
+    normal load per vehicle), as Python `TrainL1`. Curve resistance was already per vehicle via `curvature`.
+  * `speedLimit`: function s → m/s; `tr.speedLimit` gives the limit at the front (as Python `telemetry()["speed_limit"]`).
+    The model does not enforce it (no driver or ATP logic); it is information for TransitOps.
+  * `payload`: kg per vehicle; `withPayload(data, payload)` applies it as `physics/core/consist.py` does (mass and
+    equivalent mass + payload; Davis A + `davis_a_per_kg`·Δm; Davis B, braked and driven normal loads, emergency and
+    holding brake forces × mass ratio).
+* New `viewer/js/profile.js`: `piecewiseLinear([[s, grade]…])` (Alignment grade semantics, steps allowed) and
+  `stepLimits([[s, m/s | null]…])` (Alignment speed_limit semantics). Route `speed_limits` from section 3 load directly.
+* Lab data (`viewer/data/*.json`, schema id unchanged `railwayassets.lab-consist/0.1.0`): two optional per-vehicle keys,
+  `payload` and `davis_a_per_kg`; everything else byte-for-byte the same values. `withPayload` needs them (re-export
+  older files with `scripts/export_lab_data.py`).
+* Labels: software validated (tests/viewer/test_js_profile_payload.py: JS = Python to 1e-6 m/s and 1e-5 m with grade
+  steps, a vertical curve, an R 400 curve with transitions, speed limits and payloads; parameters after `withPayload` =
+  Python consist to 1e-12); the physics itself is as documented in docs/PHYSICS*.md and is not empirically validated.
+
+## 6. Data
+* **Cab-car-leading Venture consist**: `viewer/data/via-rail.venture-standard-6-cab-leading.json` (new), from
+  `specifications/consists/via-rail.venture-standard-6-cab-leading.json`: brake propagation starts at the cab car
+  (brake distances 127.5 … 0 m), run with reverser −1 so the train moves towards decreasing chainage. Cross-checked
+  JS = Python in the cab-leading scenario of tests/viewer/test_js_profile_payload.py. Software validated only.
+* **Georeferenced alignment: BLOCKED.** No corridor dataset (surveyed or open centre-line geometry with elevations)
+  is in the repository, and none was fetched, so nothing is exported. Proposed format when one is available
+  (`railwayassets.georef-alignment/0.1.0`, not yet implemented): `{ crs: "EPSG:4326", geoid/vertical datum,
+  source: {id, licence, date, accuracy}, origin: {lat, lon, h, projection: "local ENU tangent plane"},
+  elements: [track.js elements in the local plane], stations: [{s, lat, lon, h, curvature, grade, cant}] }`,
+  with a test that the elements reproduce the sampled stations within the stated source accuracy.
+
+## Compatibility summary (items 1–6)
+* No existing file was removed or renamed, and no existing GLB node name was changed; approved GLBs are byte-identical.
+* Changed existing files, additively: Venture metadata/specs (`doors`, `variants`, components), `schemas/vehicle-spec.schema.json`
+  (optional `doors`), `viewer/data/via-rail.venture-standard-6.json` (2 optional keys per vehicle, so its hash changes),
+  `viewer/js/physics_l1.js` (new options and export `withPayload`; defaults unchanged), `viewer/tools/run_scenario.mjs`
+  (optional scenario keys), `scripts/export_lab_data.py`, `specifications/stations/evidence_registry.json` (22 entries
+  added for the new station specs), and the registry, roadmap, validation and changelog documents.
+* New schema/contract versions: doors contract 1.0.0, platform-asset 1.0.0, terminal-spec 1.0.0, terminal-layout 1.0.0,
+  turnout-alignments 1.0.0, track-routes 1.0.0, diverging-speed-spec 1.0.0, track-section-spec 1.0.0.

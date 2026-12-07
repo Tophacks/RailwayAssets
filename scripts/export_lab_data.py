@@ -3,7 +3,8 @@
 """Export resolved per-vehicle physics parameters for the browser physics lab (viewer/data/*.json).
 
 The browser model (viewer/js/physics_l1.js) is a port of railwayassets.physics TrainL1 restricted
-to a constant gradient, optional horizontal curvature (curve resistance) and no wind. It consumes exactly these numbers, so the
+to a gradient (constant or a chainage profile), optional horizontal curvature (curve resistance), speed limits and
+per-vehicle payload (optional keys payload / davis_a_per_kg), and no wind. It consumes exactly these numbers, so the
 JS and Python models can be cross-checked (tests/viewer/test_js_crosscheck.py).
 """
 import json
@@ -37,7 +38,8 @@ def export(consist_id: str) -> dict:
         "vehicles": [dict(label=v.label, spec=v.spec.id, reversed=bool(v.reversed), mass=float(m), meq=float(me), length=float(L), centre=float(x),
                           davis_a=d.a, davis_b=d.b, c_lead=d.c_lead, c_trailing=d.c_trailing, braked_N=float(bn),
                           emergency_force=b.emergency_force, tau_apply=b.tau_apply, tau_release=b.tau_release,
-                          holding_force=b.holding_force, brake_distance=float(dist))
+                          holding_force=b.holding_force, brake_distance=float(dist),
+                          payload=float(v.payload), davis_a_per_kg=float(v.spec.get("resistance.davis_a_per_kg")))
                      for v, m, me, L, x, d, bn, b, dist in zip(c.vehicles, tr._mass, tr._meq, tr._len, tr._centre, tr._davis,
                                                                 tr._braked_N, tr.brakes.vehicles, tr.brakes.distances)],
         "units": units,

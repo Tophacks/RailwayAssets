@@ -71,3 +71,7 @@ Coordination documents: SESSION_OWNERSHIP.md, HANDOFFS.md, OPEN_ISSUES.md, ENGIN
 | 1. Venture door nodes, door metadata and 0..1 animation contract (doors variant GLBs) | GENERATED, AWAITING VISUAL REVIEW; software validated |
 | 2. Platform asset (127 / 610 mm, canopy node), N-track terminal layout (data + GLB), door-to-platform positioning | GENERATED; software validated, not empirically validated |
 | 3. Turnout alignments (No. 8/15/20, both hands), terminal throat ladder routes to N tracks, computed diverging speeds, JS vehiclePose through turnouts | GENERATED; software validated; diverging speed ASSUMED |
+| 4. Standard ballasted track GLB (tileable 50.02 m) + published cross-section spec | GENERATED; software validated |
+| 5. Browser physics: per-vehicle chainage gradient, speed-limit lookup, per-vehicle payload | done; software validated (JS = Python) |
+| 6a. Lab data for the cab-car-leading Venture consist | done; software validated |
+| 6b. Georeferenced alignment export (lat/lon, curvature, elevation) | BLOCKED: no corridor dataset; format proposed in docs/TRANSITOPS_INTERFACE.md |

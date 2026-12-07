@@ -1,6 +1,11 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
+### Added — TransitOps interface 4-6
+- Standard track segment GLB `track.standard-ballasted.straight-50m` and `specifications/track/standard_track_section.json`.
+- `TrainL1JS` options `gradient` as a function of chainage (per vehicle), `speedLimit`, `payload`; `withPayload`;
+  `viewer/js/profile.js`; optional lab-data keys `payload`, `davis_a_per_kg`; cab-car-leading lab data.
+- Georeferenced alignment export BLOCKED (no corridor dataset); format proposed.
 ### Added — TransitOps interface 3: turnout and throat alignments
 - `assets/track/turnout_alignments.json` (through and diverging track.js alignments per turnout and hand) and
   `throat.n6.json` (ladder from one approach to N platform tracks: routes, switch positions, speed-limit breakpoints,
