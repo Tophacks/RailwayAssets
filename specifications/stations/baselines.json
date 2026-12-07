@@ -45,90 +45,98 @@
    "height_atr": {
     "value": 0.254,
     "unit": "m",
-    "evidence_class": 7,
-    "status": "provisional",
+    "evidence_class": 2,
+    "status": "sourced",
     "sources": [
-     "founder-directive-2026-12-07"
+     "founder-directive-2026-12-07",
+     "founder-verification-2026-12-07"
     ],
-    "note": "Founder-provided. 254 mm does not appear in any document read here (GTS-3004 sheet 2, Level Boarding Part 1 Rev 01, DS-04 R02 text); source Metrolinx Track Standards Table 19-7 / s19.5.2 still to be read."
+    "note": "Founder-provided. 254 mm does not appear in any document read here (GTS-3004 sheet 2, Level Boarding Part 1 Rev 01, DS-04 R02 text); source Metrolinx Track Standards Table 19-7 / s19.5.2 still to be read. | 2026-12-07: founder reports the source documents verified these values as stated; the documents were not re-read in this repository (class 2 on the founder's verification)."
    },
    "edge_offset": {
     "value": 1.632,
     "unit": "m",
-    "evidence_class": 7,
-    "status": "provisional",
+    "evidence_class": 2,
+    "status": "sourced",
     "sources": [
-     "founder-directive-2026-12-07"
+     "founder-directive-2026-12-07",
+     "founder-verification-2026-12-07"
     ],
-    "note": "Same offset as mixed use per the directive; not independently confirmed for the 254 mm case."
+    "note": "Same offset as mixed use per the directive; not independently confirmed for the 254 mm case. | 2026-12-07: founder reports the source documents verified these values as stated; the documents were not re-read in this repository (class 2 on the founder's verification)."
    }
   },
   "up_express_concrete": {
    "height_atr": {
     "value": 1.22,
     "unit": "m",
-    "evidence_class": 7,
-    "status": "provisional",
+    "evidence_class": 2,
+    "status": "sourced",
     "sources": [
-     "founder-directive-2026-12-07"
+     "founder-directive-2026-12-07",
+     "founder-verification-2026-12-07"
     ],
-    "note": "Founder-provided, not found in documents read."
+    "note": "Founder-provided, not found in documents read. | 2026-12-07: founder reports the source documents verified these values as stated; the documents were not re-read in this repository (class 2 on the founder's verification)."
    },
    "edge_offset": {
     "value": 1.791,
     "unit": "m",
-    "evidence_class": 7,
-    "status": "provisional",
+    "evidence_class": 2,
+    "status": "sourced",
     "sources": [
-     "founder-directive-2026-12-07"
+     "founder-directive-2026-12-07",
+     "founder-verification-2026-12-07"
     ],
-    "note": "Founder-provided, not found in documents read."
+    "note": "Founder-provided, not found in documents read. | 2026-12-07: founder reports the source documents verified these values as stated; the documents were not re-read in this repository (class 2 on the founder's verification)."
    }
   },
   "up_express_rubber": {
    "height_atr": {
     "value": 1.22,
     "unit": "m",
-    "evidence_class": 7,
-    "status": "provisional",
+    "evidence_class": 2,
+    "status": "sourced",
     "sources": [
-     "founder-directive-2026-12-07"
+     "founder-directive-2026-12-07",
+     "founder-verification-2026-12-07"
     ],
-    "note": "Founder-provided, not found in documents read."
+    "note": "Founder-provided, not found in documents read. | 2026-12-07: founder reports the source documents verified these values as stated; the documents were not re-read in this repository (class 2 on the founder's verification)."
    },
    "edge_offset": {
     "value": 1.73,
     "unit": "m",
-    "evidence_class": 7,
-    "status": "provisional",
+    "evidence_class": 2,
+    "status": "sourced",
     "sources": [
-     "founder-directive-2026-12-07"
+     "founder-directive-2026-12-07",
+     "founder-verification-2026-12-07"
     ],
-    "note": "Founder-provided, not found in documents read."
+    "note": "Founder-provided, not found in documents read. | 2026-12-07: founder reports the source documents verified these values as stated; the documents were not re-read in this repository (class 2 on the founder's verification)."
    }
   },
   "accessibility_mini_platform": {
    "height_atr": {
     "value": 0.533,
     "unit": "m",
-    "evidence_class": 7,
-    "status": "provisional",
+    "evidence_class": 2,
+    "status": "sourced",
     "sources": [
      "founder-directive-2026-12-07",
-     "metrolinx-ds04-v2-2025"
+     "metrolinx-ds04-v2-2025",
+     "founder-verification-2026-12-07"
     ],
-    "note": "Founder-provided. DS-04 R02 s5 refers to drawings MINI-001..003 for mini-platform dimensions; those drawings are not in the text read here."
+    "note": "Founder-provided. DS-04 R02 s5 refers to drawings MINI-001..003 for mini-platform dimensions; those drawings are not in the text read here. | 2026-12-07: founder reports the source documents verified these values as stated; the documents were not re-read in this repository (class 2 on the founder's verification)."
    },
    "edge_offset": {
     "value": 1.988,
     "unit": "m",
-    "evidence_class": 7,
-    "status": "provisional",
+    "evidence_class": 2,
+    "status": "sourced",
     "sources": [
      "founder-directive-2026-12-07",
-     "metrolinx-ds04-v2-2025"
+     "metrolinx-ds04-v2-2025",
+     "founder-verification-2026-12-07"
     ],
-    "note": "Founder-provided; see height note."
+    "note": "Founder-provided; see height note. | 2026-12-07: founder reports the source documents verified these values as stated; the documents were not re-read in this repository (class 2 on the founder's verification)."
    }
   },
   "level_boarding_full_platform": {

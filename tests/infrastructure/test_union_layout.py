@@ -61,11 +61,13 @@ def test_baselines_evidence_classes_and_no_overclaim():
             assert v["evidence_class"] <= 5 and v["sources"] and all(s in src for s in v["sources"])
         else:
             assert v["evidence_class"] in (6, 7), "an unverified founder baseline must be class 6/7"
+        if "founder-verification-2026-12-07" in v["sources"]:
+            assert v["status"] == "sourced" and v["evidence_class"] == 2
     cats = b["platform_categories"]
     for name, (h, e) in {"mixed_use": (0.127, 1.632), "metrolinx_only": (0.254, 1.632), "up_express_concrete": (1.220, 1.791),
                          "up_express_rubber": (1.220, 1.730), "accessibility_mini_platform": (0.533, 1.988)}.items():
         assert cats[name]["height_atr"]["value"] == h and cats[name]["edge_offset"]["value"] == e
-    assert cats["metrolinx_only"]["height_atr"]["status"] != "sourced"      # 254 mm not found in the documents read
+    assert "founder-verification-2026-12-07" in cats["metrolinx_only"]["height_atr"]["sources"]   # 254 mm: founder-verified, documents not re-read here
     assert b["planning"]["island_platform_width_min"]["value"] == 7.8 and b["planning"]["island_platform_width_min"]["status"] == "sourced"
 
 

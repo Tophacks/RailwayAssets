@@ -34,7 +34,7 @@ def test_no_as_built_measurements_and_no_overclaiming():
         if e["status"] in ("assumed", "estimated") or e["evidence_class"] >= 6:
             assert e["evidence_class"] >= 4
         if e["evidence_class"] == 2:
-            assert all(s.startswith("metrolinx-") for s in e["source_ids"]) and e["source_ids"]
+            assert all(s.startswith("metrolinx-") or s in ("founder-verification-2026-12-07", "founder-directive-2026-12-07") for s in e["source_ids"]) and e["source_ids"]
     by = {(e["station"], e["parameter"]): e for e in reg["entries"]}
-    assert by[("baselines", "platform_categories.metrolinx_only.height_atr")]["evidence_class"] == 7
+    assert by[("baselines", "platform_categories.metrolinx_only.height_atr")]["evidence_class"] == 2   # founder-verified 2026-12-07
     assert by[("gta.brampton", "layout.tracks.centre_spacing")]["evidence_class"] == 6

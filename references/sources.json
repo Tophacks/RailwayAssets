@@ -1333,6 +1333,31 @@
         "Stouffville Yard (Old Elm GO) consists of 6 tracks and stores 6 trains",
         "Planned: a storage facility on the Richmond Hill line south of Oriole GO near York Mills Road; a layover for five trains parallel to Lakeshore East just east of Midland Avenue"
       ]
+    },
+    "founder-verification-2026-12-07": {
+        "title": "Founder verification of the provisional platform values (254 mm; UP Express 1,220/1,791 and 1,220/1,730 mm; mini-platform 533/1,988 mm)",
+        "publisher": "Founder, RailwayAssets",
+        "year": 2026,
+        "url": "",
+        "type": "founder_statement",
+        "accessed": "2026-12-07",
+        "retrieval": "stated in session; the underlying Metrolinx documents were not supplied to this repository",
+        "key_facts": [
+            "Values confirmed as stated in the 2026-12-07 baselines",
+            "Document names/revisions not recorded; add them when available"
+        ]
+    },
+    "founder-directive-2026-12-07": {
+        "title": "RailwayAssets Founder Approval and Coordinated Development Directive (platform baselines table)",
+        "publisher": "Founder, RailwayAssets",
+        "year": 2026,
+        "url": "",
+        "type": "founder_statement",
+        "accessed": "2026-12-07",
+        "retrieval": "session message",
+        "key_facts": [
+            "Baselines: 127/1632 mm mixed use; 254/1632; UP Express 1220/1791 and 1220/1730; mini-platform 533/1988; side platform 4.9 m; island at least 7.8 m; length 315 m"
+        ]
     }
   }
 }

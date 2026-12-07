@@ -85,3 +85,4 @@
   8 yard specs (Willowbrook, Whitby, VIA Toronto Maintenance Centre, Bathurst North, Don, Barrie, Georgetown, Heritage Road) with sourced facilities and assumed layouts; `docs/YARDS.md`; sources registered.
 - Brampton: founder visual approval recorded (2026-12-07, `assets/stations/gta.brampton/approval.json`, bound to the export digests); metadata status FOUNDER APPROVED.
 - Stations: Kennedy (Stouffville-line platform), Acton and Courtice (counts assumed), Bowmanville (planned) added. Yards: 11 more layovers from the Wikipedia layover table (trains stored, addresses) incl. UP Express storage and two planned facilities; existing layovers resized to the sourced train counts (19 yards).
+- Baselines: 254 mm, UP Express and mini-platform values upgraded to evidence class 2 on the founder's verification (2026-12-07); evidence registry regenerated. DS-04 island rule still awaiting a decision.
