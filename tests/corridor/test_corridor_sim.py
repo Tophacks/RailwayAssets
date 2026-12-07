@@ -71,3 +71,22 @@ def test_export_schema_and_poses(short_run, cor):
     assert n > 10 and len(t["cars"]) == n and len(t["cars"][0]) == 3 * len(doc["consist"]["cars"])
     assert all(math.isfinite(x) for x in t["cars"][n // 2])
     assert doc["metrics"]["overlaps"] == 0
+
+
+def test_double_berthing_at_ottawa_when_all_tracks_are_occupied():
+    """Five stabled sets fill every Ottawa track; the arrival must stand in the near half behind one of them, without overlap."""
+    import math
+    stab = [engine.TrainPlan(f"S{k}", [engine.Call("OTT", math.inf)], track0=k, facing=+1, despawn_at_end=False) for k in (1, 2, 3, 4, 5)]
+    arr = engine.TrainPlan("U1", [engine.Call("FF"), engine.Call("OTT", 60.0)], depart_t=0.0)
+    sc = engine.Scenario("t-double", "test", stab + [arr], horizon=2400.0)
+    e = engine.Engine(sc, cor=network.build())
+    r = e.run(rec_dt=2.0)
+    assert r["overlaps"] == 0 and r["max_stop_error_m"] <= 3.0
+    a = [x for x in r["rows"] if x["kind"] == "arrival" and x["train"] == "U1" and x["cp"] == "OTT"]
+    assert a, "arrival must double-berth rather than wait forever"
+    doc = export.pack_run(r, e.samples, 2.0)
+    ch = lambda tid: doc["trains"][tid]["ch"][-1]
+    stabled = [tid for tid in doc["trains"] if tid.startswith("S") and abs(ch(tid) - ch("U1")) < 400]
+    assert stabled, "U1 must stand within one platform length of a stabled set"
+    gap = min(abs(ch(tid) - ch("U1")) for tid in stabled)
+    assert gap > 151.0, "sets must not overlap on the shared track"

@@ -231,7 +231,8 @@ class Engine:
                 pref = [call.track] + [t for t in pref if t != call.track]
             allt = sorted({t for p in cp.platforms for t in p.serves})
             pref = list(pref) + [t for t in allt if t not in pref]
-            return [(t, cp.berth[(t, d)]) for t in pref if (t, d) in cp.berth]
+            # a free full track is always preferred; the shared (double-berth) stop is the last resort
+            return [(t, cp.berth[(t, d)]) for t in pref if (t, d) in cp.berth] + [(t, cp.berth2[(t, d)]) for t in pref if (t, d) in cp.berth2]
         return [(t, cp.hold[(t, d)]) for t in (1, 2) if (t, d) in cp.hold]
 
     def request_hop(self, tr: Train, here: str, d: int) -> bool:

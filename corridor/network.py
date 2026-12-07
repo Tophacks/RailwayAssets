@@ -85,6 +85,7 @@ class CP:
     status: str = "ASSUMED layout"
     hold: dict = field(default_factory=dict)         # (track, dir) -> window u of the holding point (front end)
     berth: dict = field(default_factory=dict)        # (track, dir) -> window u of the platform stop (front end)
+    berth2: dict = field(default_factory=dict)       # (track, dir) -> second (shared-track) stop: set stands in the near half of the platform
 
 
 @dataclass
@@ -228,6 +229,14 @@ def _add_joints(net: TrackNetwork, cp: CP, ott_plat_len: float):
         for tr in p.serves:
             cp.berth[(tr, +1)] = p.u1 - STOP_MARGIN
             cp.berth[(tr, -1)] = p.u0 + STOP_MARGIN
+            if cp.id == "OTT":
+                # Double berthing (founder-observed practice, rules ASSUMED): an insulated joint at mid-platform lets a second set stand in the
+                # near half behind a set at the far end. Each half (>= 240 m of a 500 m platform) holds one 151 m set.
+                mid = 0.5 * (p.u0 + p.u1)
+                if (tr, +1) not in cp.berth2:
+                    _joint(net, cp, tr, mid)
+                cp.berth2[(tr, +1)] = mid - STOP_MARGIN
+                cp.berth2[(tr, -1)] = mid + STOP_MARGIN
 
 
 def _ladder_tag(net, cp: CP, spacings, west: bool, east: bool):

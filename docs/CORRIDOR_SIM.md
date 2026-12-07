@@ -31,10 +31,11 @@ Control points (CPs) own a section each. A train asks for a *hop*: a route from 
 | Signalling, aspects, block layout | ASSUMED: one section per CP pair, no intermediate blocks; aspects decorative |
 | Timetable, dwell, turn-around | BLOCKED (VIA timetable not used); scenario parameters only |
 | Doors / boarding | event log only |
+| Ottawa double berthing | OBSERVED by the founder ("they do it all the time"); no document found. The RULE is ASSUMED: a joint at mid-platform makes two berths per track (240+ m each); a free full track is always preferred; the shared near-half berth is the last resort. When and where VIA really does it is BLOCKED (no operating documents) |
 
 ## Known limitations
 - Section locked until the train enters the next CP (no intermediate blocks), so headways are pessimistic.
-- Occupancy is per edge: one train per piece, no double berthing.
+- Occupancy is per edge: one train per piece. Double berthing exists only at Ottawa (below); elsewhere one train per track.
 - Cab-leading running reuses forward physics with mirrored poses.
 - SF platform sits on a gently curved fitted alignment; the straight station model is a chord.
 - ORWN could not be downloaded; the NRWN vs ORWN comparison is open.
@@ -56,3 +57,6 @@ The founder states the platform nearest the main building (Track 1) is level-boa
 
 ## Copying the demo into another site
 `python scripts/bundle_corridor_demo.py` writes `site/corridor-demo/` (about 11 MB, static files, only the 12 GLBs it loads). Copy that folder under any web root and open `index.html` over http(s). Tested standalone in headless Chromium from a sub-path: all GLBs load, no errors.
+
+## Update: Ottawa double berthing
+Founder-observed practice, implemented as an assumed rule (`cp.berth2`, `corridor/engine.py` `track_candidates`). A set at the far end blocks the one behind it from leaving first: the rear (near) set can leave, the front set waits. Scenario `ottawa-double-berth`: five stabled sets fill every track, the arrival stands about 248 m behind one of them (near half), 0 overlaps. Which tracks and times VIA really uses are not modelled.

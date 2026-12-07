@@ -78,3 +78,7 @@ Smoke-tested in headless Chromium (software GL): loads, 12/12 GLBs, no errors. S
 ## H-025 corridor -> founder: website publication
 Status: OPEN
 Corridor demo is ready for static hosting (`corridor_demo/` + `corridor_demo/data/` + `exports/glb/` + `exports/glb/stations/`; no server code). Pushing it to Tophacks/personal-website was blocked: attaching that repository was refused by the permission classifier. Decide target path in the site and allow the repository attach.
+
+## H-026 corridor -> founder: Ottawa double-berthing rule
+Status: OPEN
+Double berthing is implemented from the founder's observation (assumed rule, docs/CORRIDOR_SIM.md). Needed to source it: which tracks, which sets (stabled vs in service), departure order, times. No VIA document found.

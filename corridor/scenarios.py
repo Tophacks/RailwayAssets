@@ -36,6 +36,9 @@ def all_scenarios() -> list[Scenario]:
                   TrainPlan("S2", [Call("OTT", math.inf)], track0=2, facing=+1, despawn_at_end=False),
                   TrainPlan("S3", [Call("OTT", math.inf)], track0=3, facing=+1, despawn_at_end=False),
                   up(1, 0.0, back=False), up(2, 900.0, back=False)], horizon=H),
+        Scenario("ottawa-double-berth", "All five Ottawa tracks hold a stabled set at the far end; an arrival must double-berth in the near half of a platform track, then leave first.",
+                 [TrainPlan(f"S{k}", [Call("OTT", math.inf)], track0=k, facing=+1, despawn_at_end=False) for k in (1, 2, 3, 4, 5)]
+                 + [up(1, 0.0, back=True)], horizon=H),
     ]
 
 

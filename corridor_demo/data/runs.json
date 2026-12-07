@@ -38,5 +38,18 @@
   "trains": [
    "U1"
   ]
+ },
+ "ottawa-double-berth": {
+  "file": "run-ottawa-double-berth.json",
+  "description": "All five Ottawa tracks hold a stabled set at the far end; an arrival must double-berth in the near half of a platform track, then leave first.",
+  "end_time_s": 6689.0,
+  "trains": [
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5",
+   "U1"
+  ]
  }
 }
