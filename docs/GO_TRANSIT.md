@@ -1,6 +1,6 @@
 # GO Transit rolling stock (branch `claude/go-rolling-stock`)
 
-Status: **MP40PH-3C — AWAITING VISUAL REVIEW** (not founder approved). BiLevel coach, cab car and the standard GO
+Status: **MP40PH-3C — FOUNDER APPROVED 2026-12-07** (approval.json, digest-bound). BiLevel coach, cab car and the standard GO
 consist are NOT STARTED (they follow founder approval of the MP40, per the task order).
 
 ## What exists

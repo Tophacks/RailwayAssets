@@ -1,4 +1,4 @@
-# MP40PH-3C review sheet — AWAITING VISUAL REVIEW
+# MP40PH-3C review sheet — FOUNDER APPROVED 2026-12-07
 
 Not founder approved. Inspected by the generating agent only (ortho 01-04, perspective 05-06, bogie 07, nose 08,
 undercarriage 09, environment 10) and compared with Milan Suvajac's Commons photographs (CC BY-SA 4.0, linked in

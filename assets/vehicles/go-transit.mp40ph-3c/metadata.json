@@ -6,8 +6,8 @@
   "prototype_manufacturer": "MotivePower Industries (Wabtec)",
   "operator": "GO Transit (Metrolinx)",
   "model_version": "0.1.0",
-  "status": "AWAITING VISUAL REVIEW",
-  "status_note": "Generated and rendered; not founder approved. Geometry is photo-derived around secondary-source dimensions, not manufacturer CAD.",
+  "status": "FOUNDER APPROVED",
+  "status_note": "Founder approved 2026-12-07 (approval.json).",
   "dimensions": {
     "length": 20.7264,
     "width": 3.3314,
@@ -437,7 +437,7 @@
   "commercial_use": "Not permitted without a separate written licence from Tophacks (COMMERCIAL-LICENSING.md).",
   "branding": "No trademarks, wordmarks or logos reproduced; operator colours only (livery file).",
   "validation": {
-    "visual": "AWAITING VISUAL REVIEW",
+    "visual": "FOUNDER APPROVED",
     "geometric": "GENERATED",
     "physical": "NOT STARTED"
   },
@@ -451,6 +451,6 @@
     "Livery colours are visual estimates, not operator paint codes; roundel logo, 'Ontario' wordmark and unit numbers are omitted.",
     "Tier 2 and Tier 3 sub-variants (GO 600-656 and 657-666) are not distinguished."
   ],
-  "generated_utc": "2026-12-07T01:22:04+00:00",
+  "generated_utc": "2026-12-07T01:40:02+00:00",
   "blender": "5.3.0"
 }
