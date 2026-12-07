@@ -160,11 +160,13 @@
         "confidence": "low"
       },
       "boarding_assumption": {
-        "status": "blocked",
+        "status": "estimated",
         "sources": [
-          "founder-ottawa-platform-length-estimate"
+          "founder-ottawa-platform-length-estimate",
+          "via-ottawa-accessible-milestone-2019",
+          "wikipedia-ottawa-station"
         ],
-        "notes": "Whether the elevated platform gives exact level boarding with each rolling-stock type is unknown and is not assumed. Other platforms are low-level unless evidence indicates otherwise."
+        "notes": "Founder statement (2026-12): the platform nearest the main building (Track 1 side platform) is level-boarding; the other three (island) platforms are not. VIA (2019) describes a heated boarding platform 'at level with the train door'; Wikipedia lists one standard-level side platform and three low-level island platforms. The exact deck height and the match with each rolling-stock type are NOT stated by any source (actual_heights BLOCKED); the modelled height is the placeholder above, so the model's step/gap output is not a verified level-boarding result."
       }
     },
     "canopy": {

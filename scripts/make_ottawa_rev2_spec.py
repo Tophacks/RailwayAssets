@@ -25,9 +25,11 @@ p["standard_level_top_height"]["method"] = (
     "the sourced Venture floor height 1.296 m less an assumed 0.076 m. Convention assumed, not measured. It does NOT claim level boarding with any "
     "rolling stock: the step/gap is a computed output of the functional model, and the real height is BLOCKED (actual_heights).")
 p["boarding_assumption"] = {
-    "status": "blocked", "sources": ["founder-ottawa-platform-length-estimate"],
-    "notes": "Whether the elevated platform gives exact level boarding with each rolling-stock type is unknown and is not assumed. "
-             "Other platforms are low-level unless evidence indicates otherwise."}
+    "status": "estimated", "sources": ["founder-ottawa-platform-length-estimate", "via-ottawa-accessible-milestone-2019", "wikipedia-ottawa-station"],
+    "notes": ("Founder statement (2026-12): the platform nearest the main building (Track 1 side platform) is level-boarding; the other three (island) platforms are not. "
+              "VIA (2019) describes a heated boarding platform 'at level with the train door'; Wikipedia lists one standard-level side platform and three low-level island platforms. "
+              "The exact deck height and the match with each rolling-stock type are NOT stated by any source (actual_heights BLOCKED); the modelled height is the placeholder above, "
+              "so the model's step/gap output is not a verified level-boarding result.")}
 s["limitations"] = [l for l in s["limitations"] if not l.startswith("Platform lengths")] + [
     "Platform length 500 m is a founder visual estimate (provisional, ESTIMATED, unverified); real lengths may differ per platform; canopies/walkway are not scaled to it.",
     "Platform lengths and heights (actual), building dimensions, storeys and ramp geometry remain BLOCKED."]

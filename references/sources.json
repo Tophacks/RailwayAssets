@@ -3,7 +3,7 @@
   "notes": "Every source was retrieved and read on the accessed date unless marked 'search_snippet_only'. Siemens documents are copyrighted; they are cited, not redistributed.",
   "sources": {
     "siemens-via-venture-datasheet-2024": {
-      "title": "Venture Trainsets — VIA Rail (data sheet)",
+      "title": "Venture Trainsets \u2014 VIA Rail (data sheet)",
       "publisher": "Siemens Mobility, Inc.",
       "year": 2024,
       "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:49168602-e72b-4c82-866f-6038a4f05411/VIA-Rail-Venture-Trainsets-Data-Sheet_original.pdf",
@@ -65,7 +65,7 @@
       ]
     },
     "siemens-charger-brochure": {
-      "title": "Charger — Diesel-Electric Passenger Locomotive (brochure)",
+      "title": "Charger \u2014 Diesel-Electric Passenger Locomotive (brochure)",
       "publisher": "Siemens Mobility, Inc.",
       "year": 2024,
       "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:1ddf8215-f5a2-4bf4-abd7-6d6118db7718/Charger-Brochure.pdf",
@@ -103,7 +103,7 @@
       ]
     },
     "railfans-ca-via-charger": {
-      "title": "VIA Rail Canada — Siemens SC-44 Charger roster page",
+      "title": "VIA Rail Canada \u2014 Siemens SC-44 Charger roster page",
       "publisher": "Railfans Canada",
       "url": "https://www.railfans.ca/via-rail-canada/engines/siemens-sc-44-charger",
       "type": "enthusiast_database",
@@ -123,14 +123,14 @@
       "accessed": "2026-12-06",
       "retrieval": "search_snippet_only",
       "key_facts": [
-        "Car weight 112,000 lb (50,802 kg) — car type unattributed",
+        "Car weight 112,000 lb (50,802 kg) \u2014 car type unattributed",
         "Cab ends of cab cars identical to locomotive cab sections (VIA)",
         "VIA cab car driving position accessed from passenger compartment; no separate crew doors",
         "Ontario Northland: three trainsets, each Charger + 3 Venture cars incl. one cab car"
       ]
     },
     "ontario-northland-venture-page": {
-      "title": "Siemens Venture Trainset — Northlander",
+      "title": "Siemens Venture Trainset \u2014 Northlander",
       "publisher": "Ontario Northland",
       "url": "https://ontarionorthland.ca/en/northlander/siemens-venture-trainset",
       "type": "operator",
@@ -141,7 +141,7 @@
       ]
     },
     "commons-scv42-category": {
-      "title": "Wikimedia Commons — Category:Siemens SCV-42 and Venture fixed trainsets of Via Rail",
+      "title": "Wikimedia Commons \u2014 Category:Siemens SCV-42 and Venture fixed trainsets of Via Rail",
       "url": "https://commons.wikimedia.org/wiki/Category:Siemens_SCV-42_and_Venture_fixed_trainsets_of_Via_Rail",
       "type": "photo_archive",
       "accessed": "2026-12-06",
@@ -171,7 +171,7 @@
       ]
     },
     "curtius-kniffler-1950": {
-      "title": "Neue Erkenntnisse über die Haftung zwischen Treibrad und Schiene",
+      "title": "Neue Erkenntnisse \u00fcber die Haftung zwischen Treibrad und Schiene",
       "publisher": "E. W. Curtius, A. Kniffler, Elektrische Bahnen 20",
       "year": 1950,
       "type": "journal",
@@ -187,18 +187,18 @@
       "type": "textbook",
       "retrieval": "literature_knowledge",
       "key_facts": [
-        "Röckl curve resistance",
-        "rotating mass allowances: locomotives 1.15–1.30, coaches 1.03–1.08"
+        "R\u00f6ckl curve resistance",
+        "rotating mass allowances: locomotives 1.15\u20131.30, coaches 1.03\u20131.08"
       ]
     },
     "olofsson-lewis-2006": {
-      "title": "Tribology of the wheel–rail contact (Handbook of Railway Vehicle Dynamics, ch. 5)",
+      "title": "Tribology of the wheel\u2013rail contact (Handbook of Railway Vehicle Dynamics, ch. 5)",
       "publisher": "U. Olofsson, R. Lewis, CRC Press",
       "year": 2006,
       "type": "book_chapter",
       "retrieval": "literature_knowledge",
       "key_facts": [
-        "Adhesion ranges: dry 0.4–0.5 (lab) / 0.25–0.35 field, wet 0.15–0.25, leaves < 0.1"
+        "Adhesion ranges: dry 0.4\u20130.5 (lab) / 0.25\u20130.35 field, wet 0.15\u20130.25, leaves < 0.1"
       ]
     },
     "aar-coupler-height": {
@@ -211,7 +211,7 @@
       ]
     },
     "standard-gauge": {
-      "title": "Standard gauge 1,435 mm (4 ft 8½ in) — AAR / CN / VIA track standards",
+      "title": "Standard gauge 1,435 mm (4 ft 8\u00bd in) \u2014 AAR / CN / VIA track standards",
       "type": "standard",
       "retrieval": "literature_knowledge",
       "key_facts": [
@@ -878,6 +878,20 @@
         "VIA Rail station in Ottawa (Barrhaven); one low-level side platform and one island platform, two tracks; 45 17 57 N 75 44 12 W"
       ],
       "notes": "Orientation only; no dimensions."
+    },
+    "via-ottawa-accessible-milestone-2019": {
+      "publisher": "VIA Rail Canada",
+      "title": "Ottawa station: A milestone in accessible transportation (VIA Rail news, 2019-04-26)",
+      "url": "https://corpo.viarail.ca/en/news/ottawa-station-a-milestone-in-accessible-transportation",
+      "type": "operator news release",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text_via_subagent",
+      "key_facts": [
+        "C$15 million renovation unveiled; two elevators giving universal access to all platforms",
+        "Construction of a heated, tactile boarding platform with an access ramp, 'at level with the train door'",
+        "NOT stated: which track/platform, platform height, platform length, completion date"
+      ],
+      "notes": "Corroborates founder statement that the platform next to the main building (Track 1, Wikipedia: standard-level side platform) is level-boarding while the three island platforms are low-level (Wikipedia). Operator wording is not a measured height."
     }
   }
 }

@@ -28,7 +28,8 @@ def test_rev2_length_is_provisional_founder_estimate_with_caveats():
         assert word in p["method"].lower()
     assert s["groups"]["platforms"]["actual_length"]["status"] == "blocked"
     b = s["groups"]["platforms"]["boarding_assumption"]
-    assert b["status"] == "blocked" and "level boarding" in b["notes"]
+    assert b["status"] == "estimated" and "level-boarding" in b["notes"] and "other three" in b["notes"]
+    assert "via-ottawa-accessible-milestone-2019" in b["sources"] and "NOT stated" in b["notes"]
     assert "does not claim level boarding" in s["groups"]["platforms"]["standard_level_top_height"]["method"].lower()
 
 

@@ -50,3 +50,6 @@ Demo: serve the repository root with any static file server (for example `python
 - **TransitOps**: see `docs/CORRIDOR_INTEGRATION.md`.
 - **Founder**: review Ottawa rev2 (per-platform lengths, which platforms are low-level); supply real track plan or operational documents if available.
 - **Anyone with access**: obtain ORWN and compare; widen the NRWN extract east of Ottawa station; open `corridor_demo/index.html` in a browser and report diagnostics.
+
+## Update: Ottawa boarding (founder, 2026-12)
+The founder states the platform nearest the main building (Track 1) is level-boarding and the other platforms are not. Sources agree in kind: Wikipedia lists one standard-level side platform and three low-level island platforms; VIA (2019) describes a heated boarding platform "at level with the train door". No source gives the deck height, platform lengths or which rolling stock it matches, so the modelled height stays a placeholder and no level-boarding result is claimed. Row changed from "NOT assumed" to ESTIMATED (founder + VIA + Wikipedia) in `specifications/stations/via-rail.ottawa-station-generic-rev2.json`. Unconfirmed forum posts mention further platform work in 2025-26; not used.
