@@ -10,7 +10,7 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[2]
 #: asset id -> node-name prefix (add the BiLevel cars here as they are built)
-ASSETS = {"go-transit.mp40ph-3c": "MP40", "go-transit.bilevel-coach": "BLC"}
+ASSETS = {"go-transit.mp40ph-3c": "MP40", "go-transit.bilevel-coach": "BLC", "go-transit.bilevel-cab-car": "BLCAB"}
 LBF, LB, FT, IN, HP, MPH = 4.4482216, 0.45359237, 0.3048, 0.0254, 745.69987, 0.44704
 
 
@@ -64,7 +64,7 @@ def test_bilevel_spec_values_trace_to_sources():
     assert s["energy"]["hep_demand"]["status"] == "estimated"
 
 
-@pytest.mark.parametrize("asset", ["go-transit.mp40ph-3c", "go-transit.bilevel-coach"])
+@pytest.mark.parametrize("asset", ["go-transit.mp40ph-3c", "go-transit.bilevel-coach", "go-transit.bilevel-cab-car"])
 def test_no_value_claims_a_primary_source_it_does_not_have(asset):
     """No manufacturer or operator document was reachable: nothing may be marked manufacturer_verified,
     and every sourced value must cite only registered sources."""
@@ -93,6 +93,24 @@ def test_mp40_loads_in_the_physics_model():
     assert p.wheel_power_max == pytest.approx((4000 * HP - 150000.0) * 0.82, rel=1e-3)
     assert p.te_max == pytest.approx(85000 * LBF, rel=1e-4)
     assert sp.get("mass.reference") > 120000
+
+
+@pytest.mark.parametrize("cid,n_coach", [("go-transit.mp40-10-bilevel", 9), ("go-transit.mp40-12-bilevel", 11)])
+def test_go_consists_load_and_run(cid, n_coach):
+    from railwayassets.geometry import Alignment
+    from railwayassets.physics import Simulation
+    from railwayassets.registry import load_consist
+    c = load_consist(cid)
+    raw = json.loads((REPO / "specifications/consists" / f"{cid}.json").read_text())
+    assert raw["hep_demand"] == 0.0 and raw["status"] == "estimated"          # separate HEP engine (GO-3); composition not documented
+    assert [v["spec"] for v in raw["vehicles"]] == ["go-transit.mp40ph-3c", "go-transit.bilevel-coach", "go-transit.bilevel-cab-car"]
+    assert raw["vehicles"][1]["count"] == n_coach
+    sim = Simulation.from_ids(cid, track=Alignment.straight(8000))
+    sim.set_throttle(1.0)
+    sim.advance(60.0)
+    st = sim.state()
+    assert 20 < st["v_kmh"] < 100 and st["s"] > 100          # smoke test only: parameters are uncalibrated
+    assert c is not None
 
 
 # ----------------------------------------------------------------------------- photo register
@@ -187,6 +205,7 @@ def test_bilevel_generation_is_reproducible():
     from generators.core import bl
     from generators.vehicles import bilevel
     _reproducible(bilevel.build, bl, bpy, np)
+    _reproducible(lambda lod: bilevel.build("cab_car", lod=lod), bl, bpy, np)
 
 
 def _reproducible(build, bl, bpy, np):
@@ -199,6 +218,25 @@ def _reproducible(build, bl, bpy, np):
             h.update(o.name.encode()); h.update(np.array([v.co[:] for v in o.data.vertices]).round(6).tobytes())
         return h.hexdigest()
     assert digest() == digest()
+
+
+def test_bilevel_cab_car_spec_and_layout():
+    pytest.importorskip("bpy")
+    from generators.vehicles import bilevel
+    from railwayassets.registry import load_vehicle_spec
+    s = spec("go-transit.bilevel-cab-car")
+    c = spec("go-transit.bilevel-coach")
+    load_vehicle_spec("go-transit.bilevel-cab-car")
+    assert s["prototype"]["has_cab"] is True and s["prototype"]["cab_ends"] == 1
+    assert s["mass"]["reference"]["value"] == pytest.approx(50910.0)                  # infobox cab-car figure
+    assert s["mass"]["reference"]["value"] > c["mass"]["reference"]["value"]
+    for k in ("length_over_couplers", "width", "height", "bogie_wheelbase", "truck_centres"):
+        assert s["geometry"][k]["value"] == c["geometry"][k]["value"]
+    cab = bilevel.CAB
+    assert cab["windshield"][0] < cab["windshield"][1] < cab["board_z"][0] < cab["board_z"][1] < c["geometry"]["height"]["value"]
+    assert 0 < cab["door_p"][0] < cab["door_p"][1] < cab["mid_from_p"]
+    # every window kept on the cab car lies behind the cab block
+    assert all(w[0] >= cab["door_p"][1] for w in bilevel.upper_windows("cab_car") + bilevel.mid_windows("cab_car"))
 
 
 def test_bilevel_loads_and_layout_is_consistent():

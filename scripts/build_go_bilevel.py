@@ -30,8 +30,9 @@ from generators.core import bl  # noqa: E402
 from generators.vehicles import bilevel  # noqa: E402
 from railwayassets.glb import content_digest  # noqa: E402
 
-ASSET_ID = bilevel.SPEC_IDS["coach"]
+ASSET_ID = bilevel.SPEC_IDS["coach"]      # reassigned in main() from --kind
 P = bilevel.PREFIX["coach"]
+KIND = "coach"
 
 
 def _v(spec, g, n):
@@ -41,12 +42,16 @@ def _v(spec, g, n):
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("--livery", default="go-transit-inspired")
+    ap.add_argument("--kind", default="coach", choices=["coach", "cab_car"])
     a = ap.parse_args(argv)
+    global ASSET_ID, P, KIND
+    KIND = a.kind
+    ASSET_ID, P = bilevel.SPEC_IDS[KIND], bilevel.PREFIX[KIND]
     spec = json.loads((REPO / "specifications/vehicles" / f"{ASSET_ID}.json").read_text())
     lods, checks = {}, []
     for lod in (0, 1, 2):
         bl.reset_scene()
-        root, info = bilevel.build(livery_id=a.livery, lod=lod)
+        root, info = bilevel.build(KIND, livery_id=a.livery, lod=lod)
         bpy.context.view_layer.update()
         st = mesh_stats(root)
         glb = REPO / "exports" / "glb" / f"{ASSET_ID}.lod{lod}.glb"
@@ -109,7 +114,15 @@ def main(argv):
     for k, (pa, pb_) in enumerate(bilevel.LAYOUT["doors"]):
         xd = round(0.5 * (bilevel.X(spec, pa) + bilevel.X(spec, pb_)), 4)
         sockets += [{"id": f"door{k + 1}_left", "position": [xd, 1.5, 0.46]}, {"id": f"door{k + 1}_right", "position": [xd, -1.5, 0.46]}]
-    limitations = [
+    if KIND == "cab_car":
+        sockets += [{"id": "cab_door_left", "position": [round(bilevel.X(spec, sum(bilevel.CAB["door_p"]) / 2), 4), 1.5, 1.12]},
+                    {"id": "cab_door_right", "position": [round(bilevel.X(spec, sum(bilevel.CAB["door_p"]) / 2), 4), -1.5, 1.12]},
+                    {"id": "driver_eye_estimated", "position": [round(bilevel.X(spec, 1.2), 4), 0.45, 3.35]}]
+    limitations = ([
+        "Cab front (windshield, lamps, nose profile, cab side door) is estimated from distant Commons photographs of cab cars 325 and 372; no drawings or close front views were used.",
+        "Cab interior is a dark volume; wipers, lamps and horns are generic.",
+        "Cab car truck spacing is assumed equal to the coach's (estimated, 19.5 m).",
+    ] if KIND == "cab_car" else []) + [
         "Length, width, height, floor heights and truck wheelbase are Wikipedia values attributed there to a model-maker article; truck centres (19.5 m) are ESTIMATED from one photograph (range 18-21 m).",
         "Window, door, livery-band and lowered-belly positions are estimated from one oblique Commons photograph, perspective-corrected; no drawings were available.",
         "Series differences (washroom position, welded panels, crash-energy-management ends) are not distinguished; a Series III style riveted car is modelled.",
@@ -119,8 +132,8 @@ def main(argv):
         "Mass sources disagree (GO-2: 49,450 kg vs about 61,000 kg).",
     ]
     meta = {
-        "schema_version": "0.1.0", "asset_id": ASSET_ID, "name": "Bombardier BiLevel coach (GO Transit) - procedural, unbranded",
-        "category": "passenger-coach", "prototype_manufacturer": "Hawker Siddeley / UTDC / Bombardier (Alstom)", "operator": "GO Transit (Metrolinx)",
+        "schema_version": "0.1.0", "asset_id": ASSET_ID, "name": f"Bombardier BiLevel {'cab car' if KIND == 'cab_car' else 'coach'} (GO Transit) - procedural, unbranded",
+        "category": "passenger-cab-car" if KIND == "cab_car" else "passenger-coach", "prototype_manufacturer": "Hawker Siddeley / UTDC / Bombardier (Alstom)", "operator": "GO Transit (Metrolinx)",
         "model_version": "0.1.0", "status": visual_status, "status_note": status_note,
         "dimensions": {"length": round(lods["lod0"]["bbox_max"][0] - lods["lod0"]["bbox_min"][0], 4),
                        "width": round(lods["lod0"]["bbox_max"][1] - lods["lod0"]["bbox_min"][1], 4),

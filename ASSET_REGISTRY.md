@@ -13,4 +13,5 @@ Machine-readable: `assets/manifest.json`. Per-asset metadata: `assets/vehicles/<
 * **D-1** Resolved for model inputs: coach 50.8 t and cab car 50,802 kg, both founder-confirmed (2026-12-06).
   The published trainset weight (524.9 t) is still not reproduced by them and is recorded, not used.
 | go-transit.mp40ph-3c | locomotive | ✔ | generators/vehicles/mp40.py | FOUNDER APPROVED (2026-12-07) | GENERATED (dimension checks pass) | ✔ (secondary sources; HEP/dynamic brake BLOCKED) | renders/go-mp40ph-3c/REVIEW.md |
-| go-transit.bilevel-coach | coach | ✔ | generators/vehicles/bilevel.py | AWAITING VISUAL REVIEW | GENERATED (dimension checks pass) | ✔ (Wikipedia values; truck centres estimated) | renders/go-bilevel-coach/REVIEW.md |
+| go-transit.bilevel-coach | coach | ✔ | generators/vehicles/bilevel.py | FOUNDER APPROVED (2026-12-07) | GENERATED (dimension checks pass) | ✔ (Wikipedia values; truck centres estimated) | renders/go-bilevel-coach/REVIEW.md |
+| go-transit.bilevel-cab-car | cab car | ✔ | generators/vehicles/bilevel.py | AWAITING VISUAL REVIEW | GENERATED (dimension checks pass) | ✔ (infobox mass 50,910 kg) | renders/go-bilevel-cab-car/REVIEW.md |

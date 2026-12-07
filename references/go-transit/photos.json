@@ -168,6 +168,36 @@
         "livery band heights",
         "sill/belly profile"
       ]
+    },
+    {
+      "id": "commons-go-bl2",
+      "file": "File:Brampton ON GOT-325 Cab-Car 2025-01-27.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_GOT-325_Cab-Car_2025-01-27.jpg",
+      "author": "My-wiki-photos (Commons user)",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-01-27 12:15:27",
+      "pixels": "6016x4016",
+      "view": "cab_car_front_three_quarter_distant",
+      "notes": "Cab car 325 leading a train; cab front, side windows and door seen at a distance (1920 px thumbnail used).",
+      "used_for": [
+        "cab front proportions",
+        "cab side door position"
+      ]
+    },
+    {
+      "id": "commons-go-bl3",
+      "file": "File:Brampton ON GOT-372 Cab-Car 2025-01-14.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_GOT-372_Cab-Car_2025-01-14.jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-01-14 12:13:35",
+      "pixels": "6016x4016",
+      "view": "cab_car_front_three_quarter_distant",
+      "notes": "Cab car 372 leading a train, similar view in better light; used for the cab-front comparison sheet.",
+      "used_for": [
+        "cab front proportions",
+        "windshield, lamps, nose profile"
+      ]
     }
   ],
   "licence_note": "Candidate Commons file 'Bombardier (Alstom) BiLevel Restyled picking up passengers at Agincourt GO Station.jpg' is tagged CC0 but the image carries a different photographer's watermark; it was NOT used because the licence is not clearly the uploader's to give."
