@@ -77,3 +77,9 @@
 
 ## Track network and signalling (claude/turnouts-signalling, unreleased)
 - Added turnout and crossover geometry, track network graph, generic signalling package, turnout and signal models, docs/TRACK_AND_SIGNALLING.md.
+
+## Advanced physics (claude/physics-advanced, unreleased)
+- Experiments E (curving, speed from cant, articulation, curve resistance bounds) and G (parametric duty cycles with sensitivity and seeded Monte Carlo).
+- Optional brake-pipe pressure model (L2), wheel slip/slide model, traction-motor thermal derating, with tests and Experiments M1-M3.
+- Browser L1 port: per-vehicle curve resistance, cross-checked on curved track; docs/PHYSICS.md with the calibration plan.
+

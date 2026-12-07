@@ -97,3 +97,17 @@ Their renders were inspected by the generating agent and compared side-by-side w
 
 ## Turnouts, network and signalling (tests/geometry/test_turnouts.py, tests/signalling) — GENERATED
 Closed-form and drawing-table checks only (frog angle to 5″; spread tables No. 8 0.15″, No. 15 0.024″, No. 20 3.7″ with a recorded source discrepancy); interlocking route-conflict cases; GLB structure. No empirical validation.
+
+## Advanced physics (branch claude/physics-advanced; tests/physics, tests/viewer) — MATHEMATICALLY VERIFIED / GENERATED
+| check | method | tolerance | status |
+|---|---|---|---|
+| Balance speed, speed for a given cant deficiency, required cant | exact/closed form and round trips | 1e-9 | verified |
+| Bogie yaw `tc/2R` and mid-chord offset `R(1-cos(tc/2R))` vs `vehicle_pose` | closed form, 4 radius/vehicle cases | 1e-6 rel | verified |
+| Curve resistance scale / none model in L1 | exact ratio | 1e-9 | verified |
+| Brake-pipe: emergency equalisation, graduated service, air content conservation, wave speed (low damping) | closed forms | 0.5 %, 1e-9, 5 % | verified |
+| Wheel slip: creep law peak/slope, steady creep, locked-wheel stop, constant-decel stop with inertia | closed forms | 1e-6 to 3 % | verified |
+| Motor thermal: continuous rating, exponential step (dt-independent), time constant, closed-loop derate equilibrium | closed forms | 1e-6 to 1e-12 | verified |
+| JS L1 port on curved track (4 scenarios on tracks.json ovals) | trace comparison | 1e-6 m/s, 1e-5 m, curve force 1e-9 rel | verified |
+Experiments E, G, M1-M3 are model outputs with ESTIMATED parameters (cant deficiency, duty cycles, brake-pipe, creep and thermal
+constants are scenario or estimated values). **Nothing in this block is empirically validated**; no regulatory cant limit has been sourced.
+

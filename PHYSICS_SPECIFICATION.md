@@ -30,7 +30,9 @@ leading vehicle, `c_trailing` otherwise) to avoid counting nose drag once per ca
 temperature (ideal gas), ρ_ref = ISA sea level. Head-wind component from environment wind.
 
 ## 4. Gradient and curvature
-Gravity uses the exact sin(atan(grade)). Curve resistance: Röckl (default) or AREMA 0.8 lb/ton/degree.
+Gravity uses the exact sin(atan(grade)). Curve resistance per vehicle at its own centre curvature: Röckl (default), AREMA 0.8 lb/ton/degree,
+or `none`; `curve_scale` multiplies it for uncertainty bounds. Cant, cant deficiency, speed from cant and articulation closed forms:
+`physics/lateral/curving.py` (docs/PHYSICS.md §1). No cant or deficiency limit is encoded (BLOCKED, no source).
 
 ## 5. Traction (diesel-electric)
 F_demand = p · min(TE_max, η·P_wheel,max / max(|v|, 0.1 m/s)), P_wheel,max = (P_rated − P_aux − P_HEP)·η,
@@ -50,6 +52,9 @@ follows a first-order response (apply/release time constants). Force = cylinder 
 mass (load-compensated). Service = `service_brake_rate / emergency_brake_rate` of emergency. Dynamic brake:
 min(F_max, P_max/v) with linear fade below `fade_speed`; blended with friction braking on the locomotive
 within the adhesion limit. Analytic braking-curve utilities in `physics.braking.curves`.
+Optional L2 brake-pipe pressure model (`TrainL2(..., brake_model="pipe")`, `physics/braking/brake_pipe.py`): lumped pipe line,
+triple valve, reservoir and cylinder; see docs/PHYSICS.md §3.1. Wheel slip/slide dynamics (`physics/adhesion/creep.py`) and the
+optional traction-motor thermal derating (`TrainL1(..., motor_thermal=...)`) are documented in §3.2-3.3; both are off by default.
 
 ## 8. Couplers (L2)
 Series draft-gear springs with slack: zero force within ±slack/2, linear stiffness k beyond, damping c
@@ -75,10 +80,12 @@ commands `set_throttle/set_reverser/set_brake/emergency/set_dynamic_brake/set_pa
 `save_state()/restore_state()` (bit-exact replay) and `export_telemetry(path)` (CSV/JSON). API_VERSION 0.1.0.
 
 ## 12. Browser port
-`viewer/js/physics_l1.js` re-implements L1 for tangent track with constant gradient, no wind, no
-variability. It is cross-checked against Python to 1e-6 m/s (`tests/viewer/test_js_crosscheck.py`).
+`viewer/js/physics_l1.js` re-implements L1 for a constant gradient, optional horizontal curvature (per-vehicle curve
+resistance, Röckl/AREMA/none, scale), no wind, no variability, simple brake model, no motor thermal model. It is cross-checked against
+Python to 1e-6 m/s on straight and curved track (`tests/viewer/test_js_crosscheck.py`).
 
 ## 13. Known limitations
-No lateral/vertical dynamics (only lateral-acceleration diagnostics); no wheel-slip dynamics (ideal
-slip control); no traction-motor thermal limits; brake-pipe pressure dynamics simplified to delay +
-first order; fuel/efficiency parameters partly ESTIMATED; no calibration against measured runs.
+No lateral/vertical dynamics (only kinematic lateral-acceleration indicators); wheel slip/slide, brake-pipe pressure and
+motor thermal models exist as optional or stand-alone components with ESTIMATED / scenario parameters and are not coupled to the
+browser port; the default L1/L2 brake model is still delay + first order and the default adhesion model an algebraic cap;
+fuel/efficiency parameters partly ESTIMATED; no calibration against measured runs (plan in docs/PHYSICS.md §5).

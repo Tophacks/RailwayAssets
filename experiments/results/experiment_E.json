@@ -1,0 +1,385 @@
+{
+  "id": "E",
+  "title": "Curving and ride",
+  "note": "Curving and ride, quasi-static. E1: curve resistance of the standard set by two published empirical formulae and an envelope of +/-50 % (literature scatter; an indication of how weakly they constrain the answer, not a confidence interval). E2: speed from cant for a SWEEP of cant deficiency values (50-150 mm). These are scenario values, not limits: no regulatory or operator limit has been sourced, so the real limit for any line is BLOCKED. Centre of gravity height, roll stiffness and any tilt capability of the Venture are unknown, so no rollover or comfort-index claim is made. E3: bogie yaw relative to the body and mid-chord offset from geometry.kinematics.vehicle_pose compared with closed forms (pivots at +/- truck_centres/2 in chainage). E4: one 180-degree turn (R 600 m, 120 m transitions, 100 mm cant, ramped linearly along the transitions) driven by a speed follower that respects speed limits derived from cant at a 100 mm deficiency (scenario) with a 0.4 m/s^2 braking look-ahead (scenario); limits apply to the front of the train. Curve resistance bounds use curve_scale 0.5/1.5 on the Rockl formula.",
+  "results_curve_resistance": [
+    {
+      "radius_m": 76.0,
+      "rockl_kN": 39.86723007065217,
+      "arema_kN": 33.94238294361459,
+      "envelope_low_kN": 16.971191471807295,
+      "envelope_high_kN": 59.800845105978254,
+      "rockl_N_per_kN": 10.869565217391305,
+      "pct_of_locomotive_te_max": 13.74732071401799
+    },
+    {
+      "radius_m": 190.0,
+      "rockl_kN": 11.461828645312501,
+      "arema_kN": 13.49940622992263,
+      "envelope_low_kN": 5.7309143226562504,
+      "envelope_high_kN": 20.249109344883944,
+      "rockl_N_per_kN": 3.125,
+      "pct_of_locomotive_te_max": 3.952354705280172
+    },
+    {
+      "radius_m": 300.0,
+      "rockl_kN": 9.730858605,
+      "arema_kN": 8.544117090870769,
+      "envelope_low_kN": 4.272058545435384,
+      "envelope_high_kN": 14.596287907499999,
+      "rockl_N_per_kN": 2.6530612244897958,
+      "pct_of_locomotive_te_max": 3.3554684844827585
+    },
+    {
+      "radius_m": 600.0,
+      "rockl_kN": 4.374422675642201,
+      "arema_kN": 4.270679055139961,
+      "envelope_low_kN": 2.1353395275699807,
+      "envelope_high_kN": 6.561634013463302,
+      "rockl_N_per_kN": 1.1926605504587156,
+      "pct_of_locomotive_te_max": 1.5084216122904142
+    },
+    {
+      "radius_m": 1000.0,
+      "rockl_kN": 2.5228151938888885,
+      "arema_kN": 2.5622310450387777,
+      "envelope_low_kN": 1.2614075969444443,
+      "envelope_high_kN": 3.8433465675581666,
+      "rockl_N_per_kN": 0.6878306878306878,
+      "pct_of_locomotive_te_max": 0.8699362737547892
+    },
+    {
+      "radius_m": 2000.0,
+      "rockl_kN": 1.2257379733804628,
+      "arema_kN": 1.2810783254974885,
+      "envelope_low_kN": 0.6128689866902314,
+      "envelope_high_kN": 1.921617488246233,
+      "rockl_N_per_kN": 0.3341902313624679,
+      "pct_of_locomotive_te_max": 0.4226682666829182
+    }
+  ],
+  "results_speed_from_cant": [
+    {
+      "radius_m": 190.0,
+      "cant_mm": 50,
+      "balance_speed_kmh": 28.4,
+      "v_at_def_50mm_kmh": 40.1,
+      "v_at_def_75mm_kmh": 44.9,
+      "v_at_def_100mm_kmh": 49.1,
+      "v_at_def_150mm_kmh": 56.7,
+      "lateral_acc_at_def_100mm_m_s2": 0.653
+    },
+    {
+      "radius_m": 190.0,
+      "cant_mm": 100,
+      "balance_speed_kmh": 40.2,
+      "v_at_def_50mm_kmh": 49.1,
+      "v_at_def_75mm_kmh": 53.1,
+      "v_at_def_100mm_kmh": 56.7,
+      "v_at_def_150mm_kmh": 63.4,
+      "lateral_acc_at_def_100mm_m_s2": 0.651
+    },
+    {
+      "radius_m": 190.0,
+      "cant_mm": 150,
+      "balance_speed_kmh": 49.3,
+      "v_at_def_50mm_kmh": 56.7,
+      "v_at_def_75mm_kmh": 60.2,
+      "v_at_def_100mm_kmh": 63.4,
+      "v_at_def_150mm_kmh": 69.5,
+      "lateral_acc_at_def_100mm_m_s2": 0.646
+    },
+    {
+      "radius_m": 600.0,
+      "cant_mm": 50,
+      "balance_speed_kmh": 50.4,
+      "v_at_def_50mm_kmh": 71.3,
+      "v_at_def_75mm_kmh": 79.7,
+      "v_at_def_100mm_kmh": 87.3,
+      "v_at_def_150mm_kmh": 100.8,
+      "lateral_acc_at_def_100mm_m_s2": 0.653
+    },
+    {
+      "radius_m": 600.0,
+      "cant_mm": 100,
+      "balance_speed_kmh": 71.4,
+      "v_at_def_50mm_kmh": 87.3,
+      "v_at_def_75mm_kmh": 94.3,
+      "v_at_def_100mm_kmh": 100.8,
+      "v_at_def_150mm_kmh": 112.7,
+      "lateral_acc_at_def_100mm_m_s2": 0.651
+    },
+    {
+      "radius_m": 600.0,
+      "cant_mm": 150,
+      "balance_speed_kmh": 87.5,
+      "v_at_def_50mm_kmh": 100.8,
+      "v_at_def_75mm_kmh": 107.0,
+      "v_at_def_100mm_kmh": 112.7,
+      "v_at_def_150mm_kmh": 123.5,
+      "lateral_acc_at_def_100mm_m_s2": 0.646
+    },
+    {
+      "radius_m": 1000.0,
+      "cant_mm": 50,
+      "balance_speed_kmh": 65.1,
+      "v_at_def_50mm_kmh": 92.0,
+      "v_at_def_75mm_kmh": 102.9,
+      "v_at_def_100mm_kmh": 112.7,
+      "v_at_def_150mm_kmh": 130.2,
+      "lateral_acc_at_def_100mm_m_s2": 0.653
+    },
+    {
+      "radius_m": 1000.0,
+      "cant_mm": 100,
+      "balance_speed_kmh": 92.2,
+      "v_at_def_50mm_kmh": 112.7,
+      "v_at_def_75mm_kmh": 121.8,
+      "v_at_def_100mm_kmh": 130.2,
+      "v_at_def_150mm_kmh": 145.5,
+      "lateral_acc_at_def_100mm_m_s2": 0.651
+    },
+    {
+      "radius_m": 1000.0,
+      "cant_mm": 150,
+      "balance_speed_kmh": 113.0,
+      "v_at_def_50mm_kmh": 130.2,
+      "v_at_def_75mm_kmh": 138.1,
+      "v_at_def_100mm_kmh": 145.5,
+      "v_at_def_150mm_kmh": 159.4,
+      "lateral_acc_at_def_100mm_m_s2": 0.646
+    },
+    {
+      "radius_m": 2000.0,
+      "cant_mm": 50,
+      "balance_speed_kmh": 92.1,
+      "v_at_def_50mm_kmh": 130.2,
+      "v_at_def_75mm_kmh": 145.5,
+      "v_at_def_100mm_kmh": 159.4,
+      "v_at_def_150mm_kmh": 184.1,
+      "lateral_acc_at_def_100mm_m_s2": 0.653
+    },
+    {
+      "radius_m": 2000.0,
+      "cant_mm": 100,
+      "balance_speed_kmh": 130.3,
+      "v_at_def_50mm_kmh": 159.4,
+      "v_at_def_75mm_kmh": 172.2,
+      "v_at_def_100mm_kmh": 184.1,
+      "v_at_def_150mm_kmh": 205.8,
+      "lateral_acc_at_def_100mm_m_s2": 0.651
+    },
+    {
+      "radius_m": 2000.0,
+      "cant_mm": 150,
+      "balance_speed_kmh": 159.8,
+      "v_at_def_50mm_kmh": 184.1,
+      "v_at_def_75mm_kmh": 195.3,
+      "v_at_def_100mm_kmh": 205.8,
+      "v_at_def_150mm_kmh": 225.5,
+      "lateral_acc_at_def_100mm_m_s2": 0.646
+    }
+  ],
+  "results_articulation": [
+    {
+      "vehicle": "SCV-42",
+      "truck_centres_m": 12.44,
+      "radius_m": 76.0,
+      "bogie_yaw_deg": 4.6892,
+      "bogie_yaw_closed_form_deg": 4.6892,
+      "mid_chord_offset_mm": 254.4
+    },
+    {
+      "vehicle": "SCV-42",
+      "truck_centres_m": 12.44,
+      "radius_m": 190.0,
+      "bogie_yaw_deg": 1.8757,
+      "bogie_yaw_closed_form_deg": 1.8757,
+      "mid_chord_offset_mm": 101.8
+    },
+    {
+      "vehicle": "SCV-42",
+      "truck_centres_m": 12.44,
+      "radius_m": 600.0,
+      "bogie_yaw_deg": 0.594,
+      "bogie_yaw_closed_form_deg": 0.594,
+      "mid_chord_offset_mm": 32.2
+    },
+    {
+      "vehicle": "Venture coach / cab car",
+      "truck_centres_m": 18.136,
+      "radius_m": 76.0,
+      "bogie_yaw_deg": 6.8363,
+      "bogie_yaw_closed_form_deg": 6.8363,
+      "mid_chord_offset_mm": 540.3
+    },
+    {
+      "vehicle": "Venture coach / cab car",
+      "truck_centres_m": 18.136,
+      "radius_m": 190.0,
+      "bogie_yaw_deg": 2.7345,
+      "bogie_yaw_closed_form_deg": 2.7345,
+      "mid_chord_offset_mm": 216.4
+    },
+    {
+      "vehicle": "Venture coach / cab car",
+      "truck_centres_m": 18.136,
+      "radius_m": 600.0,
+      "bogie_yaw_deg": 0.8659,
+      "bogie_yaw_closed_form_deg": 0.8659,
+      "mid_chord_offset_mm": 68.5
+    }
+  ],
+  "results_curve_run": [
+    {
+      "case": "no curve resistance",
+      "time_s": 165.0,
+      "fuel_L": 24.48,
+      "curve_resistance_energy_MJ": 0.0,
+      "wheel_energy_MJ": 241.1,
+      "max_speed_in_curve_kmh": 100.1,
+      "max_lateral_acc_m_s2": 0.631
+    },
+    {
+      "case": "Rockl (default)",
+      "time_s": 165.4,
+      "fuel_L": 25.06,
+      "curve_resistance_energy_MJ": 8.23,
+      "wheel_energy_MJ": 248.3,
+      "max_speed_in_curve_kmh": 99.5,
+      "max_lateral_acc_m_s2": 0.616
+    },
+    {
+      "case": "AREMA",
+      "time_s": 165.4,
+      "fuel_L": 25.05,
+      "curve_resistance_energy_MJ": 8.05,
+      "wheel_energy_MJ": 248.2,
+      "max_speed_in_curve_kmh": 99.5,
+      "max_lateral_acc_m_s2": 0.616
+    },
+    {
+      "case": "Rockl x0.5 (low bound)",
+      "time_s": 165.2,
+      "fuel_L": 24.77,
+      "curve_resistance_energy_MJ": 4.11,
+      "wheel_energy_MJ": 244.8,
+      "max_speed_in_curve_kmh": 99.8,
+      "max_lateral_acc_m_s2": 0.623
+    },
+    {
+      "case": "Rockl x1.5 (high bound)",
+      "time_s": 165.7,
+      "fuel_L": 25.37,
+      "curve_resistance_energy_MJ": 12.34,
+      "wheel_energy_MJ": 252.2,
+      "max_speed_in_curve_kmh": 99.2,
+      "max_lateral_acc_m_s2": 0.609
+    }
+  ],
+  "speed_limit_profile": [
+    [
+      0.0,
+      120.0
+    ],
+    [
+      865.0,
+      117.5
+    ],
+    [
+      870.0,
+      115.0
+    ],
+    [
+      875.0,
+      112.7
+    ],
+    [
+      880.0,
+      110.7
+    ],
+    [
+      885.0,
+      108.9
+    ],
+    [
+      890.0,
+      107.3
+    ],
+    [
+      895.0,
+      105.8
+    ],
+    [
+      900.0,
+      104.4
+    ],
+    [
+      905.0,
+      103.1
+    ],
+    [
+      910.0,
+      101.9
+    ],
+    [
+      915.0,
+      100.8
+    ],
+    [
+      2685.0,
+      100.8
+    ],
+    [
+      2690.0,
+      101.9
+    ],
+    [
+      2695.0,
+      103.1
+    ],
+    [
+      2700.0,
+      104.4
+    ],
+    [
+      2705.0,
+      105.8
+    ],
+    [
+      2710.0,
+      107.3
+    ],
+    [
+      2715.0,
+      108.9
+    ],
+    [
+      2720.0,
+      110.7
+    ],
+    [
+      2725.0,
+      112.8
+    ],
+    [
+      2730.0,
+      115.0
+    ],
+    [
+      2735.0,
+      117.5
+    ],
+    [
+      2740.0,
+      120.0
+    ]
+  ],
+  "meta": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "model": "railwayassets.physics L1 (aggregated) unless stated",
+    "disclaimer": "Model output with documented and ESTIMATED parameters; not validated against operational data."
+  }
+}

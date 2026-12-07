@@ -1,20 +1,43 @@
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 // Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 // Browser port of railwayassets.physics.TrainL1 (Level 1, single DOF, per-vehicle forces).
-// Scope: tangent track with constant gradient, no wind, deterministic adhesion.
+// Scope: constant gradient, optional horizontal curvature (curve resistance per vehicle, as the Python model), no wind,
+// deterministic adhesion.
 // Equations and update order mirror physics/longitudinal/models.py; parameters come from
 // viewer/data/<consist>.json written by scripts/export_lab_data.py. Cross-checked against
 // Python by tests/viewer/test_js_crosscheck.py.
 
 export const G = 9.80665;
 const V_FLOOR = 0.1;
+const FOOT = 0.3048, LBF = 4.4482216152605, SHORT_TON = 2000 * 0.45359237;
+
+/** Curve resistance magnitude [N]; mirrors physics/resistance/curve.py (models: rockl, arema, none). */
+export function curveResistance(mass, radius, model = "rockl") {
+  if (model === "none" || !(radius > 0) || !Number.isFinite(radius)) return 0;
+  if (model === "rockl") {
+    if (radius < 35) throw new Error("Rockl formula invalid below ~35 m radius");
+    const r = radius >= 300 ? 650 / (radius - 55) : 500 / (radius - 30);
+    return r * 1e-3 * mass * G;
+  }
+  if (model === "arema") {
+    const half = 50 * FOOT;
+    if (radius <= half) throw new Error("radius too small for chord definition");
+    const deg = (2 * Math.asin(half / radius)) * 180 / Math.PI;
+    return 0.8 * deg * (mass / SHORT_TON) * LBF;
+  }
+  throw new Error(`unknown curve resistance model ${model}`);
+}
 const E = ["traction", "dynamic_brake", "friction_brake", "mechanical_resistance", "aero_resistance",
   "curve_resistance", "gravity", "external", "engine", "fuel_mass", "db_to_hotel", "db_to_grids", "hotel"];
 
 export class TrainL1JS {
-  constructor(data, { gradient = 0.0, rail = "dry", dt = 0.1, v0 = 0.0, s0 = 0.0 } = {}) {
+  // curvature: optional function s -> signed curvature [1/m] (Alignment semantics: 0 outside [0, length]).
+  constructor(data, { gradient = 0.0, rail = "dry", dt = 0.1, v0 = 0.0, s0 = 0.0, curvature = null, curveModel = "rockl", curveScale = 1.0 } = {}) {
     this.d = data;
     this.gradient = gradient;
+    this.curvature = curvature;
+    this.curveModel = curveModel;
+    this.curveScale = curveScale;
     this.rail = rail;
     this.dt = dt;
     this.t = 0;
@@ -103,7 +126,7 @@ export class TrainL1JS {
   }
 
   // ---------------------------------------------------------------- forces (per vehicle, summed)
-  _forces(v, direction) {
+  _forces(v, direction, s = this.y[0]) {
     const d = this.d, c = this.controls;
     const th = Math.atan(this.gradient);
     const f = { traction: 0, traction_demand: 0, adhesion_limit: 0, dynamic_brake: 0, friction_brake: 0, mechanical: 0, aero: 0,
@@ -117,7 +140,12 @@ export class TrainL1JS {
       const cc = i === lead ? veh.c_lead : veh.c_trailing;
       let aero = cc * vi * vi;
       aero = vi > 0 ? Math.max(aero, 0) : 0;
-      f.mechanical += mech; f.aero += aero;
+      let cr = 0;
+      if (this.curvature) {
+        const k = this.curvature(s + veh.centre);
+        cr = this.curveScale * curveResistance(veh.mass, k ? 1 / Math.abs(k) : Infinity, this.curveModel);
+      }
+      f.mechanical += mech; f.aero += aero; f.curve += cr;
     });
     const powered = new Set();
     for (const u of this.units) {
@@ -150,7 +178,7 @@ export class TrainL1JS {
   _deriv(direction) {
     return (y) => {
       const v = y[1], av = Math.abs(v);
-      const f = this._forces(v, direction);
+      const f = this._forces(v, direction, y[0]);
       const dy = new Float64Array(y.length);
       dy[0] = v; dy[1] = (f.active - direction * f.resistive) / this.meq;
       const e = [f.traction * v, f.dynamic_brake * av, f.friction_brake * av, f.mechanical * av, f.aero * av, f.curve * av,

@@ -74,12 +74,30 @@ class DieselElectricParams:
 class DieselElectricState:
     power_command: float = 0.0     # lagged traction command p in [0,1]
     db_command: float = 0.0        # lagged dynamic-brake command in [0,1]
+    motor_temp: float = 0.0        # winding temperature [K] (only meaningful when a thermal model is attached)
 
 
 @dataclass
 class DieselElectric:
     params: DieselElectricParams
     state: DieselElectricState = field(default_factory=DieselElectricState)
+    #: optional MotorThermal (physics/traction/thermal.py); None = no thermal derating (default, unchanged behaviour)
+    thermal: object | None = None
+
+    def attach_thermal(self, thermal) -> None:
+        self.thermal = thermal
+        self.state.motor_temp = thermal.T
+
+    def update_thermal(self, force: float, v: float, dt: float) -> None:
+        """Advance the winding temperature over dt for the unit force ``force`` (magnitude) at speed v."""
+        if self.thermal is not None:
+            self.thermal.T = self.state.motor_temp
+            self.state.motor_temp = self.thermal.step(force, v, dt)
+
+    def derate_factor(self) -> float:
+        if self.thermal is None:
+            return 1.0
+        return self.thermal.derate(self.state.motor_temp)
 
     def update(self, throttle: float, db: float, dt: float) -> None:
         """Exact first-order response of engine/DB commands over dt."""
@@ -94,7 +112,7 @@ class DieselElectric:
         pc = self.state.power_command
         if pc <= 0.0 or abs(v) >= p.max_speed:
             return 0.0
-        return pc * min(p.te_max, p.wheel_power_max / max(abs(v), V_FLOOR))
+        return pc * min(p.te_max, p.wheel_power_max / max(abs(v), V_FLOOR)) * self.derate_factor()
 
     def dynamic_brake_demand(self, v: float) -> float:
         p = self.params
