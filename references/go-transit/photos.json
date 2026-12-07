@@ -1,0 +1,155 @@
+{
+  "schema_version": "0.1.0",
+  "asset": [
+    "go-transit.mp40ph-3c"
+  ],
+  "policy": "Photographs are NOT stored in this repository. They were viewed from Wikimedia Commons (upload.wikimedia.org, 1280 px thumbnails) for estimation and comparison. Comparison sheets that embed a photograph are derivative works and carry that photograph's licence and attribution.",
+  "search": "Commons full-text search 'MP40PH-3C' in the File namespace returned 398 hits and 'MP40PH-3C GO Transit Milan Suvajac' 289 hits on 2026-12-07; the files above were chosen from the Suvajac series (CC BY-SA 4.0) for view coverage.",
+  "photos": [
+    {
+      "id": "commons-go-001",
+      "file": "File:Brampton ON GOT-602 MPI-MP40PH-3C 2026-02-01 (2).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_GOT-602_MPI-MP40PH-3C_2026-02-01_%282%29.jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2026-02-01 14:12:21",
+      "pixels": "6016x4016",
+      "view": "side_closeup",
+      "notes": "Unit 602 side close-up; band, engine-room door, roof pods, truck.",
+      "used_for": [
+        "roof pod profile",
+        "door panel proportions"
+      ]
+    },
+    {
+      "id": "commons-go-002",
+      "file": "File:Brampton ON GOT-602 MPI-MP40PH-3C 2026-02-01 (3).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_GOT-602_MPI-MP40PH-3C_2026-02-01_%283%29.jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2026-02-01 14:12:30",
+      "pixels": "6016x4016",
+      "view": "side_cab_oblique",
+      "notes": "Unit 602 cab end side.",
+      "used_for": [
+        "cab door and cab window positions"
+      ]
+    },
+    {
+      "id": "commons-go-005",
+      "file": "File:Brampton ON GOT-639 MPI-MP40PH-3C 2025-01-06 (2).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_GOT-639_MPI-MP40PH-3C_2025-01-06_%282%29.jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-01-06 13:04:15",
+      "pixels": "6016x4016",
+      "view": "front_head_on",
+      "notes": "Unit 639 head-on, nearer.",
+      "used_for": [
+        "nose V and lamp layout"
+      ]
+    },
+    {
+      "id": "commons-go-006",
+      "file": "File:Brampton ON GOT-639 MPI-MP40PH-3C 2025-01-06 (3).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_GOT-639_MPI-MP40PH-3C_2025-01-06_%283%29.jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-01-06 13:04:15",
+      "pixels": "6016x4016",
+      "view": "front_head_on",
+      "notes": "Unit 639 head-on; four-window windshield, number boards, headlight, lamp positions, bumper plate, V shield.",
+      "used_for": [
+        "comparison cmp_b",
+        "windshield and lamp layout"
+      ]
+    },
+    {
+      "id": "commons-go-007",
+      "file": "File:Brampton ON GOT-639 MPI-MP40PH-3C 2025-01-06 (4).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_GOT-639_MPI-MP40PH-3C_2025-01-06_%284%29.jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-01-06 13:04:15",
+      "pixels": "6016x4016",
+      "view": "front_three_quarter",
+      "notes": "Unit 639 front three-quarter.",
+      "used_for": [
+        "nose shape"
+      ]
+    },
+    {
+      "id": "commons-go-009",
+      "file": "File:Mississauga ON GOT-652 MPI-MP40PH-3C 2026-04-06 (2).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Mississauga_ON_GOT-652_MPI-MP40PH-3C_2026-04-06_%282%29.jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2026-04-06 07:37:30",
+      "pixels": "6016x4016",
+      "view": "front_three_quarter_left_oblique",
+      "notes": "Unit 652 from the nose end at about 40 degrees; side band, cab door, cab side window, nose V, pilot.",
+      "used_for": [
+        "comparison cmp_a",
+        "nose and cab layout",
+        "livery band taper"
+      ]
+    },
+    {
+      "id": "commons-go-010",
+      "file": "File:Mississauga ON GOT-652 MPI-MP40PH-3C 2026-04-06 (3).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Mississauga_ON_GOT-652_MPI-MP40PH-3C_2026-04-06_%283%29.jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2026-04-06 07:38:09",
+      "pixels": "6016x4016",
+      "view": "side_rear_oblique",
+      "notes": "Unit 652 long hood and rear end from the rear at about 35 degrees; roof louvre pods, engine-room doors, rear end door, fuel tank.",
+      "used_for": [
+        "comparison cmp_c",
+        "roof pod and door positions"
+      ]
+    },
+    {
+      "id": "commons-go-014",
+      "file": "File:Brampton ON GOT-657 MPI-MP40PH-3C 2025-09-08 (2).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_GOT-657_MPI-MP40PH-3C_2025-09-08_%282%29.jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-09-08 18:29:08",
+      "pixels": "6016x4016",
+      "view": "cab_side_closeup",
+      "notes": "Unit 657 cab side and roof chamfer louvres.",
+      "used_for": [
+        "roof chamfer slope and louvres"
+      ]
+    },
+    {
+      "id": "commons-go-015",
+      "file": "File:Brampton ON GOT-657 MPI-MP40PH-3C 2025-09-08 (3).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_GOT-657_MPI-MP40PH-3C_2025-09-08_%283%29.jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-09-08 18:29:59",
+      "pixels": "6016x4016",
+      "view": "cab_side_closeup",
+      "notes": "Unit 657 cab side, nose and pilot.",
+      "used_for": [
+        "cab side window, nose profile"
+      ]
+    },
+    {
+      "id": "commons-go-016",
+      "file": "File:Brampton ON GOT-657 MPI-MP40PH-3C 2025-09-08 (4).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brampton_ON_GOT-657_MPI-MP40PH-3C_2025-09-08_%284%29.jpg",
+      "author": "Milan Suvajac",
+      "licence": "CC BY-SA 4.0",
+      "date": "2025-09-08 18:30:26",
+      "pixels": "6016x4016",
+      "view": "front_three_quarter_closeup",
+      "notes": "Unit 657 nose from the front-left.",
+      "used_for": [
+        "nose V, bumper plate, pilot"
+      ]
+    }
+  ]
+}

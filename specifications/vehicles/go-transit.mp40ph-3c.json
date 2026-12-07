@@ -584,7 +584,8 @@
       "value": 1.0,
       "unit": "1",
       "status": "estimated",
-      "sources": []
+      "sources": [],
+      "notes": "ESTIMATED: every axle is assumed braked (tread brakes on all four wheelsets, a standard configuration); not confirmed for the MP40PH-3C."
     },
     "utilisation": {
       "value": 0.9,

@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.1.0",
+  "id": "go-transit-inspired",
+  "name": "GO Transit-era green and white colour scheme (unbranded geometry, operator colours)",
+  "status": "estimated",
+  "notes": "Colour regions reconstructed from Wikimedia Commons photographs (see references/go-transit/photos.json). Colour values are visual estimates, not operator paint specifications. The GO roundel logo, the 'Ontario' wordmark/trillium and unit numerals are trademarks/branding and are intentionally NOT reproduced. Use generic-unbranded for a neutral scheme.",
+  "roles": {
+    "paint_primary": "paint_go_green",
+    "paint_secondary": "paint_go_white",
+    "accent": "paint_go_green",
+    "accent_line": "paint_light_grey",
+    "mask": "paint_black_satin",
+    "roof": "paint_dark_grey",
+    "skirt": "paint_charcoal",
+    "rear_end": "paint_go_green"
+  }
+}

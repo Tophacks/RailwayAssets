@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
+### Added — GO Transit MP40PH-3C (AWAITING VISUAL REVIEW)
+- Sourced spec (secondary sources only), procedural model with GLB LOD0–2, metadata, review renders, photo comparisons, tests; docs/GO_TRANSIT.md.
 ### Changed — numerical accuracy (Experiment H finding)
 - L1/L2 step with Strang splitting of actuator and mechanical updates (`splitting="strang"`, default; `"lie"`
   kept for comparison); brake cylinders integrate the delayed command exactly between command arrivals.
