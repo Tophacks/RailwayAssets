@@ -80,3 +80,6 @@
   HANDOFFS, OPEN_ISSUES, ENGINEERING_DECISIONS, DEPENDENCIES, INTEGRATION_STATUS).
 - Spec-driven GTA stations (`station_generic.py`): Bloor, Weston, Etobicoke North, Malton, Bramalea, Mount Pleasant, Georgetown, Guelph Central, Kitchener, Guildwood, Oakville,
   Aldershot, Oshawa, Burlington, Pickering - LOD0-2 GLB, metadata, plan/aerial renders, tests. Layout from platform/track counts (Wikipedia); arrangement and dimensions assumed.
+- Stations: 42 further spec-driven GTA stations (Lakeshore, Barrie, Richmond Hill, Stouffville, Milton) - GLB LOD0-2, metadata, renders, tests.
+- Yards: `yard_layout.py` (turnout geometry, capacity, routes, greedy service plan), `yard_spec.py`, `yard_kit.py`, `yard_builder.py`, `scripts/build_yard.py`, `render_yard.py`, `yard_service_report.py`;
+  8 yard specs (Willowbrook, Whitby, VIA Toronto Maintenance Centre, Bathurst North, Don, Barrie, Georgetown, Heritage Road) with sourced facilities and assumed layouts; `docs/YARDS.md`; sources registered.

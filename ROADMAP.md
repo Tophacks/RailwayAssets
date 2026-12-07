@@ -57,3 +57,4 @@ consists; turnout geometry and terminal/platform infrastructure (Experiment F).
 Coordination documents: SESSION_OWNERSHIP.md, HANDOFFS.md, OPEN_ISSUES.md, ENGINEERING_DECISIONS.md, DEPENDENCIES.md, INTEGRATION_STATUS.md.
 | Spec-driven GTA stations: Kitchener line (9) and Lakeshore (6) from platform/track counts | GENERATED (AWAITING VISUAL REVIEW; layouts assumed, not surveyed) |
 | Acton and remaining GTA stations | NOT STARTED (Acton: no infobox data) |
+- Stations: remaining GTA stations added (42) and the GO/VIA yards (8, `docs/YARDS.md`). Next: founder review of the new assets; verify counts/orders against as-built sources; Kennedy, Acton, Courtice, Bowmanville; further layovers once their facts are retrievable.

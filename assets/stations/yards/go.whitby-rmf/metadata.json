@@ -1,0 +1,637 @@
+{
+  "schema_version": "0.1.0",
+  "asset_id": "go.whitby-rmf",
+  "name": "Whitby Rail Maintenance Facility - GENERIC LAYOUT, PLANNING MODEL",
+  "category": "yard",
+  "prototype_manufacturer": "n/a (infrastructure)",
+  "operator": "GO Transit",
+  "model_version": "0.1.0",
+  "status": "AWAITING VISUAL REVIEW",
+  "status_note": "Generated from the yard spec: sourced facts about what the facility has and does; the track plan is an assumed generic ladder; not founder approved.",
+  "dimensions": {
+    "length": 2097.525,
+    "width": 172.55,
+    "height": 14.1
+  },
+  "track_gauge": 1.435,
+  "coordinate_system": {
+    "units": "m",
+    "forward": "+X (Blender, the yard lead); glTF +X",
+    "up": "+Z (Blender); glTF +Y",
+    "origin": "x = 0 at the start of the lead ladder; y = 0 on the lead; top of rail z = 0",
+    "reference": "docs/YARDS.md"
+  },
+  "lods": [
+    {
+      "level": 0,
+      "triangles": 168120,
+      "objects": 3,
+      "per_object_triangles": {
+        "yard_facilities": 3736,
+        "yard_ground": 12,
+        "yard_tracks": 164372
+      },
+      "materials": [
+        "stn_brick",
+        "stn_canopy_roof",
+        "stn_fence_wire",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tunnel_concrete",
+        "yrd_ballast",
+        "yrd_concrete_sleeper",
+        "yrd_rail_head"
+      ],
+      "bbox_min": [
+        -35.0001,
+        -89.95,
+        -0.77
+      ],
+      "bbox_max": [
+        2062.5249,
+        82.6,
+        14.1
+      ],
+      "file": "exports/glb/stations/yards/go.whitby-rmf.lod0.glb",
+      "bytes": 7088080,
+      "content_digest": "f042fccb72bca3dcb5a8358a3d6e56af0518a54cd69bdbab8ea820cd333c6b38"
+    },
+    {
+      "level": 1,
+      "triangles": 71244,
+      "objects": 3,
+      "per_object_triangles": {
+        "yard_facilities": 1792,
+        "yard_ground": 12,
+        "yard_tracks": 69440
+      },
+      "materials": [
+        "stn_brick",
+        "stn_canopy_roof",
+        "stn_fence_wire",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tunnel_concrete",
+        "yrd_ballast",
+        "yrd_concrete_sleeper",
+        "yrd_rail_head"
+      ],
+      "bbox_min": [
+        -35.0001,
+        -89.95,
+        -0.77
+      ],
+      "bbox_max": [
+        2062.5249,
+        82.6,
+        14.1
+      ],
+      "file": "exports/glb/stations/yards/go.whitby-rmf.lod1.glb",
+      "bytes": 2250324,
+      "content_digest": "bb96160aa807c88c10d69c9310b848a481947f4ce4de19d6446a993c5569a43c"
+    },
+    {
+      "level": 2,
+      "triangles": 4188,
+      "objects": 3,
+      "per_object_triangles": {
+        "yard_facilities": 240,
+        "yard_ground": 12,
+        "yard_tracks": 3936
+      },
+      "materials": [
+        "stn_brick",
+        "stn_canopy_roof",
+        "stn_fence_wire",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tunnel_concrete",
+        "yrd_ballast",
+        "yrd_concrete_sleeper",
+        "yrd_rail_head"
+      ],
+      "bbox_min": [
+        -35.0001,
+        -89.95,
+        -0.77
+      ],
+      "bbox_max": [
+        2062.5249,
+        82.6,
+        8.4
+      ],
+      "file": "exports/glb/stations/yards/go.whitby-rmf.lod2.glb",
+      "bytes": 154188,
+      "content_digest": "a4783ca344e7789e2487e3f2998fa4e7caaf5223c918b22a4e7f7473fe938885"
+    }
+  ],
+  "materials": [
+    "stn_brick",
+    "stn_canopy_roof",
+    "stn_fence_wire",
+    "stn_ground_grass",
+    "stn_lamp_white_off",
+    "stn_platform_concrete",
+    "stn_pole_black",
+    "stn_roof_metal",
+    "stn_steel_dark",
+    "stn_tunnel_concrete",
+    "yrd_ballast",
+    "yrd_concrete_sleeper",
+    "yrd_rail_head"
+  ],
+  "liveries": [
+    "generic-unbranded"
+  ],
+  "signage_option": "neutral",
+  "components": [
+    {
+      "id": "yard_tracks",
+      "kind": "lead_and_branch_tracks"
+    },
+    {
+      "id": "yard_facilities",
+      "kind": "sheds_wash_fuel_fence_lights"
+    },
+    {
+      "id": "yard_ground",
+      "kind": "ground"
+    }
+  ],
+  "sockets": [
+    {
+      "id": "origin",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "note": "see coordinate_system"
+    }
+  ],
+  "physical_spec": "specifications/stations/yards/go.whitby-rmf.json",
+  "generator": "generators/infrastructure/yard_builder.py (yard_kit.py, yard_layout.py)",
+  "build_script": "scripts/build_yard.py",
+  "dimension_checks": [
+    {
+      "name": "track_count",
+      "spec": 17,
+      "model": 17,
+      "tolerance": 0,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.whitby-rmf.T1]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.whitby-rmf.T1]",
+      "spec": -7.35,
+      "model": -7.35,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.whitby-rmf.T1]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.whitby-rmf.T2]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.whitby-rmf.T2]",
+      "spec": 7.35,
+      "model": 7.35,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.whitby-rmf.T2]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.whitby-rmf.T3]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.whitby-rmf.T3]",
+      "spec": -14.7,
+      "model": -14.7,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.whitby-rmf.T3]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.whitby-rmf.T4]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.whitby-rmf.T4]",
+      "spec": 14.7,
+      "model": 14.7,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.whitby-rmf.T4]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.whitby-rmf.T5]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.whitby-rmf.T5]",
+      "spec": -22.05,
+      "model": -22.05,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.whitby-rmf.T5]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.whitby-rmf.T6]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.whitby-rmf.T6]",
+      "spec": 22.05,
+      "model": 22.05,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.whitby-rmf.T6]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.whitby-rmf.T7]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.whitby-rmf.T7]",
+      "spec": -29.4,
+      "model": -29.4,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.whitby-rmf.T7]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.whitby-rmf.T8]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.whitby-rmf.T8]",
+      "spec": 29.4,
+      "model": 29.4,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.whitby-rmf.T8]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.whitby-rmf.T9]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.whitby-rmf.T9]",
+      "spec": -36.75,
+      "model": -36.75,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.whitby-rmf.T9]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.whitby-rmf.T10]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.whitby-rmf.T10]",
+      "spec": 36.75,
+      "model": 36.75,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.whitby-rmf.T10]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.whitby-rmf.T11]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.whitby-rmf.T11]",
+      "spec": -44.1,
+      "model": -44.1,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.whitby-rmf.T11]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.whitby-rmf.T12]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.whitby-rmf.T12]",
+      "spec": 44.1,
+      "model": 44.1,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.whitby-rmf.T12]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.whitby-rmf.T13]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.whitby-rmf.T13]",
+      "spec": -51.45,
+      "model": -51.45,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.whitby-rmf.T13]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.whitby-rmf.T14]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.whitby-rmf.T14]",
+      "spec": 51.45,
+      "model": 51.45,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.whitby-rmf.T14]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.whitby-rmf.T15]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.whitby-rmf.T15]",
+      "spec": -58.8,
+      "model": -58.8,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.whitby-rmf.T15]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.whitby-rmf.T16]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.whitby-rmf.T16]",
+      "spec": 58.8,
+      "model": 58.8,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.whitby-rmf.T16]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.whitby-rmf.T17]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.whitby-rmf.T17]",
+      "spec": -66.15,
+      "model": -66.15,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.whitby-rmf.T17]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "stabling_capacity_ge_sourced",
+      "spec": 22,
+      "model": 22,
+      "tolerance": 0,
+      "passed": true,
+      "source": "wikipedia-whitby-rmf"
+    }
+  ],
+  "sources": [
+    "metrolinx-rmf-std-001",
+    "wikipedia-whitby-rmf"
+  ],
+  "licence": "CC-BY-NC-SA-4.0",
+  "copyright": "(c) 2026 Tophacks",
+  "attribution": "RailwayAssets by Tophacks - https://github.com/Tophacks/railwayassets (CC BY-NC-SA 4.0)",
+  "commercial_use": "Not permitted without a separate written licence from Tophacks (COMMERCIAL-LICENSING.md).",
+  "branding": "No trademarks, wordmarks or logos reproduced; blank signage only.",
+  "validation": {
+    "visual": "AWAITING VISUAL REVIEW",
+    "geometric": "GENERATED",
+    "physical": "NOT STARTED"
+  },
+  "known_limitations": [
+    "Track counts, spacing (apart from the sourced 7.35 m service-road value), frog number, radii and lengths are assumptions; the real yard differs.",
+    "Turnouts are drawn as S-curves with a curvature step (planning geometry), not turnout components with frogs and switches.",
+    "Facilities are generic sheds, a wash portal and a fuel stand; no real building outlines.",
+    "No photograph or map was used; do not treat the geometry as a depiction.",
+    "Signs are blank; no operator logos or lettering.",
+    "Not modelled: paint shop, wheel shop and track-maintenance buildings as separate buildings; the 11 + 12 individual repair bays (modelled as two shop tracks); fuelling (not stated in the sources read); signalling and interlocking; crossovers and the real turnout ladder; buildings other than generic sheds; roads, parking and the exact yard outline; grades and drainage; overhead/wayside power equipment details"
+  ],
+  "generated_utc": "2026-12-07T14:17:00+00:00",
+  "blender": "5.3.0"
+}

@@ -1,0 +1,581 @@
+{
+  "schema_version": "0.1.0",
+  "asset_id": "via.toronto-maintenance-centre",
+  "name": "VIA Rail Toronto Maintenance Centre - GENERIC LAYOUT, PLANNING MODEL",
+  "category": "yard",
+  "prototype_manufacturer": "n/a (infrastructure)",
+  "operator": "VIA Rail",
+  "model_version": "0.1.0",
+  "status": "AWAITING VISUAL REVIEW",
+  "status_note": "Generated from the yard spec: sourced facts about what the facility has and does; the track plan is an assumed generic ladder; not founder approved.",
+  "dimensions": {
+    "length": 1595.208,
+    "width": 157.85,
+    "height": 14.1
+  },
+  "track_gauge": 1.435,
+  "coordinate_system": {
+    "units": "m",
+    "forward": "+X (Blender, the yard lead); glTF +X",
+    "up": "+Z (Blender); glTF +Y",
+    "origin": "x = 0 at the start of the lead ladder; y = 0 on the lead; top of rail z = 0",
+    "reference": "docs/YARDS.md"
+  },
+  "lods": [
+    {
+      "level": 0,
+      "triangles": 91080,
+      "objects": 3,
+      "per_object_triangles": {
+        "yard_facilities": 3164,
+        "yard_ground": 12,
+        "yard_tracks": 87904
+      },
+      "materials": [
+        "stn_brick",
+        "stn_canopy_roof",
+        "stn_fence_wire",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tunnel_concrete",
+        "yrd_ballast",
+        "yrd_concrete_sleeper",
+        "yrd_rail_head"
+      ],
+      "bbox_min": [
+        -77.0,
+        -82.6,
+        -0.77
+      ],
+      "bbox_max": [
+        1518.2085,
+        75.25,
+        14.1
+      ],
+      "file": "exports/glb/stations/yards/via.toronto-maintenance-centre.lod0.glb",
+      "bytes": 3881596,
+      "content_digest": "c6a834ae32aa8cee034bee99291b1f694b0febeac1ac5c021c5802927f545798"
+    },
+    {
+      "level": 1,
+      "triangles": 38976,
+      "objects": 3,
+      "per_object_triangles": {
+        "yard_facilities": 1700,
+        "yard_ground": 12,
+        "yard_tracks": 37264
+      },
+      "materials": [
+        "stn_brick",
+        "stn_canopy_roof",
+        "stn_fence_wire",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tunnel_concrete",
+        "yrd_ballast",
+        "yrd_concrete_sleeper",
+        "yrd_rail_head"
+      ],
+      "bbox_min": [
+        -77.0,
+        -82.6,
+        -0.77
+      ],
+      "bbox_max": [
+        1518.2085,
+        75.25,
+        14.1
+      ],
+      "file": "exports/glb/stations/yards/via.toronto-maintenance-centre.lod1.glb",
+      "bytes": 1269908,
+      "content_digest": "11817338823fcbb2437d18b2086a492978522e87ef10e5d2af24d524adc4ea40"
+    },
+    {
+      "level": 2,
+      "triangles": 2516,
+      "objects": 3,
+      "per_object_triangles": {
+        "yard_facilities": 372,
+        "yard_ground": 12,
+        "yard_tracks": 2132
+      },
+      "materials": [
+        "stn_brick",
+        "stn_canopy_roof",
+        "stn_fence_wire",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tunnel_concrete",
+        "yrd_ballast",
+        "yrd_concrete_sleeper",
+        "yrd_rail_head"
+      ],
+      "bbox_min": [
+        -77.0,
+        -82.6,
+        -0.77
+      ],
+      "bbox_max": [
+        1518.2085,
+        75.25,
+        8.4
+      ],
+      "file": "exports/glb/stations/yards/via.toronto-maintenance-centre.lod2.glb",
+      "bytes": 104764,
+      "content_digest": "87325357f39583b2f62d984460ed2181756ba8043cad5f2b24e9c069fbbe85ce"
+    }
+  ],
+  "materials": [
+    "stn_brick",
+    "stn_canopy_roof",
+    "stn_fence_wire",
+    "stn_ground_grass",
+    "stn_lamp_white_off",
+    "stn_platform_concrete",
+    "stn_pole_black",
+    "stn_roof_metal",
+    "stn_steel_dark",
+    "stn_tunnel_concrete",
+    "yrd_ballast",
+    "yrd_concrete_sleeper",
+    "yrd_rail_head"
+  ],
+  "liveries": [
+    "generic-unbranded"
+  ],
+  "signage_option": "neutral",
+  "components": [
+    {
+      "id": "yard_tracks",
+      "kind": "lead_and_branch_tracks"
+    },
+    {
+      "id": "yard_facilities",
+      "kind": "sheds_wash_fuel_fence_lights"
+    },
+    {
+      "id": "yard_ground",
+      "kind": "ground"
+    }
+  ],
+  "sockets": [
+    {
+      "id": "origin",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "note": "see coordinate_system"
+    }
+  ],
+  "physical_spec": "specifications/stations/yards/via.toronto-maintenance-centre.json",
+  "generator": "generators/infrastructure/yard_builder.py (yard_kit.py, yard_layout.py)",
+  "build_script": "scripts/build_yard.py",
+  "dimension_checks": [
+    {
+      "name": "track_count",
+      "spec": 15,
+      "model": 15,
+      "tolerance": 0,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[via.toronto-maintenance-centre.T1]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[via.toronto-maintenance-centre.T1]",
+      "spec": -7.35,
+      "model": -7.35,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[via.toronto-maintenance-centre.T1]",
+      "spec": 325.896,
+      "model": 325.896,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[via.toronto-maintenance-centre.T2]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[via.toronto-maintenance-centre.T2]",
+      "spec": 7.35,
+      "model": 7.35,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[via.toronto-maintenance-centre.T2]",
+      "spec": 325.896,
+      "model": 325.896,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[via.toronto-maintenance-centre.T3]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[via.toronto-maintenance-centre.T3]",
+      "spec": -14.7,
+      "model": -14.7,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[via.toronto-maintenance-centre.T3]",
+      "spec": 325.896,
+      "model": 325.896,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[via.toronto-maintenance-centre.T4]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[via.toronto-maintenance-centre.T4]",
+      "spec": 14.7,
+      "model": 14.7,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[via.toronto-maintenance-centre.T4]",
+      "spec": 325.896,
+      "model": 325.896,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[via.toronto-maintenance-centre.T5]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[via.toronto-maintenance-centre.T5]",
+      "spec": -22.05,
+      "model": -22.05,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[via.toronto-maintenance-centre.T5]",
+      "spec": 325.896,
+      "model": 325.896,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[via.toronto-maintenance-centre.T6]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[via.toronto-maintenance-centre.T6]",
+      "spec": 22.05,
+      "model": 22.05,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[via.toronto-maintenance-centre.T6]",
+      "spec": 325.896,
+      "model": 325.896,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[via.toronto-maintenance-centre.T7]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[via.toronto-maintenance-centre.T7]",
+      "spec": -29.4,
+      "model": -29.4,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[via.toronto-maintenance-centre.T7]",
+      "spec": 325.896,
+      "model": 325.896,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[via.toronto-maintenance-centre.T8]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[via.toronto-maintenance-centre.T8]",
+      "spec": 29.4,
+      "model": 29.4,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[via.toronto-maintenance-centre.T8]",
+      "spec": 325.896,
+      "model": 325.896,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[via.toronto-maintenance-centre.T9]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[via.toronto-maintenance-centre.T9]",
+      "spec": -36.75,
+      "model": -36.75,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[via.toronto-maintenance-centre.T9]",
+      "spec": 325.896,
+      "model": 325.896,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[via.toronto-maintenance-centre.T10]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[via.toronto-maintenance-centre.T10]",
+      "spec": 36.75,
+      "model": 36.75,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[via.toronto-maintenance-centre.T10]",
+      "spec": 325.896,
+      "model": 325.896,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[via.toronto-maintenance-centre.T11]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[via.toronto-maintenance-centre.T11]",
+      "spec": -44.1,
+      "model": -44.1,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[via.toronto-maintenance-centre.T11]",
+      "spec": 325.896,
+      "model": 325.896,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[via.toronto-maintenance-centre.T12]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[via.toronto-maintenance-centre.T12]",
+      "spec": 44.1,
+      "model": 44.1,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[via.toronto-maintenance-centre.T12]",
+      "spec": 325.896,
+      "model": 325.896,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[via.toronto-maintenance-centre.T13]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[via.toronto-maintenance-centre.T13]",
+      "spec": -51.45,
+      "model": -51.45,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[via.toronto-maintenance-centre.T13]",
+      "spec": 325.896,
+      "model": 325.896,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[via.toronto-maintenance-centre.T14]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[via.toronto-maintenance-centre.T14]",
+      "spec": 51.45,
+      "model": 51.45,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[via.toronto-maintenance-centre.T14]",
+      "spec": 325.896,
+      "model": 325.896,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[via.toronto-maintenance-centre.T15]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[via.toronto-maintenance-centre.T15]",
+      "spec": -58.8,
+      "model": -58.8,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[via.toronto-maintenance-centre.T15]",
+      "spec": 325.896,
+      "model": 325.896,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    }
+  ],
+  "sources": [
+    "metrolinx-rmf-std-001",
+    "wikipedia-via-tmc"
+  ],
+  "licence": "CC-BY-NC-SA-4.0",
+  "copyright": "(c) 2026 Tophacks",
+  "attribution": "RailwayAssets by Tophacks - https://github.com/Tophacks/railwayassets (CC BY-NC-SA 4.0)",
+  "commercial_use": "Not permitted without a separate written licence from Tophacks (COMMERCIAL-LICENSING.md).",
+  "branding": "No trademarks, wordmarks or logos reproduced; blank signage only.",
+  "validation": {
+    "visual": "AWAITING VISUAL REVIEW",
+    "geometric": "GENERATED",
+    "physical": "NOT STARTED"
+  },
+  "known_limitations": [
+    "Track counts, spacing (apart from the sourced 7.35 m service-road value), frog number, radii and lengths are assumptions; the real yard differs.",
+    "Turnouts are drawn as S-curves with a curvature step (planning geometry), not turnout components with frogs and switches.",
+    "Facilities are generic sheds, a wash portal and a fuel stand; no real building outlines.",
+    "No photograph or map was used; do not treat the geometry as a depiction.",
+    "Signs are blank; no operator logos or lettering.",
+    "Not modelled: the wye; Islington Avenue flyover that bisects the yard; training complex; wheel lathe and other shops not verified in a retrieved source; signalling and interlocking; crossovers and the real turnout ladder; buildings other than generic sheds; roads, parking and the exact yard outline; grades and drainage; overhead/wayside power equipment details"
+  ],
+  "generated_utc": "2026-12-07T14:17:02+00:00",
+  "blender": "5.3.0"
+}

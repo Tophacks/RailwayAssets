@@ -91,3 +91,5 @@ Their renders were inspected by the generating agent and compared side-by-side w
   where bogie parts set the reach (see HANDOFFS H-002).
 * Evidence classes for every station parameter: `specifications/stations/evidence_registry.json` (no class-1 as-built measurement exists).
 * Union schematic: geometry self-consistency tests only (`tests/infrastructure/test_union_*.py`); dimensions are assumed.
+* Yards: geometry tests (frog angle, S-curve closure, built ballast at each track end) and a planning model (capacity, route, greedy service plan) with unit tests; **kinematic and static only,
+  NOT EMPIRICALLY VALIDATED**; track plans are assumed and not compared with any as-built layout. Stations (42 further): self-consistency checks only.

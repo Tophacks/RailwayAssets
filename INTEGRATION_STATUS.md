@@ -13,3 +13,6 @@ live state. The lead integration session owns this file.
 | C | Rolling stock | approved SCV-42 / Venture coach / cab car unchanged (digests checked by station tests) |
 | coordination | Registry rows for Brampton | OPEN with integration (H-001) |
 | A | Spec-driven stations: 9 Kitchener-line + 6 Lakeshore (`station_generic.py`, `build_station_generic.py`) | GENERATED, AWAITING VISUAL REVIEW; arrangement assumed from counts (OI-9); registry rows pending (H-007) |
+| Spec-driven GTA stations: 42 more (Lakeshore, Barrie, Richmond Hill, Stouffville, Milton lines) | GENERATED (AWAITING VISUAL REVIEW; layouts assumed, not surveyed) |
+| GO and VIA yards (8): specs, planning model, GLB LOD0-2, renders | GENERATED (AWAITING VISUAL REVIEW; track plan assumed; facts sourced) |
+| Not built: Kennedy, Acton, Courtice, Bowmanville; other layovers | NOT STARTED |

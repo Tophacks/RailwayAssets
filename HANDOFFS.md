@@ -52,3 +52,20 @@ Same shape as H-001 for each of: gta.bloor, gta.weston, gta.etobicoke-north, gta
 gta.kitchener, gta.guildwood, gta.oakville, gta.aldershot, gta.oshawa, gta.burlington, gta.pickering (spec `specifications/stations/<id>.json`,
 metadata `assets/stations/<id>/metadata.json`, glb `exports/glb/stations/<id>.lod{0,1,2}.glb`, status AWAITING VISUAL REVIEW, engineering PROVISIONAL, NOT VALIDATED, kind station,
 note "layout from platform/track counts; arrangement assumed"). Also gta.toronto-union (schematic, IN PROGRESS, no metadata.json yet).
+
+## H-008 stations -> integration: register 42 further GTA stations
+Status: OPEN
+Same shape as H-007 for: gta.exhibition, mimico, long-branch, port-credit, clarkson, bronte, appleby, danforth, scarborough, eglinton, rouge-hill, ajax, whitby, downsview-park,
+rutherford, maple, king-city, aurora, newmarket, east-gwillimbury, bradford, oriole, old-cummer, langstaff, richmond-hill, gormley, agincourt, milliken, unionville, centennial, markham,
+mount-joy, stouffville, old-elm, kipling, dixie, cooksville, erindale, streetsville, meadowvale, lisgar, milton (all `gta.<key>`).
+
+## H-009 stations -> integration: register 8 yards
+Status: OPEN
+For each of go.willowbrook-rmf, go.whitby-rmf, via.toronto-maintenance-centre, go.bathurst-north-yard, go.don-yard, go.barrie-layover, go.georgetown-layover, go.heritage-road-layover:
+spec `specifications/stations/yards/<id>.json`, metadata `assets/stations/yards/<id>/metadata.json` (category "yard"), glb `exports/glb/stations/yards/<id>.lod{0,1,2}.glb`, status AWAITING
+VISUAL REVIEW, engineering PROVISIONAL, NOT VALIDATED. The schema's category is a free string; decide whether "yard" needs a registry kind.
+
+## H-010 stations -> rolling stock/physics: yard moves
+Status: OPEN
+The yard service model uses unit lengths only (353.321 m GO 12-car from MX-RMF-STD-001; 6 x 25.908 m assumed for VIA). Locomotive and car vehicles for GO would let yards be populated; no
+dynamics (acceleration, braking, coupling) is modelled.
