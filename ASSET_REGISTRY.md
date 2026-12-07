@@ -12,3 +12,6 @@ Machine-readable: `assets/manifest.json`. Per-asset metadata: `assets/vehicles/<
 ## Open discrepancies
 * **D-1** Resolved for model inputs: coach 50.8 t and cab car 50,802 kg, both founder-confirmed (2026-12-06).
   The published trainset weight (524.9 t) is still not reproduced by them and is recorded, not used.
+
+| track.turnout-up-no8-136lb-lh / -no15-136-141lb-lh / -no20-136-141lb-lh | turnouts | — | generators/infrastructure/track/turnout_model.py | AWAITING VISUAL REVIEW | GENERATED | partly ESTIMATED | UP standard drawings (not AREMA); docs/TRACK_AND_SIGNALLING.md |
+| signal.generic-mast-3 / signal.generic-dwarf-2 | signals | — | generators/infrastructure/signals/signal_model.py | AWAITING VISUAL REVIEW | GENERATED | ESTIMATED | generic, unbranded |

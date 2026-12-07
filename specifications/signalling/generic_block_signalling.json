@@ -1,0 +1,27 @@
+{
+  "schema_version": "0.1.0",
+  "name": "Generic four-aspect block signalling (simplified)",
+  "status": "IN PROGRESS",
+  "basis": "GENERIC. Not derived from any railway rulebook; no CROR or operator rule text was used. Colours follow common practice only.",
+  "aspects": {
+    "STOP": 0,
+    "RESTRICTING": 1,
+    "APPROACH": 2,
+    "ADVANCE_APPROACH": 3,
+    "CLEAR": 4
+  },
+  "rules": {
+    "R1": "A signal shows STOP unless the section it protects is unoccupied and (if it is a controlled signal) a route from it is set and locked.",
+    "R2": "Next signal STOP -> this signal APPROACH.  Next signal RESTRICTING or APPROACH -> ADVANCE_APPROACH.  Next signal ADVANCE_APPROACH or CLEAR -> CLEAR.  (Cascade: each signal reports one more block of margin.)",
+    "R3": "A route that uses a switch in its reverse (diverging) position shows at most RESTRICTING, with the route's speed limit.",
+    "R4": "A controlled signal returns to STOP as soon as any section of its route is occupied; the route stays locked until released with no occupied section.",
+    "R5": "Switches in a locked route cannot move; a switch cannot move while any track section meeting at it is occupied.",
+    "R6": "Two routes conflict if they need one switch in different positions, share a track section, or cross at a diamond; conflicting routes cannot be set at the same time.",
+    "R7": "A signal whose next signal is unknown is treated as protecting a STOP (end of known track)."
+  },
+  "signal_model_dimensions": "ESTIMATED from typical lineside signal proportions, not from a drawing; see generators/infrastructure/signals/signal_model.py DIMENSIONS and assets/track/signal.*/metadata.json",
+  "blocked": [
+    "Operator rulebook aspect names and meanings (rulebook text not available)",
+    "Diverging-route speed limits (supplied by the designer per route; no value is assumed)"
+  ]
+}

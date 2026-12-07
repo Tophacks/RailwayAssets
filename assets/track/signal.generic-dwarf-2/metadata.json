@@ -1,0 +1,216 @@
+{
+  "schema_version": "0.1.0",
+  "asset_id": "signal.generic-dwarf-2",
+  "name": "Generic colour-light signal (dwarf, 2 lamps) - unbranded",
+  "category": "signal",
+  "prototype_manufacturer": "generic (no manufacturer)",
+  "operator": "generic (unbranded)",
+  "model_version": "0.1.0",
+  "status": "AWAITING VISUAL REVIEW",
+  "status_note": "Generated and rendered; not founder approved.",
+  "dimensions": {
+    "length": 0.705,
+    "width": 0.6,
+    "height": 1.38
+  },
+  "track_gauge": 1.435,
+  "coordinate_system": {
+    "units": "m",
+    "forward": "+X (Blender) = straight route / direction of travel; glTF +X",
+    "up": "+Z (Blender); glTF +Y",
+    "origin": "see sockets; top of rail",
+    "reference": "docs/COORDINATES.md"
+  },
+  "lods": [
+    {
+      "level": 0,
+      "triangles": 424,
+      "file": "exports/glb/track/signal.generic-dwarf-2.lod0.glb",
+      "bytes": 26872,
+      "sha256": "4129094efe723fa61cce764748bdb67c5957e3f6b5e99b9f2d9c3b28182d8dff",
+      "content_digest": "7f7a9665c0cc125c5397da84f2f31e83c09a313baa9f2b70f650fb4bda5f952d",
+      "bbox_min": [
+        -0.405,
+        -0.3,
+        -0.2
+      ],
+      "bbox_max": [
+        0.3,
+        0.3,
+        1.38
+      ]
+    },
+    {
+      "level": 1,
+      "triangles": 184,
+      "file": "exports/glb/track/signal.generic-dwarf-2.lod1.glb",
+      "bytes": 15128,
+      "sha256": "7b5784a1aabd58003f7aeceb04123cb47a5c4ed89b681d978e7cb88e0a303fba",
+      "content_digest": "e184d1a1a40cc0c959a958a42259d86bdbaba75815664c4c27c912c9cbf603df",
+      "bbox_min": [
+        -0.405,
+        -0.3,
+        -0.2
+      ],
+      "bbox_max": [
+        0.3,
+        0.3,
+        1.38
+      ]
+    },
+    {
+      "level": 2,
+      "triangles": 88,
+      "file": "exports/glb/track/signal.generic-dwarf-2.lod2.glb",
+      "bytes": 9788,
+      "sha256": "21a8e589f13fe2dae27835d77cc35545ef5bfc7b1cd0ed79c0a69ef5c1ecd69f",
+      "content_digest": "cd1f39c605d90817bf9d7fcb73e9dd549dc8fbf13cd5027f4b195b96f05b4716",
+      "bbox_min": [
+        -0.3,
+        -0.3,
+        -0.2
+      ],
+      "bbox_max": [
+        0.3,
+        0.3,
+        1.38
+      ]
+    }
+  ],
+  "materials": [
+    "base",
+    "head",
+    "hood",
+    "ladder",
+    "lamp_red",
+    "lamp_yellow",
+    "mast",
+    "plate"
+  ],
+  "components": [
+    {
+      "id": "signal_generic-dwarf-2",
+      "kind": "signal"
+    }
+  ],
+  "sockets": [
+    {
+      "id": "foot",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "note": "lineside foot, y = 0 in the asset; place at y = offset from the track centre"
+    },
+    {
+      "id": "default_offset",
+      "position": [
+        0.0,
+        3.2,
+        0.0
+      ],
+      "note": "ESTIMATED default lineside offset (m)"
+    }
+  ],
+  "physical_spec": "signalling/ (aspects: signalling/aspects.py)",
+  "generator": "generators/infrastructure/signals/signal_model.py",
+  "build_script": "scripts/build_track_models.py",
+  "dimension_checks": [
+    {
+      "name": "head_centre_height",
+      "spec": 0.95,
+      "model": 1.38,
+      "tolerance": 0.6,
+      "passed": true,
+      "note": "ESTIMATED design value; model top is head centre + half head"
+    },
+    {
+      "name": "default_offset_outside_clearance_envelope_above_1219mm",
+      "spec": 2.591,
+      "model": 2.9,
+      "tolerance": 0.0,
+      "passed": true,
+      "note": "Metrolinx GTS-3004 (superseded copy) tangent-track envelope 2591 mm; secondary source"
+    }
+  ],
+  "sources": [
+    "standard-gauge"
+  ],
+  "licence": "CC-BY-NC-SA-4.0",
+  "copyright": "(c) 2026 Tophacks",
+  "attribution": "RailwayAssets by Tophacks - https://github.com/Tophacks/railwayassets (CC BY-NC-SA 4.0)",
+  "commercial_use": "Not permitted without a separate written licence from Tophacks (COMMERCIAL-LICENSING.md).",
+  "branding": "No logos, wordmarks or operator marks; generic unbranded geometry.",
+  "validation": {
+    "visual": "AWAITING VISUAL REVIEW",
+    "geometric": "GENERATED",
+    "physical": "NOT STARTED"
+  },
+  "known_limitations": [
+    "Generic design; no operator drawing used. All dimensions are ESTIMATED (generators/infrastructure/signals/signal_model.py DIMENSIONS).",
+    "Lamps are separate materials (lamp_red/lamp_yellow/lamp_green) exported in the OFF state; set emission at runtime. 'On' finishes are in the metadata.",
+    "No number plates (blank only), no ladder detail at LOD2, no foundation below ground."
+  ],
+  "generated_utc": "2026-12-07T01:14:30+00:00",
+  "blender": "5.3.0",
+  "lamp_states": {
+    "lamp_red": {
+      "on": {
+        "color": [
+          0.6,
+          0.02,
+          0.01
+        ],
+        "metallic": 0.0,
+        "roughness": 0.2,
+        "emission": [
+          1.0,
+          0.03,
+          0.01
+        ],
+        "emission_strength": 30.0
+      },
+      "off": {
+        "color": [
+          0.2,
+          0.01,
+          0.01
+        ],
+        "metallic": 0.0,
+        "roughness": 0.15
+      }
+    },
+    "lamp_yellow": {
+      "on": {
+        "color": [
+          0.7,
+          0.45,
+          0.02
+        ],
+        "metallic": 0.0,
+        "roughness": 0.2,
+        "emission": [
+          1.0,
+          0.55,
+          0.02
+        ],
+        "emission_strength": 30.0
+      },
+      "off": {
+        "color": [
+          0.22,
+          0.14,
+          0.01
+        ],
+        "metallic": 0.0,
+        "roughness": 0.15
+      }
+    }
+  },
+  "aspect_lamps": {
+    "stop": "lamp_red",
+    "approach": "lamp_yellow",
+    "clear": "lamp_green"
+  }
+}

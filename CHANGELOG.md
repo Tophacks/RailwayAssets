@@ -65,3 +65,6 @@
   comparisons.
 - Browser viewer + L1 physics lab (three.js) with JS↔Python cross-check tests.
 - Experiments A (acceleration), B (braking), D (rail conditions), H (numerical convergence).
+
+## Track network and signalling (claude/turnouts-signalling, unreleased)
+- Added turnout and crossover geometry, track network graph, generic signalling package, turnout and signal models, docs/TRACK_AND_SIGNALLING.md.

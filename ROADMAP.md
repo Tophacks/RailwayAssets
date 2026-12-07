@@ -44,3 +44,7 @@ consists; turnout geometry and terminal/platform infrastructure (Experiment F).
 
 ## Decisions pending from the founder
 * Whether reference photographs may be bundled (currently linked only).
+
+## Track network and signalling (claude/turnouts-signalling)
+* Done (GENERATED): turnout geometry from UP drawings, crossovers, network graph with route chainage, generic interlocking and aspects, turnout and signal GLBs.
+* Next: viewer/physics use of `Route.to_alignment()`; rulebook-specific signalling if text is supplied; No. 20 sheet discrepancy.
