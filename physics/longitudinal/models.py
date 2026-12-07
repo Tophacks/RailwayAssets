@@ -95,7 +95,8 @@ class _TrainBase:
 
     def __init__(self, consist: Consist, alignment, environment: Environment | None = None,
                  s0: float = 0.0, v0: float = 0.0, dt: float = 0.05, integrator: str = "rk4",
-                 curve_model: str = "rockl", adhesion_utilisation: float = 0.95, splitting: str = "strang"):
+                 curve_model: str = "rockl", adhesion_utilisation: float = 0.95, splitting: str = "strang",
+                 curve_scale: float = 1.0):
         self.consist = consist
         self.alignment = alignment
         self.env = environment or Environment()
@@ -106,6 +107,8 @@ class _TrainBase:
             raise ValueError("splitting must be 'strang' or 'lie'")
         self.splitting = splitting
         self.curve_model = curve_model
+        #: multiplier on the empirical curve resistance (uncertainty bounds; 1.0 = model as published)
+        self.curve_scale = curve_scale
         self.adhesion_utilisation = adhesion_utilisation
         self.t = 0.0
         self.controls = Controls()
@@ -175,7 +178,7 @@ class _TrainBase:
             va = vi + vw
             aero = c * va * abs(va) * self.env.air_density / RHO_REF
             aero = max(aero, 0.0) if vi > 0 else 0.0
-            cr = curve_resistance(self._mass[i], 1.0 / abs(curv[i]) if curv[i] else math.inf, self.curve_model)
+            cr = self.curve_scale * curve_resistance(self._mass[i], 1.0 / abs(curv[i]) if curv[i] else math.inf, self.curve_model)
             res[i] += mech + aero + cr
             fb.mechanical += mech; fb.aero += aero; fb.curve += cr
         # friction brakes, limited by adhesion (WSP assumed to hold at the limit)

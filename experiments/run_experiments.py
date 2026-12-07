@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: CC-BY-NC-SA-4.0
 # Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
-"""Reproducible physics experiments A, B, D and H (mandate §43).
+"""Reproducible physics experiments A, B, D, E, G and H (mandate §43), plus the model experiments M1-M3.
 
     .venv/bin/python experiments/run_experiments.py [A B D H]
 
@@ -25,7 +25,9 @@ sys.path[:0] = [str(REPO / "src"), str(REPO)]
 
 import numpy as np  # noqa: E402
 
-from railwayassets.geometry.alignment import Alignment  # noqa: E402
+from railwayassets.geometry.alignment import Alignment, AlignmentBuilder  # noqa: E402
+from railwayassets.geometry.kinematics import vehicle_pose  # noqa: E402
+from railwayassets.physics.lateral import curving as cv  # noqa: E402
 from railwayassets.physics import Consist, Environment, TrainL1, TrainL2  # noqa: E402
 from railwayassets.physics.core.constants import DIESEL_DENSITY  # noqa: E402
 from railwayassets.registry import load_consist  # noqa: E402
@@ -220,6 +222,118 @@ def experiment_h():
                 reference_l1=ref, reference_l2=ref2, meta=meta())
 
 
+# --------------------------------------------------------------------------- E
+SCENARIO_DEFICIENCIES_MM = (50, 75, 100, 150)      # scenario sweep values, NOT limits (no source; BLOCKED for any operator)
+
+
+def curve_alignment(radius, cant, trans=120.0, straight=800.0, limits=None, name="curve"):
+    """Straight - clothoid - arc (to a 180 deg turn) - clothoid - straight, with linear cant ramps along the transitions."""
+    arc = math.pi * radius - trans
+    b = AlignmentBuilder(name).straight(straight).clothoid(trans, to_radius=radius).arc(arc).clothoid(trans, to_radius=math.inf).straight(straight)
+    s1, s2, s3, s4 = straight, straight + trans, straight + trans + arc, straight + 2 * trans + arc
+    b.cant(s1, 0.0).cant(s2, cant).cant(s3, cant).cant(s4, 0.0)
+    for s_, v_ in (limits or []):
+        b.speed_limit(s_, v_)
+    return b.build()
+
+
+def _lap_controller(al, decel=0.4, vcap=120 * KMH, look=1500.0):
+    """Speed-profile follower: target speed = min over the look-ahead of sqrt(limit^2 + 2 b d) (b = scenario braking rate)."""
+    xs = np.arange(0.0, look, 10.0)
+
+    def ctrl(tr):
+        s = tr.position
+        vt = min(min(al.speed_limit(s + d), vcap) ** 2 + 2.0 * decel * d for d in xs) ** 0.5
+        tr.set_reverser(1)
+        err = vt - tr.velocity
+        tr.set_throttle(max(0.0, min(1.0, err / 3.0)))
+        tr.set_train_brake(max(0.0, min(0.6, (-err - 0.5) / 4.0)))
+    return ctrl
+
+
+def _run_curve(al, curve_model="rockl", curve_scale=1.0, dt=0.1):
+    c = consist(4, 1)
+    tr = TrainL1(c, al, Environment(), s0=0.0, dt=dt, integrator="rk4", curve_model=curve_model, curve_scale=curve_scale)
+    ctrl = _lap_controller(al)
+    vmax_curve = 0.0
+    a_lat_max = 0.0
+    end = al.length - 1.0
+    while tr.position < end and tr.t < 3000.0:
+        ctrl(tr)
+        tr.step()
+        p = al.at(tr.position)
+        if abs(p.curvature) > 0:
+            vmax_curve = max(vmax_curve, tr.velocity)
+            a_lat_max = max(a_lat_max, abs(cv.passenger_lateral_acceleration(tr.velocity, 1.0 / abs(p.curvature), p.cant)))
+    e = tr.energy()
+    return dict(time_s=round(tr.t, 1), fuel_L=round(e["fuel_mass"] / DIESEL_DENSITY * 1000, 2),
+                curve_resistance_energy_MJ=round(e["curve_resistance"] / 1e6, 2), wheel_energy_MJ=round(e["traction"] / 1e6, 1),
+                max_speed_in_curve_kmh=round(vmax_curve * 3.6, 1), max_lateral_acc_m_s2=round(a_lat_max, 3))
+
+
+def experiment_e():
+    c = consist(4, 1)
+    m_set = c.mass
+    # E1: curve resistance of the standard set vs radius, models and uncertainty envelope
+    e1 = []
+    for R in (76.0, 190.0, 300.0, 600.0, 1000.0, 2000.0):
+        env = cv.curve_resistance_envelope(m_set, R)
+        e1.append(dict(radius_m=R, rockl_kN=env["rockl"] / 1e3, arema_kN=env["arema"] / 1e3,
+                       envelope_low_kN=env["low"] / 1e3, envelope_high_kN=env["high"] / 1e3,
+                       rockl_N_per_kN=1000 * env["rockl"] / (m_set * 9.80665),
+                       pct_of_locomotive_te_max=100 * env["rockl"] / 290e3))
+    # E2: speed limits from cant (scenario cant deficiency values)
+    e2 = []
+    for R in (190.0, 600.0, 1000.0, 2000.0):
+        for cant in (0.05, 0.10, 0.15):
+            row = dict(radius_m=R, cant_mm=int(cant * 1000), balance_speed_kmh=round(cv.balance_speed_exact(R, cant) * 3.6, 1))
+            for d in SCENARIO_DEFICIENCIES_MM:
+                v = cv.speed_for_deficiency(R, cant, d / 1000)
+                row[f"v_at_def_{d}mm_kmh"] = round(v * 3.6, 1)
+            v100 = cv.speed_for_deficiency(R, cant, 0.1)
+            row["lateral_acc_at_def_100mm_m_s2"] = round(cv.passenger_lateral_acceleration(v100, R, cant), 3)
+            e2.append(row)
+    # E3: articulation through vehicle_pose
+    e3 = []
+    for vname, spec_id in (("SCV-42", "via-rail.siemens-scv42"), ("Venture coach / cab car", "via-rail.siemens-venture-coach")):
+        from railwayassets.registry import load_vehicle_spec
+        sp = load_vehicle_spec(spec_id)
+        tc = sp.get("geometry.truck_centres")
+        for R in (76.0, 190.0, 600.0):
+            if sp.has("geometry.minimum_curve_radius") and R < sp.get("geometry.minimum_curve_radius"):
+                continue
+            al = AlignmentBuilder("a").straight(50).clothoid(60, to_radius=R).arc(1500).build()
+            s = 50 + 60 + 400.0
+            pose = vehicle_pose(al, s, tc, 0.5)
+            e3.append(dict(vehicle=vname, truck_centres_m=tc, radius_m=R,
+                           bogie_yaw_deg=round(math.degrees(abs(pose.bogie_yaw_relative[0])), 4),
+                           bogie_yaw_closed_form_deg=round(math.degrees(cv.bogie_yaw_on_arc(R, tc)), 4),
+                           mid_chord_offset_mm=round(cv.mid_chord_offset(R, tc) * 1000, 1)))
+    # E4: a run through a 600 m curve with cant-derived speed limits (deficiency 100 mm = scenario value)
+    base = curve_alignment(600.0, 0.10)
+    lim = cv.cant_speed_limits(base, 0.10, v_cap=120 * KMH, step=5.0)
+    al = curve_alignment(600.0, 0.10, limits=lim)
+    e4 = []
+    for label, kw in (("no curve resistance", dict(curve_model="none")), ("Rockl (default)", dict()),
+                      ("AREMA", dict(curve_model="arema")), ("Rockl x0.5 (low bound)", dict(curve_scale=0.5)),
+                      ("Rockl x1.5 (high bound)", dict(curve_scale=1.5))):
+        r = _run_curve(al, **kw)
+        e4.append(dict(case=label, **r))
+    note = ("Curving and ride, quasi-static. E1: curve resistance of the standard set by two published empirical formulae and an "
+            "envelope of +/-50 % (literature scatter; an indication of how weakly they constrain the answer, not a confidence interval). "
+            "E2: speed from cant for a SWEEP of cant deficiency values (50-150 mm). These are scenario values, not limits: "
+            "no regulatory or operator limit has been sourced, so the real limit for any line is BLOCKED. Centre of gravity height, "
+            "roll stiffness and any tilt capability of the Venture are unknown, so no rollover or comfort-index claim is made. "
+            "E3: bogie yaw relative to the body and mid-chord offset from geometry.kinematics.vehicle_pose compared with closed forms "
+            "(pivots at +/- truck_centres/2 in chainage). E4: one 180-degree turn (R 600 m, 120 m transitions, 100 mm cant, ramped "
+            "linearly along the transitions) driven by a speed follower that respects speed limits derived from cant at a 100 mm "
+            "deficiency (scenario) with a 0.4 m/s^2 braking look-ahead (scenario); limits apply to the front of the train. "
+            "Curve resistance bounds use curve_scale 0.5/1.5 on the Rockl formula.")
+    return dict(id="E", title="Curving and ride", note=note, results_curve_resistance=e1, results_speed_from_cant=e2,
+                results_articulation=e3, results_curve_run=e4, speed_limit_profile=[(round(a, 1), round(v * 3.6, 1)) for a, v in lim],
+                meta=meta())
+
+
 # --------------------------------------------------------------------------- output
 def _md_table(rows):
     if not rows:
@@ -242,7 +356,7 @@ def write(res, plots=None):
     (OUT / f"experiment_{res['id']}.json").write_text(json.dumps(res, indent=2, default=float))
     md = [f"# Experiment {res['id']} — {res['title']}", "", f"_Generated by `experiments/run_experiments.py`._", "",
           res["note"], ""]
-    for k in ("results", "results_l1", "results_l2"):
+    for k in [k for k in res if k.startswith("results")]:
         if k in res:
             md += [f"## {k}", "", _md_table(res[k]), ""]
     md += ["", "> " + res["meta"]["disclaimer"]]
@@ -283,9 +397,11 @@ def main(which):
         write(experiment_b()); print("B done", round(time.time() - t0, 1))
     if "D" in which:
         write(experiment_d()); print("D done", round(time.time() - t0, 1))
+    if "E" in which:
+        write(experiment_e()); print("E done", round(time.time() - t0, 1))
     if "H" in which:
         r = experiment_h(); write(r); plot_h(r); print("H done", round(time.time() - t0, 1))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or ["A", "B", "D", "H"])
+    main(sys.argv[1:] or ["A", "B", "D", "E", "H"])

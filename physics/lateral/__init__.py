@@ -35,3 +35,6 @@ def equilibrium_speed(curvature: float, cant: float) -> float:
     if curvature == 0:
         return math.inf
     return math.sqrt(G * abs(cant) / (RAIL_CENTRE_DISTANCE * abs(curvature)))
+
+from .curving import (balance_speed_exact, speed_for_deficiency, required_cant, passenger_lateral_acceleration,  # noqa: E402
+                      cant_speed_limits, curve_resistance_envelope, mid_chord_offset, bogie_yaw_on_arc)
