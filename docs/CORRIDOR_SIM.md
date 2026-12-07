@@ -60,3 +60,11 @@ The founder states the platform nearest the main building (Track 1) is level-boa
 
 ## Update: Ottawa double berthing
 Founder-observed practice, implemented as an assumed rule (`cp.berth2`, `corridor/engine.py` `track_candidates`). A set at the far end blocks the one behind it from leaving first: the rear (near) set can leave, the front set waits. Scenario `ottawa-double-berth`: five stabled sets fill every track, the arrival stands about 248 m behind one of them (near half), 0 overlaps. Which tracks and times VIA really uses are not modelled.
+
+## Ottawa ladder and yard: what NRWN shows (no model change yet)
+`scripts/extract_ottawa_terminal_nrwn.py` extracts every NRWN track within 2.5 km of the station into `references/corridor/nrwn_ottawa_terminal.geojson` (OGL-Canada, ±10 m, 2016/17). Overlay with the modelled tracks: `docs/ottawa_nrwn_overlay.png` (black = model, red = Yard, blue = Siding, green = Main).
+- Features: 8 "Yard / Ottawa Terminal" fragments, 1 "Siding / Ottawa Terminal" (about 1.3 km, running alongside), 8 Main fragments; every segment has NUMTRACKS = 1, so the number of parallel tracks cannot be read from NRWN.
+- The yard fan starts about 280 m west of the station point and spreads over roughly 600 m, about the same place as the modelled throat (window starts 300 m west). Its lateral spread (about 60 m) is wider than the five modelled platform tracks (about 33 m), so NRWN suggests more tracks than the five platform tracks (yard / stabling), count unknown.
+- Beyond about 600 m east of the station the real main line curves away to the south-east; the modelled tracks stay straight (the ASSUMED extension), so they drift about 150 m from NRWN at their east end. This only affects the empty tail east of the platforms.
+- The model's platforms start about 180 m east of the station point; where the real platforms lie relative to the building is not sourced.
+Not changed because nothing here gives a track count, positions or switch layout. Needed from the founder: how many yard/stabling tracks exist and which platform tracks they continue from; where the platforms sit relative to the building; where the double berths are.

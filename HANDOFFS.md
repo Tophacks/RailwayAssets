@@ -82,3 +82,7 @@ Corridor demo is ready for static hosting (`corridor_demo/` + `corridor_demo/dat
 ## H-026 corridor -> founder: Ottawa double-berthing rule
 Status: OPEN
 Double berthing is implemented from the founder's observation (assumed rule, docs/CORRIDOR_SIM.md). Needed to source it: which tracks, which sets (stabled vs in service), departure order, times. No VIA document found.
+
+## H-027 corridor -> founder: Ottawa ladder and yard layout inputs
+Status: OPEN
+NRWN evidence is in docs/CORRIDOR_SIM.md ("Ottawa ladder and yard") and docs/ottawa_nrwn_overlay.png. Please tell me: number of yard/stabling tracks and which platform tracks they continue from; where the platforms sit relative to the building; which tracks hold double berths. Then I will rebuild the Ottawa CP.
