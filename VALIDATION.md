@@ -143,4 +143,4 @@ Closed-form and drawing-table checks only (frog angle to 5″; spread tables No.
 | Standard track segment | GLB bounds, rail centres, gauge, tie pitch vs the section spec (tests/assets/test_track_segment.py) | software validated; generic dimensions, not empirically validated |
 | Browser physics profiles and payload | JS = Python with grade profile, curve, speed limits, payload, cab-car leading (tests/viewer/test_js_profile_payload.py) | software validated; not empirically validated |
 | Corridor alignment fit | p95 deviation 1.4 m, max 7.2 m vs NRWN centre-line (tests/corridor) | software validated; NRWN ±10 m, no ORWN comparison |
-| Corridor simulation | no edge overlaps, stops within 3 m, meets at loops, fleet staging (tests/corridor, experiments/results/corridor_sim.md) | software simulated; not compared with real operations; browser demo not run in a browser |
+| Corridor simulation | no edge overlaps, stops within 3 m, meets at loops, fleet staging (tests/corridor, experiments/results/corridor_sim.md) | software simulated; not compared with real operations; browser demo smoke-tested in headless Chromium only |

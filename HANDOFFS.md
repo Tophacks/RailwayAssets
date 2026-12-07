@@ -72,5 +72,9 @@ Status: OPEN
 Read docs/CORRIDOR_INTEGRATION.md (geometry/run schemas, Python API, research hooks). TransitOps was not modified.
 
 ## H-024 corridor -> anyone: browser demo untested
+Status: PARTLY CLOSED
+Smoke-tested in headless Chromium (software GL): loads, 12/12 GLBs, no errors. Still needs a check on a real GPU/browser.
+
+## H-025 corridor -> founder: website publication
 Status: OPEN
-corridor_demo/ was only syntax-checked; open it in a browser (serve the repo root) and report the Diagnostics panel output.
+Corridor demo is ready for static hosting (`corridor_demo/` + `corridor_demo/data/` + `exports/glb/` + `exports/glb/stations/`; no server code). Pushing it to Tophacks/personal-website was blocked: attaching that repository was refused by the permission classifier. Decide target path in the site and allow the repository attach.

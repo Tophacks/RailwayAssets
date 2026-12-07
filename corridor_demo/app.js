@@ -276,7 +276,7 @@ function drawSchematic() {
     g2.fillStyle = col; g2.fillRect(x - 151 / (L + 1500) * (W - 48) * (up < 0 ? 1 : 0), H / 2 + (up < 0 ? -26 : 12), Math.max(10, 151 / (L + 1500) * (W - 48)), 12);
     g2.fillStyle = "#e6ebf0"; g2.fillText(`${id} ${(p.v * 3.6).toFixed(0)} km/h`, x + 2, H / 2 + (up < 0 ? -30 : 36));
   }
-  g2.fillStyle = "#9fb0c0"; g2.fillText(`t = ${fmt(T)}`, W - 90, 14);
+  g2.fillStyle = "#9fb0c0"; g2.fillText(`t = ${fmt(T)}`, W / 2 - 30, 14);
 }
 const fmt = (t) => `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 

@@ -44,7 +44,7 @@ Control points (CPs) own a section each. A train asks for a *hop*: a route from 
 .venv/bin/python scripts/run_corridor_sim.py meet service-4 ottawa-staging single-train
 .venv/bin/python -m pytest tests/corridor -q
 ```
-Demo: serve the repository root with any static file server (for example `python -m http.server 8000`) and open `/corridor_demo/index.html`. The page lists WebGL, asset and render problems in its Diagnostics panel instead of a black screen; the schematic and event timeline keep working without WebGL. **The browser demo was only syntax-checked (`node --check`): it has not been run in a browser in this session**, because starting a local web server was refused by the session's permission classifier. Treat it as untested until someone opens it.
+Demo: serve the repository root with any static file server (for example `python -m http.server 8000`) and open `/corridor_demo/index.html`. The page lists WebGL, asset and render problems in its Diagnostics panel instead of a black screen; the schematic and event timeline keep working without WebGL. **Browser check (headless Chromium, software GL, files served by request interception):** the `meet` run loads, WebGL initialises, 12/12 GLBs load, 0 page errors, and the free, overhead, trackside and follow cameras plus schematic and timeline render. Not tested: real GPU performance, other browsers, long-session memory, the `service-4`/`ottawa-staging` runs in the UI.
 
 ## Requests to other sessions
 - **TransitOps**: see `docs/CORRIDOR_INTEGRATION.md`.
