@@ -65,3 +65,11 @@
   comparisons.
 - Browser viewer + L1 physics lab (three.js) with JS↔Python cross-check tests.
 - Experiments A (acceleration), B (braking), D (rail conditions), H (numerical convergence).
+
+### Added — stations
+- Parametric GTA station kit (`generators/infrastructure/station_kit.py`, `station_layout.py`): platforms with tactile edge strip, canopies,
+  shelters, stairs, ramps, elevators, entrance buildings, tunnels, footbridges, fences, light poles, blank signs and parking edges, placed on a
+  `geometry.Alignment` so they follow curves.
+- Brampton GO / VIA baseline station `gta.brampton` (AWAITING VISUAL REVIEW): spec with per-value status and sources, LOD0-2 GLB exports,
+  metadata, review renders including the approved Venture trainset at the platform, platform-edge gap report (kinematic only), tests.
+- Sources: Metrolinx Level Boarding Part 1 Rev 01, GTS-3004 sheet 2, DS-04 v2.0 (values cited, documents not redistributed).
