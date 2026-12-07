@@ -8,6 +8,7 @@
 - `specifications/stations/via-rail.ottawa-station-generic.json` (+ `schemas/station-spec.schema.json`): layout facts sourced from one
   article; every dimension ESTIMATED with its method; real lengths, heights, assignments and building dimensions BLOCKED.
 - Sources `wikipedia-ottawa-station`, `commons-ottawa-station-category`; photo list `references/ottawa-station/photos.json` (linked only).
+- Functional model `generators/stations/ottawa_function.py` + `scripts/build_station_function.py` → `functional.json` (routes, boarding step/gap vs the approved coach, berths); GLBs unchanged.
 - `tests/stations/test_ottawa.py` (15 tests incl. platform-edge clearance against the approved coach). Notes: `docs/STATIONS_OTTAWA.md`.
 ### Changed — numerical accuracy (Experiment H finding)
 - L1/L2 step with Strang splitting of actuator and mechanical updates (`splitting="strang"`, default; `"lie"`

@@ -1,0 +1,571 @@
+{
+ "asset_id": "via-rail.ottawa-station-generic",
+ "status": "GENERATED",
+ "note": "ESTIMATED inputs and assumed speeds; compares design options, not real passenger flow; no accessibility standard applied.",
+ "graph": {
+  "nodes": {
+   "entrance": [
+    0.0,
+    -58.78,
+    0.0
+   ],
+   "ramp_top": [
+    -10.018420528733444,
+    -34.515901134525805,
+    -0.76
+   ],
+   "walkway_start": [
+    0.0,
+    -31.380000000000003,
+    -4.8
+   ],
+   "walk_S1": [
+    0.0,
+    -18.28,
+    -4.8
+   ],
+   "stair_S1": [
+    0.0,
+    -18.28,
+    1.22
+   ],
+   "walk_I1": [
+    0.0,
+    -4.76,
+    -4.8
+   ],
+   "stair_I1": [
+    0.0,
+    -4.76,
+    0.15
+   ],
+   "walk_I2": [
+    0.0,
+    4.76,
+    -4.8
+   ],
+   "stair_I2": [
+    0.0,
+    4.76,
+    0.15
+   ],
+   "walk_I3": [
+    0.0,
+    14.280000000000001,
+    -4.8
+   ],
+   "stair_I3": [
+    0.0,
+    14.280000000000001,
+    0.15
+   ],
+   "elev_I1": [
+    9.0,
+    -4.76,
+    0.15
+   ],
+   "elevfoot_I1": [
+    9.0,
+    -4.76,
+    -4.8
+   ],
+   "elev_I2": [
+    9.0,
+    4.76,
+    0.15
+   ],
+   "elevfoot_I2": [
+    9.0,
+    4.76,
+    -4.8
+   ],
+   "elev_I3": [
+    9.0,
+    14.280000000000001,
+    0.15
+   ],
+   "elevfoot_I3": [
+    9.0,
+    14.280000000000001,
+    -4.8
+   ]
+  },
+  "edges": [
+   {
+    "a": "entrance",
+    "b": "ramp_top",
+    "length": 26.262,
+    "time": 21.89,
+    "kind": "walk",
+    "accessible": true
+   },
+   {
+    "a": "ramp_top",
+    "b": "walkway_start",
+    "length": 48.499,
+    "time": 40.42,
+    "kind": "ramp",
+    "accessible": true
+   },
+   {
+    "a": "walk_S1",
+    "b": "stair_S1",
+    "length": 12.134,
+    "time": 10.11,
+    "kind": "stairs",
+    "accessible": false
+   },
+   {
+    "a": "walk_I1",
+    "b": "stair_I1",
+    "length": 9.977,
+    "time": 8.31,
+    "kind": "stairs",
+    "accessible": false
+   },
+   {
+    "a": "walk_I2",
+    "b": "stair_I2",
+    "length": 9.977,
+    "time": 8.31,
+    "kind": "stairs",
+    "accessible": false
+   },
+   {
+    "a": "walk_I3",
+    "b": "stair_I3",
+    "length": 9.977,
+    "time": 8.31,
+    "kind": "stairs",
+    "accessible": false
+   },
+   {
+    "a": "walkway_start",
+    "b": "walk_S1",
+    "length": 13.1,
+    "time": 10.92,
+    "kind": "walkway",
+    "accessible": true
+   },
+   {
+    "a": "walk_S1",
+    "b": "walk_I1",
+    "length": 13.52,
+    "time": 11.27,
+    "kind": "walkway",
+    "accessible": true
+   },
+   {
+    "a": "walk_I1",
+    "b": "walk_I2",
+    "length": 9.52,
+    "time": 7.93,
+    "kind": "walkway",
+    "accessible": true
+   },
+   {
+    "a": "walk_I2",
+    "b": "walk_I3",
+    "length": 9.52,
+    "time": 7.93,
+    "kind": "walkway",
+    "accessible": true
+   },
+   {
+    "a": "walk_I1",
+    "b": "elevfoot_I1",
+    "length": 9.0,
+    "time": 7.5,
+    "kind": "elevator_spur_assumed",
+    "accessible": true
+   },
+   {
+    "a": "elevfoot_I1",
+    "b": "elev_I1",
+    "length": 4.95,
+    "time": 34.9,
+    "kind": "elevator",
+    "accessible": true
+   },
+   {
+    "a": "elev_I1",
+    "b": "stair_I1",
+    "length": 9.0,
+    "time": 7.5,
+    "kind": "walk",
+    "accessible": true
+   },
+   {
+    "a": "walk_I2",
+    "b": "elevfoot_I2",
+    "length": 9.0,
+    "time": 7.5,
+    "kind": "elevator_spur_assumed",
+    "accessible": true
+   },
+   {
+    "a": "elevfoot_I2",
+    "b": "elev_I2",
+    "length": 4.95,
+    "time": 34.9,
+    "kind": "elevator",
+    "accessible": true
+   },
+   {
+    "a": "elev_I2",
+    "b": "stair_I2",
+    "length": 9.0,
+    "time": 7.5,
+    "kind": "walk",
+    "accessible": true
+   },
+   {
+    "a": "walk_I3",
+    "b": "elevfoot_I3",
+    "length": 9.0,
+    "time": 7.5,
+    "kind": "elevator_spur_assumed",
+    "accessible": true
+   },
+   {
+    "a": "elevfoot_I3",
+    "b": "elev_I3",
+    "length": 4.95,
+    "time": 34.9,
+    "kind": "elevator",
+    "accessible": true
+   },
+   {
+    "a": "elev_I3",
+    "b": "stair_I3",
+    "length": 9.0,
+    "time": 7.5,
+    "kind": "walk",
+    "accessible": true
+   }
+  ]
+ },
+ "routes_from_entrance": {
+  "S1": {
+   "any": {
+    "path": [
+     "entrance",
+     "ramp_top",
+     "walkway_start",
+     "walk_S1",
+     "stair_S1"
+    ],
+    "time": 83.3,
+    "length": 100.0,
+    "stairs": true,
+    "accessible": false
+   },
+   "accessible": null
+  },
+  "I1": {
+   "any": {
+    "path": [
+     "entrance",
+     "ramp_top",
+     "walkway_start",
+     "walk_S1",
+     "walk_I1",
+     "stair_I1"
+    ],
+    "time": 92.8,
+    "length": 111.4,
+    "stairs": true,
+    "accessible": false
+   },
+   "accessible": {
+    "path": [
+     "entrance",
+     "ramp_top",
+     "walkway_start",
+     "walk_S1",
+     "walk_I1",
+     "elevfoot_I1",
+     "elev_I1",
+     "stair_I1"
+    ],
+    "time": 134.4,
+    "length": 124.3,
+    "stairs": false,
+    "accessible": true
+   }
+  },
+  "I2": {
+   "any": {
+    "path": [
+     "entrance",
+     "ramp_top",
+     "walkway_start",
+     "walk_S1",
+     "walk_I1",
+     "walk_I2",
+     "stair_I2"
+    ],
+    "time": 100.7,
+    "length": 120.9,
+    "stairs": true,
+    "accessible": false
+   },
+   "accessible": {
+    "path": [
+     "entrance",
+     "ramp_top",
+     "walkway_start",
+     "walk_S1",
+     "walk_I1",
+     "walk_I2",
+     "elevfoot_I2",
+     "elev_I2",
+     "stair_I2"
+    ],
+    "time": 142.3,
+    "length": 133.9,
+    "stairs": false,
+    "accessible": true
+   }
+  },
+  "I3": {
+   "any": {
+    "path": [
+     "entrance",
+     "ramp_top",
+     "walkway_start",
+     "walk_S1",
+     "walk_I1",
+     "walk_I2",
+     "walk_I3",
+     "stair_I3"
+    ],
+    "time": 108.7,
+    "length": 130.4,
+    "stairs": true,
+    "accessible": false
+   },
+   "accessible": {
+    "path": [
+     "entrance",
+     "ramp_top",
+     "walkway_start",
+     "walk_S1",
+     "walk_I1",
+     "walk_I2",
+     "walk_I3",
+     "elevfoot_I3",
+     "elev_I3",
+     "stair_I3"
+    ],
+    "time": 150.3,
+    "length": 143.4,
+    "stairs": false,
+    "accessible": true
+   }
+  }
+ },
+ "transfers": {
+  "I1->S1": {
+   "path": [
+    "stair_I1",
+    "walk_I1",
+    "walk_S1",
+    "stair_S1"
+   ],
+   "time": 29.7,
+   "length": 35.6,
+   "stairs": true,
+   "accessible": false
+  },
+  "I1->I2": {
+   "path": [
+    "stair_I1",
+    "walk_I1",
+    "walk_I2",
+    "stair_I2"
+   ],
+   "time": 24.6,
+   "length": 29.5,
+   "stairs": true,
+   "accessible": false
+  },
+  "I1->I3": {
+   "path": [
+    "stair_I1",
+    "walk_I1",
+    "walk_I2",
+    "walk_I3",
+    "stair_I3"
+   ],
+   "time": 32.5,
+   "length": 39.0,
+   "stairs": true,
+   "accessible": false
+  },
+  "I2->S1": {
+   "path": [
+    "stair_I2",
+    "walk_I2",
+    "walk_I1",
+    "walk_S1",
+    "stair_S1"
+   ],
+   "time": 37.6,
+   "length": 45.2,
+   "stairs": true,
+   "accessible": false
+  },
+  "I2->I3": {
+   "path": [
+    "stair_I2",
+    "walk_I2",
+    "walk_I3",
+    "stair_I3"
+   ],
+   "time": 24.6,
+   "length": 29.5,
+   "stairs": true,
+   "accessible": false
+  },
+  "I3->S1": {
+   "path": [
+    "stair_I3",
+    "walk_I3",
+    "walk_I2",
+    "walk_I1",
+    "walk_S1",
+    "stair_S1"
+   ],
+   "time": 45.5,
+   "length": 54.7,
+   "stairs": true,
+   "accessible": false
+  }
+ },
+ "boarding": [
+  {
+   "platform": "S1",
+   "level": "standard",
+   "serves": [
+    1
+   ],
+   "top": 1.22,
+   "step_up": 0.076,
+   "gap_tangent": 0.159,
+   "gap_to_body_tangent": 0.201,
+   "gap_to_body_R300_inside": 0.064
+  },
+  {
+   "platform": "I1",
+   "level": "low",
+   "serves": [
+    2,
+    3
+   ],
+   "top": 0.15,
+   "step_up": 1.146,
+   "gap_tangent": 0.159,
+   "gap_to_body_tangent": 0.943,
+   "gap_to_body_R300_inside": 0.806
+  },
+  {
+   "platform": "I2",
+   "level": "low",
+   "serves": [
+    3,
+    4
+   ],
+   "top": 0.15,
+   "step_up": 1.146,
+   "gap_tangent": 0.159,
+   "gap_to_body_tangent": 0.943,
+   "gap_to_body_R300_inside": 0.806
+  },
+  {
+   "platform": "I3",
+   "level": "low",
+   "serves": [
+    4,
+    5
+   ],
+   "top": 0.15,
+   "step_up": 1.146,
+   "gap_tangent": 0.159,
+   "gap_to_body_tangent": 0.943,
+   "gap_to_body_R300_inside": 0.806
+  }
+ ],
+ "berths": [
+  {
+   "platform": "S1",
+   "track": 1,
+   "platform_length": 160.0,
+   "consist_length": 151.3,
+   "fits": true,
+   "head_stop_x_arriving_plus_x": 76.0,
+   "tail_x_arriving_plus_x": -75.3,
+   "spare": 0.7
+  },
+  {
+   "platform": "I1",
+   "track": 2,
+   "platform_length": 160.0,
+   "consist_length": 151.3,
+   "fits": true,
+   "head_stop_x_arriving_plus_x": 76.0,
+   "tail_x_arriving_plus_x": -75.3,
+   "spare": 0.7
+  },
+  {
+   "platform": "I1",
+   "track": 3,
+   "platform_length": 160.0,
+   "consist_length": 151.3,
+   "fits": true,
+   "head_stop_x_arriving_plus_x": 76.0,
+   "tail_x_arriving_plus_x": -75.3,
+   "spare": 0.7
+  },
+  {
+   "platform": "I2",
+   "track": 3,
+   "platform_length": 160.0,
+   "consist_length": 151.3,
+   "fits": true,
+   "head_stop_x_arriving_plus_x": 76.0,
+   "tail_x_arriving_plus_x": -75.3,
+   "spare": 0.7
+  },
+  {
+   "platform": "I2",
+   "track": 4,
+   "platform_length": 160.0,
+   "consist_length": 151.3,
+   "fits": true,
+   "head_stop_x_arriving_plus_x": 76.0,
+   "tail_x_arriving_plus_x": -75.3,
+   "spare": 0.7
+  },
+  {
+   "platform": "I3",
+   "track": 4,
+   "platform_length": 160.0,
+   "consist_length": 151.3,
+   "fits": true,
+   "head_stop_x_arriving_plus_x": 76.0,
+   "tail_x_arriving_plus_x": -75.3,
+   "spare": 0.7
+  },
+  {
+   "platform": "I3",
+   "track": 5,
+   "platform_length": 160.0,
+   "consist_length": 151.3,
+   "fits": true,
+   "head_stop_x_arriving_plus_x": 76.0,
+   "tail_x_arriving_plus_x": -75.3,
+   "spare": 0.7
+  }
+ ]
+}

@@ -355,6 +355,64 @@
         ],
         "notes": "Real ramp radius, width and gradient are not stated by the sources found."
       }
+    },
+    "operations": {
+      "walking_speed": {
+        "value": 1.2,
+        "unit": "m/s",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic functional model; no measurement and no source value. Typical unhindered walking speed; used only for route-time comparisons.",
+        "confidence": "low"
+      },
+      "stair_run_per_rise": {
+        "value": 1.75,
+        "unit": "1",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic functional model; no measurement and no source value. Horizontal run per metre of rise for a typical stair (about 0.15 m riser, 0.26 m tread).",
+        "confidence": "low"
+      },
+      "elevator_dwell": {
+        "value": 25.0,
+        "unit": "s",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic functional model; no measurement and no source value. Wait plus door cycles per elevator trip.",
+        "confidence": "low"
+      },
+      "elevator_speed": {
+        "value": 0.5,
+        "unit": "m/s",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic functional model; no measurement and no source value. Slow passenger elevator travel speed.",
+        "confidence": "low"
+      },
+      "elevator_spur_length": {
+        "value": 9.0,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic functional model; no measurement and no source value. Walking link from the walkway axis to each elevator at x = +9 m. NOT MODELLED in the GLB.",
+        "confidence": "low"
+      },
+      "stop_margin_from_platform_end": {
+        "value": 4.0,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic functional model; no measurement and no source value. Gap between the train end and the platform end at the berth.",
+        "confidence": "low"
+      },
+      "design_consist_length": {
+        "value": 151.3,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [],
+        "method": "Design assumption for a generic functional model; no measurement and no source value. Six-unit set: 21.793 + 5 x 25.908 m over couplers (sourced vehicle lengths).",
+        "confidence": "low"
+      }
     }
   },
   "limitations": [
@@ -364,6 +422,8 @@
     "Building is a massing study of the described structural idea (Vierendeel trusses on piers, glass skin); not a copy of the real facade, roof profile or interior.",
     "Canopies, benches, lamps, stair/elevator cores are generic kit parts and are not claimed to exist at the real station.",
     "No signage, wordmarks or logos; the model is unbranded by construction.",
-    "Photographs were listed but not used for scaling; no dimension was measured from any image."
+    "Photographs were listed but not used for scaling; no dimension was measured from any image.",
+    "Functional model (routes, times, boarding geometry, berths) is derived from ESTIMATED dimensions and assumed speeds; it compares options, it does not predict real passenger flows or meet any accessibility standard.",
+    "Elevators sit at x = +9 m, beside the 5 m wide walkway; their link to the walkway is an assumed, unmodelled spur."
   ]
 }

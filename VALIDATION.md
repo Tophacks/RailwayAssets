@@ -93,3 +93,4 @@ Their renders were inspected by the generating agent and compared side-by-side w
 | Spiral ramp: path length × gradient = drop; exits on the walkway axis | closed form | verified |
 | Mesh dimension checks, metadata schema, GLB validity, LOD monotonic, digests | built assets | pass |
 | Resemblance to the real station | none attempted: not measured from photos; dimensions ESTIMATED | NOT VALIDATED |
+| Functional model: graph connectivity, ramp edge = layout path length, step-free routes avoid stairs, boarding step/gap vs coach, berth fit | tests/stations/test_ottawa_function.py | verified (arithmetic on ESTIMATED inputs; not validated against real flows) |

@@ -65,3 +65,20 @@ ramp radius, width and gradient; whether the real platforms have canopies.
 2. Is a generic model acceptable, or should a specific platform arrangement be supplied (then the BLOCKED items can be filled)?
 3. Should the renders and docs keep the name "Ottawa", or should the asset be renamed generic until real dimensions exist?
 4. May the model keep the illustrative track assignment, or should it be removed from the renders?
+
+## Functional model (added 2026-12-07)
+Founder preference: functionality over more visual detail. `generators/stations/ottawa_function.py` (pure Python) and
+`scripts/build_station_function.py` → `assets/stations/via-rail.ottawa-station-generic/functional.json` (status GENERATED; GLBs untouched,
+so the approval digests still hold). Inputs are the spec's new `operations` group (all ESTIMATED: walking speed 1.2 m/s, stairs 1.75 run per rise,
+elevator 25 s dwell + 0.5 m/s, 4 m berth margin, design consist 151.3 m).
+* **Circulation graph** (entrance → ramp → walkway → stair heads / elevators) with shortest routes by walking time. Fastest entrance-to-platform
+  times with these assumptions: S1 83 s, I1 93 s, I2 101 s, I3 109 s; step-free: I1 134 s, I2 142 s, I3 150 s.
+* **Finding: the side platform S1 has no step-free route** because the only elevators placed are those the source mentions (tracks 3 and 4). The real station is
+  not claimed to behave this way; this is a model consequence to decide on.
+* **Finding: elevators sit at x = +9 m beside the 5 m walkway.** Their link to the walkway is an assumed 9 m spur that is not in the approved GLB;
+  fixing it changes geometry and would need re-approval.
+* **Boarding vs the approved Venture coach** (floor 1.296 m, sourced): step-up 0.076 m at the standard platform, 1.146 m at the low-level islands (a portable
+  step or lift would be needed there; the model has none); horizontal gap to the body 0.20 m tangent, 0.06 m on the inside of a 300 m curve at S1.
+  Values only; no accessibility standard was applied.
+* **Berths**: the six-unit set (151.3 m) fits all seven platform faces with only 0.7 m spare at the 4 m end margins.
+* Not modelled: passenger flow, queues, timetable, door/dwell behaviour, signalling to the platforms (see the turnouts/signalling branch).
