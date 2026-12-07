@@ -1,0 +1,19 @@
+{
+  "asset_id": "go-transit.mp40ph-3c",
+  "status": "FOUNDER APPROVED",
+  "approved_by": "founder",
+  "date": "2026-12-07",
+  "scope": "MP40PH-3C visual model (renders/go-mp40ph-3c, renders/go-comparisons, generator v0.1). Known differences listed in renders/go-mp40ph-3c/REVIEW.md were presented with the request and accepted as-is.",
+  "approved_commit": "519eecd07a8fbd2c07abb36c9334ec6144c4aed8",
+  "approved_glb_sha256": {
+    "0": "b64d6dd2e1ca7d4c1688f88df8b2412c947c10601923ac814da6a5942f2e425a",
+    "1": "fc2a8c6001a6e8dcff00771b9c58aec4f48856ce4f510c0be9a25a762a86c4ea",
+    "2": "311532c1b0993bbd3d963ff38c5877ad4944bd36d21b3ab5a32ff3ef93193ad7"
+  },
+  "rule": "scripts/build_go_mp40.py reports FOUNDER APPROVED only while every exported LOD has the approved content digest (railwayassets.glb.content_digest). Any geometry/material change reverts the asset to AWAITING VISUAL REVIEW until re-approved.",
+  "approved_content_digest": {
+    "0": "cf60be0659a3ca4a7d52819fb0d75ab5cdf40e649717a6605c6ccbe6cd65ae42",
+    "1": "f6dae8433ac64480dc99b01914ffcaa2d11d66db67d6c82fc301037c0fd4f267",
+    "2": "5a634bba90a61001dbdb005b24dd445bf427c989ffebebb861e886cbc59feced"
+  }
+}

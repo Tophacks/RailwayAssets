@@ -41,6 +41,33 @@
       ],
       "review": "renders/venture-cab-car/REVIEW.md",
       "approval": "assets/vehicles/via-rail.siemens-venture-cab-car/approval.json"
+    },
+    {
+      "id": "go-transit.mp40ph-3c",
+      "kind": "locomotive",
+      "spec": "specifications/vehicles/go-transit.mp40ph-3c.json",
+      "status": "FOUNDER APPROVED",
+      "metadata": "assets/vehicles/go-transit.mp40ph-3c/metadata.json",
+      "glb": [
+        "exports/glb/go-transit.mp40ph-3c.lod0.glb",
+        "exports/glb/go-transit.mp40ph-3c.lod1.glb",
+        "exports/glb/go-transit.mp40ph-3c.lod2.glb"
+      ],
+      "review": "renders/go-mp40ph-3c/REVIEW.md",
+      "approval": "assets/vehicles/go-transit.mp40ph-3c/approval.json"
+    },
+    {
+      "id": "go-transit.bilevel-coach",
+      "kind": "coach",
+      "spec": "specifications/vehicles/go-transit.bilevel-coach.json",
+      "status": "AWAITING VISUAL REVIEW",
+      "metadata": "assets/vehicles/go-transit.bilevel-coach/metadata.json",
+      "glb": [
+        "exports/glb/go-transit.bilevel-coach.lod0.glb",
+        "exports/glb/go-transit.bilevel-coach.lod1.glb",
+        "exports/glb/go-transit.bilevel-coach.lod2.glb"
+      ],
+      "review": "renders/go-bilevel-coach/REVIEW.md"
     }
   ]
 }

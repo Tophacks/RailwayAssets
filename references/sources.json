@@ -241,6 +241,122 @@
         "Siemens Venture coach mass 50.8 t per coach"
       ],
       "notes": "Founder-supplied value; consistent with the unattributed per-car figure on Wikipedia (50,802 kg). Not a manufacturer document."
+    },
+    "wikipedia-mpi-mpxpress": {
+      "title": "MPI MPXpress (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/MPI_MPXpress",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text",
+      "key_facts": [
+        "Family length 68 ft, width 10 ft 7.5 in, height 15 ft 6 in, B-B, wheel 3 ft 4 in, minimum curve 248 ft, weight 285,000-295,000 lb (whole family)",
+        "MP40PH-3C: EMD 16-710G3B-T2, 4,000 hp, 93 mph, 85,000 lbf; truck wheelbase 9 ft 0 in (original) / 9 ft 4 in (new)",
+        "GO Transit ordered 27 in 2006, delivered 2007-08; designed for 12 cars at 93 mph"
+      ],
+      "notes": "Community-edited; infobox is family-wide, not GO-specific. Tractive effort is cited there to an LTK Engineering 2009 study that was not read."
+    },
+    "wikipedia-go-transit-fleet": {
+      "title": "GO Transit fleet (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/GO_Transit_fleet",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text",
+      "key_facts": [
+        "MP40PH-3C unit numbers 600-626, 627-646, 648-656, 657-666 (Tier 3); 647 rebuilt as MP54AC",
+        "4,000 bhp vs 3,000 bhp for the F59PH",
+        "GO railcar fleet is exclusively Bombardier BiLevel coaches and cab cars; 949 cars in November 2021"
+      ]
+    },
+    "dieselshop-mp40ph-3c-datasheet": {
+      "title": "MP MP40PH-3C Data Sheet (The Diesel Shop)",
+      "url": "https://www.thedieselshop.us/Data%20MP40PH-3C.HTML",
+      "type": "fan_compiled",
+      "accessed": "2026-12-07",
+      "retrieval": "search_snippet_only",
+      "key_facts": [
+        "Truck centres 42 ft 10 in; truck wheelbase 9 ft 4 in; locomotive wheelbase 52 ft 2 in",
+        "Weight 285,000 lb; starting TE 85,000 lb at 25 %; continuous TE 78,000 lb at 13 mph",
+        "Dynamic braking: yes; top speed listed 108 mph",
+        "HEP listed as a 400-800 kW diesel engine range"
+      ],
+      "notes": "SECONDARY, fan-compiled. The host is outside this environment's network allow-list, so the page was not opened; values come from search-result excerpts."
+    },
+    "transit-toronto-go-mp-series": {
+      "title": "GO's MPI Series (MP40PH-3C and MP54AC) Locomotives (Transit Toronto)",
+      "url": "https://transittoronto.ca/regional/2512.shtml",
+      "type": "enthusiast_history",
+      "accessed": "2026-12-07",
+      "retrieval": "search_snippet_only",
+      "key_facts": [
+        "16-cylinder 4,000 hp EMD 710G3B-EFI-T2 with an additional 1,000 hp Caterpillar C27-ACERT generator for head-end power"
+      ],
+      "notes": "Host not on the allow-list; seen as a search snippet only."
+    },
+    "cptdb-go-transit-600-666": {
+      "title": "GO Transit 600-666 (CPTDB Wiki)",
+      "url": "https://cptdb.ca/wiki/index.php/GO_Transit_600-666",
+      "type": "fan_compiled",
+      "accessed": "2026-12-07",
+      "retrieval": "search_snippet_only",
+      "key_facts": [
+        "Weight roughly 287,000-290,000 lb depending on batch",
+        "Dynamic brakes: yes",
+        "1,000 hp Caterpillar C27-ACERT HEP package",
+        "93 mph"
+      ],
+      "notes": "Host not on the allow-list; seen as a search snippet only."
+    },
+    "loco-info-mp40ph-3c": {
+      "title": "loco-info.com locomotive comparison, MP40PH-3C",
+      "url": "https://www.loco-info.com/compare/13015_2?lng=en",
+      "type": "fan_compiled",
+      "accessed": "2026-12-07",
+      "retrieval": "search_snippet_only",
+      "key_facts": [
+        "Length 20.73 m (68 ft); service weight 129.3 t"
+      ],
+      "notes": "Seen as a search snippet only."
+    },
+    "wikipedia-bombardier-bilevel": {
+      "title": "Bombardier BiLevel Coach (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Bombardier_BiLevel_Coach",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text",
+      "key_facts": [
+        "Infobox: length 25,908 mm, width 3,000 mm, height 4,851 mm, wheelbase 2,590 mm, floor 18 in above rail, 160 km/h, coach 49,450 kg, cab car 50,910 kg",
+        "Body text: 'weigh about 61,000 kg', 15 ft 11 in high, 9 ft 10 in wide, 136-162 seats",
+        "Octagonal ('lozenge') cross-section; AAR type H tightlock coupler; tread and disc brakes",
+        "2014 redesign adds crash-energy-management ends and a new cab"
+      ],
+      "notes": "Infobox figures are attributed to a Rapido Trains 'BiLevel Commuter Car Masterclass' (model-maker article, not read). Infobox and body text disagree on mass (GO-2)."
+    },
+    "commons-go-mp40ph-3c-photos": {
+      "title": "Wikimedia Commons photographs of GO Transit MP40PH-3C locomotives (Milan Suvajac et al.)",
+      "url": "https://commons.wikimedia.org/wiki/Category:MPI_MP40PH-3C",
+      "type": "photographs",
+      "accessed": "2026-12-07",
+      "retrieval": "see references/go-transit/photos.json",
+      "notes": "Openly licensed (CC BY-SA 4.0 for the Suvajac photographs). Linked, not committed."
+    },
+    "transit-toronto-bilevel": {
+      "title": "The Bi-Level Coaches (1977-?) - Transit Toronto",
+      "url": "https://transittoronto.ca/regional/2507.shtml",
+      "type": "fan_site",
+      "accessed": "2026-12-07",
+      "retrieval": "search_snippet_only",
+      "key_facts": [
+        "Search-result summary only (the host is not reachable from this environment): empty weight about 49.5 t for an early BiLevel coach; ~85 ft long"
+      ],
+      "notes": "Page itself not read. Cited by Wikipedia for the 61,000 kg figure in the article body, which this snippet does not support (GO-2)."
+    },
+    "commons-go-bilevel-photos": {
+      "title": "Commons photographs of GO Transit BiLevel coaches and cab cars",
+      "url": "https://commons.wikimedia.org/wiki/Category:GO_Transit_BiLevel_coaches",
+      "type": "photograph",
+      "accessed": "2026-12-07",
+      "retrieval": "see references/go-transit/photos.json",
+      "notes": "Openly licensed photographs, linked and attributed in references/go-transit/photos.json; none stored in the repository."
     }
   }
 }
