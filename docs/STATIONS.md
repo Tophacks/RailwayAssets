@@ -72,3 +72,21 @@ The VIA Venture floor is 1.296 m above rail, so a 127 mm or 610 mm platform is n
   platform number rule (south of track n = 2n, north = 2n-1, track 1 north = 3), UP Express in a separate station. Not modelled: the real shed roof and columns,
   concourses, track curvature in the throat, platform-specific data. Renders: `renders/stations/gta.toronto-union/`.
 * **Coordination**: requests to other sessions now live in `HANDOFFS.md`; the earlier "Requests to the vehicle/physics session" list above is superseded by H-001..H-006.
+
+## Kitchener line and Lakeshore stations (2026-12-07, spec-driven)
+`generators/infrastructure/station_generic.py` builds a station from `specifications/stations/<id>.json` (`layout.arrangement`: tracks and platforms north to south).
+Fifteen stations are generated from the kit, **AWAITING VISUAL REVIEW**, none founder approved, none validated:
+
+| line | stations |
+|---|---|
+| Kitchener | Bloor, Weston, Etobicoke North, Malton, Bramalea, Mount Pleasant, Georgetown, Guelph Central, Kitchener (+ Brampton, Union schematic) |
+| Lakeshore | Guildwood, Oakville, Aldershot, Oshawa, Burlington, Pickering |
+
+**What is sourced**: the number of tracks, number and kind of platforms, and a few stated features (pedestrian tunnel, elevators, canopies, UP Express high-level sections)
+from each station's Wikipedia infobox and text (`wikipedia-<name>-go` in `references/sources.json`). Platform height 127 mm / edge 1,632 mm / strip 0.610 m are the Metrolinx standard
+values (not verified as built). **What is assumed** (and says so in each spec): the order of tracks and platforms, track spacing 4.5 m, platform length 315 m, widths 4.9 m / 7.8 m
+(DS-04 planning values), shelter/pole spacing, tunnel position, UP Express section length (90 m) and values (1,220 mm / 1,791 mm, founder-provided, unverified).
+No photograph or map of these stations was used, so the geometry is a layout from counts, not a depiction. Station buildings, bridges, heritage buildings, parking and the real
+platform lengths are not modelled. Not built: **Acton** (its infobox has no platform or track data). Georgetown's article text (north yard island platform) differs from its
+infobox (2 side platforms); the infobox is used. Dimension checks measured on each mesh: platform height per face, platform and track counts. Renders: `renders/stations/<id>/` (plan + aerial).
+Rebuild: `scripts/build_station_generic.py [ids]`, `scripts/render_station_generic.py [ids]`.

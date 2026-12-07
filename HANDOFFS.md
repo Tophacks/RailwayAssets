@@ -45,3 +45,10 @@ respectively. The generators use 7.8 m and derive 11.064 m. If the founder wants
 Status: OPEN
 No GO (MP40 / bilevel) or UP Express (Nippon Sharyo DMU/EMU) vehicle geometry exists in the repository, so platform gaps for the 1,220 mm UP Express
 platforms and for GO cars cannot be computed. Needed: LOD0 GLBs with metadata.
+
+## H-007 stations -> integration: register 15 further GTA stations
+Status: OPEN
+Same shape as H-001 for each of: gta.bloor, gta.weston, gta.etobicoke-north, gta.malton, gta.bramalea, gta.mount-pleasant, gta.georgetown, gta.guelph-central,
+gta.kitchener, gta.guildwood, gta.oakville, gta.aldershot, gta.oshawa, gta.burlington, gta.pickering (spec `specifications/stations/<id>.json`,
+metadata `assets/stations/<id>/metadata.json`, glb `exports/glb/stations/<id>.lod{0,1,2}.glb`, status AWAITING VISUAL REVIEW, engineering PROVISIONAL, NOT VALIDATED, kind station,
+note "layout from platform/track counts; arrangement assumed"). Also gta.toronto-union (schematic, IN PROGRESS, no metadata.json yet).

@@ -374,6 +374,234 @@
             "tracks numbered north to south, 1 to 14",
             "platform numbering follows track numbers"
         ]
+    },
+    "wikipedia-bloor-go": {
+        "title": "Bloor GO station (Wikipedia)",
+        "publisher": "Wikipedia (CC BY-SA 4.0)",
+        "year": 2026,
+        "url": "https://en.wikipedia.org/wiki/Bloor_GO_station",
+        "type": "encyclopedia",
+        "accessed": "2026-12-07",
+        "retrieval": "full wikitext (API); infobox and article text",
+        "key_facts": [
+            "2 island platforms",
+            "3 tracks + 1 bypass",
+            "Weston Subdivision expanded to 3 tracks; former side platforms became islands",
+            "high-level (UP Express) sections at the southeast end of each platform",
+            "new Randolph Avenue entrance with pedestrian tunnel under construction since July 2023"
+        ]
+    },
+    "wikipedia-weston-go": {
+        "title": "Weston GO station (Wikipedia)",
+        "publisher": "Wikipedia (CC BY-SA 4.0)",
+        "year": 2026,
+        "url": "https://en.wikipedia.org/wiki/Weston_GO_station",
+        "type": "encyclopedia",
+        "accessed": "2026-12-07",
+        "retrieval": "full wikitext (API); infobox and article text",
+        "key_facts": [
+            "2 side platforms and 1 island platform",
+            "4 tracks",
+            "each platform has two sections: high-level UP Express at the north end, Kitchener line (GO) elsewhere",
+            "accessible"
+        ]
+    },
+    "wikipedia-etobicoke-north-go": {
+        "title": "Etobicoke North GO station (Wikipedia)",
+        "publisher": "Wikipedia (CC BY-SA 4.0)",
+        "year": 2026,
+        "url": "https://en.wikipedia.org/wiki/Etobicoke_North_GO_station",
+        "type": "encyclopedia",
+        "accessed": "2026-12-07",
+        "retrieval": "full wikitext (API); infobox and article text",
+        "key_facts": [
+            "1 side platform",
+            "3 mainline tracks and 1 siding",
+            "waiting room and washroom",
+            "accessible"
+        ]
+    },
+    "wikipedia-malton-go": {
+        "title": "Malton GO station (Wikipedia)",
+        "publisher": "Wikipedia (CC BY-SA 4.0)",
+        "year": 2026,
+        "url": "https://en.wikipedia.org/wiki/Malton_GO_station",
+        "type": "encyclopedia",
+        "accessed": "2026-12-07",
+        "retrieval": "full wikitext (API); infobox and article text",
+        "key_facts": [
+            "1 side platform and 1 island platform",
+            "3 tracks",
+            "pedestrian tunnel to new platforms",
+            "platforms have canopies rather than shelters",
+            "VIA ended service at Malton from 2026-10-25"
+        ]
+    },
+    "wikipedia-bramalea-go": {
+        "title": "Bramalea GO station (Wikipedia)",
+        "publisher": "Wikipedia (CC BY-SA 4.0)",
+        "year": 2026,
+        "url": "https://en.wikipedia.org/wiki/Bramalea_GO_station",
+        "type": "encyclopedia",
+        "accessed": "2026-12-07",
+        "retrieval": "full wikitext (API); infobox and article text",
+        "key_facts": [
+            "1 side platform and 1 island platform",
+            "4 tracks",
+            "pedestrian tunnel and elevators for accessibility",
+            "2,059-space parking garage opened 2021"
+        ]
+    },
+    "wikipedia-mount-pleasant-go": {
+        "title": "Mount Pleasant GO station (Wikipedia)",
+        "publisher": "Wikipedia (CC BY-SA 4.0)",
+        "year": 2026,
+        "url": "https://en.wikipedia.org/wiki/Mount_Pleasant_GO_station",
+        "type": "encyclopedia",
+        "accessed": "2026-12-07",
+        "retrieval": "full wikitext (API); infobox and article text",
+        "key_facts": [
+            "2 side platforms and 1 island platform",
+            "3 tracks",
+            "opened 2005",
+            "accessible"
+        ]
+    },
+    "wikipedia-georgetown-go": {
+        "title": "Georgetown GO station (Wikipedia)",
+        "publisher": "Wikipedia (CC BY-SA 4.0)",
+        "year": 2026,
+        "url": "https://en.wikipedia.org/wiki/Georgetown_GO_station",
+        "type": "encyclopedia",
+        "accessed": "2026-12-07",
+        "retrieval": "full wikitext (API); infobox and article text",
+        "key_facts": [
+            "2 side platforms, 2 tracks (infobox)",
+            "text: north-side yard with four layover tracks and an island platform used by GO; VIA uses a side platform",
+            "heritage station building",
+            "two mainline tracks shared by CN, VIA, GEXR and GO"
+        ]
+    },
+    "wikipedia-guelph-central-go": {
+        "title": "Guelph Central Station (Wikipedia)",
+        "publisher": "Wikipedia (CC BY-SA 4.0)",
+        "year": 2026,
+        "url": "https://en.wikipedia.org/wiki/Guelph_Central_Station",
+        "type": "encyclopedia",
+        "accessed": "2026-12-07",
+        "retrieval": "full wikitext (API); infobox and article text",
+        "key_facts": [
+            "1 side platform, 1 track",
+            "opened 1911",
+            "accessible",
+            "bus platforms are separate (not rail)"
+        ]
+    },
+    "wikipedia-kitchener-go": {
+        "title": "Kitchener station (infobox shared with VIA) (Wikipedia)",
+        "publisher": "Wikipedia (CC BY-SA 4.0)",
+        "year": 2026,
+        "url": "https://en.wikipedia.org/wiki/Kitchener_station_(Ontario)",
+        "type": "encyclopedia",
+        "accessed": "2026-12-07",
+        "retrieval": "full wikitext (API); infobox and article text",
+        "key_facts": [
+            "1 side platform, 2 tracks",
+            "heritage station building",
+            "opened 1856",
+            "accessible"
+        ]
+    },
+    "wikipedia-guildwood-go": {
+        "title": "Guildwood GO station (Wikipedia)",
+        "publisher": "Wikipedia (CC BY-SA 4.0)",
+        "year": 2026,
+        "url": "https://en.wikipedia.org/wiki/Guildwood_GO_station",
+        "type": "encyclopedia",
+        "accessed": "2026-12-07",
+        "retrieval": "full wikitext (API); infobox and article text",
+        "key_facts": [
+            "1 side platform and 1 island platform",
+            "3 tracks",
+            "unstaffed; tunnels and elevators to all tracks",
+            "accessible"
+        ]
+    },
+    "wikipedia-oakville-go": {
+        "title": "Oakville GO station (Wikipedia)",
+        "publisher": "Wikipedia (CC BY-SA 4.0)",
+        "year": 2026,
+        "url": "https://en.wikipedia.org/wiki/Oakville_GO_station",
+        "type": "encyclopedia",
+        "accessed": "2026-12-07",
+        "retrieval": "full wikitext (API); infobox and article text",
+        "key_facts": [
+            "1 side and 2 island platforms",
+            "4 tracks",
+            "accessible",
+            "renovation began May 2026"
+        ]
+    },
+    "wikipedia-aldershot-go": {
+        "title": "Aldershot GO station (Wikipedia)",
+        "publisher": "Wikipedia (CC BY-SA 4.0)",
+        "year": 2026,
+        "url": "https://en.wikipedia.org/wiki/Aldershot_GO_station",
+        "type": "encyclopedia",
+        "accessed": "2026-12-07",
+        "retrieval": "full wikitext (API); infobox and article text",
+        "key_facts": [
+            "2 side platforms and 1 island platform",
+            "4 tracks",
+            "station building with waiting room and washroom",
+            "opened 1855",
+            "accessible"
+        ]
+    },
+    "wikipedia-oshawa-go": {
+        "title": "Oshawa GO station (Wikipedia)",
+        "publisher": "Wikipedia (CC BY-SA 4.0)",
+        "year": 2026,
+        "url": "https://en.wikipedia.org/wiki/Oshawa_GO_station",
+        "type": "encyclopedia",
+        "accessed": "2026-12-07",
+        "retrieval": "full wikitext (API); infobox and article text",
+        "key_facts": [
+            "1 island platform for GO; 1 island and 1 side platform for VIA",
+            "5 tracks (2 GO, 3 VIA)",
+            "VIA building; GO shelters",
+            "accessible"
+        ]
+    },
+    "wikipedia-burlington-go": {
+        "title": "Burlington GO station (Wikipedia)",
+        "publisher": "Wikipedia (CC BY-SA 4.0)",
+        "year": 2026,
+        "url": "https://en.wikipedia.org/wiki/Burlington_GO_station",
+        "type": "encyclopedia",
+        "accessed": "2026-12-07",
+        "retrieval": "full wikitext (API); infobox and article text",
+        "key_facts": [
+            "2 island platforms",
+            "4 tracks",
+            "station building; large multi-level parking structure opened 2008",
+            "accessible"
+        ]
+    },
+    "wikipedia-pickering-go": {
+        "title": "Pickering GO station (Wikipedia)",
+        "publisher": "Wikipedia (CC BY-SA 4.0)",
+        "year": 2026,
+        "url": "https://en.wikipedia.org/wiki/Pickering_GO_station",
+        "type": "encyclopedia",
+        "accessed": "2026-12-07",
+        "retrieval": "full wikitext (API); infobox and article text",
+        "key_facts": [
+            "3 side platforms",
+            "3 tracks",
+            "station building, tunnels and elevators to platforms",
+            "accessible"
+        ]
     }
   }
 }

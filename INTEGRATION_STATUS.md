@@ -12,3 +12,4 @@ live state. The lead integration session owns this file.
 | B | Bogie-independent clearance, curvature, cant | not started in `geometry/` as far as this session can see (H-002) |
 | C | Rolling stock | approved SCV-42 / Venture coach / cab car unchanged (digests checked by station tests) |
 | coordination | Registry rows for Brampton | OPEN with integration (H-001) |
+| A | Spec-driven stations: 9 Kitchener-line + 6 Lakeshore (`station_generic.py`, `build_station_generic.py`) | GENERATED, AWAITING VISUAL REVIEW; arrangement assumed from counts (OI-9); registry rows pending (H-007) |

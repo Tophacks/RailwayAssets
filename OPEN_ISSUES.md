@@ -10,3 +10,5 @@
 | OI-6 | Clearance model: bogie independence, curvature-dependent displacement, cant, suspension, sway, wheel/rail play, coupler/gangway articulation, tolerances. | physics | OPEN (see H-002) |
 | OI-7 | Venture lower body edge at exactly 0.610 m (see H-003). | rolling stock | OPEN |
 | OI-8 | Founder visual approval of Brampton is still pending; renders changed on 2026-12-07 (raised boarding pad, curved shelters), so previous review does not carry over. | founder | OPEN |
+| OI-9 | Spec-driven stations (15): plan order, spacings, lengths and widths are assumptions; only counts and a few features are sourced. Acton has no infobox data and is not built. Georgetown's text and infobox differ. | stations | OPEN |
+| OI-10 | More GTA stations remain (Lakeshore West/East, Barrie, Stouffville, Milton, Richmond Hill, Lakeshore stops not listed, plus the VIA-only stops). Each needs its infobox counts fetched and read before it is added. | stations | OPEN |

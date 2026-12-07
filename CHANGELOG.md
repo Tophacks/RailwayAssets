@@ -78,3 +78,5 @@
   (`gta.toronto-union`, assumed dimensions, IN PROGRESS); `specifications/stations/baselines.json`; station evidence registry (7 classes);
   Brampton rebuilt with a raised boarding pad (provisional 533 mm / 1,988 mm) and curved shelter roofs. Coordination documents added (SESSION_OWNERSHIP,
   HANDOFFS, OPEN_ISSUES, ENGINEERING_DECISIONS, DEPENDENCIES, INTEGRATION_STATUS).
+- Spec-driven GTA stations (`station_generic.py`): Bloor, Weston, Etobicoke North, Malton, Bramalea, Mount Pleasant, Georgetown, Guelph Central, Kitchener, Guildwood, Oakville,
+  Aldershot, Oshawa, Burlington, Pickering - LOD0-2 GLB, metadata, plan/aerial renders, tests. Layout from platform/track counts (Wikipedia); arrangement and dimensions assumed.

@@ -55,3 +55,5 @@ consists; turnout geometry and terminal/platform infrastructure (Experiment F).
 | Station evidence registry (7 classes) | GENERATED |
 | Next: Union per-platform data once Track Standards Table 19-7 and as-built sources are read; further GTA stations from the kit | NOT STARTED |
 Coordination documents: SESSION_OWNERSHIP.md, HANDOFFS.md, OPEN_ISSUES.md, ENGINEERING_DECISIONS.md, DEPENDENCIES.md, INTEGRATION_STATUS.md.
+| Spec-driven GTA stations: Kitchener line (9) and Lakeshore (6) from platform/track counts | GENERATED (AWAITING VISUAL REVIEW; layouts assumed, not surveyed) |
+| Acton and remaining GTA stations | NOT STARTED (Acton: no infobox data) |
