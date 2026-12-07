@@ -1,0 +1,216 @@
+{
+ "schema_version": "1",
+ "purpose": "Platform-category baselines for station generators. Provisional development baselines authorised by the founder on 2026-12-07; the evidence class records what this repository has itself checked. A standard is not proof that an existing station was built to it.",
+ "evidence_classes": {
+  "1": "Verified as-built measurement",
+  "2": "Verified engineering standard",
+  "3": "Manufacturer specification",
+  "4": "Photogrammetric estimate",
+  "5": "Engineering estimate",
+  "6": "Assumed simulation parameter",
+  "7": "Unknown or unverified"
+ },
+ "override_order": [
+  "station",
+  "corridor",
+  "track_owner",
+  "category_default"
+ ],
+ "platform_categories": {
+  "mixed_use": {
+   "height_atr": {
+    "value": 0.127,
+    "unit": "m",
+    "evidence_class": 2,
+    "status": "sourced",
+    "sources": [
+     "metrolinx-level-boarding-part1-rev01",
+     "metrolinx-gts-3004-sheet2"
+    ],
+    "note": "Stated for 127 mm ATR platforms in the Level Boarding document read in this repository."
+   },
+   "edge_offset": {
+    "value": 1.632,
+    "unit": "m",
+    "evidence_class": 2,
+    "status": "sourced",
+    "sources": [
+     "metrolinx-level-boarding-part1-rev01",
+     "metrolinx-gts-3004-sheet2"
+    ],
+    "note": "1632 mm stated in the Level Boarding document for 127 mm ATR platforms."
+   }
+  },
+  "metrolinx_only": {
+   "height_atr": {
+    "value": 0.254,
+    "unit": "m",
+    "evidence_class": 7,
+    "status": "provisional",
+    "sources": [
+     "founder-directive-2026-12-07"
+    ],
+    "note": "Founder-provided. 254 mm does not appear in any document read here (GTS-3004 sheet 2, Level Boarding Part 1 Rev 01, DS-04 R02 text); source Metrolinx Track Standards Table 19-7 / s19.5.2 still to be read."
+   },
+   "edge_offset": {
+    "value": 1.632,
+    "unit": "m",
+    "evidence_class": 7,
+    "status": "provisional",
+    "sources": [
+     "founder-directive-2026-12-07"
+    ],
+    "note": "Same offset as mixed use per the directive; not independently confirmed for the 254 mm case."
+   }
+  },
+  "up_express_concrete": {
+   "height_atr": {
+    "value": 1.22,
+    "unit": "m",
+    "evidence_class": 7,
+    "status": "provisional",
+    "sources": [
+     "founder-directive-2026-12-07"
+    ],
+    "note": "Founder-provided, not found in documents read."
+   },
+   "edge_offset": {
+    "value": 1.791,
+    "unit": "m",
+    "evidence_class": 7,
+    "status": "provisional",
+    "sources": [
+     "founder-directive-2026-12-07"
+    ],
+    "note": "Founder-provided, not found in documents read."
+   }
+  },
+  "up_express_rubber": {
+   "height_atr": {
+    "value": 1.22,
+    "unit": "m",
+    "evidence_class": 7,
+    "status": "provisional",
+    "sources": [
+     "founder-directive-2026-12-07"
+    ],
+    "note": "Founder-provided, not found in documents read."
+   },
+   "edge_offset": {
+    "value": 1.73,
+    "unit": "m",
+    "evidence_class": 7,
+    "status": "provisional",
+    "sources": [
+     "founder-directive-2026-12-07"
+    ],
+    "note": "Founder-provided, not found in documents read."
+   }
+  },
+  "accessibility_mini_platform": {
+   "height_atr": {
+    "value": 0.533,
+    "unit": "m",
+    "evidence_class": 7,
+    "status": "provisional",
+    "sources": [
+     "founder-directive-2026-12-07",
+     "metrolinx-ds04-v2-2025"
+    ],
+    "note": "Founder-provided. DS-04 R02 s5 refers to drawings MINI-001..003 for mini-platform dimensions; those drawings are not in the text read here."
+   },
+   "edge_offset": {
+    "value": 1.988,
+    "unit": "m",
+    "evidence_class": 7,
+    "status": "provisional",
+    "sources": [
+     "founder-directive-2026-12-07",
+     "metrolinx-ds04-v2-2025"
+    ],
+    "note": "Founder-provided; see height note."
+   }
+  },
+  "level_boarding_full_platform": {
+   "height_atr": {
+    "value": 0.61,
+    "unit": "m",
+    "evidence_class": 2,
+    "status": "sourced",
+    "sources": [
+     "metrolinx-level-boarding-part1-rev01"
+    ],
+    "note": "Future level-boarding platform height; 610 mm ATR stated in the document."
+   },
+   "edge_offset": {
+    "value": 1.753,
+    "unit": "m",
+    "evidence_class": 2,
+    "status": "sourced",
+    "sources": [
+     "metrolinx-level-boarding-part1-rev01"
+    ],
+    "note": "1753 mm from track centreline stated in the document."
+   }
+  }
+ },
+ "planning": {
+  "side_platform_width": {
+   "value": 4.9,
+   "unit": "m",
+   "evidence_class": 2,
+   "status": "sourced",
+   "sources": [
+    "metrolinx-ds04-v2-2025"
+   ],
+   "note": "DS-04 R02 Table 5-1 (p. 71, planning clause b) clause i: 4900 mm including shelters."
+  },
+  "island_platform_width_min": {
+   "value": 7.8,
+   "unit": "m",
+   "evidence_class": 2,
+   "status": "sourced",
+   "sources": [
+    "metrolinx-ds04-v2-2025"
+   ],
+   "note": "DS-04 R02 Table 5-1 (p. 71, planning clause b) clause ii: 7800 mm minimum. Supersedes the 7.4 m figure (founder 2026-12-07)."
+  },
+  "island_track_centre_spacing_min": {
+   "value": 10.67,
+   "unit": "m",
+   "evidence_class": 2,
+   "status": "sourced",
+   "sources": [
+    "metrolinx-ds04-v2-2025"
+   ],
+   "note": "DS-04 R02 Table 5-1 (p. 71, planning clause b) clause iii: 10.67 m minimum."
+  },
+  "platform_length": {
+   "value": 315.0,
+   "unit": "m",
+   "evidence_class": 2,
+   "status": "sourced",
+   "sources": [
+    "metrolinx-ds04-v2-2025"
+   ],
+   "note": "DS-04 R02 Table 5-1 (p. 71, planning clause b) clause iv."
+  },
+  "tactile_strip_width": {
+   "value": 0.61,
+   "unit": "m",
+   "evidence_class": 2,
+   "status": "sourced",
+   "sources": [
+    "metrolinx-level-boarding-part1-rev01"
+   ],
+   "note": "Sourced for the Brampton case; applicability to every category is not verified."
+  }
+ },
+ "known_inconsistencies": [
+  {
+   "id": "island-width-vs-spacing",
+   "text": "With the 1632 mm edge offset, a 7.8 m island needs track centres of 7.8 + 2x1.632 = 11.064 m, not 10.67 m. A 10.67 m spacing with 1632 mm offsets gives a 7.406 m island (the earlier 7.4 m figure). The two DS-04 minima are not mutually consistent under this reading; the generators use the 7.8 m width and derive the spacing, and report the shortfall.",
+   "status": "open"
+  }
+ ]
+}

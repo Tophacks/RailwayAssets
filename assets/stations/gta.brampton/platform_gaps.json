@@ -1,0 +1,773 @@
+{
+  "station": "gta.brampton",
+  "method": "gap_by_placement (outline placed on the alignment) with closed-form cross-check",
+  "kinematic_only": true,
+  "straight": [
+    {
+      "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
+      "platform": "north platform",
+      "track": "track 1 (north)",
+      "vehicle": "SCV-42",
+      "height": 0.127,
+      "offset": 1.632,
+      "gap": 0.815,
+      "gap_closed_form": 0.815
+    },
+    {
+      "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
+      "platform": "north platform",
+      "track": "track 1 (north)",
+      "vehicle": "Venture coach",
+      "height": 0.127,
+      "offset": 1.632,
+      "gap": 0.815,
+      "gap_closed_form": 0.815
+    },
+    {
+      "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
+      "platform": "north platform",
+      "track": "track 1 (north)",
+      "vehicle": "Venture cab car",
+      "height": 0.127,
+      "offset": 1.632,
+      "gap": 0.815,
+      "gap_closed_form": 0.815
+    },
+    {
+      "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
+      "platform": "south platform",
+      "track": "track 2 (south)",
+      "vehicle": "SCV-42",
+      "height": 0.127,
+      "offset": 1.632,
+      "gap": 0.815,
+      "gap_closed_form": 0.815
+    },
+    {
+      "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
+      "platform": "south platform",
+      "track": "track 2 (south)",
+      "vehicle": "Venture coach",
+      "height": 0.127,
+      "offset": 1.632,
+      "gap": 0.815,
+      "gap_closed_form": 0.815
+    },
+    {
+      "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
+      "platform": "south platform",
+      "track": "track 2 (south)",
+      "vehicle": "Venture cab car",
+      "height": 0.127,
+      "offset": 1.632,
+      "gap": 0.815,
+      "gap_closed_form": 0.815
+    },
+    {
+      "case": "610 mm ATR (Metrolinx future level boarding)",
+      "platform": "north platform",
+      "track": "track 1 (north)",
+      "vehicle": "SCV-42",
+      "height": 0.61,
+      "offset": 1.753,
+      "gap": 0.2735,
+      "gap_closed_form": 0.2735
+    },
+    {
+      "case": "610 mm ATR (Metrolinx future level boarding)",
+      "platform": "north platform",
+      "track": "track 1 (north)",
+      "vehicle": "Venture coach",
+      "height": 0.61,
+      "offset": 1.753,
+      "gap": 0.2615,
+      "gap_closed_form": 0.2615
+    },
+    {
+      "case": "610 mm ATR (Metrolinx future level boarding)",
+      "platform": "north platform",
+      "track": "track 1 (north)",
+      "vehicle": "Venture cab car",
+      "height": 0.61,
+      "offset": 1.753,
+      "gap": 0.2615,
+      "gap_closed_form": 0.2615
+    },
+    {
+      "case": "610 mm ATR (Metrolinx future level boarding)",
+      "platform": "south platform",
+      "track": "track 2 (south)",
+      "vehicle": "SCV-42",
+      "height": 0.61,
+      "offset": 1.753,
+      "gap": 0.2735,
+      "gap_closed_form": 0.2735
+    },
+    {
+      "case": "610 mm ATR (Metrolinx future level boarding)",
+      "platform": "south platform",
+      "track": "track 2 (south)",
+      "vehicle": "Venture coach",
+      "height": 0.61,
+      "offset": 1.753,
+      "gap": 0.2615,
+      "gap_closed_form": 0.2615
+    },
+    {
+      "case": "610 mm ATR (Metrolinx future level boarding)",
+      "platform": "south platform",
+      "track": "track 2 (south)",
+      "vehicle": "Venture cab car",
+      "height": 0.61,
+      "offset": 1.753,
+      "gap": 0.2615,
+      "gap_closed_form": 0.2615
+    },
+    {
+      "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
+      "platform": "north platform",
+      "track": "track 1 (north)",
+      "vehicle": "SCV-42",
+      "height": 0.254,
+      "offset": 1.632,
+      "gap": 0.272,
+      "gap_closed_form": 0.272
+    },
+    {
+      "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
+      "platform": "north platform",
+      "track": "track 1 (north)",
+      "vehicle": "Venture coach",
+      "height": 0.254,
+      "offset": 1.632,
+      "gap": 0.815,
+      "gap_closed_form": 0.815
+    },
+    {
+      "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
+      "platform": "north platform",
+      "track": "track 1 (north)",
+      "vehicle": "Venture cab car",
+      "height": 0.254,
+      "offset": 1.632,
+      "gap": 0.272,
+      "gap_closed_form": 0.272
+    },
+    {
+      "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
+      "platform": "south platform",
+      "track": "track 2 (south)",
+      "vehicle": "SCV-42",
+      "height": 0.254,
+      "offset": 1.632,
+      "gap": 0.272,
+      "gap_closed_form": 0.272
+    },
+    {
+      "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
+      "platform": "south platform",
+      "track": "track 2 (south)",
+      "vehicle": "Venture coach",
+      "height": 0.254,
+      "offset": 1.632,
+      "gap": 0.815,
+      "gap_closed_form": 0.815
+    },
+    {
+      "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
+      "platform": "south platform",
+      "track": "track 2 (south)",
+      "vehicle": "Venture cab car",
+      "height": 0.254,
+      "offset": 1.632,
+      "gap": 0.272,
+      "gap_closed_form": 0.272
+    },
+    {
+      "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
+      "platform": "north platform",
+      "track": "track 1 (north)",
+      "vehicle": "SCV-42",
+      "height": 0.533,
+      "offset": 1.988,
+      "gap": 0.5085,
+      "gap_closed_form": 0.5085
+    },
+    {
+      "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
+      "platform": "north platform",
+      "track": "track 1 (north)",
+      "vehicle": "Venture coach",
+      "height": 0.533,
+      "offset": 1.988,
+      "gap": 0.768,
+      "gap_closed_form": 0.768
+    },
+    {
+      "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
+      "platform": "north platform",
+      "track": "track 1 (north)",
+      "vehicle": "Venture cab car",
+      "height": 0.533,
+      "offset": 1.988,
+      "gap": 0.628,
+      "gap_closed_form": 0.628
+    },
+    {
+      "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
+      "platform": "south platform",
+      "track": "track 2 (south)",
+      "vehicle": "SCV-42",
+      "height": 0.533,
+      "offset": 1.988,
+      "gap": 0.5085,
+      "gap_closed_form": 0.5085
+    },
+    {
+      "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
+      "platform": "south platform",
+      "track": "track 2 (south)",
+      "vehicle": "Venture coach",
+      "height": 0.533,
+      "offset": 1.988,
+      "gap": 0.768,
+      "gap_closed_form": 0.768
+    },
+    {
+      "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
+      "platform": "south platform",
+      "track": "track 2 (south)",
+      "vehicle": "Venture cab car",
+      "height": 0.533,
+      "offset": 1.988,
+      "gap": 0.628,
+      "gap_closed_form": 0.628
+    }
+  ],
+  "curved": [
+    {
+      "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
+      "radius": 300.0,
+      "platform": "inside of curve",
+      "vehicle": "SCV-42",
+      "height": 0.127,
+      "offset": 1.632,
+      "gap": 0.815,
+      "gap_closed_form": 0.7505
+    },
+    {
+      "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
+      "radius": 300.0,
+      "platform": "outside of curve",
+      "vehicle": "SCV-42",
+      "height": 0.127,
+      "offset": 1.632,
+      "gap": 0.8096,
+      "gap_closed_form": 0.7725
+    },
+    {
+      "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
+      "radius": 300.0,
+      "platform": "inside of curve",
+      "vehicle": "Venture coach",
+      "height": 0.127,
+      "offset": 1.632,
+      "gap": 0.815,
+      "gap_closed_form": 0.6779
+    },
+    {
+      "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
+      "radius": 300.0,
+      "platform": "outside of curve",
+      "vehicle": "Venture coach",
+      "height": 0.127,
+      "offset": 1.632,
+      "gap": 0.8108,
+      "gap_closed_form": 0.7635
+    },
+    {
+      "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
+      "radius": 300.0,
+      "platform": "inside of curve",
+      "vehicle": "Venture cab car",
+      "height": 0.127,
+      "offset": 1.632,
+      "gap": 0.815,
+      "gap_closed_form": 0.6779
+    },
+    {
+      "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
+      "radius": 300.0,
+      "platform": "outside of curve",
+      "vehicle": "Venture cab car",
+      "height": 0.127,
+      "offset": 1.632,
+      "gap": 0.8108,
+      "gap_closed_form": 0.7635
+    },
+    {
+      "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
+      "radius": 150.0,
+      "platform": "inside of curve",
+      "vehicle": "SCV-42",
+      "height": 0.127,
+      "offset": 1.632,
+      "gap": 0.815,
+      "gap_closed_form": 0.686
+    },
+    {
+      "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
+      "radius": 150.0,
+      "platform": "outside of curve",
+      "vehicle": "SCV-42",
+      "height": 0.127,
+      "offset": 1.632,
+      "gap": 0.8042,
+      "gap_closed_form": 0.7306
+    },
+    {
+      "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
+      "radius": 150.0,
+      "platform": "inside of curve",
+      "vehicle": "Venture coach",
+      "height": 0.127,
+      "offset": 1.632,
+      "gap": 0.815,
+      "gap_closed_form": 0.5407
+    },
+    {
+      "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
+      "radius": 150.0,
+      "platform": "outside of curve",
+      "vehicle": "Venture coach",
+      "height": 0.127,
+      "offset": 1.632,
+      "gap": 0.8067,
+      "gap_closed_form": 0.7131
+    },
+    {
+      "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
+      "radius": 150.0,
+      "platform": "inside of curve",
+      "vehicle": "Venture cab car",
+      "height": 0.127,
+      "offset": 1.632,
+      "gap": 0.815,
+      "gap_closed_form": 0.5407
+    },
+    {
+      "case": "127 mm ATR (Metrolinx GO standard, as modelled)",
+      "radius": 150.0,
+      "platform": "outside of curve",
+      "vehicle": "Venture cab car",
+      "height": 0.127,
+      "offset": 1.632,
+      "gap": 0.8067,
+      "gap_closed_form": 0.7131
+    },
+    {
+      "case": "610 mm ATR (Metrolinx future level boarding)",
+      "radius": 300.0,
+      "platform": "inside of curve",
+      "vehicle": "SCV-42",
+      "height": 0.61,
+      "offset": 1.753,
+      "gap": 0.2517,
+      "gap_closed_form": 0.2517
+    },
+    {
+      "case": "610 mm ATR (Metrolinx future level boarding)",
+      "radius": 300.0,
+      "platform": "outside of curve",
+      "vehicle": "SCV-42",
+      "height": 0.61,
+      "offset": 1.753,
+      "gap": 0.2288,
+      "gap_closed_form": 0.2289
+    },
+    {
+      "case": "610 mm ATR (Metrolinx future level boarding)",
+      "radius": 300.0,
+      "platform": "inside of curve",
+      "vehicle": "Venture coach",
+      "height": 0.61,
+      "offset": 1.753,
+      "gap": 0.1245,
+      "gap_closed_form": 0.1244
+    },
+    {
+      "case": "610 mm ATR (Metrolinx future level boarding)",
+      "radius": 300.0,
+      "platform": "outside of curve",
+      "vehicle": "Venture coach",
+      "height": 0.61,
+      "offset": 1.753,
+      "gap": 0.3157,
+      "gap_closed_form": 0.3157
+    },
+    {
+      "case": "610 mm ATR (Metrolinx future level boarding)",
+      "radius": 300.0,
+      "platform": "inside of curve",
+      "vehicle": "Venture cab car",
+      "height": 0.61,
+      "offset": 1.753,
+      "gap": 0.1245,
+      "gap_closed_form": 0.1244
+    },
+    {
+      "case": "610 mm ATR (Metrolinx future level boarding)",
+      "radius": 300.0,
+      "platform": "outside of curve",
+      "vehicle": "Venture cab car",
+      "height": 0.61,
+      "offset": 1.753,
+      "gap": 0.2694,
+      "gap_closed_form": 0.2694
+    },
+    {
+      "case": "610 mm ATR (Metrolinx future level boarding)",
+      "radius": 150.0,
+      "platform": "inside of curve",
+      "vehicle": "SCV-42",
+      "height": 0.61,
+      "offset": 1.753,
+      "gap": 0.1906,
+      "gap_closed_form": 0.1906
+    },
+    {
+      "case": "610 mm ATR (Metrolinx future level boarding)",
+      "radius": 150.0,
+      "platform": "outside of curve",
+      "vehicle": "SCV-42",
+      "height": 0.61,
+      "offset": 1.753,
+      "gap": 0.1595,
+      "gap_closed_form": 0.1596
+    },
+    {
+      "case": "610 mm ATR (Metrolinx future level boarding)",
+      "radius": 150.0,
+      "platform": "inside of curve",
+      "vehicle": "Venture coach",
+      "height": 0.61,
+      "offset": 1.753,
+      "gap": -0.0125,
+      "gap_closed_form": -0.0128
+    },
+    {
+      "case": "610 mm ATR (Metrolinx future level boarding)",
+      "radius": 150.0,
+      "platform": "outside of curve",
+      "vehicle": "Venture coach",
+      "height": 0.61,
+      "offset": 1.753,
+      "gap": 0.3704,
+      "gap_closed_form": 0.3708
+    },
+    {
+      "case": "610 mm ATR (Metrolinx future level boarding)",
+      "radius": 150.0,
+      "platform": "inside of curve",
+      "vehicle": "Venture cab car",
+      "height": 0.61,
+      "offset": 1.753,
+      "gap": -0.0125,
+      "gap_closed_form": -0.0128
+    },
+    {
+      "case": "610 mm ATR (Metrolinx future level boarding)",
+      "radius": 150.0,
+      "platform": "outside of curve",
+      "vehicle": "Venture cab car",
+      "height": 0.61,
+      "offset": 1.753,
+      "gap": 0.148,
+      "gap_closed_form": 0.1483
+    },
+    {
+      "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
+      "radius": 300.0,
+      "platform": "inside of curve",
+      "vehicle": "SCV-42",
+      "height": 0.254,
+      "offset": 1.632,
+      "gap": 0.2075,
+      "gap_closed_form": 0.2075
+    },
+    {
+      "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
+      "radius": 300.0,
+      "platform": "outside of curve",
+      "vehicle": "SCV-42",
+      "height": 0.254,
+      "offset": 1.632,
+      "gap": 0.1544,
+      "gap_closed_form": 0.1544
+    },
+    {
+      "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
+      "radius": 300.0,
+      "platform": "inside of curve",
+      "vehicle": "Venture coach",
+      "height": 0.254,
+      "offset": 1.632,
+      "gap": 0.815,
+      "gap_closed_form": 0.6779
+    },
+    {
+      "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
+      "radius": 300.0,
+      "platform": "outside of curve",
+      "vehicle": "Venture coach",
+      "height": 0.254,
+      "offset": 1.632,
+      "gap": 0.8102,
+      "gap_closed_form": 0.7596
+    },
+    {
+      "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
+      "radius": 300.0,
+      "platform": "inside of curve",
+      "vehicle": "Venture cab car",
+      "height": 0.254,
+      "offset": 1.632,
+      "gap": 0.3969,
+      "gap_closed_form": 0.3455
+    },
+    {
+      "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
+      "radius": 300.0,
+      "platform": "outside of curve",
+      "vehicle": "Venture cab car",
+      "height": 0.254,
+      "offset": 1.632,
+      "gap": 0.1484,
+      "gap_closed_form": 0.1484
+    },
+    {
+      "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
+      "radius": 150.0,
+      "platform": "inside of curve",
+      "vehicle": "SCV-42",
+      "height": 0.254,
+      "offset": 1.632,
+      "gap": 0.1431,
+      "gap_closed_form": 0.143
+    },
+    {
+      "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
+      "radius": 150.0,
+      "platform": "outside of curve",
+      "vehicle": "SCV-42",
+      "height": 0.254,
+      "offset": 1.632,
+      "gap": 0.0385,
+      "gap_closed_form": 0.0386
+    },
+    {
+      "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
+      "radius": 150.0,
+      "platform": "inside of curve",
+      "vehicle": "Venture coach",
+      "height": 0.254,
+      "offset": 1.632,
+      "gap": 0.815,
+      "gap_closed_form": 0.5407
+    },
+    {
+      "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
+      "radius": 150.0,
+      "platform": "outside of curve",
+      "vehicle": "Venture coach",
+      "height": 0.254,
+      "offset": 1.632,
+      "gap": 0.8055,
+      "gap_closed_form": 0.7053
+    },
+    {
+      "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
+      "radius": 150.0,
+      "platform": "inside of curve",
+      "vehicle": "Venture cab car",
+      "height": 0.254,
+      "offset": 1.632,
+      "gap": 0.5244,
+      "gap_closed_form": 0.2491
+    },
+    {
+      "case": "254 mm ATR (founder baseline, Metrolinx-only corridor; UNVERIFIED)",
+      "radius": 150.0,
+      "platform": "outside of curve",
+      "vehicle": "Venture cab car",
+      "height": 0.254,
+      "offset": 1.632,
+      "gap": 0.027,
+      "gap_closed_form": 0.0273
+    },
+    {
+      "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
+      "radius": 300.0,
+      "platform": "inside of curve",
+      "vehicle": "SCV-42",
+      "height": 0.533,
+      "offset": 1.988,
+      "gap": 0.4867,
+      "gap_closed_form": 0.4867
+    },
+    {
+      "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
+      "radius": 300.0,
+      "platform": "outside of curve",
+      "vehicle": "SCV-42",
+      "height": 0.533,
+      "offset": 1.988,
+      "gap": 0.4638,
+      "gap_closed_form": 0.4639
+    },
+    {
+      "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
+      "radius": 300.0,
+      "platform": "inside of curve",
+      "vehicle": "Venture coach",
+      "height": 0.533,
+      "offset": 1.988,
+      "gap": 0.768,
+      "gap_closed_form": 0.6309
+    },
+    {
+      "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
+      "radius": 300.0,
+      "platform": "outside of curve",
+      "vehicle": "Venture coach",
+      "height": 0.533,
+      "offset": 1.988,
+      "gap": 0.7647,
+      "gap_closed_form": 0.7232
+    },
+    {
+      "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
+      "radius": 300.0,
+      "platform": "inside of curve",
+      "vehicle": "Venture cab car",
+      "height": 0.533,
+      "offset": 1.988,
+      "gap": 0.7529,
+      "gap_closed_form": 0.5616
+    },
+    {
+      "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
+      "radius": 300.0,
+      "platform": "outside of curve",
+      "vehicle": "Venture cab car",
+      "height": 0.533,
+      "offset": 1.988,
+      "gap": 0.5044,
+      "gap_closed_form": 0.5044
+    },
+    {
+      "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
+      "radius": 150.0,
+      "platform": "inside of curve",
+      "vehicle": "SCV-42",
+      "height": 0.533,
+      "offset": 1.988,
+      "gap": 0.4256,
+      "gap_closed_form": 0.4256
+    },
+    {
+      "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
+      "radius": 150.0,
+      "platform": "outside of curve",
+      "vehicle": "SCV-42",
+      "height": 0.533,
+      "offset": 1.988,
+      "gap": 0.3945,
+      "gap_closed_form": 0.3946
+    },
+    {
+      "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
+      "radius": 150.0,
+      "platform": "inside of curve",
+      "vehicle": "Venture coach",
+      "height": 0.533,
+      "offset": 1.988,
+      "gap": 0.768,
+      "gap_closed_form": 0.4937
+    },
+    {
+      "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
+      "radius": 150.0,
+      "platform": "outside of curve",
+      "vehicle": "Venture coach",
+      "height": 0.533,
+      "offset": 1.988,
+      "gap": 0.7615,
+      "gap_closed_form": 0.6798
+    },
+    {
+      "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
+      "radius": 150.0,
+      "platform": "inside of curve",
+      "vehicle": "Venture cab car",
+      "height": 0.533,
+      "offset": 1.988,
+      "gap": 0.768,
+      "gap_closed_form": 0.4271
+    },
+    {
+      "case": "533 mm ATR (founder baseline, accessibility mini-platform; UNVERIFIED)",
+      "radius": 150.0,
+      "platform": "outside of curve",
+      "vehicle": "Venture cab car",
+      "height": 0.533,
+      "offset": 1.988,
+      "gap": 0.383,
+      "gap_closed_form": 0.3833
+    }
+  ],
+  "level_boarding_sensitivity": [
+    {
+      "vehicle": "SCV-42",
+      "parts_up_to_z": 0.61,
+      "offset": 1.753,
+      "gap": 0.2735,
+      "note": "parts at or below 0.610 m (includes the lower skirt edge)"
+    },
+    {
+      "vehicle": "SCV-42",
+      "parts_up_to_z": 0.6,
+      "offset": 1.753,
+      "gap": 0.2735,
+      "note": "parts below 0.600 m (skirt edge excluded)"
+    },
+    {
+      "vehicle": "Venture coach",
+      "parts_up_to_z": 0.61,
+      "offset": 1.753,
+      "gap": 0.2615,
+      "note": "parts at or below 0.610 m (includes the lower skirt edge)"
+    },
+    {
+      "vehicle": "Venture coach",
+      "parts_up_to_z": 0.6,
+      "offset": 1.753,
+      "gap": 0.533,
+      "note": "parts below 0.600 m (skirt edge excluded)"
+    },
+    {
+      "vehicle": "Venture cab car",
+      "parts_up_to_z": 0.61,
+      "offset": 1.753,
+      "gap": 0.2615,
+      "note": "parts at or below 0.610 m (includes the lower skirt edge)"
+    },
+    {
+      "vehicle": "Venture cab car",
+      "parts_up_to_z": 0.6,
+      "offset": 1.753,
+      "gap": 0.393,
+      "note": "parts below 0.600 m (skirt edge excluded)"
+    }
+  ]
+}

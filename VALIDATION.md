@@ -100,3 +100,13 @@ constants are scenario or estimated values). **Nothing in this block is empirica
 * **GO-1 — MP40PH-3C mass.** Figures found range 285,000–295,000 lb; the spec uses 288,000 lb with that range. Open.
 * **GO-2 — BiLevel coach mass.** Wikipedia infobox 49,450 kg (agrees with Transit Toronto snippet ~49.5 t) vs about 61,000 kg in the article body. 49,450 kg used, range to 61,000 kg. Open.
 * **GO-3 — MP40 HEP.** Separate C27 head-end engine, so `hep_demand_default` = 0; dynamic-brake rating is BLOCKED (placeholder 0).
+
+## Stations (stations session)
+* `gta.brampton`: dimension checks measured on the built LOD0 mesh pass (platform height, edge offset, tactile strip, length, raised-pad height and edge
+  offset); the spec values are Metrolinx standards or founder-directed provisional values, not as-built measurements. Status: MATHEMATICALLY consistent
+  with its spec; **NOT EMPIRICALLY VALIDATED**.
+* Platform-edge gaps (`renders/stations/gta.brampton/PLATFORM_GAPS.md`) are **kinematic only** (no suspension, play, sway, cant, tolerance); a negative
+  gap would mean the standard offset is struck in the model, not a verified real-world collision risk. Closed form vs placement differ by up to 0.27 m
+  where bogie parts set the reach (see HANDOFFS H-002).
+* Evidence classes for every station parameter: `specifications/stations/evidence_registry.json` (no class-1 as-built measurement exists).
+* Union schematic: geometry self-consistency tests only (`tests/infrastructure/test_union_*.py`); dimensions are assumed.

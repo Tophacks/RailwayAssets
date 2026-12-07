@@ -75,3 +75,18 @@
 - Optional brake-pipe pressure model (L2), wheel slip/slide model, traction-motor thermal derating, with tests and Experiments M1-M3.
 - Browser L1 port: per-vehicle curve resistance, cross-checked on curved track; docs/PHYSICS.md with the calibration plan.
 
+
+### Added — stations
+- Parametric GTA station kit (`generators/infrastructure/station_kit.py`, `station_layout.py`): platforms with tactile edge strip, canopies,
+  shelters, stairs, ramps, elevators, entrance buildings, tunnels, footbridges, fences, light poles, blank signs and parking edges, placed on a
+  `geometry.Alignment` so they follow curves.
+- Brampton GO / VIA baseline station `gta.brampton` (AWAITING VISUAL REVIEW): spec with per-value status and sources, LOD0-2 GLB exports,
+  metadata, review renders including the approved Venture trainset at the platform, platform-edge gap report (kinematic only), tests.
+- Sources: Metrolinx Level Boarding Part 1 Rev 01, GTS-3004 sheet 2, DS-04 v2.0 (values cited, documents not redistributed).
+- Station kit: curved (barrel) roofs and `curved_shelter`, `raised_boarding_platform` with ramps, `island_platform` (faces with different height/offset),
+  `shed_bay`, `berth_markers`; `union_layout.py` (platform numbering rule, categories, double berthing); preliminary Toronto Union schematic
+  (`gta.toronto-union`, assumed dimensions, IN PROGRESS); `specifications/stations/baselines.json`; station evidence registry (7 classes);
+  Brampton rebuilt with a raised boarding pad (provisional 533 mm / 1,988 mm) and curved shelter roofs. Coordination documents added (SESSION_OWNERSHIP,
+  HANDOFFS, OPEN_ISSUES, ENGINEERING_DECISIONS, DEPENDENCIES, INTEGRATION_STATUS).
+- Spec-driven GTA stations (`station_generic.py`): Bloor, Weston, Etobicoke North, Malton, Bramalea, Mount Pleasant, Georgetown, Guelph Central, Kitchener, Guildwood, Oakville,
+  Aldershot, Oshawa, Burlington, Pickering - LOD0-2 GLB, metadata, plan/aerial renders, tests. Layout from platform/track counts (Wikipedia); arrangement and dimensions assumed.
