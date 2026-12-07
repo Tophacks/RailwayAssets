@@ -53,3 +53,6 @@ Demo: serve the repository root with any static file server (for example `python
 
 ## Update: Ottawa boarding (founder, 2026-12)
 The founder states the platform nearest the main building (Track 1) is level-boarding and the other platforms are not. Sources agree in kind: Wikipedia lists one standard-level side platform and three low-level island platforms; VIA (2019) describes a heated boarding platform "at level with the train door". No source gives the deck height, platform lengths or which rolling stock it matches, so the modelled height stays a placeholder and no level-boarding result is claimed. Row changed from "NOT assumed" to ESTIMATED (founder + VIA + Wikipedia) in `specifications/stations/via-rail.ottawa-station-generic-rev2.json`. Unconfirmed forum posts mention further platform work in 2025-26; not used.
+
+## Copying the demo into another site
+`python scripts/bundle_corridor_demo.py` writes `site/corridor-demo/` (about 11 MB, static files, only the 12 GLBs it loads). Copy that folder under any web root and open `index.html` over http(s). Tested standalone in headless Chromium from a sub-path: all GLBs load, no errors.

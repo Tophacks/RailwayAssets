@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0
+     Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smiths Falls – Ottawa autonomous corridor demo (RailwayAssets)</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<div id="scene"></div>
+<canvas id="schematic" width="1200" height="150"></canvas>
+<aside id="panel">
+  <h1>Smiths Falls – Ottawa</h1>
+  <p class="note">Autonomous simulation (recorded run). Geometry ESTIMATED from NRWN centre-lines; control points ASSUMED; not an operating timetable.</p>
+  <div class="row"><label for="scenario">Scenario</label><select id="scenario"></select></div>
+  <div class="row"><button id="play">Pause</button>
+    <label for="speed">Speed</label>
+    <select id="speed"><option>1</option><option>5</option><option selected>30</option><option>120</option><option>600</option></select>×</div>
+  <div class="row"><input id="time" type="range" min="0" max="1" step="1" value="0"><span id="clock">0:00</span></div>
+  <div class="row"><label for="camera">Camera</label>
+    <select id="camera"><option value="free">Free (orbit)</option><option value="follow">Follow train</option><option value="trackside">Trackside (station)</option><option value="overhead">Overhead (station)</option></select></div>
+  <div class="row"><label for="train">Train</label><select id="train"></select></div>
+  <div class="row"><label for="station">Station</label><select id="station"></select></div>
+  <div class="row"><label for="evfilter">Events</label>
+    <select id="evfilter"><option value="ops">operations</option><option value="all">all</option></select></div>
+  <div id="events"></div>
+  <details open><summary>Diagnostics</summary><pre id="diag"></pre></details>
+</aside>
+<div id="fail" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
