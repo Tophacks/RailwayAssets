@@ -276,7 +276,7 @@ function drawSchematic() {
     g2.fillStyle = col; g2.fillRect(x - 151 / (L + 1500) * (W - 48) * (up < 0 ? 1 : 0), H / 2 + (up < 0 ? -26 : 12), Math.max(10, 151 / (L + 1500) * (W - 48)), 12);
     g2.fillStyle = "#e6ebf0"; g2.fillText(`${id} ${(p.v * 3.6).toFixed(0)} km/h`, x + 2, H / 2 + (up < 0 ? -30 : 36));
   }
-  g2.fillStyle = "#9fb0c0"; g2.fillText(`t = ${fmt(T)}`, W / 2 - 30, 14);
+  g2.fillStyle = "#9fb0c0"; g2.textAlign = "right"; g2.fillText(`t = ${fmt(T)}`, W - 10, H - 6); g2.textAlign = "left";
 }
 const fmt = (t) => `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 
@@ -341,7 +341,7 @@ async function main() {
   $("scenario").innerHTML = Object.keys(runs).map((k) => `<option value="${k}">${k} – ${runs[k].description.slice(0, 60)}</option>`).join("");
   $("station").innerHTML = geom.order.map((k) => `<option value="${k}">${geom.cps[k].name}</option>`).join("");
   $("station").value = "FF";
-  sch.width = Math.max(600, innerWidth - 340); sch.height = 150;
+  const fitSch = () => { sch.width = Math.max(300, sch.clientWidth); sch.height = 150; }; fitSch(); addEventListener("resize", fitSch);
   buildTracks(); await buildStations();
   await loadRun($("scenario").value);
   if (camera && controls) { const o = geom.cps.FF.origin; controls.target.copy(W3(o[0], o[1], 0)); camera.position.copy(W3(o[0] - 200, o[1] - 400, 250)); controls.update(); }
