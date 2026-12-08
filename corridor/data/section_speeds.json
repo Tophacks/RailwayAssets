@@ -9,8 +9,8 @@
  ],
  "section_kmh": {
   "FF-OTT": 63.5,
-  "SF-FF": 134.4,
-  "BRK-SF": 94.2
+  "SF-FF": 135.1,
+  "BRK-SF": 94.3
  },
  "fit": {
   "FF-OTT": {
@@ -23,19 +23,19 @@
    "service_date": "20261209"
   },
   "SF-FF": {
-   "cap_kmh": 134.4,
+   "cap_kmh": 135.1,
    "scheduled_s": 1500.0,
    "simulated_s": 1500.0,
-   "uncapped_simulated_s": 1367.0,
+   "uncapped_simulated_s": 1372.0,
    "from_train": "54",
    "direction": "SF->FF",
    "service_date": "20261209"
   },
   "BRK-SF": {
-   "cap_kmh": 94.2,
+   "cap_kmh": 94.3,
    "scheduled_s": 1740.0,
    "simulated_s": 1740.0,
-   "uncapped_simulated_s": 1166.0,
+   "uncapped_simulated_s": 1168.0,
    "from_train": "643",
    "direction": "SF->BRK",
    "service_date": "20261209"

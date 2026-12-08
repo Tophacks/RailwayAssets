@@ -27,3 +27,13 @@ The segment is now part of the running network (Brockville – Smiths Falls – 
 
 ## Original phase-2 plan
 Join this alignment to the Smiths Falls end of the existing network (whether trains run straight through or reverse at Smiths Falls is unknown and needs the founder), add Brockville as a station CP, and use the NRWN sidings as candidate passing places only after the founder confirms them.
+
+## Brockville track count: NRWN check (2026-12-08)
+The founder says Brockville has 3 tracks (modelled since 54d2b44). NRWN agrees with this.
+* Within 80 m of the NRWN Brockville station point, NRWN draws three "Main" lines.
+  * Two are on the Kingston Subdivision, at 0.0 m and 5.5 m from the point.
+  * One is on the Brockville Subdivision, at 4.9 m.
+* Method: `near.py`-style point-to-polyline distances on references/corridor/nrwn_smiths_falls_brockville.geojson.
+* NRWN `NUMTRACKS` is 1 on every segment, because each track is drawn separately. So the count comes from parallel lines, not from that attribute.
+* NRWN draws lines, not platforms. Track spacing (4.5 m) and platform positions stay ASSUMED, and which track each train uses stays BLOCKED.
+* The NRWN WMS service at open.canada.ca (resource f57bfbee…) serves the same NRWN data as map images and feature info. It adds no attributes beyond the v2.0 extract used here, so nothing was taken from it.
