@@ -48,3 +48,15 @@ def all_scenarios() -> list[Scenario]:
 
 
 import math  # noqa: E402  (used in scenario construction above)
+from pathlib import Path  # noqa: E402
+
+TIMETABLES = Path(__file__).resolve().parent / "data" / "timetables"
+
+
+def timetable_scenarios() -> list[Scenario]:
+    """One scenario per committed timetable file (VIA GTFS-derived, see scripts/gtfs_to_corridor_timetable.py)."""
+    from . import timetable
+    out = []
+    for f in sorted(TIMETABLES.glob("*.json")):
+        out.append(timetable.load(f, name=f.stem.replace("_", "-")))
+    return out

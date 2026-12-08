@@ -102,3 +102,7 @@ Status: OPEN
 ## H-031 corridor -> founder: Smiths Falls - Brockville next steps
 Status: OPEN
 Phase 1 (alignment only) is in docs/EXPANSION_SMITHS_FALLS_BROCKVILLE.md. Before a network is built: how do Ottawa - Toronto trains pass through Smiths Falls (straight through via the connecting track, or with a reversal)? Which NRWN sidings on the Brockville Subdivision (about 10.0, 10.9 and 44.2-44.5 km) are usable for meets? Is a further segment wanted (Brockville - Kingston) or the Montreal side first?
+
+## H-032 corridor -> founder: VIA timetable now sourced (updates H-030)
+Status: PARTLY CLOSED
+Scheduled times come from VIA's GTFS feed (docs/CORRIDOR_SIM.md). Still open from H-030: passenger counts, platform-track use at Ottawa, how sets are turned at Ottawa, and real speed restrictions (the model runs 0.2-12 min faster than the schedule).

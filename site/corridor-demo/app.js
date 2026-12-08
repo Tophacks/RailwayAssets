@@ -282,9 +282,10 @@ function drawSchematic() {
     used.push([row, x + 2 + lw]);
     g2.fillStyle = "#e6ebf0"; g2.fillText(lbl, x + 2, H / 2 + (up < 0 ? -30 - 12 * row : 36 + 12 * row));
   }
-  g2.fillStyle = "#9fb0c0"; g2.textAlign = "right"; g2.fillText(`t = ${fmt(T)}`, W - 10, H / 2 + 26); g2.textAlign = "left";
+  g2.fillStyle = "#9fb0c0"; g2.textAlign = "right"; g2.fillText(`${CLOCK0 ? "" : "t = "}${fmt(T)}`, W - 10, H / 2 + 26); g2.textAlign = "left";
 }
-const fmt = (t) => `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+let CLOCK0 = 0;   // wall-clock time of t = 0 for timetable runs
+const fmt = (t0) => { const t = t0 + CLOCK0; return `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`; };
 
 function describe(e) {
   switch (e.type) {
@@ -316,6 +317,7 @@ function markEvents() { let last = null; for (const [t, d] of evEls) { d.classLi
 // ---------------------------------------------------------------------------------------------- main
 async function loadRun(name) {
   run = await getJSON(`data/${runs[name].file}`);
+  CLOCK0 = runs[name].clock_origin_s || 0;
   T = 0; $("time").max = Math.ceil(run.end_time_s);
   $("train").innerHTML = Object.keys(run.trains).map((t) => `<option>${t}</option>`).join("");
   buildEvents(); await buildTrains();

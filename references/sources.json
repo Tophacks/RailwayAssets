@@ -906,6 +906,23 @@
         "Linked CTA Decision 53-R-1991 (dated) gives 60 mph maximum for FREIGHT on the Smiths Falls Subdivision branch line; no current passenger speed found"
       ],
       "notes": "Provisional modelling value; replace with the VIA/CN timetable track speeds when available. Where the 160 km/h applies along the line is not stated; modelled as the line maximum, with curve (sqrt(a R)) and station limits."
+    },
+    "via-rail-gtfs-2026-11": {
+      "title": "VIA Rail Canada GTFS schedule feed (viarail.zip)",
+      "publisher": "VIA Rail Canada",
+      "year": 2026,
+      "url": "https://www.viarail.ca/sites/all/files/gtfs/viarail.zip",
+      "type": "dataset",
+      "accessed": "2026-12-08",
+      "retrieval": "full_text",
+      "licence": "Open Government Licence - Canada v2 (as stated on https://viarail.ca/en/developer-resources according to search results; that page was not reachable from this session)",
+      "key_facts": [
+        "feed_info: start 2026-11-02, end 2027-03-03; HTTP Last-Modified 2026-11-20; sha256 495cf169e6061ed4c1d823ec0c0824938efe2f04d8732291aac7bf41e5e426c5",
+        "Stops OTTW (Ottawa), FALL (Fallowfield), SMTF (Smiths Falls) with scheduled arrival/departure times",
+        "Train 41 departs Ottawa 04:56 Mon-Sat (service from 2026-10-25)",
+        "Wednesday 2026-12-09: 15 trains between Ottawa and Smiths Falls/Fallowfield; 7 do not stop at Smiths Falls"
+      ],
+      "notes": "Raw feed not committed. Derived timetable committed at corridor/data/timetables/ with attribution (scripts/gtfs_to_corridor_timetable.py)."
     }
   }
 }

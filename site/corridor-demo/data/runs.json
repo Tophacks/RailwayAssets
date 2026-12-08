@@ -6,7 +6,8 @@
   "trains": [
    "U1",
    "D1"
-  ]
+  ],
+  "clock_origin_s": 0.0
  },
  "service-4": {
   "file": "run-service-4.json",
@@ -17,7 +18,8 @@
    "D1",
    "U2",
    "D2"
-  ]
+  ],
+  "clock_origin_s": 0.0
  },
  "ottawa-staging": {
   "file": "run-ottawa-staging.json",
@@ -32,7 +34,8 @@
    "S8",
    "U1",
    "U2"
-  ]
+  ],
+  "clock_origin_s": 0.0
  },
  "single-train": {
   "file": "run-single-train.json",
@@ -40,7 +43,8 @@
   "end_time_s": 5412.0,
   "trains": [
    "U1"
-  ]
+  ],
+  "clock_origin_s": 0.0
  },
  "ottawa-double-berth": {
   "file": "run-ottawa-double-berth.json",
@@ -53,7 +57,8 @@
    "S4",
    "S5",
    "U1"
-  ]
+  ],
+  "clock_origin_s": 0.0
  },
  "follow": {
   "file": "run-follow.json",
@@ -63,7 +68,8 @@
    "U1",
    "U2",
    "U3"
-  ]
+  ],
+  "clock_origin_s": 0.0
  },
  "boarding": {
   "file": "run-boarding.json",
@@ -72,6 +78,30 @@
   "trains": [
    "U1",
    "U2"
-  ]
+  ],
+  "clock_origin_s": 0.0
+ },
+ "via-2026-12-09": {
+  "file": "run-via-2026-12-09.json",
+  "description": "VIA's published schedule for Wednesday 09 Dec 2026 (GTFS): 15 trains between Ottawa and Smiths Falls. Times sourced; 7 Smiths Falls pass times estimated.",
+  "end_time_s": 71745.0,
+  "trains": [
+   "41",
+   "643",
+   "45",
+   "50",
+   "53",
+   "52",
+   "47",
+   "40",
+   "645",
+   "55",
+   "644",
+   "59",
+   "46",
+   "54",
+   "48"
+  ],
+  "clock_origin_s": 14400.0
  }
 }

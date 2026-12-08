@@ -83,5 +83,5 @@ def load(doc: dict | str | Path, name: str = "timetable", min_dwell_s: float = 3
             raise ValueError(f"train {tr['id']}: departs before time_origin")
         plans.append(TrainPlan(str(tr["id"]), calls, depart_t=dep0, spawn_t=max(0.0, dep0 - 60.0),
                                track0=tracks.get(stops[0]["cp"], 1), facing=+1 if d == "up" else -1))
-    desc = f"Timetable ({doc['status']}; source: {doc.get('source', 'none given')})"
-    return Scenario(name, desc, plans, horizon=last + 3600.0)
+    desc = doc.get("description") or f"Timetable ({doc['status']}; source: {doc.get('source', 'none given')})"
+    return Scenario(name, desc, plans, horizon=last + 3600.0, clock_origin_s=t0)

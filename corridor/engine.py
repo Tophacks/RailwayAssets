@@ -92,6 +92,7 @@ class Scenario:
     trains: list
     horizon: float = 4 * 3600.0
     track_pref: dict = field(default_factory=dict)      # (cp, dir) -> ordered tracks for stops
+    clock_origin_s: float = 0.0                         # wall-clock time of t = 0 (timetables), for display only
 
 
 class Train:

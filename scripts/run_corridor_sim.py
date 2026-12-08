@@ -24,15 +24,17 @@ def main(names):
     export.write(DATA / "geometry.json", export.geometry(cor))
     lines = ["# Corridor simulation results (software-simulated; not validated against real operations)", ""]
     index = {}
-    for sc in scenarios.all_scenarios():
+    for sc in scenarios.all_scenarios() + scenarios.timetable_scenarios():
         if names and sc.name not in names:
             continue
         t = time.time()
         e = engine.Engine(sc, cor=network.build())
-        r = e.run(rec_dt=2.0)
-        doc = export.pack_run(r, e.samples, 2.0)
+        rec = 6.0 if sc.horizon > 8 * 3600 else 2.0          # long (whole-day) runs: coarser samples
+        r = e.run(rec_dt=rec)
+        doc = export.pack_run(r, e.samples, rec)
         p = export.write(DATA / f"run-{sc.name}.json", doc)
-        index[sc.name] = {"file": f"run-{sc.name}.json", "description": sc.description, "end_time_s": r["end_time_s"], "trains": r["trains"]}
+        index[sc.name] = {"file": f"run-{sc.name}.json", "description": sc.description, "end_time_s": r["end_time_s"], "trains": r["trains"],
+                           "clock_origin_s": sc.clock_origin_s}
         arr = [x for x in r["rows"] if x["kind"] == "arrival"]
         lines += [f"## {sc.name}", sc.description, "",
                   f"* completed: {r['completed']}; end {r['end_time_s']:.0f} s; edge overlaps (must be 0): {r['overlaps']}; max stop error {r['max_stop_error_m']} m; total departure delay {r['total_delay_s']} s; wall {time.time() - t:.0f} s",

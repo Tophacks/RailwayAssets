@@ -151,3 +151,20 @@ def test_timetable_loader_runs_and_holds_departures(cor):
     with pytest.raises(ValueError):
         timetable.load({"schema": timetable.SCHEMA, "status": "assumed", "trains": [
             {"id": "x", "direction": "up", "stops": [{"cp": "SF", "dep": "10:00"}, {"cp": "FF", "arr": "09:00"}]}]})
+
+
+def test_committed_via_timetable_is_sourced_and_loads(cor):
+    from corridor import timetable
+    p = REPO / "corridor/data/timetables/via_2026-12-09.json"
+    doc = json.loads(p.read_text())
+    assert doc["status"] == "sourced" and doc["source"] == "via-rail-gtfs-2026-11"
+    src = json.loads((REPO / "references/sources.json").read_text())["sources"]
+    assert doc["source"] in src
+    t41 = next(t for t in doc["trains"] if t["id"] == "41")
+    assert t41["direction"] == "down" and t41["stops"][0] == {"cp": "OTT", "dep": "04:56:00"}
+    # every Smiths Falls time not in the feed is flagged; no other stop is
+    for t in doc["trains"]:
+        for s in t["stops"]:
+            assert not s.get("estimated") or s["cp"] == "SF"
+    sc = timetable.load(p, name="via", cps=list(cor.cps))
+    assert len(sc.trains) == len(doc["trains"]) and sc.clock_origin_s == 4 * 3600
