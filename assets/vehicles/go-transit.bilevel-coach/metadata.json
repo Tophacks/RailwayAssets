@@ -289,6 +289,98 @@
       "kind": "wheelset_pivot",
       "rotation_axis": "Blender Y / glTF -Z",
       "rolling_radius": 0.457
+    },
+    {
+      "id": "BLC_door_L_1",
+      "kind": "doorway",
+      "variant": "doors",
+      "side": "L",
+      "index": 1
+    },
+    {
+      "id": "BLC_door_L_2",
+      "kind": "doorway",
+      "variant": "doors",
+      "side": "L",
+      "index": 2
+    },
+    {
+      "id": "BLC_door_R_1",
+      "kind": "doorway",
+      "variant": "doors",
+      "side": "R",
+      "index": 1
+    },
+    {
+      "id": "BLC_door_R_2",
+      "kind": "doorway",
+      "variant": "doors",
+      "side": "R",
+      "index": 2
+    },
+    {
+      "id": "BLC_door_L_1_a",
+      "kind": "door_leaf",
+      "variant": "doors",
+      "side": "L",
+      "index": 1,
+      "parent": "BLC_door_L_1"
+    },
+    {
+      "id": "BLC_door_L_1_b",
+      "kind": "door_leaf",
+      "variant": "doors",
+      "side": "L",
+      "index": 1,
+      "parent": "BLC_door_L_1"
+    },
+    {
+      "id": "BLC_door_L_2_a",
+      "kind": "door_leaf",
+      "variant": "doors",
+      "side": "L",
+      "index": 2,
+      "parent": "BLC_door_L_2"
+    },
+    {
+      "id": "BLC_door_L_2_b",
+      "kind": "door_leaf",
+      "variant": "doors",
+      "side": "L",
+      "index": 2,
+      "parent": "BLC_door_L_2"
+    },
+    {
+      "id": "BLC_door_R_1_a",
+      "kind": "door_leaf",
+      "variant": "doors",
+      "side": "R",
+      "index": 1,
+      "parent": "BLC_door_R_1"
+    },
+    {
+      "id": "BLC_door_R_1_b",
+      "kind": "door_leaf",
+      "variant": "doors",
+      "side": "R",
+      "index": 1,
+      "parent": "BLC_door_R_1"
+    },
+    {
+      "id": "BLC_door_R_2_a",
+      "kind": "door_leaf",
+      "variant": "doors",
+      "side": "R",
+      "index": 2,
+      "parent": "BLC_door_R_2"
+    },
+    {
+      "id": "BLC_door_R_2_b",
+      "kind": "door_leaf",
+      "variant": "doors",
+      "side": "R",
+      "index": 2,
+      "parent": "BLC_door_R_2"
     }
   ],
   "sockets": [
@@ -440,5 +532,456 @@
     "Mass sources disagree (GO-2: 49,450 kg vs about 61,000 kg)."
   ],
   "generated_utc": "2026-12-07T04:37:58+00:00",
-  "blender": "5.3.0"
+  "blender": "5.3.0",
+  "doors": {
+    "contract_version": "1.1.0",
+    "status": "AWAITING VISUAL REVIEW (doors variant); door positions ESTIMATED from a photograph, kinematics and timings ASSUMED",
+    "glb": [
+      "exports/glb/go-transit.bilevel-coach.doors.lod0.glb",
+      "exports/glb/go-transit.bilevel-coach.doors.lod1.glb",
+      "exports/glb/go-transit.bilevel-coach.doors.lod2.glb"
+    ],
+    "passenger_door_sides": [
+      "L",
+      "R"
+    ],
+    "side_convention": "L = +Y Blender / -Z glTF = left when facing the No. 1 (+X) end; R = the other side",
+    "parameter": "open fraction p in [0, 1]: 0 = closed (panels at rest_translation), 1 = fully open",
+    "motion": "v1.1.0: each leaf is a doorway node that does not move; animate its panels' translation (local to the doorway node) = rest + plug_delta * min(p / f, 1) + (open_delta - plug_delta) * max(0, (p - f) / (1 - f)), f = plug_phase_fraction: out, then panel _a slides -X and _b +X by its own width",
+    "plug_phase_fraction": 0.2,
+    "nominal_open_time_s": 3.0,
+    "nominal_close_time_s": 3.5,
+    "timing_status": "ASSUMED (no published value)",
+    "clear_width": 1.21,
+    "sill_height_above_rail": 0.4572,
+    "leaf_height": 2.16,
+    "spec": "specifications/vehicles/go-transit.bilevel-coach.json#doors",
+    "leaves": [
+      {
+        "node": "BLC_door_L_1",
+        "side": "L",
+        "index": 1,
+        "socket": "door1_left",
+        "x_range": [
+          6.184,
+          7.394
+        ],
+        "z_range": [
+          0.62,
+          2.78
+        ],
+        "clear_width": 1.21,
+        "rest_translation_blender": [
+          6.789,
+          1.4955,
+          1.7
+        ],
+        "rest_translation_gltf": [
+          6.789,
+          1.7,
+          -1.4955
+        ],
+        "animated": false,
+        "panels": [
+          {
+            "node": "BLC_door_L_1_a",
+            "width": 0.605,
+            "slide_direction": "-X",
+            "rest_translation_blender": [
+              -0.3025,
+              0.0,
+              0.0
+            ],
+            "rest_translation_gltf": [
+              -0.3025,
+              0.0,
+              -0.0
+            ],
+            "plug_delta_blender": [
+              -0.0,
+              0.05,
+              0.0
+            ],
+            "plug_delta_gltf": [
+              -0.0,
+              0.0,
+              -0.05
+            ],
+            "open_delta_blender": [
+              -0.605,
+              0.05,
+              0.0
+            ],
+            "open_delta_gltf": [
+              -0.605,
+              0.0,
+              -0.05
+            ]
+          },
+          {
+            "node": "BLC_door_L_1_b",
+            "width": 0.605,
+            "slide_direction": "+X",
+            "rest_translation_blender": [
+              0.3025,
+              0.0,
+              0.0
+            ],
+            "rest_translation_gltf": [
+              0.3025,
+              0.0,
+              -0.0
+            ],
+            "plug_delta_blender": [
+              0.0,
+              0.05,
+              0.0
+            ],
+            "plug_delta_gltf": [
+              0.0,
+              0.0,
+              -0.05
+            ],
+            "open_delta_blender": [
+              0.605,
+              0.05,
+              0.0
+            ],
+            "open_delta_gltf": [
+              0.605,
+              0.0,
+              -0.05
+            ]
+          }
+        ]
+      },
+      {
+        "node": "BLC_door_L_2",
+        "side": "L",
+        "index": 2,
+        "socket": "door2_left",
+        "x_range": [
+          -5.486,
+          -4.086
+        ],
+        "z_range": [
+          0.62,
+          2.78
+        ],
+        "clear_width": 1.4,
+        "rest_translation_blender": [
+          -4.786,
+          1.4955,
+          1.7
+        ],
+        "rest_translation_gltf": [
+          -4.786,
+          1.7,
+          -1.4955
+        ],
+        "animated": false,
+        "panels": [
+          {
+            "node": "BLC_door_L_2_a",
+            "width": 0.7,
+            "slide_direction": "-X",
+            "rest_translation_blender": [
+              -0.35,
+              0.0,
+              0.0
+            ],
+            "rest_translation_gltf": [
+              -0.35,
+              0.0,
+              -0.0
+            ],
+            "plug_delta_blender": [
+              -0.0,
+              0.05,
+              0.0
+            ],
+            "plug_delta_gltf": [
+              -0.0,
+              0.0,
+              -0.05
+            ],
+            "open_delta_blender": [
+              -0.7,
+              0.05,
+              0.0
+            ],
+            "open_delta_gltf": [
+              -0.7,
+              0.0,
+              -0.05
+            ]
+          },
+          {
+            "node": "BLC_door_L_2_b",
+            "width": 0.7,
+            "slide_direction": "+X",
+            "rest_translation_blender": [
+              0.35,
+              0.0,
+              0.0
+            ],
+            "rest_translation_gltf": [
+              0.35,
+              0.0,
+              -0.0
+            ],
+            "plug_delta_blender": [
+              0.0,
+              0.05,
+              0.0
+            ],
+            "plug_delta_gltf": [
+              0.0,
+              0.0,
+              -0.05
+            ],
+            "open_delta_blender": [
+              0.7,
+              0.05,
+              0.0
+            ],
+            "open_delta_gltf": [
+              0.7,
+              0.0,
+              -0.05
+            ]
+          }
+        ]
+      },
+      {
+        "node": "BLC_door_R_1",
+        "side": "R",
+        "index": 1,
+        "socket": "door1_right",
+        "x_range": [
+          6.184,
+          7.394
+        ],
+        "z_range": [
+          0.62,
+          2.78
+        ],
+        "clear_width": 1.21,
+        "rest_translation_blender": [
+          6.789,
+          -1.4955,
+          1.7
+        ],
+        "rest_translation_gltf": [
+          6.789,
+          1.7,
+          1.4955
+        ],
+        "animated": false,
+        "panels": [
+          {
+            "node": "BLC_door_R_1_a",
+            "width": 0.605,
+            "slide_direction": "-X",
+            "rest_translation_blender": [
+              -0.3025,
+              0.0,
+              0.0
+            ],
+            "rest_translation_gltf": [
+              -0.3025,
+              0.0,
+              -0.0
+            ],
+            "plug_delta_blender": [
+              -0.0,
+              -0.05,
+              0.0
+            ],
+            "plug_delta_gltf": [
+              -0.0,
+              0.0,
+              0.05
+            ],
+            "open_delta_blender": [
+              -0.605,
+              -0.05,
+              0.0
+            ],
+            "open_delta_gltf": [
+              -0.605,
+              0.0,
+              0.05
+            ]
+          },
+          {
+            "node": "BLC_door_R_1_b",
+            "width": 0.605,
+            "slide_direction": "+X",
+            "rest_translation_blender": [
+              0.3025,
+              0.0,
+              0.0
+            ],
+            "rest_translation_gltf": [
+              0.3025,
+              0.0,
+              -0.0
+            ],
+            "plug_delta_blender": [
+              0.0,
+              -0.05,
+              0.0
+            ],
+            "plug_delta_gltf": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "open_delta_blender": [
+              0.605,
+              -0.05,
+              0.0
+            ],
+            "open_delta_gltf": [
+              0.605,
+              0.0,
+              0.05
+            ]
+          }
+        ]
+      },
+      {
+        "node": "BLC_door_R_2",
+        "side": "R",
+        "index": 2,
+        "socket": "door2_right",
+        "x_range": [
+          -5.486,
+          -4.086
+        ],
+        "z_range": [
+          0.62,
+          2.78
+        ],
+        "clear_width": 1.4,
+        "rest_translation_blender": [
+          -4.786,
+          -1.4955,
+          1.7
+        ],
+        "rest_translation_gltf": [
+          -4.786,
+          1.7,
+          1.4955
+        ],
+        "animated": false,
+        "panels": [
+          {
+            "node": "BLC_door_R_2_a",
+            "width": 0.7,
+            "slide_direction": "-X",
+            "rest_translation_blender": [
+              -0.35,
+              0.0,
+              0.0
+            ],
+            "rest_translation_gltf": [
+              -0.35,
+              0.0,
+              -0.0
+            ],
+            "plug_delta_blender": [
+              -0.0,
+              -0.05,
+              0.0
+            ],
+            "plug_delta_gltf": [
+              -0.0,
+              0.0,
+              0.05
+            ],
+            "open_delta_blender": [
+              -0.7,
+              -0.05,
+              0.0
+            ],
+            "open_delta_gltf": [
+              -0.7,
+              0.0,
+              0.05
+            ]
+          },
+          {
+            "node": "BLC_door_R_2_b",
+            "width": 0.7,
+            "slide_direction": "+X",
+            "rest_translation_blender": [
+              0.35,
+              0.0,
+              0.0
+            ],
+            "rest_translation_gltf": [
+              0.35,
+              0.0,
+              -0.0
+            ],
+            "plug_delta_blender": [
+              0.0,
+              -0.05,
+              0.0
+            ],
+            "plug_delta_gltf": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "open_delta_blender": [
+              0.7,
+              -0.05,
+              0.0
+            ],
+            "open_delta_gltf": [
+              0.7,
+              0.0,
+              0.05
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "doors",
+      "status": "AWAITING VISUAL REVIEW",
+      "description": "Same car with each doorway as a node and its two panels as animatable child nodes.",
+      "lods": [
+        {
+          "level": 0,
+          "file": "exports/glb/go-transit.bilevel-coach.doors.lod0.glb",
+          "triangles": 120304,
+          "bytes": 2676376,
+          "sha256": "a906f0faad8f67278d717f54fa55040a68007046e3191d44ee90af6d239a81e5",
+          "content_digest": "a640ed9f9187de66bf3d0cac2b81e17e68ff8838cae5b0e8bd64b7c1dbd2f5cc"
+        },
+        {
+          "level": 1,
+          "file": "exports/glb/go-transit.bilevel-coach.doors.lod1.glb",
+          "triangles": 49104,
+          "bytes": 1114660,
+          "sha256": "d0d9b072e03d706a470d799084fff12fb7b49e08fd12aa5ceec4f2da84a35e54",
+          "content_digest": "64dfae0f441b2cbe4792536b31f9fcb0c447ec81aa9cf6e8fe63a95a3f97ab09"
+        },
+        {
+          "level": 2,
+          "file": "exports/glb/go-transit.bilevel-coach.doors.lod2.glb",
+          "triangles": 16320,
+          "bytes": 414528,
+          "sha256": "e34f0dc23645a057031a4695d25aa557917dcdf0e612514a0a8a1334349c86c3",
+          "content_digest": "5c36dded256d323d76dac4c8acbe431e84cc57c02324cd4d230920dafdeb4a16"
+        }
+      ]
+    }
+  ]
 }

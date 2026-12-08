@@ -2,7 +2,10 @@
 # Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 """Build the GO Transit BiLevel coach: GLB per LOD + metadata with measured dimensions.
 
-Usage: .venv/bin/python scripts/build_go_bilevel.py [--livery ID]
+Usage: .venv/bin/python scripts/build_go_bilevel.py [--livery ID] [--doors-only]
+
+--doors-only rebuilds just the doors variant (exports/glb/go-transit.bilevel-coach.doors.lod{0,1,2}.glb) and adds or
+replaces the "doors" / "variants" / door component entries in the existing metadata, leaving the base exports alone.
 
 Outputs
   exports/glb/go-transit.bilevel-coach.lod{0,1,2}.glb
@@ -38,11 +41,100 @@ def _v(spec, g, n):
     return spec[g][n]["value"]
 
 
+def _gltf(v):
+    """Blender vehicle frame (x, y, z) -> glTF (x, z, -y)."""
+    return [round(v[0], 4), round(v[2], 4), round(-v[1], 4)]
+
+
+def build_doors_variant(livery, spec):
+    """Doors variant: each doorway an empty node <P>_door_<L|R>_<n> with two sliding panels _a (-X) and _b (+X)."""
+    dg = spec["doors"]
+    dv = lambda k: dg[k]["value"]
+    lods = []
+    for lod in (0, 1, 2):
+        bl.reset_scene()
+        root, info = bilevel.build(livery_id=livery, lod=lod, separate_doors=True)
+        bpy.context.view_layer.update()
+        st = mesh_stats(root)
+        glb = REPO / "exports" / "glb" / f"{ASSET_ID}.doors.lod{lod}.glb"
+        sha = export_glb(glb)
+        lods.append(dict(level=lod, file=str(glb.relative_to(REPO)), triangles=st["triangles"], bytes=glb.stat().st_size,
+                         sha256=sha, content_digest=content_digest(glb.read_bytes())))
+        if lod == 0:
+            loc = {o.name: tuple(o.matrix_world.translation) for o in bpy.data.objects if o.name.startswith(f"{P}_door_")}
+        print(f"[build] doors lod{lod}: {st['triangles']} tris", flush=True)
+    f = dv("plug_phase_fraction")
+    leaves = []
+    for o in bilevel.door_openings(spec, P):
+        r = o["rest"]
+        assert max(abs(a - b) for a, b in zip(r, loc[o["id"]])) < 1e-4, "doorway node differs from door_openings()"
+        panels = []
+        for pn in o["panels"]:
+            w = pn["x1"] - pn["x0"]
+            rest = (0.5 * (pn["x0"] + pn["x1"]) - r[0], 0.0, 0.0)          # local to the doorway node
+            wc = loc[pn["id"]]
+            assert abs(wc[0] - r[0] - rest[0]) < 1e-4 and abs(wc[1] - r[1]) < 1e-4, "panel origin"
+            d1 = bilevel.panel_open_offset(1.0, o["sign"], pn["dir"], w, dv("plug_out_travel"), f)
+            dp = bilevel.panel_open_offset(f, o["sign"], pn["dir"], w, dv("plug_out_travel"), f)
+            panels.append(dict(node=pn["id"], width=round(w, 4), slide_direction="-X" if pn["dir"] < 0 else "+X",
+                               rest_translation_blender=[round(c, 4) for c in rest], rest_translation_gltf=_gltf(rest),
+                               plug_delta_blender=[round(c, 4) for c in dp], plug_delta_gltf=_gltf(dp),
+                               open_delta_blender=[round(c, 4) for c in d1], open_delta_gltf=_gltf(d1)))
+        leaves.append(dict(node=o["id"], side=o["side"], index=o["index"],
+                           socket=f"door{o['index']}_{'left' if o['side'] == 'L' else 'right'}",
+                           x_range=[round(o["x0"], 4), round(o["x1"], 4)], z_range=[o["z0"], o["z1"]],
+                           clear_width=round(o["x1"] - o["x0"], 4),
+                           rest_translation_blender=[round(c, 4) for c in r], rest_translation_gltf=_gltf(r),
+                           animated=False, panels=panels))
+    contract = {
+        "contract_version": "1.1.0",
+        "status": "AWAITING VISUAL REVIEW (doors variant); door positions ESTIMATED from a photograph, kinematics and timings ASSUMED",
+        "glb": [l["file"] for l in lods],
+        "passenger_door_sides": ["L", "R"],
+        "side_convention": "L = +Y Blender / -Z glTF = left when facing the No. 1 (+X) end; R = the other side",
+        "parameter": "open fraction p in [0, 1]: 0 = closed (panels at rest_translation), 1 = fully open",
+        "motion": ("v1.1.0: each leaf is a doorway node that does not move; animate its panels' translation (local to the doorway node) = "
+                   "rest + plug_delta * min(p / f, 1) + (open_delta - plug_delta) * max(0, (p - f) / (1 - f)), f = plug_phase_fraction: "
+                   "out, then panel _a slides -X and _b +X by its own width"),
+        "plug_phase_fraction": f,
+        "nominal_open_time_s": dv("nominal_open_time"), "nominal_close_time_s": dv("nominal_close_time"),
+        "timing_status": "ASSUMED (no published value)",
+        "clear_width": dv("clear_width"), "sill_height_above_rail": dv("sill_height"), "leaf_height": dv("leaf_height"),
+        "spec": f"specifications/vehicles/{ASSET_ID}.json#doors",
+        "leaves": leaves,
+    }
+    variant = dict(id="doors", status="AWAITING VISUAL REVIEW",
+                   description="Same car with each doorway as a node and its two panels as animatable child nodes.", lods=lods)
+    comps = [dict(id=l["node"], kind="doorway", variant="doors", side=l["side"], index=l["index"]) for l in leaves]
+    comps += [dict(id=p_["node"], kind="door_leaf", variant="doors", side=l["side"], index=l["index"], parent=l["node"])
+              for l in leaves for p_ in l["panels"]]
+    return contract, variant, comps
+
+
+def doors_only(livery, spec):
+    contract, variant, comps = build_doors_variant(livery, spec)
+    p = REPO / "assets" / "vehicles" / ASSET_ID / "metadata.json"
+    meta = json.loads(p.read_text())
+    meta["doors"] = contract
+    meta["variants"] = [v for v in meta.get("variants", []) if v.get("id") != "doors"] + [variant]
+    meta["components"] = [c for c in meta["components"] if c.get("variant") != "doors"] + comps
+    p.write_text(json.dumps(meta, indent=2))
+    from railwayassets.registry import schema_validator
+    errs = list(schema_validator("asset-metadata.schema.json").iter_errors(meta))
+    for e in errs:
+        print("[schema]", e.message)
+    if errs:
+        sys.exit(1)
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("--livery", default="go-transit-inspired")
+    ap.add_argument("--doors-only", action="store_true")
     a = ap.parse_args(argv)
     spec = json.loads((REPO / "specifications/vehicles" / f"{ASSET_ID}.json").read_text())
+    if a.doors_only:
+        return doors_only(a.livery, spec)
     lods, checks = {}, []
     for lod in (0, 1, 2):
         bl.reset_scene()
@@ -84,6 +176,7 @@ def main(argv):
                      passed=bool(abs(wr[0] - wd / 2) < 0.001), note="axle centre height above rail = wheel radius"),
             ]
         print(f"[build] lod{lod}: {st['triangles']} tris, {st['bytes'] / 1e6:.2f} MB", flush=True)
+    doors = build_doors_variant(a.livery, spec)
     L = _v(spec, "geometry", "length_over_couplers")
     zc = _v(spec, "couplers", "height_above_rail")
     tc = _v(spec, "geometry", "truck_centres")
@@ -104,6 +197,7 @@ def main(argv):
     components += [{"id": f"{P}_bogie_{b}", "kind": "bogie_pivot", "rotation_axis": "Blender Z / glTF Y"} for b in "AB"]
     components += [{"id": f"{P}_bogie_{b}_axle{i}", "kind": "wheelset_pivot", "rotation_axis": "Blender Y / glTF -Z",
                     "rolling_radius": _v(spec, "geometry", "wheel_diameter_new") / 2} for b in "AB" for i in (1, 2)]
+    components += doors[2]
     sockets = [{"id": "coupler_front", "position": [L / 2, 0.0, zc]}, {"id": "coupler_rear", "position": [-L / 2, 0.0, zc]},
                {"id": "bogie_A_pivot", "position": [tc / 2, 0.0, 0.0]}, {"id": "bogie_B_pivot", "position": [-tc / 2, 0.0, 0.0]}]
     for k, (pa, pb_) in enumerate(bilevel.LAYOUT["doors"]):
@@ -142,6 +236,7 @@ def main(argv):
         "branding": "No trademarks, wordmarks or logos reproduced; operator colours only (livery file).",
         "validation": {"visual": visual_status, "geometric": "GENERATED", "physical": "NOT STARTED"},
         "known_limitations": limitations,
+        "doors": doors[0], "variants": [doors[1]],
         "generated_utc": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
         "blender": bpy.app.version_string,
     }

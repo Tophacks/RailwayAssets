@@ -1,6 +1,10 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
+### Added — BiLevel doors and GO consist
+- BiLevel coach doors variant (contract 1.1.0: doorway nodes with two bi-parting panel nodes), spec `doors` group,
+  `animatedNodes()` in doors.js, renders/go-bilevel-doors/; consist `go-transit.mp40-bilevel-10` with lab and
+  positioning data. Base BiLevel exports unchanged.
 ### Added — train position system
 - `geometry/train_position.py` and `viewer/js/train_position.js`: vehicles and bogies on the track from the physics
   position, every door's chainage, side and status against platform faces, stopping helpers; positioning data

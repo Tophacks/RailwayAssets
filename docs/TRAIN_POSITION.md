@@ -11,6 +11,10 @@ verified for the straight and circular cases tested; not empirically validated.
 centres, `reversed`, `front_offset` / `centre_offset` (the physics' own offsets, checked against the lab data) and,
 for vehicles with a doors contract (Venture coach and cab car), each door leaf's `x_range`, side and closed-surface
 `y_surface`, the sill height and clear width. The SCV-42 has no passenger doors in the contract, so it has none here.
+`go-transit.mp40-bilevel-10` (MP40PH-3C + 10 BiLevel coaches, an illustrative composition: the BiLevel cab car is not
+modelled) adds GO trains: each BiLevel doorway is one door entry (its two panels open together). On T1 of the generic
+terminal the 279.8 m set fits the 315 m faces and all 20 doorways per side are `at_platform`, with a 0.33 m step down
+(0.457 m floor against 127 mm) and a 0.14 m gap to the closed doors.
 
 ## Conventions
 * **`s_front`** = chainage of vehicle 0's outer coupler face = `TrainL1.position` / `TrainL1JS.position`. So a

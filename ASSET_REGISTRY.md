@@ -24,6 +24,7 @@ Machine-readable: `assets/manifest.json`. Per-asset metadata: `assets/vehicles/<
 | asset id | variant | files | status | notes |
 |---|---|---|---|---|
 | via-rail.siemens-venture-coach / -cab-car | doors | exports/glb/<id>.doors.lod{0,1,2}.glb | AWAITING VISUAL REVIEW | door leaves as nodes `<P>_door_<L\|R>_1`; contract in metadata `doors` (v1.0.0); approved exports unchanged |
+| go-transit.bilevel-coach | doors | exports/glb/go-transit.bilevel-coach.doors.lod{0,1,2}.glb | AWAITING VISUAL REVIEW | doorways `BLC_door_<L\|R>_<1\|2>` with panels `_a`/`_b`; contract v1.1.0 in metadata `doors`; base exports unchanged |
 | platform.generic-side | metrolinx-127, level-610 | exports/glb/stations/platform.generic-side.<variant>.glb | GENERATED | standalone side platform, canopy as a separate node; data assets/stations/platform.generic-side/ |
 | terminal.generic-union-style | n6 (any N by script) | exports/glb/stations/terminal.generic-union-style.n6.glb | GENERATED | N-track terminal, layout data assets/stations/terminal.generic-union-style/layout.n6.json; not a real station |
 | terminal.generic-union-style | throat (n6) | assets/stations/terminal.generic-union-style/throat.n6.json | GENERATED | ladder routes approach → T1..TN (No. 8 by default), data only |

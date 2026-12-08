@@ -89,7 +89,18 @@
         "exports/glb/go-transit.bilevel-coach.lod1.glb",
         "exports/glb/go-transit.bilevel-coach.lod2.glb"
       ],
-      "review": "renders/go-bilevel-coach/REVIEW.md"
+      "review": "renders/go-bilevel-coach/REVIEW.md",
+      "variants": {
+        "doors": {
+          "glb": [
+            "exports/glb/go-transit.bilevel-coach.doors.lod0.glb",
+            "exports/glb/go-transit.bilevel-coach.doors.lod1.glb",
+            "exports/glb/go-transit.bilevel-coach.doors.lod2.glb"
+          ],
+          "status": "AWAITING VISUAL REVIEW",
+          "review": "renders/go-bilevel-doors/"
+        }
+      }
     },
     {
       "id": "track.turnout-up-no8-136lb-lh",

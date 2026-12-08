@@ -241,8 +241,102 @@ def build_interior(spec, prof, col, mats, name):
     return [pb.to_object(col, mats)]
 
 
+# --------------------------------------------------------------------------- doors variant (TransitOps)
+DOOR_SIDES = (("L", 1), ("R", -1))
+
+
+def door_openings(spec, prefix=PREFIX["coach"]):
+    """Passenger doorways: two per side (LAYOUT["doors"], estimated), each a bi-parting pair of panels.
+
+    Doorway n (n = 1 nearer the No. 1 end) on side L/R is node ``<P>_door_<L|R>_<n>`` (an empty at the doorway centre
+    on the body side); its panels ``..._a`` (towards -X) and ``..._b`` (towards +X) are children."""
+    z0, z1 = LAYOUT["door_z"]
+    out = []
+    for side, s in DOOR_SIDES:
+        for n, (pa, pb_) in enumerate(LAYOUT["doors"], start=1):
+            x0, x1 = X(spec, pb_), X(spec, pa)
+            xm = 0.5 * (x0 + x1)
+            y = s * _door_surface_y(spec)
+            out.append(dict(id=f"{prefix}_door_{side}_{n}", side=side, sign=s, index=n, x0=x0, x1=x1, z0=z0, z1=z1,
+                            rest=(xm, y, 0.5 * (z0 + z1)),
+                            panels=[dict(id=f"{prefix}_door_{side}_{n}_a", x0=x0, x1=xm, dir=-1),
+                                    dict(id=f"{prefix}_door_{side}_{n}_b", x0=xm, x1=x1, dir=+1)]))
+    return out
+
+
+def _door_surface_y(spec):
+    return _Skin(body_profile(spec)).side_y(0.5 * sum(LAYOUT["door_z"]))
+
+
+def panel_open_offset(p, sign, direction, width, plug_out, plug_fraction):
+    """Panel translation (vehicle frame) for open fraction p: out by ``plug_out``, then slide ``direction`` * width."""
+    p = min(max(p, 0.0), 1.0)
+    out = plug_out * min(p / plug_fraction, 1.0)
+    slide = width * max(0.0, (p - plug_fraction) / (1.0 - plug_fraction))
+    return (direction * slide, sign * out, 0.0)
+
+
+def split_doors(sources, spec, col, mats, root, P):
+    """Cut every doorway out of the body and the side-detail meshes (exact planes at the panel edges) and rebuild it
+    as two panel objects (copied faces, solidified 30 mm inwards) under an empty per doorway; add a dark door well."""
+    import bpy
+    ops = door_openings(spec, P)
+    z0, z1 = LAYOUT["door_z"]
+    xs = sorted({x for o in ops for x in (o["x0"], o["x1"], o["panels"][0]["x1"])})
+
+    def inside(f, s, xa, xb):
+        c = f.calc_center_median()
+        return xa < c.x < xb and z0 < c.z < z1 and s * c.y > 1.0
+    bms = {}
+    for ob in sources:
+        bm = bmesh.new(); bm.from_mesh(ob.data)
+        for co, no in [((x, 0, 0), (1, 0, 0)) for x in xs] + [((0, 0, z0), (0, 0, 1)), ((0, 0, z1), (0, 0, 1))]:
+            bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=no, dist=1e-6)
+        bms[ob.name] = (ob, bm)
+    well = PartBuilder(f"{P}_door_wells")
+    nodes = []
+    for o in ops:
+        s = o["sign"]
+        grp = bl.empty(o["id"], loc=o["rest"], col=col, parent=root)
+        for pnl in o["panels"]:
+            parts = []
+            cen = np.array([0.5 * (pnl["x0"] + pnl["x1"]), o["rest"][1], o["rest"][2]])
+            for ob, bm in bms.values():
+                lb = bm.copy()
+                bmesh.ops.delete(lb, geom=[f for f in lb.faces if not inside(f, s, pnl["x0"], pnl["x1"])], context="FACES")
+                if not lb.faces:
+                    lb.free(); continue
+                for v in lb.verts:
+                    v.co -= type(v.co)(cen)
+                me = bpy.data.meshes.new(pnl["id"])
+                lb.to_mesh(me); lb.free()
+                for m in ob.data.materials:
+                    me.materials.append(m)
+                po = bpy.data.objects.new(pnl["id"], me)
+                col.objects.link(po)
+                parts.append(po)
+            po = bl.join(parts, pnl["id"])
+            po.location = tuple(cen)
+            sol = po.modifiers.new("solidify", "SOLIDIFY")
+            sol.thickness, sol.offset = 0.03, -1.0
+            bl.apply_modifier(po, sol)
+            po.parent = grp
+            po.matrix_parent_inverse = grp.matrix_world.inverted()
+            pnl["object"] = po
+        well.add("interior", add_box, (o["x1"] - o["x0"], 0.02, z1 - z0),
+                 center=(0.5 * (o["x0"] + o["x1"]), s * (abs(o["rest"][1]) - 0.08), 0.5 * (z0 + z1)))
+        nodes.append(grp)
+    for ob, bm in bms.values():
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if any(inside(f, o["sign"], o["x0"], o["x1"]) for o in ops)],
+                         context="FACES")
+        bm.to_mesh(ob.data); bm.free()
+    w = well.to_object(col, mats)
+    w.parent = root
+    return nodes
+
+
 def build(kind: str = "coach", livery_id: str = "go-transit-inspired", weathering: bool = False, lod: int = 0,
-          name: str | None = None, x_offset: float = 0.0, flip: bool = False):
+          name: str | None = None, x_offset: float = 0.0, flip: bool = False, separate_doors: bool = False):
     """Build a BiLevel car in the current scene; returns (root, info)."""
     if kind != "coach":
         raise NotImplementedError(kind)
@@ -269,6 +363,8 @@ def build(kind: str = "coach", livery_id: str = "go-transit-inspired", weatherin
     u_ob = ufr.to_object(col, mats, smooth_angle=40)
     for o in objs + [d_ob, u_ob]:
         o.parent = root
+    door_nodes = split_doors([body, d_ob], spec, col, mats, root, P) if separate_doors else []
+    door_meshes = {c.name for g in door_nodes for c in g.children}
     tc = _v(spec, "geometry", "truck_centres")
     wb = _v(spec, "geometry", "bogie_wheelbase")
     rw = _v(spec, "geometry", "wheel_diameter_new") / 2
@@ -279,7 +375,7 @@ def build(kind: str = "coach", livery_id: str = "go-transit-inspired", weatherin
     if lod > 0:
         ratio = {1: 0.45, 2: 0.12}[lod]
         for o in list(col.all_objects):
-            if o.type == "MESH" and o.name != body.name:
+            if o.type == "MESH" and o.name != body.name and o.name not in door_meshes:
                 m = o.modifiers.new("decimate", "DECIMATE")
                 m.ratio = ratio
                 m.use_collapse_triangulate = True

@@ -21,6 +21,14 @@ additive JSON keys. Validation labels: *mathematically verified* (closed-form ch
   No. 2 (−X) end. Clear width 0.864 m and sill (floor) height 1.296 m are data-sheet values; leaf height, plug travel,
   slide direction and timings are estimated/assumed (spec `doors` group carries status per value).
 * SCV-42: not done (optional; it has crew doors only).
+* **BiLevel coach (added 2026-12-08, contract 1.1.0):** `exports/glb/go-transit.bilevel-coach.doors.lod{0,1,2}.glb`;
+  metadata `doors`, `variants`, components `doorway` / `door_leaf`; spec group `doors`. Two bi-parting doorways per side
+  (`BLC_door_<L|R>_<1|2>`, 1 nearer the No. 1 end). The doorway node does **not** move; its two panel children
+  `…_a` (slides −X) and `…_b` (slides +X) do, by their own width after a 50 mm outward step, with translations local
+  to the doorway node. `animatedNodes(doors)` in `viewer/js/doors.js` lists the nodes to drive for either version
+  (v1.0.0 Venture leaves, v1.1.0 BiLevel panels); `doorTranslation` is unchanged. Sill 0.457 m (documented lower-level
+  floor); doorway positions and widths (1.21 m and 1.40 m) are photo estimates; the modelled doorway's bottom edge is
+  0.16 m above the floor (unresolved). Base BiLevel GLBs are byte-identical.
 * Labels: software validated (tests/assets/test_doors.py); kinematics not empirically validated; visual status of the
   doors variant AWAITING VISUAL REVIEW (renders/venture-doors/).
 

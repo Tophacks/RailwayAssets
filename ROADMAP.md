@@ -76,3 +76,4 @@ Coordination documents: SESSION_OWNERSHIP.md, HANDOFFS.md, OPEN_ISSUES.md, ENGIN
 | 6a. Lab data for the cab-car-leading Venture consist | done; software validated |
 | 6b. Georeferenced alignment export (lat/lon, curvature, elevation) | BLOCKED: no corridor dataset; format proposed in docs/TRANSITOPS_INTERFACE.md |
 | 7. Train position system: vehicles, bogies and doors on the track, door status against platform faces, stopping positions (docs/TRAIN_POSITION.md) | GENERATED; software validated |
+| 8. BiLevel coach doors (contract 1.1.0, bi-parting panels) and GO consist for positioning/physics | GENERATED, AWAITING VISUAL REVIEW; software validated |

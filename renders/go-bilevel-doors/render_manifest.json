@@ -1,0 +1,149 @@
+{
+  "side_L_p0.0.png": {
+    "lod": 0,
+    "open_fraction": 0.0,
+    "camera": {
+      "location": [
+        1.0,
+        14.0,
+        2.2
+      ],
+      "target": [
+        1.0,
+        0,
+        1.9
+      ],
+      "lens_mm": 35
+    },
+    "samples": 24,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "render_seconds": 29.2,
+    "blender": "5.3.0"
+  },
+  "side_L_p0.2.png": {
+    "lod": 0,
+    "open_fraction": 0.2,
+    "camera": {
+      "location": [
+        1.0,
+        14.0,
+        2.2
+      ],
+      "target": [
+        1.0,
+        0,
+        1.9
+      ],
+      "lens_mm": 35
+    },
+    "samples": 24,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "render_seconds": 24.9,
+    "blender": "5.3.0"
+  },
+  "side_L_p1.0.png": {
+    "lod": 0,
+    "open_fraction": 1.0,
+    "camera": {
+      "location": [
+        1.0,
+        14.0,
+        2.2
+      ],
+      "target": [
+        1.0,
+        0,
+        1.9
+      ],
+      "lens_mm": 35
+    },
+    "samples": 24,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "render_seconds": 25.3,
+    "blender": "5.3.0"
+  },
+  "door1_L_close_p0.0.png": {
+    "lod": 0,
+    "open_fraction": 0.0,
+    "camera": {
+      "location": [
+        9.5,
+        5.0,
+        1.8
+      ],
+      "target": [
+        6.6,
+        0,
+        1.6
+      ],
+      "lens_mm": 35
+    },
+    "samples": 24,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "render_seconds": 24.6,
+    "blender": "5.3.0"
+  },
+  "door1_L_close_p1.0.png": {
+    "lod": 0,
+    "open_fraction": 1.0,
+    "camera": {
+      "location": [
+        9.5,
+        5.0,
+        1.8
+      ],
+      "target": [
+        6.6,
+        0,
+        1.6
+      ],
+      "lens_mm": 35
+    },
+    "samples": 24,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "render_seconds": 25.1,
+    "blender": "5.3.0"
+  },
+  "door2_R_close_p1.0.png": {
+    "lod": 0,
+    "open_fraction": 1.0,
+    "camera": {
+      "location": [
+        -2.0,
+        -5.0,
+        1.8
+      ],
+      "target": [
+        -4.9,
+        0,
+        1.6
+      ],
+      "lens_mm": 35
+    },
+    "samples": 24,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "render_seconds": 22.5,
+    "blender": "5.3.0"
+  },
+  "side_L_lod2_p1.0.png": {
+    "lod": 2,
+    "open_fraction": 1.0,
+    "camera": {
+      "location": [
+        1.0,
+        14.0,
+        2.2
+      ],
+      "target": [
+        1.0,
+        0,
+        1.9
+      ],
+      "lens_mm": 35
+    },
+    "samples": 24,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "render_seconds": 25.1,
+    "blender": "5.3.0"
+  }
+}

@@ -466,6 +466,90 @@
       "notes": "ESTIMATED. Wikipedia gives only the supply voltage. Supplied by the MP40's separate HEP engine, so it does not derate traction (see go-transit.mp40ph-3c, GO-3)."
     }
   },
+  "doors": {
+    "passenger_doors_per_side": {
+      "value": 2,
+      "unit": "count",
+      "status": "estimated",
+      "sources": [
+        "commons-go-bilevel-photos"
+      ],
+      "notes": "Two bi-parting doorways per side on the lower level, positions estimated from the oblique Commons photograph (generators/vehicles/bilevel.py LAYOUT['doors']); not confirmed by a drawing."
+    },
+    "panels_per_doorway": {
+      "value": 2,
+      "unit": "count",
+      "status": "estimated",
+      "sources": [
+        "commons-go-bilevel-photos"
+      ],
+      "notes": "Bi-parting sliding doorway (centre seam visible in the photograph); the mechanism (plug or exterior sliding) is not documented."
+    },
+    "clear_width": {
+      "value": 1.21,
+      "unit": "m",
+      "status": "estimated",
+      "sources": [],
+      "uncertainty": {
+        "kind": "range",
+        "low": 1.0,
+        "high": 1.45
+      },
+      "notes": "Smaller of the two modelled openings (1.21 m and 1.40 m, perspective-corrected photo estimates; the real doorways are presumably equal). Per-doorway widths are in the doors contract."
+    },
+    "sill_height": {
+      "value": 0.4572,
+      "unit": "m",
+      "status": "independently_documented",
+      "sources": [
+        "wikipedia-bombardier-bilevel"
+      ],
+      "source_value": "18 in lower-level floor above rail",
+      "applicability": "taken as the floor height at the doors (geometry.floor_height, lower level); level threshold assumed"
+    },
+    "leaf_height": {
+      "value": 2.16,
+      "unit": "m",
+      "status": "estimated",
+      "sources": [],
+      "notes": "Modelled doorway from 0.62 m to 2.78 m above rail (photo estimate). Its bottom edge is 0.16 m above the documented 0.457 m floor; the difference is not resolved (step plate modelled at 0.46 m)."
+    },
+    "plug_out_travel": {
+      "value": 0.05,
+      "unit": "m",
+      "status": "estimated",
+      "sources": [],
+      "notes": "ASSUMED: outward movement before sliding (clearance for exterior-sliding panels); no published value."
+    },
+    "slide_travel": {
+      "value": 0.5,
+      "unit": "1",
+      "status": "estimated",
+      "sources": [],
+      "notes": "fraction of the doorway width each panel slides (its own width), away from the doorway centre; derived"
+    },
+    "plug_phase_fraction": {
+      "value": 0.2,
+      "unit": "1",
+      "status": "estimated",
+      "sources": [],
+      "notes": "ASSUMED"
+    },
+    "nominal_open_time": {
+      "value": 3.0,
+      "unit": "s",
+      "status": "estimated",
+      "sources": [],
+      "notes": "ASSUMED, same as the Venture contract; no published value"
+    },
+    "nominal_close_time": {
+      "value": 3.5,
+      "unit": "s",
+      "status": "estimated",
+      "sources": [],
+      "notes": "ASSUMED, same as the Venture contract; no published value"
+    }
+  },
   "suspension": {
     "secondary_type_air_spring": {
       "value": null,
