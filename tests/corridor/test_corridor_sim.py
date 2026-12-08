@@ -166,8 +166,24 @@ def test_committed_via_timetable_is_sourced_and_loads(cor):
     for t in doc["trains"]:
         for s in t["stops"]:
             assert not s.get("estimated") or s["cp"] == "SF"
-    sc = timetable.load(p, name="via", cps=list(cor.cps))
+    sc = timetable.load(p, name="via", cps=list(cor.cps), turn_at=None)
     assert len(sc.trains) == len(doc["trains"]) and sc.clock_origin_s == 4 * 3600
+    assert sc.params["section_kmh"]                                    # calibrated caps applied to timetable runs
+    tt = timetable.load(p, name="via", cps=list(cor.cps))               # with Ottawa turns
+    assert len(tt.trains) == len(doc["trains"]) - len(tt.turns)
+    for t in tt.turns:
+        assert t["turn_s"] >= 900                                       # ASSUMED minimum turn time
+    t53 = next(p_ for p_ in tt.trains if p_.id == "50/53")
+    turn = next(c for c in t53.calls if c.cp == "OTT")
+    assert turn.arr_t is not None and turn.dep_t is not None and t53.calls[-1].cp == "SF"
+
+
+def test_section_speeds_fit_matches_schedule():
+    doc = json.loads((REPO / "corridor/data/section_speeds.json").read_text())
+    assert doc["status"] == "estimated"
+    for key, f in doc["fit"].items():
+        assert abs(f["simulated_s"] - f["scheduled_s"]) <= 5.0
+        assert f["cap_kmh"] is None or f["cap_kmh"] < 160.0
 
 
 def test_weekend_timetable_differs_from_weekday():

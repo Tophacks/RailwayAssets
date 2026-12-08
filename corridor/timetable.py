@@ -43,8 +43,13 @@ def clock(v: str) -> float:
     return h * 3600.0 + m * 60.0 + sec
 
 
+SECTION_SPEEDS = Path(__file__).resolve().parent / "data" / "section_speeds.json"
+
+
 def load(doc: dict | str | Path, name: str = "timetable", min_dwell_s: float = 30.0, turn_s: float = 60.0,
-         cps: list | None = None) -> Scenario:
+         cps: list | None = None, calibrated: bool = True, turn_at: str | None = "OTT", min_turn_s: float = 900.0) -> Scenario:
+    """``calibrated``: apply the section speed caps fitted to VIA's schedule (scripts/fit_section_speeds.py), if present.
+    ``turn_at``: terminal where an arriving set is reused for a later departure (ASSUMED pairing, see ``pair_turns``)."""
     if not isinstance(doc, dict):
         doc = json.loads(Path(doc).read_text())
     if doc.get("schema") != SCHEMA:
@@ -76,7 +81,7 @@ def load(doc: dict | str | Path, name: str = "timetable", min_dwell_s: float = 3
                 raise ValueError(f"train {tr['id']}: first stop needs dep")
             dwell = turn_s if i == len(stops) - 1 else (min_dwell_s if dep is None or arr is None else max(0.0, dep - arr))
             calls.append(Call(st["cp"], dwell, track=tracks.get(st["cp"]), board=st.get("board"), alight=st.get("alight"),
-                              arr_t=arr, dep_t=dep if i else None))
+                              arr_t=arr, dep_t=dep if i else None, time_estimated=bool(st.get("estimated"))))
             last = max(last, prev)
         dep0 = clock(stops[0]["dep"]) - t0
         if dep0 < 0:
@@ -84,4 +89,37 @@ def load(doc: dict | str | Path, name: str = "timetable", min_dwell_s: float = 3
         plans.append(TrainPlan(str(tr["id"]), calls, depart_t=dep0, spawn_t=max(0.0, dep0 - 60.0),
                                track0=tracks.get(stops[0]["cp"], 1), facing=+1 if d == "up" else -1))
     desc = doc.get("description") or f"Timetable ({doc['status']}; source: {doc.get('source', 'none given')})"
-    return Scenario(name, desc, plans, horizon=last + 3600.0, clock_origin_s=t0)
+    turns = []
+    if turn_at:
+        plans, turns = pair_turns(plans, turn_at, min_turn_s)
+    params = {}
+    if calibrated and SECTION_SPEEDS.exists():
+        params["section_kmh"] = json.loads(SECTION_SPEEDS.read_text())["section_kmh"]
+    sc = Scenario(name, desc, plans, horizon=last + 3600.0, clock_origin_s=t0, params=params)
+    sc.turns = turns
+    return sc
+
+
+def pair_turns(plans: list, cp: str, min_turn_s: float):
+    """Reuse sets at a terminal. ASSUMED rule (VIA's real set rotations are not published in GTFS): each departure takes
+    the set that arrived EARLIEST among those that arrived at least ``min_turn_s`` before it (first in, first out).
+    Departures with no such set start from a staged set; arrivals not reused leave the model after their dwell."""
+    arrivals = sorted([p for p in plans if p.calls[-1].cp == cp], key=lambda p: p.calls[-1].arr_t if p.calls[-1].arr_t is not None else math.inf)
+    departures = sorted([p for p in plans if p.calls[0].cp == cp], key=lambda p: p.depart_t)
+    used, merged, turns = set(), {}, []
+    for d in departures:
+        for a in arrivals:
+            at = a.calls[-1].arr_t
+            if id(a) in used or at is None or at + min_turn_s > d.depart_t:
+                continue
+            used.add(id(a))
+            last = a.calls[-1]
+            turn = Call(cp, min_turn_s, track=last.track or (d.track0 if d.track0 != 1 else None), board=last.board, alight=last.alight,
+                        arr_t=last.arr_t, dep_t=d.depart_t, time_estimated=last.time_estimated)
+            merged[id(a)] = TrainPlan(f"{a.id}/{d.id}", a.calls[:-1] + [turn] + d.calls[1:], depart_t=a.depart_t,
+                                      spawn_t=a.spawn_t, track0=a.track0, facing=a.facing)
+            merged[id(d)] = None
+            turns.append({"arrival": a.id, "departure": d.id, "turn_s": d.depart_t - at})
+            break
+    out = [merged.get(id(p), p) for p in plans]
+    return [p for p in out if p is not None], turns

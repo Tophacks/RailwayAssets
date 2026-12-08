@@ -107,3 +107,18 @@ Decision pending (H-028): extend the library to curved-track crossovers, or acce
 * Each trip is modelled on its own: sets appear at their first stop and leave at the last. How VIA turns sets at Ottawa, and which platform each train uses, are not in the feed (ASSUMED: first free track).
 * Result (`via-2026-12-09`): all 15 trains complete, no overlaps, one meet wait (train 50 holds 313 s at Loop 2 for train 45). Every modelled arrival is EARLY, by 0.2–12 min. This is a gap between model and schedule, not a finding about VIA: the schedule includes recovery time, and the model lacks the real speed restrictions (BLOCKED) and uses 160 km/h wherever curves allow. Treat lateness numbers as a check on the model, not on VIA.
 * Weekend day added (2026-12): `corridor/data/timetables/via_2026-12-13.json`, Sunday 13 Dec 2026, 14 trains (8 Smiths Falls pass times ESTIMATED). No train 41 on Sundays; 43, 647 and 646 run. Result: all complete, no overlaps, the same 313 s meet wait (train 50 for train 45 at Loop 2). Saturday has 12 trains and can be generated with the same script.
+
+## Update: running times fitted to the timetable (2026-12)
+* `scripts/fit_section_speeds.py` fits one speed cap per stretch between stations so that a single simulated set, stop to stop, matches the SHORTEST scheduled time for that stretch on the committed timetable days. Result (`corridor/data/section_speeds.json`): Fallowfield – Ottawa 63.5 km/h (scheduled 16 min, train 643; 10.2 min without a cap), Smiths Falls – Fallowfield 133 km/h (scheduled 25 min, train 54; 22.6 min without a cap).
+* ESTIMATED, not speed limits: the caps absorb schedule padding and every restriction the model lacks (real limits are BLOCKED). The low Ottawa figure most likely reflects slow running near Ottawa (junctions, curves, station approach) plus recovery time; the model cannot tell these apart.
+* Applied only to timetable scenarios (`Scenario.params`); the synthetic scenarios still use 160 km/h with curve and station limits.
+* Effect (Wednesday): arrivals were 0.2–12 min early; now most are within 2 min, with the largest differences at Ottawa arrivals (up to 5.5 min early) and one Smiths Falls arrival 8.6 min early (train 47, which has a long scheduled run).
+
+## Update: sets turn at Ottawa (2026-12)
+* Timetable scenarios now reuse sets at Ottawa (`timetable.pair_turns`). ASSUMED rule, because VIA's set rotations are not in GTFS: each departure takes the set that arrived earliest among those that arrived at least 15 min before it (first in, first out). Departures with no such set start from a staged set; arrivals not reused leave the model.
+* Wednesday 9 Dec: 50→53 (22 min), 52→645 (57 min), 40→55 (17 min). Sunday 13 Dec: 50→53, 52→55, 40→647. A late arrival now delays the paired departure.
+* Real pairings, minimum turn time and which Ottawa platform each set uses are BLOCKED (founder input welcome).
+
+## Update: Saturday and timetable comparison (2026-12)
+* Third timetable day: `via-2026-12-12`, Saturday, 12 trains.
+* The demo shows a "Timetable vs simulation" table for timetable runs (scheduled vs simulated arrival per train and stop).

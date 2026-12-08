@@ -921,7 +921,8 @@
         "Stops OTTW (Ottawa), FALL (Fallowfield), SMTF (Smiths Falls) with scheduled arrival/departure times",
         "Train 41 departs Ottawa 04:56 Mon-Sat (service from 2026-10-25)",
         "Wednesday 2026-12-09: 15 trains between Ottawa and Smiths Falls/Fallowfield; 7 do not stop at Smiths Falls",
-        "Sunday 2026-12-13: 14 trains; 8 do not stop at Smiths Falls (no train 41; trains 43, 647 and 646 run)"
+        "Sunday 2026-12-13: 14 trains; 8 do not stop at Smiths Falls (no train 41; trains 43, 647 and 646 run)",
+        "Saturday 2026-12-12: 12 trains; 5 do not stop at Smiths Falls"
       ],
       "notes": "Raw feed not committed. Derived timetable committed at corridor/data/timetables/ with attribution (scripts/gtfs_to_corridor_timetable.py)."
     }

@@ -284,6 +284,21 @@ function drawSchematic() {
   }
   g2.fillStyle = "#9fb0c0"; g2.textAlign = "right"; g2.fillText(`${CLOCK0 ? "" : "t = "}${fmt(T)}`, W - 10, H / 2 + 26); g2.textAlign = "left";
 }
+const STOP_NAME = { SF: "Smiths Falls", FF: "Fallowfield", OTT: "Ottawa", BRK: "Brockville" };
+function renderPunctuality(r) {
+  const sec = $("punctuality"), body = $("punct").querySelector("tbody");
+  body.textContent = "";
+  sec.hidden = !(r.schedule && r.schedule.length);
+  if (sec.hidden) return;
+  for (const x of [...r.schedule].sort((a, b) => a.sched - b.sched)) {
+    const tr = document.createElement("tr"), m = Math.round(x.late / 6) / 10;
+    for (const [txt, cls] of [[x.train, ""], [STOP_NAME[x.cp] || x.cp, ""], [fmt(x.sched) + (x.est ? " (est.)" : ""), ""], [fmt(x.sim), ""],
+      [`${m > 0 ? "+" : ""}${m.toFixed(1)} min`, x.late > 60 ? "late" : (x.late < -60 ? "early" : "")]]) {
+      const td = document.createElement("td"); td.textContent = txt; if (cls) td.className = cls; tr.appendChild(td);
+    }
+    body.appendChild(tr);
+  }
+}
 let CLOCK0 = 0;   // wall-clock time of t = 0 for timetable runs
 const fmt = (t0) => { const t = t0 + CLOCK0; return `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`; };
 
@@ -318,6 +333,7 @@ function markEvents() { let last = null; for (const [t, d] of evEls) { d.classLi
 async function loadRun(name) {
   run = await getJSON(`data/${runs[name].file}`);
   CLOCK0 = runs[name].clock_origin_s || 0;
+  renderPunctuality(runs[name]);
   T = 0; $("time").max = Math.ceil(run.end_time_s);
   $("train").innerHTML = Object.keys(run.trains).map((t) => `<option>${t}</option>`).join("");
   buildEvents(); await buildTrains();

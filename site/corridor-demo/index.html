@@ -21,7 +21,7 @@
 <p class="eyebrow">Transit simulation / Rolling stock &amp; signalling / 2026</p>
 <h1>Smiths Falls – Ottawa,<br>run by itself.</h1>
 <p class="lead">Venture trainsets meet at loops, stop at Fallowfield and reverse at Ottawa, with every movement authorised by an interlocking. This page replays a recorded software simulation in 3D.</p>
-<p class="intro-note">Geometry is estimated from NRWN centre-lines. Loops, track counts and signal blocks are assumed; the 160 km/h top speed is founder-provided. The via-2026-12-09 (Wednesday) and via-2026-12-13 (Sunday) runs use VIA's published GTFS schedule; the other runs are test cases. Details are listed below the demo.</p>
+<p class="intro-note">Geometry is estimated from NRWN centre-lines. Loops, track counts and signal blocks are assumed; the 160 km/h top speed is founder-provided. The via-2026-12-09/12/13 runs (Wednesday, Saturday, Sunday) use VIA's published GTFS schedule with speeds fitted to it; the other runs are test cases. Details are listed below the demo.</p>
 <section id="demo" class="stage" aria-label="Corridor simulation playback">
   <div class="view">
     <div id="scene"></div>
@@ -42,6 +42,11 @@
     <div id="events" aria-label="Event timeline (click to jump)"></div>
     <details><summary>Diagnostics</summary><pre id="diag"></pre></details>
   </aside>
+</section>
+<section id="punctuality" class="panel-note" hidden>
+  <p class="label">Timetable vs simulation</p>
+  <p class="small">Arrival times: VIA's published schedule against this simulation. Negative = the model arrives early. "(est.)" marks Smiths Falls times VIA does not publish because the train does not stop there; they are estimated. Differences come from the model (estimated speeds, assumed track use), not from VIA's operation.</p>
+  <div class="tablewrap"><table id="punct"><thead><tr><th>Train</th><th>Stop</th><th>Scheduled</th><th>Simulated</th><th>Difference</th></tr></thead><tbody></tbody></table></div>
 </section>
 <section id="status" class="panel-note">
   <p class="label">What is real, and what is not</p>

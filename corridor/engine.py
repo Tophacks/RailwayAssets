@@ -51,6 +51,8 @@ PARAMS = {
     "dt_physics_s": dict(value=0.2, status="numerical", note="Physics integration step; the dispatcher steps once per second."),
     "door_open_delay_s": dict(value=5.0, status="assumed", note="Delay from stopping to doors open."),
     "door_close_lead_s": dict(value=8.0, status="assumed", note="Doors close this long before departure."),
+    "section_kmh": dict(value={}, status="estimated",
+                        note="Optional speed cap per stretch between stations, e.g. {'FF-OTT': 85}. Timetable scenarios use caps fitted to VIA's shortest scheduled times (corridor/data/section_speeds.json); they include schedule padding and are not real speed limits."),
     "pax_s_level": dict(value=2.0, status="assumed",
                         note="Seconds per boarding or alighting passenger per door, level boarding (platform near floor height). Placeholder: no source used."),
     "pax_s_step": dict(value=3.5, status="assumed",
@@ -72,6 +74,7 @@ class Call:
     alight: int | None = None      # passengers alighting here
     arr_t: float | None = None     # timetabled arrival (scenario seconds), for punctuality only
     dep_t: float | None = None     # timetabled departure: the train does not leave before it
+    time_estimated: bool = False   # the timetabled time here is ESTIMATED (not in the source timetable)
 
 
 @dataclass
@@ -93,6 +96,7 @@ class Scenario:
     horizon: float = 4 * 3600.0
     track_pref: dict = field(default_factory=dict)      # (cp, dir) -> ordered tracks for stops
     clock_origin_s: float = 0.0                         # wall-clock time of t = 0 (timetables), for display only
+    params: dict = field(default_factory=dict)          # engine parameter overrides for this scenario (e.g. section_kmh)
 
 
 class Train:
@@ -131,7 +135,7 @@ class Engine:
         self.sc = sc
         self.cor = cor or N.build()
         self.P = {k: dict(v) for k, v in PARAMS.items()}
-        for k, v in (params or {}).items():
+        for k, v in {**sc.params, **(params or {})}.items():
             self.P[k]["value"] = v
         self.net, self.il = self.cor.net, self.cor.il
         self.ss = SignalSystem(self.il, [])
@@ -352,6 +356,20 @@ class Engine:
         tr.sim.record = False
 
     # ------------------------------------------------------------------ speed profile / control
+    def section_of(self, eid: str) -> str | None:
+        """Station pair (e.g. 'FF-OTT') whose stretch an edge belongs to; a station's own edges count with the next stretch."""
+        if not hasattr(self, "_sec_of"):
+            o = self.cor.order
+            st = [i for i, c in enumerate(o) if self.cor.cps[c].kind in ("terminal", "station", "terminal-ladder")]
+            sec = {}
+            for i, c in enumerate(o):
+                k = max([j for j in st if j <= i], default=st[0])
+                nxt = [j for j in st if j > k]
+                sec[c] = f"{o[k]}-{o[nxt[0]]}" if nxt else f"{o[st[-2]]}-{o[k]}"
+            self._sec_of = sec
+        own = eid.split(".", 1)[0] if not eid.startswith("SEC.") else eid[4:].split("-", 1)[0]
+        return self._sec_of.get(own)
+
     def speed_profile(self, tr: Train):
         rt = tr.rt
         ds = 10.0
@@ -359,6 +377,7 @@ class Engine:
         a_b = self.val("brake_plan_fraction") * self.a_serv
         vl, a_lat = self.val("line_speed_kmh") * KMH, self.val("lateral_accel_ms2")
         v_div, v_st = self.val("diverging_kmh") * KMH, self.val("station_kmh") * KMH
+        caps = self.val("section_kmh")
         lim = []
         for i in range(n):
             s = min(i * ds, rt.length)
@@ -371,6 +390,9 @@ class Engine:
                 v = min(v, v_div)
             if eid.startswith(("SF.", "FF.", "OTT.")):
                 v = min(v, v_st)
+            cap = caps.get(self.section_of(eid)) if caps else None
+            if cap:
+                v = min(v, cap * KMH)
             lim.append(v)
         i_end = min(n - 1, int(round(tr.ma_stop / ds)))
         va = lim[:]
@@ -521,7 +543,7 @@ class Engine:
             self.ev(tr, "boarding_window", cp=cp_id, **dw)
             self.rows.append(dict(train=tr.id, kind="arrival", cp=cp_id, track=track, t=self.t, stop_error_m=round(d_err, 2), dwell=dw["dwell_s"],
                                   boarding=dw.get("boarding"),
-                                  late_s=None if call.arr_t is None else round(self.t - call.arr_t, 1)))
+                                  late_s=None if call.arr_t is None else round(self.t - call.arr_t, 1), time_estimated=call.time_estimated))
         else:
             tr.ready_t = self.t
             self.ev(tr, "hold", cp=cp_id, track=track, stop_error_m=round(d_err, 2))

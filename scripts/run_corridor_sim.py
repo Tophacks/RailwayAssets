@@ -34,7 +34,9 @@ def main(names):
         doc = export.pack_run(r, e.samples, rec)
         p = export.write(DATA / f"run-{sc.name}.json", doc)
         index[sc.name] = {"file": f"run-{sc.name}.json", "description": sc.description, "end_time_s": r["end_time_s"], "trains": r["trains"],
-                           "clock_origin_s": sc.clock_origin_s}
+                           "clock_origin_s": sc.clock_origin_s,
+                           "schedule": [{"train": x["train"], "cp": x["cp"], "sched": round(x["t"] - x["late_s"], 1), "sim": round(x["t"], 1),
+                                         "late": x["late_s"], "est": x.get("time_estimated", False)} for x in r["rows"] if x["kind"] == "arrival" and x.get("late_s") is not None]}
         arr = [x for x in r["rows"] if x["kind"] == "arrival"]
         lines += [f"## {sc.name}", sc.description, "",
                   f"* completed: {r['completed']}; end {r['end_time_s']:.0f} s; edge overlaps (must be 0): {r['overlaps']}; max stop error {r['max_stop_error_m']} m; total departure delay {r['total_delay_s']} s; wall {time.time() - t:.0f} s",
@@ -48,7 +50,16 @@ def main(names):
     idx.write_text(json.dumps(old, indent=1))
     out = REPO / "experiments" / "results" / "corridor_sim.md"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text("\n".join(lines) + "\n")
+    # keep the sections of scenarios not re-run this time
+    import re
+    new = "\n".join(lines) + "\n"
+    if out.exists():
+        old_secs = dict(re.findall(r"(?ms)^## (\S+)\n(.*?)(?=^## |\Z)", out.read_text()))
+        new_secs = dict(re.findall(r"(?ms)^## (\S+)\n(.*?)(?=^## |\Z)", new))
+        head = new.split("\n## ", 1)[0].rstrip("\n") + "\n\n"
+        merged = {**old_secs, **new_secs}
+        new = head + "".join(f"## {k}\n{v}" for k, v in merged.items())
+    out.write_text(new)
 
 
 if __name__ == "__main__":
