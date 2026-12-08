@@ -52,8 +52,13 @@ def geometry(cor: N.Corridor) -> dict:
             ys, pl = sg.plan(spec)
             v0 = cp.lateral[0] - ys[0]
             u_c = (cp.platforms[0].u0 + cp.platforms[0].u1) / 2
+            if cp.ref is not None:          # curved window: export the frame at the platform centre (u = 0 there)
+                x, y, h = cor.to_world(cp, u_c, 0.0)
+                d["origin"], d["heading"], d["frame_u0"] = [round(x, 2), round(y, 2)], round(h, 5), round(u_c, 2)
+                u_c = 0.0
             d["station"] = {"asset": sid, "glb": f"exports/glb/stations/{sid}.lod{{lod}}.glb", "u": u_c, "v": round(v0, 3), "mirror": False}
-            d["platform_rects"] = [{"kind": p["kind"], "u0": cp.platforms[0].u0, "u1": cp.platforms[0].u1, "v0": round(v0 + p["y_s"], 2), "v1": round(v0 + p["y_n"], 2)} for p in pl]
+            du = d.get("frame_u0", 0.0)
+            d["platform_rects"] = [{"kind": p["kind"], "u0": cp.platforms[0].u0 - du, "u1": cp.platforms[0].u1 - du, "v0": round(v0 + p["y_s"], 2), "v1": round(v0 + p["y_n"], 2)} for p in pl]
         if cid == "OTT":
             # curved window: the exported frame (origin, heading) is the straight platform area, centred on the platforms (u = 0).
             # Tracks are numbered from the building side, so the station model is mirrored: v = c - y_model (track 1 -> lateral[0]).
@@ -69,7 +74,7 @@ def geometry(cor: N.Corridor) -> dict:
         d["platforms"] = [{"id": p.id, "kind": p.kind, "level": p.level, "serves": p.serves, "u0": p.u0, "u1": p.u1} for p in cp.platforms]
         cps[cid] = d
     main = [round(v, 2) for v in _polyline(cor.al, 10.0, 100.0)]
-    return {"schema": GEOM_SCHEMA, "units": "m", "frame": "x east, y north (local tangent plane about Smiths Falls station point); chainage from Smiths Falls",
+    return {"schema": GEOM_SCHEMA, "units": "m", "frame": "x east, y north (local tangent plane about Smiths Falls station point); chainage from the line start (" + cor.order[0] + ")",
             "origin_lonlat": cor.doc["source"]["origin_lonlat"], "length_m": round(cor.al.length, 1), "order": cor.order, "edges": edges, "cps": cps,
             "sections": {k: [v[0], v[1]] for k, v in cor.sections.items()}, "main": main,
             "status": cor.doc["status"], "quality": cor.doc["quality"], "sources": ["nrcan-nrwn-ontario-2.0"],

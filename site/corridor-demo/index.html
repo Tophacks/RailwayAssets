@@ -5,8 +5,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Smiths Falls – Ottawa autonomous corridor demo (RailwayAssets)</title>
-<meta name="description" content="Autonomous multi-train simulation of the Smiths Falls to Ottawa corridor: 3D playback, network schematic and event timeline. Software-simulated; assumptions labelled.">
+<title>Brockville – Ottawa autonomous corridor demo (RailwayAssets)</title>
+<meta name="description" content="Autonomous multi-train simulation of the Brockville – Smiths Falls – Ottawa corridor: 3D playback, network schematic and event timeline. Software-simulated; assumptions labelled.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -19,8 +19,8 @@
 <header><a href="../index.html">← NP / Projects</a><nav aria-label="Page"><a href="#demo">Demo</a><a href="#status">What is real</a></nav></header>
 <main id="main">
 <p class="eyebrow">Transit simulation / Rolling stock &amp; signalling / 2026</p>
-<h1>Smiths Falls – Ottawa,<br>run by itself.</h1>
-<p class="lead">Venture trainsets meet at loops, stop at Fallowfield and reverse at Ottawa, with every movement authorised by an interlocking. This page replays a recorded software simulation in 3D.</p>
+<h1>Brockville – Ottawa,<br>run by itself.</h1>
+<p class="lead">Venture trainsets run about 109 km from Brockville through Smiths Falls to Ottawa, meet at passing places and turn at Ottawa, with every movement authorised by an interlocking. This page replays a recorded software simulation in 3D.</p>
 <p class="intro-note">Geometry is estimated from NRWN centre-lines. Loops, track counts and signal blocks are assumed; the 160 km/h top speed is founder-provided. The via-2026-12-09/12/13 runs (Wednesday, Saturday, Sunday) use VIA's published GTFS schedule with speeds fitted to it; the other runs are test cases. Details are listed below the demo.</p>
 <section id="demo" class="stage" aria-label="Corridor simulation playback">
   <div class="view">
@@ -45,7 +45,7 @@
 </section>
 <section id="punctuality" class="panel-note" hidden>
   <p class="label">Timetable vs simulation</p>
-  <p class="small">Arrival times: VIA's published schedule against this simulation. Negative = the model arrives early. "(est.)" marks Smiths Falls times VIA does not publish because the train does not stop there; they are estimated. Differences come from the model (estimated speeds, assumed track use), not from VIA's operation.</p>
+  <p class="small">Arrival times: VIA's published schedule against this simulation. Negative = the model arrives early. "(est.)" marks Brockville times VIA does not publish because the train does not stop there; they are estimated. Differences come from the model (estimated speeds, assumed track use), not from VIA's operation.</p>
   <div class="tablewrap"><table id="punct"><thead><tr><th>Train</th><th>Stop</th><th>Scheduled</th><th>Simulated</th><th>Difference</th></tr></thead><tbody></tbody></table></div>
 </section>
 <section id="status" class="panel-note">
@@ -54,7 +54,7 @@
     <li><b>Sourced:</b> track centre-lines (NRWN Ontario v2.0, ±10 m).</li>
     <li><b>Estimated:</b> station positions and platform lengths (Ottawa 500 m is a visual estimate; the platform next to the building is level-boarding, the other three are low-level).</li>
     <li><b>Founder-provided:</b> 160 km/h top speed; Ottawa yard of 3 tracks.</li>
-    <li><b>Assumed:</b> loops, intermediate block signals every ~3 km, aspects. <b>Unknown:</b> elevation, real speed limits, platform tracks, passenger counts.</li>
+    <li><b>Assumed:</b> loops (at NRWN sidings), the Smiths Falls passing track, the two-track Brockville model boundary (about 2 km north of the station), block signals every ~3 km, aspects, which set turns into which train at Ottawa. <b>Unknown:</b> elevation, real speed limits, platform tracks, passenger counts.</li>
     <li><b>Sourced timetable:</b> VIA Rail GTFS (Open Government Licence – Canada); scheduled times only, not actual running.</li>
   </ul>
   <p class="small">RailwayAssets by Tophacks, CC BY-NC-SA 4.0; commercial use needs a separate licence. three.js (MIT).</p>

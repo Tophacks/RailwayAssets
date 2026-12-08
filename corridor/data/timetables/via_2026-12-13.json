@@ -1,8 +1,9 @@
 {
  "schema": "corridor-timetable/0.1",
+ "line": "brockville-ottawa",
  "status": "sourced",
  "source": "via-rail-gtfs-2026-11",
- "description": "VIA's published schedule for Sunday 13 Dec 2026 (GTFS): 14 trains between Ottawa and Smiths Falls. Times sourced; 8 Smiths Falls pass times estimated.",
+ "description": "VIA's published schedule for Sunday 13 Dec 2026 (GTFS): 14 trains between Ottawa and Brockville. Times sourced; 5 Brockville pass times estimated.",
  "attribution": "Contains information licensed under the Open Government Licence - Canada. VIA Rail Canada GTFS schedule.",
  "service_date": "20261213",
  "feed_start_date": "20261102",
@@ -10,7 +11,7 @@
  "time_origin": "08:00:00",
  "notes": [
   "Times are VIA's published schedule, not actual running.",
-  "Smiths Falls times marked estimated: Fallowfield time +/- 25 min (shortest scheduled SF-FF time in the feed); those trains do not stop there.",
+  "Brockville times marked estimated (trains that do not stop there): time at the nearest stop +/- the shortest scheduled time from BRK to that stop in the feed (SF 29 min, FF 56 min, OTT 76 min).",
   "Platform tracks, consist and passenger counts are not in the feed.",
   "Each trip is modelled on its own: trains appear at their first modelled stop and leave the model at the last."
  ],
@@ -30,7 +31,12 @@
     },
     {
      "cp": "SF",
-     "arr": "09:17:00"
+     "arr": "09:17:00",
+     "dep": "09:20:00"
+    },
+    {
+     "cp": "BRK",
+     "arr": "09:49:00"
     }
    ]
   },
@@ -48,9 +54,34 @@
      "dep": "09:56:00"
     },
     {
+     "cp": "BRK",
+     "arr": "10:52:00",
+     "estimated": true,
+     "estimated_from": "FF"
+    }
+   ]
+  },
+  {
+   "id": "50",
+   "direction": "up",
+   "stops": [
+    {
+     "cp": "BRK",
+     "dep": "10:00:00"
+    },
+    {
      "cp": "SF",
-     "arr": "10:21:00",
-     "estimated": true
+     "arr": "10:29:00",
+     "dep": "10:31:00"
+    },
+    {
+     "cp": "FF",
+     "arr": "11:01:00",
+     "dep": "11:04:00"
+    },
+    {
+     "cp": "OTT",
+     "arr": "11:21:00"
     }
    ]
   },
@@ -68,28 +99,10 @@
      "dep": "10:44:00"
     },
     {
-     "cp": "SF",
-     "arr": "11:09:00",
-     "estimated": true
-    }
-   ]
-  },
-  {
-   "id": "50",
-   "direction": "up",
-   "stops": [
-    {
-     "cp": "SF",
-     "dep": "10:31:00"
-    },
-    {
-     "cp": "FF",
-     "arr": "11:01:00",
-     "dep": "11:04:00"
-    },
-    {
-     "cp": "OTT",
-     "arr": "11:21:00"
+     "cp": "BRK",
+     "arr": "11:40:00",
+     "estimated": true,
+     "estimated_from": "FF"
     }
    ]
   },
@@ -107,9 +120,8 @@
      "dep": "12:05:00"
     },
     {
-     "cp": "SF",
-     "arr": "12:30:00",
-     "estimated": true
+     "cp": "BRK",
+     "arr": "13:01:00"
     }
    ]
   },
@@ -118,7 +130,12 @@
    "direction": "up",
    "stops": [
     {
+     "cp": "BRK",
+     "dep": "12:00:00"
+    },
+    {
      "cp": "SF",
+     "arr": "12:35:00",
      "dep": "12:37:00"
     },
     {
@@ -147,7 +164,12 @@
     },
     {
      "cp": "SF",
-     "arr": "13:38:00"
+     "arr": "13:38:00",
+     "dep": "13:40:00"
+    },
+    {
+     "cp": "BRK",
+     "arr": "14:14:00"
     }
    ]
   },
@@ -156,9 +178,10 @@
    "direction": "up",
    "stops": [
     {
-     "cp": "SF",
-     "dep": "14:19:00",
-     "estimated": true
+     "cp": "BRK",
+     "dep": "13:48:00",
+     "estimated": true,
+     "estimated_from": "FF"
     },
     {
      "cp": "FF",
@@ -185,9 +208,8 @@
      "dep": "15:45:00"
     },
     {
-     "cp": "SF",
-     "arr": "16:10:00",
-     "estimated": true
+     "cp": "BRK",
+     "arr": "16:43:00"
     }
    ]
   },
@@ -205,9 +227,10 @@
      "dep": "16:57:00"
     },
     {
-     "cp": "SF",
-     "arr": "17:22:00",
-     "estimated": true
+     "cp": "BRK",
+     "arr": "17:53:00",
+     "estimated": true,
+     "estimated_from": "FF"
     }
    ]
   },
@@ -226,7 +249,12 @@
     },
     {
      "cp": "SF",
-     "arr": "18:50:00"
+     "arr": "18:50:00",
+     "dep": "18:52:00"
+    },
+    {
+     "cp": "BRK",
+     "arr": "19:25:00"
     }
    ]
   },
@@ -235,9 +263,8 @@
    "direction": "up",
    "stops": [
     {
-     "cp": "SF",
-     "dep": "19:21:00",
-     "estimated": true
+     "cp": "BRK",
+     "dep": "18:48:00"
     },
     {
      "cp": "FF",
@@ -255,9 +282,10 @@
    "direction": "up",
    "stops": [
     {
-     "cp": "SF",
-     "dep": "20:04:00",
-     "estimated": true
+     "cp": "BRK",
+     "dep": "19:33:00",
+     "estimated": true,
+     "estimated_from": "FF"
     },
     {
      "cp": "FF",
@@ -275,7 +303,12 @@
    "direction": "up",
    "stops": [
     {
+     "cp": "BRK",
+     "dep": "22:46:00"
+    },
+    {
      "cp": "SF",
+     "arr": "23:15:00",
      "dep": "23:17:00"
     },
     {

@@ -146,3 +146,4 @@
 - VIA GTFS timetable: converter (`scripts/gtfs_to_corridor_timetable.py`), sourced weekday `via-2026-12-09` scenario; demo shows clock time for timetable runs.
 - Weekend timetable day: Sunday `via-2026-12-13` (14 trains).
 - Timetable runs: section speed caps fitted to VIA's schedule (`scripts/fit_section_speeds.py`, estimated); sets turn at Ottawa (assumed first-in-first-out pairing, 15 min minimum); Saturday `via-2026-12-12`; demo table of scheduled vs simulated arrivals.
+- Network extended to Brockville - Smiths Falls - Ottawa (default; old line via `build(line="smiths-falls-ottawa")`): Brockville model boundary, loop L0, Smiths Falls through station with an assumed passing track; timetables and section speeds redone for the whole line.

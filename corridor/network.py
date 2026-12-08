@@ -99,7 +99,8 @@ class CP:
     ref: Alignment | None = None                     # curved window: reference line (u = its chainage, v = left offset); None = straight
     approach: int = 1                                # track joined to the main line at the window's west end
     yard: list = field(default_factory=list)         # tracks without platforms (stabling)
-    ladder: list = field(default_factory=list)       # curved-window ladder: (track a, track b, u_a, u_b, spacing)
+    ladder: list = field(default_factory=list)       # curved-window ladder: (track a, track b, u_a, u_b, spacing[, left, turnout spec id])
+    through_holds: tuple | None = None               # curved two-track station: (u of west joint, u of east joint) for hold points
 
     def s_of_u(self, track: int, u: float) -> float:
         """Chainage along CP track ``track`` (from the window start) abreast of window coordinate ``u``."""
@@ -190,8 +191,19 @@ class Corridor:
         raise KeyError((cp.id, track, u))
 
 
-def build(spec_path: Path = OTT_SPEC, blocks: bool = True) -> Corridor:
-    doc = json.loads(sfo.OUT.read_text())
+LINES = ("brockville-ottawa", "smiths-falls-ottawa")
+DEFAULT_LINE = "brockville-ottawa"
+BRK_TRACK_SPACING = 4.5            # Brockville model boundary: two tracks (ASSUMED, not the real Brockville layout)
+SF_PASSING_SPACING = 4.5           # Smiths Falls passing track, left of the platform track (ASSUMED)
+
+
+def build(spec_path: Path = OTT_SPEC, blocks: bool = True, line: str = DEFAULT_LINE) -> Corridor:
+    """``line``: "brockville-ottawa" (default; Smiths Falls is a single-track through station) or "smiths-falls-ottawa"
+    (the original 65.7 km line with Smiths Falls as a terminal)."""
+    if line not in LINES:
+        raise ValueError(f"line must be one of {LINES}")
+    from . import brockville_ottawa as bo
+    doc = json.loads((bo.OUT if line == "brockville-ottawa" else sfo.OUT).read_text())
     al = sfo.load_alignment(doc)
     L = al.length
     from generators.stations import ottawa_layout as OL
@@ -201,7 +213,7 @@ def build(spec_path: Path = OTT_SPEC, blocks: bool = True) -> Corridor:
     edge_off = OL.val(ospec, "platforms", "edge_offset_from_track_centre")
     island_w = OL.val(ospec, "platforms", "island_width")
 
-    net = TrackNetwork("smiths-falls-ottawa")
+    net = TrackNetwork(line)
     cps: dict[str, CP] = {}
 
     # ---- control point definitions (window start chainage, length, track lateral offsets, platforms)
@@ -210,10 +222,41 @@ def build(spec_path: Path = OTT_SPEC, blocks: bool = True) -> Corridor:
     for sp in ott_sp:
         ott_lat.append(ott_lat[-1] + sp)
     plat160 = 160.0
-    W = doc["quality"]["straight_windows"]
+    off = doc["source"].get("smiths_falls_ottawa_offset_m", 0.0) if line == "brockville-ottawa" else 0.0
+    W = [{"s0": w["s0"] + off, "length": w["length"]} for w in json.loads(sfo.OUT.read_text())["quality"]["straight_windows"]]
     ff_sp = 2 * edge_off + island_w
-    defs = [
-        CP("SF", "Smiths Falls", "terminal", 40.0, 340.0, [0.0], platforms=[Platform("P1", "side", "low", [1], 100.0, 100.0 + plat160)], stops=True),
+    if line == "smiths-falls-ottawa":
+        sf = CP("SF", "Smiths Falls", "terminal", 40.0, 340.0, [0.0], platforms=[Platform("P1", "side", "low", [1], 100.0, 100.0 + plat160)], stops=True)
+        extra = []
+    else:
+        # Smiths Falls: single-track through station centred on the NRWN station point (ASSUMED layout; NRWN shows a through route)
+        s_sf = next(st["chainage_m"] for st in doc["stations"] if st["name"] == "Smiths Falls")
+        sf_len = 600.0
+        sf = CP("SF", "Smiths Falls", "station", s_sf - sf_len / 2, sf_len, [0.0, SF_PASSING_SPACING], spacing=[SF_PASSING_SPACING],
+                platforms=[Platform("P1", "side", "low", [1], sf_len / 2 - plat160 / 2, sf_len / 2 + plat160 / 2),
+                           Platform("P2", "side", "low", [2], sf_len / 2 - plat160 / 2, sf_len / 2 + plat160 / 2)], stops=True,
+                status="ASSUMED layout: two tracks, each with a platform (NRWN shows a 292 m siding at Smiths Falls; the VIA "
+                       "timetable has trains crossing there; with one platform, stopping trains in both directions can lock "
+                       "each other out). P2 is not drawn in the 3D station model. NOT the real layout")
+        sf.ref = slice_alignment(al, sf.s0, sf.s0 + sf_len, "SF.ref")     # the station lies on a curve: window follows the line
+        ts = TurnoutSpec.load(XO_SPEC)
+        ln = single_crossover(ts, SF_PASSING_SPACING, 0.0, True).length_ps_to_ps
+        far = lambda u: _u_of_s(sf.ref, SF_PASSING_SPACING, offset_chainage(sf.ref, SF_PASSING_SPACING, u) + ln)
+        ue = sf_len - LEAD_IN - ln                                          # east crossover leaves T2 at ue, joins T1 LEAD_IN from the end
+        for _ in range(4):
+            ue -= far(ue) - (sf_len - LEAD_IN)
+        sf.ladder = [(1, 2, LEAD_IN, LEAD_IN + ln, SF_PASSING_SPACING, True, XO_SPEC),
+                     (2, 1, ue, far(ue), SF_PASSING_SPACING, False, XO_SPEC)]
+        sf.through_holds = (LEAD_IN + ln + 20.0, sf.ladder[1][2] - 20.0)
+        nw = dict(zip(doc["source"]["window_names"], doc["quality"]["straight_windows"]))
+        wb, w0 = nw["BRK"], nw["L0"]
+        brk = CP("BRK", "Brockville (model boundary)", "terminal", wb["s0"] + 0.01, wb["length"] - 0.02, [0.0, BRK_TRACK_SPACING],
+                 spacing=[BRK_TRACK_SPACING], platforms=[Platform("P1", "island", "low", [1, 2], 40.0, 40.0 + plat160)], stops=True,
+                 status="ASSUMED model boundary ~2 km north of the Brockville station point: two tracks so trains can enter and leave; NOT the real layout")
+        l0 = CP("L0", "Loop 0 (NRWN siding ~10.4-10.9 km south of Smiths Falls)", "loop", w0["s0"] + 0.01, w0["length"] - 0.02, [0.0, 4.5], spacing=[4.5])
+        extra = [brk, l0]
+    defs = extra + [
+        sf,
         CP("L1", "Loop 1 (NRWN siding ~22.4 km)", "loop", W[0]["s0"] + 0.01, W[0]["length"] - 0.02, [0.0, 4.5], spacing=[4.5]),
         CP("L2", "Loop 2 (NRWN siding ~35.9 km)", "loop", W[1]["s0"] + 0.01, W[1]["length"] - 0.02, [0.0, 4.5], spacing=[4.5]),
         CP("FF", "Fallowfield", "station", W[2]["s0"] + 0.01, W[2]["length"] - 0.02, [0.0, -ff_sp],
@@ -246,7 +289,7 @@ def build(spec_path: Path = OTT_SPEC, blocks: bool = True) -> Corridor:
                 e._u0, e._u1, e._track = u_start, cp.ref.length, i
             continue
         for i, lat in enumerate(cp.lateral, start=1):
-            if cp.id == "SF" or (i == 1 and cp.id != "OTT"):
+            if len(cp.lateral) == 1 or (i == 1 and cp.id != "OTT"):
                 a = slice_alignment(al, cp.s0, cp.s0 + cp.length, f"{cp.id}.T{i}")     # track 1 IS the fitted main line
             else:
                 a = straight_alignment(al, cp.s0, cp.length, lat if (cp.id != "FF" or i == 1) else lat, f"{cp.id}.T{i}")
@@ -254,7 +297,7 @@ def build(spec_path: Path = OTT_SPEC, blocks: bool = True) -> Corridor:
             net.edges[f"{cp.id}.T{i}"]._u0 = 0.0
     # ---- crossover ladders (loop/FF: both ends, 2 tracks; OTT: west ladder only; SF none)
     for cp in defs:
-        if cp.id == "SF":
+        if len(cp.lateral) == 1:
             continue
         n = len(cp.spacing)
         spacings = [abs(s) for s in cp.spacing]
@@ -262,8 +305,13 @@ def build(spec_path: Path = OTT_SPEC, blocks: bool = True) -> Corridor:
             # track 2 is to the RIGHT of track 1: build ladder with track order reversed in lateral sense via left=False
             _ff_ladder(net, cp)
         elif cp.ref is not None:
-            for a_t, b_t, u_a, u_b, sp in cp.ladder:
-                _xo(net, cp, f"T{a_t}", f"T{b_t}", u_a, u_b, sp, True, f"XW{a_t}{b_t}", TurnoutSpec.load(OTT_XO_SPEC))
+            for x in cp.ladder:
+                a_t, b_t, u_a, u_b, sp = x[:5]
+                left, spec = (x[5], x[6]) if len(x) > 5 else (True, OTT_XO_SPEC)
+                nm = f"XW{a_t}{b_t}" if u_a < cp.length / 2 or cp.id == "OTT" else f"XE{a_t}{b_t}"
+                _xo(net, cp, f"T{a_t}", f"T{b_t}", u_a, u_b, sp, left, nm, TurnoutSpec.load(spec))
+        elif cp.kind == "terminal":         # line-start boundary (Brockville): ladder towards the line only
+            _ladder_tag(net, cp, spacings, west=False, east=True)
         else:
             _ladder_tag(net, cp, spacings, west=True, east=cp.kind == "loop")
     # ---- sections between CPs (slices of the fitted alignment)
@@ -297,7 +345,7 @@ def _joint(net: TrackNetwork, cp: CP, track: int, u: float):
 
 def _add_joints(net: TrackNetwork, cp: CP, ott_plat_len: float):
     """Joints so a train standing at a hold point or platform does not foul the switches at either end of its piece (assumed)."""
-    if cp.kind in ("loop", "station"):
+    if cp.kind in ("loop", "station") or (cp.kind == "terminal" and len(cp.lateral) > 1):
         L = cp.length
         for i in range(1, len(cp.lateral) + 1):
             if cp.kind == "loop":
@@ -310,6 +358,12 @@ def _add_joints(net: TrackNetwork, cp: CP, ott_plat_len: float):
             else:
                 pl = cp.platforms[0]
                 _joint(net, cp, i, pl.u0 - 20.0); _joint(net, cp, i, pl.u1 + 20.0)
+    if cp.through_holds:                                  # curved two-track station: hold points clear of both crossovers
+        jw, je = cp.through_holds
+        for i in range(1, len(cp.lateral) + 1):
+            _joint(net, cp, i, jw); _joint(net, cp, i, je)
+            cp.hold[(i, +1)] = je - 2.0
+            cp.hold[(i, -1)] = jw + 2.0
     if cp.id == "OTT":
         for i in range(1, len(cp.lateral) + 1):
             _joint(net, cp, i, cp.platforms[0].u0 - 20.0)
@@ -493,6 +547,6 @@ def _index_tracks(cor: Corridor, cp: CP):
             if not (eid == f"{cp.id}.T{i}" or eid.startswith(f"{cp.id}.T{i}.")) or "diag" in eid:
                 continue
             u0, u1, v = cor.edge_u(cp, eid)
-            if abs(v - cp.lateral[i - 1]) < 0.3 or cp.id == "SF":
+            if abs(v - cp.lateral[i - 1]) < 0.3 or len(cp.lateral) == 1:
                 pieces.append((min(u0, u1), max(u0, u1), eid))
         cp.track_edges[i] = sorted(pieces)

@@ -157,7 +157,8 @@ class Engine:
         # single-line stretches between passing places: their sections and block-signal windows share one traffic direction
         self.territory: dict = {}
         o = self.cor.order
-        passing = [i for i, c in enumerate(o) if self.cor.cps[c].kind != "block"]
+        # passing places: multi-track control points and the line ends (a single-track station is part of the single line)
+        passing = [i for i, c in enumerate(o) if self.cor.cps[c].kind != "block" and (len(self.cor.cps[c].lateral) > 1 or i in (0, len(o) - 1))]
         for a, b in zip(passing[:-1], passing[1:]):
             tid = f"{o[a]}-{o[b]}"
             for i in range(a, b):
@@ -280,6 +281,46 @@ class Engine:
                     return self.territory[e], o.id
         return None
 
+    def would_block_passing_place(self, tr: Train, cp: N.CP, track: int, d: int):
+        """Deadlock rule: do not take the last free track of a passing place while an opposing train is already on the
+        single line beyond it (it would have nowhere to go). Returns the opposing train's id, or None."""
+        if cp.kind == "block" or len(cp.lateral) < 2:
+            return None
+        o = self.cor.order
+        i = o.index(cp.id)
+        j = i + 1 if d > 0 else i - 1
+        if not 0 <= j < len(o):
+            return None
+        a, b = (o[i], o[j]) if d > 0 else (o[j], o[i])
+        terr = self.territory.get(f"SEC.{a}-{b}")
+        if terr is None:
+            return None
+        busy, here = set(), []
+        cp_edges = {eid for t in cp.track_edges for _, _, eid in cp.track_edges[t]}
+        for x in self.trains:
+            if x is tr or x.phase not in ("standing", "moving"):
+                continue
+            ex = set(self.coverage(x))
+            if x.hop_id and x.hop_id in self.il.active:
+                ex |= set(self.il.routes[x.hop_id].edges)
+            busy |= ex
+            if ex & cp_edges:
+                here.append(x)
+        free = [t for t in cp.track_edges if t != track and not any(eid in busy for _, _, eid in cp.track_edges[t])]
+        if free:
+            return None
+        if any(x.facing != d for x in here):     # a train at the passing place faces the other way: it leaves onto the line we vacate
+            return None
+        for x in self.trains:
+            if x is tr or x.phase not in ("standing", "moving") or x.facing == d:
+                continue
+            edges = set(self.coverage(x))
+            if x.hop_id and x.hop_id in self.il.active:
+                edges |= set(self.il.routes[x.hop_id].edges)
+            if any(self.territory.get(e) == terr for e in edges):
+                return x.id
+        return None
+
     def request_hop(self, tr: Train, here: str, d: int) -> bool:
         """Try to extend the train's movement authority from CP ``here`` to the next CP in direction ``d``."""
         goal_cp = tr.plan.calls[tr.call_i + 1].cp
@@ -298,6 +339,10 @@ class Engine:
             opp = self.opposing_in_territory(tr, path, d)
             if opp:
                 reasons.append(f"T{track}: single line {opp[0]} is in use by {opp[1]} in the opposite direction")
+                continue
+            blk = self.would_block_passing_place(tr, cp, track, d)
+            if blk:
+                reasons.append(f"T{track}: would take the last free track at {cp.id} while {blk} is coming the other way")
                 continue
             rid = "R:" + ">".join(f"{e}{'+' if x > 0 else '-'}" for e, x in path)
             try:
@@ -388,7 +433,7 @@ class Engine:
             eid = rt.steps[self.step_index(rt, s)].edge.id
             if "diag" in eid:
                 v = min(v, v_div)
-            if eid.startswith(("SF.", "FF.", "OTT.")):
+            if eid.startswith(("SF.", "FF.", "OTT.", "BRK.")):
                 v = min(v, v_st)
             cap = caps.get(self.section_of(eid)) if caps else None
             if cap:
@@ -446,8 +491,8 @@ class Engine:
         if want == tr.facing:
             return
         cp = self.cor.cps[tr.cp]
-        if cp.id not in ("SF", "OTT"):
-            raise ValueError(f"{tr.id}: reversal only at terminals")
+        if not cp.platforms:
+            raise ValueError(f"{tr.id}: reversal only at stations")
         rt = tr.rt
         i_f = self.step_index(rt, tr.s)
         i_r = self.step_index(rt, max(tr.s - tr.L, 0.0))

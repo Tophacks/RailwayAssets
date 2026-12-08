@@ -22,5 +22,8 @@ CN Kingston Subdivision. This segment is the first step west towards Toronto (pl
 * Speed limits (NRWN speed fields are -1), gradients (NRWN Z = 0), signal locations, real siding lengths and use.
 * How VIA trains run through Brockville onto the Kingston Subdivision: the CN junction layout needs its own extract.
 
-## Next (phase 2, not started)
+## Phase 2 (done, 2026-12)
+The segment is now part of the running network (Brockville – Smiths Falls – Ottawa); see docs/CORRIDOR_SIM.md, "the line now runs Brockville – Smiths Falls – Ottawa".
+
+## Original phase-2 plan
 Join this alignment to the Smiths Falls end of the existing network (whether trains run straight through or reverse at Smiths Falls is unknown and needs the founder), add Brockville as a station CP, and use the NRWN sidings as candidate passing places only after the founder confirms them.

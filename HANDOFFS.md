@@ -106,3 +106,7 @@ Phase 1 (alignment only) is in docs/EXPANSION_SMITHS_FALLS_BROCKVILLE.md. Before
 ## H-032 corridor -> founder: VIA timetable now sourced (updates H-030)
 Status: PARTLY CLOSED
 Scheduled times come from VIA's GTFS feed (docs/CORRIDOR_SIM.md). Still open from H-030: passenger counts, platform-track use at Ottawa, how sets are turned at Ottawa, and real speed restrictions (the model runs 0.2-12 min faster than the schedule).
+
+## H-033 corridor -> founder: passing places on the Brockville line
+Status: OPEN
+The network now runs Brockville - Smiths Falls - Ottawa with ASSUMED passing places at Smiths Falls (passing track) and L0 (NRWN siding ~10.4-10.9 km south of Smiths Falls). On the Wednesday timetable trains 40 and 47 must cross between Brockville and L0 and cannot in the model (21 min delay). Where do they really cross? Is there a passing siding between Brockville and Smiths Falls other than ~10.5 km south of Smiths Falls? What is the real track layout at Smiths Falls?

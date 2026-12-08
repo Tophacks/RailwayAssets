@@ -29,7 +29,11 @@ def shortest_scheduled(files):
             for a, b in zip(st[:-1], st[1:]):
                 if a.get("estimated") or b.get("estimated") or "dep" not in a or "arr" not in b:
                     continue
-                key = "-".join(sorted((a["cp"], b["cp"]), key=["SF", "FF", "OTT"].index))
+                order = ["BRK", "SF", "FF", "OTT"]
+                ia, ib = order.index(a["cp"]), order.index(b["cp"])
+                if abs(ia - ib) != 1:                      # only neighbouring stations: a train running through a stop spans two stretches
+                    continue
+                key = "-".join(sorted((a["cp"], b["cp"]), key=order.index))
                 t = T.clock(b["arr"]) - T.clock(a["dep"])
                 if key not in best or t < best[key]["s"]:
                     best[key] = {"s": t, "train": tr["id"], "from": a["cp"], "to": b["cp"], "date": doc["service_date"]}
@@ -60,8 +64,9 @@ def main():
                 mid = (lo + hi) / 2
                 t = sim_time(N.build(), b["from"], b["to"], {key: mid})
                 lo, hi = (mid, hi) if t > b["s"] else (lo, mid)
-            v = round((lo + hi) / 2, 1)
-            t = sim_time(N.build(), b["from"], b["to"], {key: v})
+            mid = round((lo + hi) / 2, 1)
+            cands = [round(mid + 0.1 * k, 1) for k in range(-5, 6)]            # time is not perfectly monotonic: pick the closest
+            v, t = min(((c, sim_time(N.build(), b["from"], b["to"], {key: c})) for c in cands), key=lambda x: abs(x[1] - b["s"]))
             caps[key] = v
         out[key] = {"cap_kmh": v, "scheduled_s": b["s"], "simulated_s": round(t, 1), "uncapped_simulated_s": round(free, 1),
                     "from_train": b["train"], "direction": f'{b["from"]}->{b["to"]}', "service_date": b["date"]}

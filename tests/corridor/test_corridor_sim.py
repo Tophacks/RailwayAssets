@@ -29,16 +29,39 @@ def short_run():
 
 def test_network_is_valid_and_connected(cor):
     assert cor.net.validate() == []
-    assert [c for c in cor.order if cor.cps[c].kind != "block"] == ["SF", "L1", "L2", "FF", "OTT"]
-    assert sum(cor.cps[c].kind == "block" for c in cor.order) >= 10
+    assert [c for c in cor.order if cor.cps[c].kind != "block"] == ["BRK", "L0", "SF", "L1", "L2", "FF", "OTT"]
+    assert sum(cor.cps[c].kind == "block" for c in cor.order) >= 20
     assert len(cor.net.edges) > 40
 
 
 def test_cp_order_and_spacing(cor):
     s0 = [cor.cps[k].s0 for k in cor.order]
     assert all(cor.cps[a].s0 + cor.cps[a].length < cor.cps[b].s0 for a, b in zip(cor.order[:-1], cor.order[1:]))
-    assert s0 == sorted(s0) and cor.cps["SF"].s0 < 100
-    assert 50000 <= cor.cps["FF"].s0 <= 50100 and cor.cps["OTT"].s0 > 64000
+    off = cor.doc["source"]["smiths_falls_ottawa_offset_m"]                 # Brockville - Ottawa line; Smiths Falls ~44.9 km
+    assert s0 == sorted(s0) and cor.cps["BRK"].s0 < 2500 and 44000 < cor.cps["SF"].s0 < 45500
+    assert 49999 <= cor.cps["FF"].s0 - off <= 50100 and cor.cps["OTT"].s0 - off > 64000
+
+
+def test_original_smiths_falls_line_still_builds():
+    c = network.build(line="smiths-falls-ottawa")
+    assert c.net.validate() == []
+    assert [k for k in c.order if c.cps[k].kind != "block"] == ["SF", "L1", "L2", "FF", "OTT"]
+    assert c.cps["SF"].s0 < 100 and 50000 <= c.cps["FF"].s0 <= 50100
+
+
+def test_smiths_falls_is_a_through_station_with_a_passing_track(cor):
+    sf = cor.cps["SF"]
+    assert sf.kind == "station" and len(sf.lateral) == 2 and sf.ref is not None
+    assert all((t, d) in sf.hold for t in (1, 2) for d in (1, -1))
+    assert [p.serves for p in sf.platforms] == [[1], [2]]                     # P2 ASSUMED so stopping trains can cross
+    pts = {}
+    for eid, e in cor.net.edges.items():
+        if eid.startswith("SF."):
+            for node, s_ in ((e.start_node, 0.0), (e.end_node, e.alignment.length)):
+                p = e.alignment.at(s_)
+                pts.setdefault(node, []).append((p.x, p.y))
+    assert max(math.hypot(a[0] - b[0], a[1] - b[1]) for v in pts.values() for a in v for b in v) < 0.03
+    assert sf.platforms[0].u0 < sf.length / 2 < sf.platforms[0].u1                 # platform centred on the NRWN station point
 
 
 def test_ottawa_uses_500m_provisional_platforms(cor):
@@ -162,10 +185,11 @@ def test_committed_via_timetable_is_sourced_and_loads(cor):
     assert doc["source"] in src
     t41 = next(t for t in doc["trains"] if t["id"] == "41")
     assert t41["direction"] == "down" and t41["stops"][0] == {"cp": "OTT", "dep": "04:56:00"}
-    # every Smiths Falls time not in the feed is flagged; no other stop is
+    assert doc["line"] == "brockville-ottawa" and t41["stops"][-1]["cp"] == "BRK"
+    # only the Brockville boundary time can be estimated (trains that pass Brockville without stopping)
     for t in doc["trains"]:
         for s in t["stops"]:
-            assert not s.get("estimated") or s["cp"] == "SF"
+            assert not s.get("estimated") or (s["cp"] == "BRK" and s["estimated_from"] in ("SF", "FF", "OTT"))
     sc = timetable.load(p, name="via", cps=list(cor.cps), turn_at=None)
     assert len(sc.trains) == len(doc["trains"]) and sc.clock_origin_s == 4 * 3600
     assert sc.params["section_kmh"]                                    # calibrated caps applied to timetable runs
@@ -175,7 +199,7 @@ def test_committed_via_timetable_is_sourced_and_loads(cor):
         assert t["turn_s"] >= 900                                       # ASSUMED minimum turn time
     t53 = next(p_ for p_ in tt.trains if p_.id == "50/53")
     turn = next(c for c in t53.calls if c.cp == "OTT")
-    assert turn.arr_t is not None and turn.dep_t is not None and t53.calls[-1].cp == "SF"
+    assert turn.arr_t is not None and turn.dep_t is not None and t53.calls[-1].cp == "BRK"
 
 
 def test_section_speeds_fit_matches_schedule():

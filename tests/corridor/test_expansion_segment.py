@@ -46,3 +46,20 @@ def test_status_is_honest(built):
 def test_alignment_reloads(built):
     al = smiths_falls_ottawa.load_alignment(json.loads(SAVED.read_text()))
     assert al.length == pytest.approx(built["quality"]["length_m"], abs=0.5)
+
+
+def test_brockville_ottawa_alignment_rebuilds_and_matches_old_line():
+    import math
+    from corridor import brockville_ottawa as bo
+    built = bo.build()
+    saved = json.loads(bo.OUT.read_text())
+    assert built["quality"] == saved["quality"] and built["stations"] == saved["stations"]
+    assert [s["name"] for s in saved["stations"]] == ["Brockville", "Smiths Falls", "Fallowfield", "Ottawa"]
+    assert saved["quality"]["max_heading_jump_deg"] < 1.0                     # through route at Smiths Falls: no reversal
+    old, new = smiths_falls_ottawa.load_alignment(), smiths_falls_ottawa.load_alignment(saved)
+    off = saved["source"]["smiths_falls_ottawa_offset_m"]
+    worst = 0.0
+    for s in range(300, int(old.length) - 1, 100):
+        a, b = old.at(float(s)), new.at(s + off)
+        worst = max(worst, abs(-(b.x - a.x) * math.sin(a.heading) + (b.y - a.y) * math.cos(a.heading)))
+    assert worst < 1.5                                                          # same Smiths Falls - Ottawa geometry
