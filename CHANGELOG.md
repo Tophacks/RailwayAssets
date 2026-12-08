@@ -150,3 +150,4 @@
 - Brockville boundary has 3 tracks (founder).
 - Smiths Falls Sub passing sidings (founder) checked against NRWN mileposts and road crossings: L1 is Dwyer Hill; L2 (Richmond) kept as unconfirmed; Fallowfield and Smiths Falls East noted.
 - `scripts/natural_meets.py`: where opposing timetable trains would cross if neither waited (each train simulated alone; estimated).
+- Corridor demo view: illustrative sky and fields, train labels, status overlay, travel-direction follow camera, track diagram with passing places drawn as loops, time-distance train graph with VIA scheduled arrivals, coloured event list; site bundle refreshed.

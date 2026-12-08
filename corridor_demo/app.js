@@ -20,21 +20,47 @@ const ROOT = "..";                                  // repository root (serve it
 const W3 = (x, y, h = 0) => new THREE.Vector3(x, h, -y);
 const TILE = 2000, GAUGE = 1.435;
 
+// ---------------------------------------------------------------------------------------------- look (illustrative only: no terrain data)
+function skyDome(horizon) {
+  const g = new THREE.SphereGeometry(50000, 32, 16);
+  const m = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: { top: { value: new THREE.Color(0x6f9bc8) }, bottom: { value: new THREE.Color(horizon) } },
+    vertexShader: "varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: "uniform vec3 top; uniform vec3 bottom; varying vec3 vP; void main(){ float h = clamp(vP.y * 2.2, 0.0, 1.0); gl_FragColor = vec4(mix(bottom, top, pow(h, 0.8)), 1.0); }" });
+  const sky = new THREE.Mesh(g, m); sky.renderOrder = -1; sky.frustumCulled = false;
+  sky.onBeforeRender = (r, s, cam) => sky.position.copy(cam.position);
+  return sky;
+}
+function fieldTexture() {                     // generic patchwork of fields (decoration, not land-use data)
+  const c = document.createElement("canvas"); c.width = c.height = 1024; const x = c.getContext("2d");
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const tones = ["#5f7046", "#687a4b", "#56683f", "#74814f", "#6b7445", "#5b6b44", "#7a8456"];
+  x.fillStyle = tones[0]; x.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 70; i++) { x.fillStyle = tones[Math.floor(rnd() * tones.length)]; x.fillRect(rnd() * 1024, rnd() * 1024, 80 + rnd() * 260, 60 + rnd() * 220); }
+  for (let i = 0; i < 9000; i++) { x.fillStyle = `rgba(30,40,20,${rnd() * 0.08})`; x.fillRect(rnd() * 1024, rnd() * 1024, 2, 2); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(130, 130); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+
 // ---------------------------------------------------------------------------------------------- renderer (may fail: diagnostics only)
 let renderer = null, scene = null, camera = null, controls = null;
 try {
   renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   $("scene").appendChild(renderer.domElement);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xc9d3dc);
-  scene.fog = new THREE.Fog(0xc9d3dc, 3000, 12000);
-  scene.add(new THREE.HemisphereLight(0xdfe8f0, 0x4a4a40, 1.1));
-  const sun = new THREE.DirectionalLight(0xffffff, 2.0); sun.position.set(300, 500, 200); scene.add(sun);
-  camera = new THREE.PerspectiveCamera(45, 1, 0.5, 40000);
+  const HORIZON = 0xd8e0e6;
+  scene.background = new THREE.Color(HORIZON);
+  scene.fog = new THREE.Fog(HORIZON, 2500, 16000);
+  scene.add(skyDome(HORIZON));
+  scene.add(new THREE.HemisphereLight(0xe4eef8, 0x55603f, 1.25));
+  const sun = new THREE.DirectionalLight(0xfff4e0, 2.3); sun.position.set(-400, 600, 250); scene.add(sun);
+  camera = new THREE.PerspectiveCamera(45, 1, 0.5, 60000);
   camera.position.set(0, 400, 600);
   controls = new OrbitControls(camera, renderer.domElement);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(400000, 400000), new THREE.MeshStandardMaterial({ color: 0x5b6a45, roughness: 1 }));
+  controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.495;      // never look from below the ground
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(400000, 400000), new THREE.MeshStandardMaterial({ map: fieldTexture(), roughness: 1 }));
   ground.rotation.x = -Math.PI / 2; ground.position.y = -0.4; scene.add(ground);
   note("WebGL renderer created");
 } catch (e) {
@@ -157,9 +183,10 @@ async function buildStations() {
 }
 
 const trainsView = new Map();
-const COLORS = [0xe0a400, 0x3aa0e0, 0xd05050, 0x60c070, 0xb070d0, 0x50c0c0];
+const COLORS = [0xf2b134, 0x4fa3e0, 0xe0605a, 0x6cc46a, 0xb27ae0, 0x4cc9c0, 0xf08a3c, 0xe07ab8, 0x9fb83a, 0x7a8cf0, 0xd9c84a, 0x48b090];
+const css = (c) => "#" + c.toString(16).padStart(6, "0");
 async function buildTrains() {
-  trainsView.forEach((v) => v.group && scene && scene.remove(v.group)); trainsView.clear();
+  trainsView.forEach((v) => { if (v.group && scene) scene.remove(v.group); if (v.label) v.label.remove(); }); trainsView.clear();
   let k = 0;
   for (const id of Object.keys(run.trains)) {
     const view = { id, color: COLORS[k++ % COLORS.length], cars: [], group: null, marker: null };
@@ -170,9 +197,12 @@ async function buildTrains() {
         for (const lod of [1, 2]) { const src = await loadGLB(`${ROOT}/exports/glb/${car.spec}.lod${lod}.glb`); const o = src.clone(true); view.group.add(o); lods.push(o); }
         view.cars.push({ lods, rev: car.reversed });
       }
-      view.marker = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: view.color }));
+      view.marker = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: view.color, fog: false }));
       view.group.add(view.marker); scene.add(view.group);
     }
+    view.label = document.createElement("div"); view.label.className = "tlabel"; view.label.style.setProperty("--c", css(view.color));
+    view.label.onclick = () => { $("train").value = id; $("camera").value = "follow"; };
+    $("labels").appendChild(view.label);
     trainsView.set(id, view);
   }
 }
@@ -192,7 +222,9 @@ function sampleTrain(tr, t) {
     let dy = b[i + 2] - a[i + 2]; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
     cars.push([a[i] + (b[i] - a[i]) * f, a[i + 1] + (b[i + 1] - a[i + 1]) * f, a[i + 2] + dy * f]);
   }
-  return { cars, v: tr.v[lo], ch: tr.ch[lo] + (tr.ch[j] - tr.ch[lo]) * f, ph: tr.ph[lo] };
+  const dch = tr.ch[j] - tr.ch[lo];
+  if (Math.abs(dch) > 0.05) tr.dir = dch > 0 ? 1 : -1;               // +1 = towards Ottawa (chainage increases)
+  return { cars, v: tr.v[lo], ch: tr.ch[lo] + dch * f, ph: tr.ph[lo], dir: tr.dir || 0 };
 }
 
 function applyTrains() {
@@ -200,7 +232,7 @@ function applyTrains() {
   pose.clear();
   for (const [id, view] of trainsView) {
     const p = sampleTrain(run.trains[id], T);
-    if (!p) { if (view.group) view.group.visible = false; continue; }
+    if (!p) { if (view.group) view.group.visible = false; view.label.style.display = "none"; continue; }
     pose.set(id, p);
     if (!view.group) continue;
     view.group.visible = true;
@@ -213,12 +245,24 @@ function applyTrains() {
       view.marker.position.copy(W3((first[0] + last[0]) / 2, (first[1] + last[1]) / 2, 8));
       view.marker.scale.set(L, 10, 10); view.marker.rotation.set(0, Math.atan2(dy, dx), 0);
     }
+    placeLabel(view, p, d);
     view.cars.forEach((c, i) => {
       const q = p.cars[i], o = c.lods;
       o[0].visible = !far && !mid; o[1].visible = !far && mid;
       for (const m of o) { m.position.copy(W3(q[0], q[1])); m.rotation.y = q[2] + (c.rev ? Math.PI : 0); }
     });
   }
+}
+
+const projV = new THREE.Vector3();
+function placeLabel(view, p, d) {
+  const el = view.label, mid = p.cars[Math.floor(p.cars.length / 2)];
+  projV.copy(W3(mid[0], mid[1], d > 2500 ? 14 : 7)).project(camera);
+  if (projV.z > 1 || Math.abs(projV.x) > 1.05 || Math.abs(projV.y) > 1.05) { el.style.display = "none"; return; }
+  const w = $("scene").clientWidth, h = $("scene").clientHeight;
+  el.style.display = ""; el.style.transform = `translate(${(projV.x + 1) / 2 * w}px, ${(1 - projV.y) / 2 * h}px) translate(-50%, -120%)`;
+  const txt = `${view.id} · ${(p.v * 3.6).toFixed(0)} km/h`; if (el.textContent !== txt) el.textContent = txt;
+  el.classList.toggle("sel", view.id === $("train").value);
 }
 
 function applyLOD() {
@@ -243,9 +287,16 @@ function updateCamera(dt) {
   const mode = $("camera").value; controls.enabled = mode === "free";
   const st = geom.cps[$("station").value] || geom.cps.FF, tr = pose.get($("train").value) || [...pose.values()][0];
   if (mode === "follow" && tr) {
-    const q = tr.cars[0], h = q[2], dir = new THREE.Vector3(Math.cos(h), 0, -Math.sin(h));
-    const want = W3(q[0], q[1], 14).addScaledVector(dir, -48).add(new THREE.Vector3(-dir.z * 10, 0, dir.x * 10));
-    camera.position.lerp(want, Math.min(1, dt * 3)); camera.up.set(0, 1, 0); camera.lookAt(W3(q[0], q[1], 3).addScaledVector(dir, 25));
+    // chase from behind the direction of travel: the leading end is whichever end car is further along the motion
+    const a = tr.cars[0], b = tr.cars[tr.cars.length - 1], mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const prev = updateCamera.prev; let mv = prev && prev.id === $("train").value ? [mid[0] - prev.mid[0], mid[1] - prev.mid[1]] : [0, 0];
+    if (Math.hypot(...mv) > 0.2) updateCamera.mv = mv; else mv = updateCamera.mv || [a[0] - b[0], a[1] - b[1]];
+    updateCamera.prev = { id: $("train").value, mid };
+    const lead = (a[0] - b[0]) * mv[0] + (a[1] - b[1]) * mv[1] >= 0 ? a : b, ml = Math.hypot(...mv) || 1;
+    const dir = new THREE.Vector3(mv[0] / ml, 0, -mv[1] / ml), q = lead;
+    const want = W3(q[0], q[1], 26).addScaledVector(dir, -150).add(new THREE.Vector3(-dir.z * 40, 0, dir.x * 40));
+    if (camera.position.distanceTo(want) > 3000) camera.position.copy(want); else camera.position.lerp(want, Math.min(1, dt * 2.5));
+    camera.up.set(0, 1, 0); camera.lookAt(W3(q[0], q[1], 3).addScaledVector(dir, 40));
   } else if (mode === "trackside") {
     const c = Math.cos(st.heading), s = Math.sin(st.heading), u = st.station ? st.station.u : st.length / 2;
     const px = st.origin[0] + c * u - s * (st.lateral[0] + 14), py = st.origin[1] + s * u + c * (st.lateral[0] + 14);
@@ -261,28 +312,132 @@ function updateCamera(dt) {
 
 // ---------------------------------------------------------------------------------------------- schematic + events
 const sch = $("schematic"), g2 = sch.getContext("2d");
+const FONT = "'IBM Plex Mono', ui-monospace, monospace";
+const isStop = (cp) => cp.platforms && cp.platforms.length > 0;
+const cpMid = (cp) => cp.s0 + (cp.station ? cp.station.u : cp.length / 2);
+const shortName = (id) => ({ OTT: "Ottawa", BRK: "Brockville", SF: "Smiths Falls", FF: "Fallowfield" }[id] || geom.cps[id].name.split(" (")[0]);
+function fitCanvas(c, h) { const r = devicePixelRatio || 1, w = Math.max(300, c.clientWidth); if (c.width !== Math.round(w * r) || c.height !== Math.round(h * r)) { c.width = Math.round(w * r); c.height = Math.round(h * r); } return [w, h, r]; }
+
+// Track diagram: the line squeezed to the width; passing places drawn with their real number of tracks.
 function drawSchematic() {
-  const W = sch.width, H = sch.height, L = geom.length_m, X = (ch) => 24 + (ch / (L + 1500)) * (W - 48);
-  g2.clearRect(0, 0, W, H); g2.font = "11px system-ui"; g2.fillStyle = "#9fb0c0";
-  g2.strokeStyle = "#566"; g2.lineWidth = 2; g2.beginPath(); g2.moveTo(X(0), H / 2); g2.lineTo(X(L + 1200), H / 2); g2.stroke();
+  const [W, H, r] = fitCanvas(sch, 150); g2.setTransform(r, 0, 0, r, 0, 0);
+  const ch0 = geom.cps[geom.order[0]].s0, L = geom.length_m - ch0, X = (ch) => 20 + ((ch - ch0) / L) * (W - 40), Y = 70;
+  g2.clearRect(0, 0, W, H); g2.lineCap = "round";
+  g2.strokeStyle = "#6f7d74"; g2.lineWidth = 2; g2.beginPath(); g2.moveTo(X(ch0), Y); g2.lineTo(X(geom.length_m), Y); g2.stroke();
+  g2.font = `10px ${FONT}`; g2.textAlign = "center"; const nameRows = [[], [], []];
+  const kmStep = [10, 20, 50].find((k) => (k * 1000 / L) * (W - 40) > 52) || 50;
+  for (let km = Math.ceil(ch0 / (kmStep * 1000)) * kmStep; km * 1000 < geom.length_m; km += kmStep) { g2.fillStyle = "#56645c"; g2.fillText(`${km} km`, X(km * 1000), H - 6); }
   for (const id of geom.order) {
-    const cp = geom.cps[id], x = X(cp.s0), w = Math.max(6, (cp.length / (L + 1500)) * (W - 48));
-    if (cp.kind === "block") { g2.fillStyle = "#7d8c99"; g2.fillRect(x, H / 2 - 5, 2, 10); continue; }   // intermediate block signal: tick only
-    g2.fillStyle = cp.kind === "loop" ? "#46607a" : "#6a8a5a"; g2.fillRect(x, H / 2 - 9, w, 18);
-    g2.fillStyle = "#c8d4de"; g2.fillText(id === "OTT" ? "Ottawa" : cp.name.split(" (")[0], x - 4, 14);
-    g2.fillText(`${(cp.s0 / 1000).toFixed(1)} km`, x - 4, H - 6);
+    const cp = geom.cps[id], x0 = X(cp.s0), x1 = Math.max(X(cp.s0 + cp.length), x0 + 16);
+    if (cp.kind === "block") { g2.fillStyle = "#56645c"; g2.fillRect(X(cp.s0) - 0.5, Y + 6, 1, 6); continue; }
+    const n = cp.tracks || cp.lateral.length;
+    g2.strokeStyle = isStop(cp) ? "#9cc48a" : "#8fa6bd"; g2.lineWidth = 2;
+    for (let k = 1; k < n; k++) {                                   // extra tracks as loops beside the main line
+      const yy = Y - 6 * k; g2.beginPath(); g2.moveTo(x0 - 4, Y); g2.lineTo(x0 + 2, yy); g2.lineTo(x1 - 2, yy); g2.lineTo(x1 + 4, Y); g2.stroke();
+    }
+    if (isStop(cp)) { g2.fillStyle = "#9cc48a"; g2.fillRect(x0 + 1, Y + 3, x1 - x0 - 2, 3); }   // platform mark
+    g2.fillStyle = isStop(cp) ? "#e8efe6" : "#a8b8c6"; g2.font = `${isStop(cp) ? "600 " : ""}11px ${FONT}`;
+    const nm = shortName(id), nw = g2.measureText(nm).width, nx = Math.max(6 + nw / 2, Math.min(W - 6 - nw / 2, (x0 + x1) / 2));
+    let row = isStop(cp) ? 0 : 1;                                   // stations on the top row, loops below; step down on overlap
+    while (row < 2 && nameRows[row].some(([a, b]) => nx - nw / 2 - 6 < b && nx + nw / 2 + 6 > a)) row++;
+    nameRows[row].push([nx - nw / 2, nx + nw / 2]); g2.fillText(nm, nx, 14 + 12 * row);
   }
-  const lastLbl = { "-1": [], "1": [] };
+  // trains: chips above the line run towards Ottawa, below towards Brockville
+  const used = { "1": [], "-1": [] };
   for (const [id, p] of [...pose].sort((a, b) => a[1].ch - b[1].ch)) {
-    const view = trainsView.get(id), col = "#" + (view ? view.color : 0xffffff).toString(16).padStart(6, "0");
-    const x = X(p.ch), lane = p.cars[0][2], up = Math.cos(lane) > 0 ? -1 : 1;
-    g2.fillStyle = col; g2.fillRect(x - 151 / (L + 1500) * (W - 48) * (up < 0 ? 1 : 0), H / 2 + (up < 0 ? -26 : 12), Math.max(10, 151 / (L + 1500) * (W - 48)), 12);
-    const lbl = `${id} ${(p.v * 3.6).toFixed(0)} km/h`, lw = g2.measureText(lbl).width, used = lastLbl[up];
-    let row = 0; while (used.some(([r, x1]) => r === row && x < x1 + 6)) row++;     // stack labels of trains running close together
-    used.push([row, x + 2 + lw]);
-    g2.fillStyle = "#e6ebf0"; g2.fillText(lbl, x + 2, H / 2 + (up < 0 ? -30 - 12 * row : 36 + 12 * row));
+    const view = trainsView.get(id), col = view ? css(view.color) : "#fff", x = X(p.ch), up = p.dir >= 0 ? 1 : -1;
+    const lbl = `${id} ${(p.v * 3.6).toFixed(0)}`; g2.font = `600 10px ${FONT}`; const w = g2.measureText(lbl).width + 16;
+    const xc = Math.max(4 + w / 2, Math.min(W - 4 - w / 2, x));
+    let row = 0; const lane = used[up]; while (lane.some(([rw, a, b]) => rw === row && xc - w / 2 < b && xc + w / 2 > a)) row++;
+    lane.push([row, xc - w / 2, xc + w / 2]);
+    const yc = up > 0 ? Y - 22 - row * 15 : Y + 24 + row * 15;
+    g2.strokeStyle = col; g2.lineWidth = 1; g2.beginPath(); g2.moveTo(x, Y + (up > 0 ? -2 : 2)); g2.lineTo(xc, yc + (up > 0 ? 6 : -6)); g2.stroke();
+    g2.fillStyle = col; g2.beginPath(); g2.roundRect(xc - w / 2, yc - 6, w, 12, 3); g2.fill();
+    if (id === $("train").value) { g2.strokeStyle = "#fff"; g2.lineWidth = 1.5; g2.stroke(); }
+    g2.fillStyle = "#14191a"; g2.textAlign = "left";
+    g2.fillText((p.dir === 0 ? "■ " : up > 0 ? "▶ " : "◀ ") + lbl, xc - w / 2 + 4, yc + 3.5); g2.textAlign = "center";
+    g2.beginPath(); g2.arc(x, Y, 3.5, 0, 7); g2.fillStyle = col; g2.fill();
   }
-  g2.fillStyle = "#9fb0c0"; g2.textAlign = "right"; g2.fillText(`${CLOCK0 ? "" : "t = "}${fmt(T)}`, W - 10, H / 2 + 26); g2.textAlign = "left";
+  g2.textAlign = "left"; g2.fillStyle = "#6f7d74"; g2.font = `10px ${FONT}`;
+  g2.fillText("▶ above: to Ottawa · ◀ below: to Brockville", 8, H - 22); g2.textAlign = "left";
+}
+
+// Time-distance graph ("train graph"): every train's run over the whole scenario; click to jump.
+const gr = $("graph"), g3 = gr.getContext("2d");
+let graphImg = null, graphBox = null;
+function graphGeometry(W, H) {
+  const ch0 = geom.cps[geom.order[0]].s0, ch1 = geom.length_m, t1 = run.end_time_s;
+  const box = { l: 92, r: W - 12, t: 10, b: H - 22 };
+  box.X = (t) => box.l + (t / t1) * (box.r - box.l);
+  box.Y = (ch) => box.b - ((ch - ch0) / (ch1 - ch0)) * (box.b - box.t);
+  box.T = (x) => Math.max(0, Math.min(t1, ((x - box.l) / (box.r - box.l)) * t1));
+  return box;
+}
+function buildGraph() {
+  const [W, H, r] = fitCanvas(gr, 230), off = document.createElement("canvas"); off.width = W * r; off.height = H * r;
+  const g = off.getContext("2d"); g.setTransform(r, 0, 0, r, 0, 0); const B = graphGeometry(W, H); graphBox = B;
+  g.font = `10px ${FONT}`;
+  for (const id of geom.order) {                                     // passing places / stations as horizontal bands
+    const cp = geom.cps[id]; if (cp.kind === "block") continue;
+    const y0 = B.Y(cp.s0 + cp.length), y1 = B.Y(cp.s0);
+    g.fillStyle = isStop(cp) ? "rgba(156,196,138,.16)" : "rgba(143,166,189,.14)"; g.fillRect(B.l, y0, B.r - B.l, Math.max(2, y1 - y0));
+    g.fillStyle = isStop(cp) ? "#cfdcca" : "#93a5b5"; g.textAlign = "right"; g.fillText(shortName(id), B.l - 6, (y0 + y1) / 2 + 3);
+  }
+  const t1 = run.end_time_s, step = [300, 600, 900, 1800, 3600, 7200, 14400].find((st) => (st / t1) * (B.r - B.l) > 46) || 14400;
+  g.textAlign = "center";
+  for (let t = Math.ceil(CLOCK0 / step) * step - CLOCK0; t <= t1; t += step) {
+    const x = B.X(t); g.strokeStyle = "rgba(255,255,255,.06)"; g.beginPath(); g.moveTo(x, B.t); g.lineTo(x, B.b); g.stroke();
+    g.fillStyle = "#7d8b83"; g.fillText(fmt(t).replace(/:00$/, ""), x, H - 7);
+  }
+  for (const [id, view] of trainsView) {                            // simulated runs
+    const tr = run.trains[id], col = css(view.color); g.strokeStyle = col; g.lineWidth = 1.6; g.beginPath();
+    for (let i = 0; i < tr.t.length; i++) {
+      const x = B.X(tr.t[i]), y = B.Y(tr.ch[i]);
+      if (i === 0 || tr.t[i] - tr.t[i - 1] > 3 * run.sample_dt_s) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.stroke();
+  }
+  const sched = (runs[$("scenario").value] || {}).schedule || [];
+  for (const x of sched) {                                           // VIA scheduled arrivals (timetable runs)
+    const cp = geom.cps[x.cp], view = trainsView.get(x.train); if (!cp) continue;
+    g.strokeStyle = view ? css(view.color) : "#fff"; g.lineWidth = 1.2; g.beginPath(); g.arc(B.X(x.sched), B.Y(cpMid(cp)), 3.2, 0, 7); g.stroke();
+  }
+  graphImg = off;
+}
+function drawGraph() {
+  if (!graphImg) return;
+  const [W, H, r] = fitCanvas(gr, 230);
+  if (graphImg.width !== W * r) buildGraph();
+  g3.setTransform(1, 0, 0, 1, 0, 0); g3.clearRect(0, 0, gr.width, gr.height); g3.drawImage(graphImg, 0, 0);
+  g3.setTransform(r, 0, 0, r, 0, 0); const B = graphBox;
+  const sel = run.trains[$("train").value], view = trainsView.get($("train").value);
+  if (sel && view) {                                                 // highlight the selected train
+    g3.strokeStyle = css(view.color); g3.lineWidth = 3.2; g3.beginPath();
+    for (let i = 0; i < sel.t.length; i++) { const x = B.X(sel.t[i]), y = B.Y(sel.ch[i]); if (i === 0 || sel.t[i] - sel.t[i - 1] > 3 * run.sample_dt_s) g3.moveTo(x, y); else g3.lineTo(x, y); }
+    g3.stroke();
+  }
+  const x = B.X(T); g3.strokeStyle = "#fff"; g3.lineWidth = 1; g3.beginPath(); g3.moveTo(x, B.t); g3.lineTo(x, B.b); g3.stroke();
+  for (const [id, p] of pose) { const v = trainsView.get(id); g3.fillStyle = v ? css(v.color) : "#fff"; g3.beginPath(); g3.arc(x, B.Y(p.ch), 4, 0, 7); g3.fill(); g3.strokeStyle = "#14191a"; g3.stroke(); }
+}
+gr.addEventListener("pointerdown", (e) => { if (!graphBox) return; const seek = (ev) => { const rc = gr.getBoundingClientRect(); T = graphBox.T(ev.clientX - rc.left); };
+  seek(e); gr.setPointerCapture(e.pointerId); gr.onpointermove = (ev) => ev.buttons && seek(ev); });
+
+// Status line for the selected train
+function whereIs(ch) {
+  const cps = geom.order.map((k) => [k, geom.cps[k]]).filter(([, c]) => c.kind !== "block");
+  for (const [k, c] of cps) if (ch >= c.s0 - 50 && ch <= c.s0 + c.length + 50) return `at ${shortName(k)}`;
+  let a = cps[0], b = cps[cps.length - 1];
+  for (const e of cps) { if (e[1].s0 <= ch) a = e; if (e[1].s0 > ch) { b = e; break; } }
+  return `between ${shortName(a[0])} and ${shortName(b[0])}`;
+}
+function updateNow() {
+  const id = $("train").value, p = pose.get(id);
+  $("now-clock").textContent = fmt(T);
+  $("now-count").textContent = `${pose.size} train${pose.size === 1 ? "" : "s"} running`;
+  const v = trainsView.get(id); $("now-train").style.setProperty("--c", v ? css(v.color) : "#999");
+  if (!p) { $("now-train").textContent = `${id}: not on the line now`; return; }
+  const dir = p.dir > 0 ? "towards Ottawa" : p.dir < 0 ? "towards Brockville" : "";
+  $("now-train").textContent = `${id} · ${(p.v * 3.6).toFixed(0)} km/h · ${whereIs(p.ch)}${p.v < 0.1 ? " (standing)" : ""}${dir ? " · " + dir : ""} · ${(p.ch / 1000).toFixed(1)} km`;
 }
 const STOP_NAME = { SF: "Smiths Falls", FF: "Fallowfield", OTT: "Ottawa", BRK: "Brockville" };
 function renderPunctuality(r) {
@@ -319,15 +474,31 @@ function describe(e) {
 let evEls = [];
 function buildEvents() {
   const box = $("events"); box.textContent = ""; evEls = [];
-  const all = $("evfilter").value === "all";
+  const f = $("evfilter").value, selId = $("train").value;
   for (const e of run.events) {
-    if (!all && ["authority", "boarding_window"].includes(e.type)) continue;
-    const d = document.createElement("div"); d.textContent = `${fmt(e.t)}  ${e.train || ""}  ${describe(e)}`;
+    if (f !== "all" && ["authority", "boarding_window"].includes(e.type)) continue;
+    if (f === "train" && e.train !== selId) continue;
+    const d = document.createElement("div"), v = trainsView.get(e.train);
+    const dot = document.createElement("i"); dot.style.background = v ? css(v.color) : "#999";
+    const tm = document.createElement("b"); tm.textContent = fmt(e.t);
+    d.append(dot, tm, ` ${e.train || ""}  ${describe(e)}`);
+    if (["waiting", "hold"].includes(e.type) || (e.type === "depart" && e.delay_s > 60)) d.className = "warn";
     d.onclick = () => { T = Math.max(0, e.t - 15); if (e.train) $("train").value = e.train; };
     box.appendChild(d); evEls.push([e.t, d]);
   }
 }
-function markEvents() { let last = null; for (const [t, d] of evEls) { d.classList.remove("cur"); if (t <= T) last = d; } if (last) { last.classList.add("cur"); } }
+let lastCur = null;
+function markEvents() {
+  let last = null; for (const [t, d] of evEls) { if (t <= T) last = d; else break; }
+  if (last === lastCur) return;
+  if (lastCur) lastCur.classList.remove("cur"); lastCur = last;
+  if (last) { last.classList.add("cur"); const box = $("events"); if (box.matches(":not(:hover)")) box.scrollTop = last.offsetTop - box.offsetTop - box.clientHeight / 2; }
+}
+function firstBusyTime() {                       // earliest moment with two trains on the line (else the first appearance)
+  const spans = Object.values(run.trains).map((t) => [t.t[0], t.t[t.t.length - 1]]);
+  for (const [a] of [...spans].sort((x, y) => x[0] - y[0])) if (spans.filter(([b, c]) => b <= a + 60 && c >= a + 60).length >= 2) return a + 60;
+  return Math.min(...spans.map((x) => x[0]));
+}
 
 // ---------------------------------------------------------------------------------------------- main
 async function loadRun(name) {
@@ -336,7 +507,8 @@ async function loadRun(name) {
   renderPunctuality(runs[name]);
   T = 0; $("time").max = Math.ceil(run.end_time_s);
   $("train").innerHTML = Object.keys(run.trains).map((t) => `<option>${t}</option>`).join("");
-  buildEvents(); await buildTrains();
+  await buildTrains(); buildEvents(); lastCur = null; buildGraph();
+  T = firstBusyTime(); const p0 = Object.entries(run.trains).find(([, t]) => t.t[0] <= T && t.t[t.t.length - 1] >= T); if (p0) $("train").value = p0[0];
   note(`run ${name}: ${Object.keys(run.trains).length} trains, ${run.events.length} events, ${run.end_time_s.toFixed(0)} s, overlaps=${run.metrics.overlaps}`);
 }
 
@@ -355,7 +527,8 @@ function frame(now) {
         if (Math.floor(now / 1000) !== frame.sec) { frame.sec = Math.floor(now / 1000); note(`render: ${renderer.info.render.calls} calls, ${renderer.info.render.triangles} tris, tiles ${stats.tiles_visible}/${stats.tiles}, sleeper tiles ${stats.sleeper_tiles}, glb ok/failed ${stats.glb_ok}/${stats.glb_failed}`); }
       } catch (e) { fail("render failed: " + e.message); renderer = null; }
     }
-    drawSchematic(); markEvents();
+    if ($("camera").value === "follow" && !pose.has($("train").value) && pose.size) $("train").value = [...pose.keys()][0];   // keep following something
+    drawSchematic(); drawGraph(); markEvents(); updateNow();
   }
   requestAnimationFrame(frame);
 }
@@ -365,14 +538,20 @@ async function main() {
   $("scenario").innerHTML = Object.keys(runs).map((k) => `<option value="${k}">${k} – ${runs[k].description.slice(0, 60)}</option>`).join("");
   $("station").innerHTML = geom.order.filter((k) => geom.cps[k].kind !== "block").map((k) => `<option value="${k}">${geom.cps[k].name}</option>`).join("");
   $("station").value = "FF";
-  const fitSch = () => { sch.width = Math.max(300, sch.clientWidth); sch.height = 150; }; fitSch(); addEventListener("resize", fitSch);
+  addEventListener("resize", () => run && buildGraph());
   buildTracks(); await buildStations();
   await loadRun($("scenario").value);
-  if (camera && controls) { const o = geom.cps.FF.origin; controls.target.copy(W3(o[0], o[1], 0)); camera.position.copy(W3(o[0] - 200, o[1] - 400, 250)); controls.update(); }
+  if (camera && controls) { const o = geom.cps.FF.origin; controls.target.copy(W3(o[0], o[1], 0)); camera.position.copy(W3(o[0] - 300, o[1] - 500, 160)); controls.update(); }
+  $("camera").addEventListener("change", () => {            // free camera: start orbiting around whatever was in view
+    if ($("camera").value !== "free" || !controls) return; const p = pose.get($("train").value);
+    const q = p ? p.cars[0] : geom.cps.FF.origin; controls.target.copy(W3(q[0], q[1], 0));
+    camera.up.set(0, 1, 0); camera.position.copy(W3(q[0] - 260, q[1] - 320, 180)); controls.update();
+  });
   $("scenario").onchange = () => loadRun($("scenario").value);
   $("play").onclick = () => { playing = !playing; $("play").textContent = playing ? "Pause" : "Play"; };
   $("time").oninput = () => { T = Number($("time").value); };
   $("evfilter").onchange = buildEvents;
+  $("train").addEventListener("change", () => { if ($("evfilter").value === "train") buildEvents(); });
   window.corridorDemo = { get T() { return T; }, set T(v) { T = v; }, stats, run: () => run, pose, diag };   // for automated tests
   requestAnimationFrame(frame);
 }

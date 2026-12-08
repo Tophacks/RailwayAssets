@@ -187,3 +187,17 @@ Reading:
 * The schedule does not need Richmond. Without it, 50 × 45 meets at Fallowfield instead, at a small punctuality cost (above).
 * None of these timetabled pairs naturally meets near Dwyer Hill.
 * The largest gap is on the Brockville Sub, where 47 × 40 wants to cross 27–31 km south of Smiths Falls, far from any passing place the data shows. Either a passing siding exists there, or train 40's estimated Brockville time is wrong.
+
+## Demo view update (2026-12-08)
+These are presentation changes only. The recorded runs and the model are unchanged.
+* **3D view:** sky gradient, softer lighting and a generic patchwork of fields. These are decoration and are labelled on the page as illustrative; no terrain or land-use data is used.
+* **Floating labels:** each train shows its id and km/h; click a label to follow that train.
+* **Status overlay:** clock, number of trains running, and the selected train's speed, position (at / between named places), direction and km.
+* **Cameras:**
+  * The follow camera chases from behind the direction of travel (worked out from motion, not from car heading) and switches to a running train when the selected one leaves the line.
+  * The free camera starts around the current train.
+  * The page now starts in follow mode at the first moment two trains are on the line.
+* **"Line now" track diagram:** passing places are drawn with their number of tracks; platforms are marked. Train chips sit above the line for trains heading to Ottawa and below it for trains heading to Brockville. Labels stack instead of overlapping on narrow screens.
+* **"Train graph":** distance against time for every train over the whole run, with VIA's scheduled arrivals as circles (timetable runs) and the selected train highlighted. Click or drag to jump in time.
+* **Event list:** a colour dot per train; waits, holds and late departures are highlighted; it scrolls with playback; there is a "selected train" filter.
+* `scripts/bundle_corridor_demo.py` rebuilt `site/corridor-demo`. Its data had been stale since the Brockville extension and is now current.
