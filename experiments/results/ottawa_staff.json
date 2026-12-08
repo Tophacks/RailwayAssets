@@ -2,7 +2,7 @@
  "status": "ASSUMED roles and durations; VIA Rail's real Ottawa staffing and procedures are BLOCKED",
  "roles": {
   "signaller": "sets the routes at the station throat (from a control office)",
-  "platform_aid": "stands outside the doors at a low-level face while the Venture's automatic steps are out (founder)",
+  "platform_aid": "stands outside a car's door at a low-level face while the Venture's automatic steps are out; usually one per car (founder)",
   "dispatcher": "checks doors and platform, gives the departure signal",
   "car_cleaner": "turn servicing (cleaning) of a train that ends its trip at Ottawa"
  },
@@ -19,12 +19,12 @@
      "utilisation": 0.182
     },
     "platform_aid": {
-     "posts": 2,
-     "task_count": 2,
-     "task_hours": 0.33,
+     "posts": 5,
+     "task_count": 5,
+     "task_hours": 0.83,
      "on_duty_from_s": 2618.0,
      "on_duty_to_s": 3218.0,
-     "shifts": 2,
+     "shifts": 5,
      "utilisation": 1.0
     },
     "dispatcher": {
@@ -48,11 +48,11 @@
    },
    "peak": {
     "signaller": 1,
-    "platform_aid": 2,
+    "platform_aid": 5,
     "dispatcher": 0,
     "car_cleaner": 4
    },
-   "task_count": 8,
+   "task_count": 11,
    "end_time_s": 2809.0
   },
   "follow": {
@@ -67,12 +67,12 @@
      "utilisation": 0.273
     },
     "platform_aid": {
-     "posts": 3,
-     "task_count": 3,
-     "task_hours": 0.5,
+     "posts": 10,
+     "task_count": 10,
+     "task_hours": 1.67,
      "on_duty_from_s": 2403.0,
      "on_duty_to_s": 3286.0,
-     "shifts": 3,
+     "shifts": 10,
      "utilisation": 0.68
     },
     "dispatcher": {
@@ -96,11 +96,11 @@
    },
    "peak": {
     "signaller": 1,
-    "platform_aid": 3,
+    "platform_aid": 10,
     "dispatcher": 0,
     "car_cleaner": 6
    },
-   "task_count": 12,
+   "task_count": 19,
    "end_time_s": 3286.0
   },
   "meet": {
@@ -211,12 +211,12 @@
      "utilisation": 0.125
     },
     "platform_aid": {
-     "posts": 2,
-     "task_count": 4,
-     "task_hours": 0.67,
+     "posts": 5,
+     "task_count": 10,
+     "task_hours": 1.67,
      "on_duty_from_s": 2088.0,
      "on_duty_to_s": 3587.0,
-     "shifts": 2,
+     "shifts": 5,
      "utilisation": 0.801
     },
     "dispatcher": {
@@ -240,11 +240,11 @@
    },
    "peak": {
     "signaller": 1,
-    "platform_aid": 2,
+    "platform_aid": 5,
     "dispatcher": 0,
     "car_cleaner": 4
    },
-   "task_count": 10,
+   "task_count": 16,
    "end_time_s": 3587.0
   },
   "service-4": {
@@ -355,12 +355,12 @@
      "utilisation": 0.013
     },
     "platform_aid": {
-     "posts": 1,
-     "task_count": 1,
-     "task_hours": 0.17,
+     "posts": 5,
+     "task_count": 5,
+     "task_hours": 0.83,
      "on_duty_from_s": 51052.0,
      "on_duty_to_s": 51652.0,
-     "shifts": 1,
+     "shifts": 5,
      "utilisation": 1.0
     },
     "dispatcher": {
@@ -384,11 +384,11 @@
    },
    "peak": {
     "signaller": 1,
-    "platform_aid": 1,
+    "platform_aid": 5,
     "dispatcher": 1,
     "car_cleaner": 2
    },
-   "task_count": 32,
+   "task_count": 36,
    "end_time_s": 72148.0
   },
   "via-2026-12-12": {
@@ -403,12 +403,12 @@
      "utilisation": 0.012
     },
     "platform_aid": {
-     "posts": 1,
-     "task_count": 2,
-     "task_hours": 0.42,
+     "posts": 5,
+     "task_count": 10,
+     "task_hours": 2.08,
      "on_duty_from_s": 40968.0,
      "on_duty_to_s": 50580.0,
-     "shifts": 1,
+     "shifts": 5,
      "utilisation": 0.156
     },
     "dispatcher": {
@@ -432,11 +432,11 @@
    },
    "peak": {
     "signaller": 1,
-    "platform_aid": 1,
+    "platform_aid": 5,
     "dispatcher": 1,
     "car_cleaner": 2
    },
-   "task_count": 26,
+   "task_count": 34,
    "end_time_s": 65908.0
   },
   "via-2026-12-13": {
@@ -451,12 +451,12 @@
      "utilisation": 0.015
     },
     "platform_aid": {
-     "posts": 1,
-     "task_count": 2,
-     "task_hours": 0.42,
+     "posts": 5,
+     "task_count": 10,
+     "task_hours": 2.08,
      "on_duty_from_s": 26559.0,
      "on_duty_to_s": 30960.0,
-     "shifts": 1,
+     "shifts": 5,
      "utilisation": 0.341
     },
     "dispatcher": {
@@ -480,11 +480,11 @@
    },
    "peak": {
     "signaller": 1,
-    "platform_aid": 1,
+    "platform_aid": 5,
     "dispatcher": 1,
     "car_cleaner": 2
    },
-   "task_count": 30,
+   "task_count": 38,
    "end_time_s": 57748.0
   }
  }

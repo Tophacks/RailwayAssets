@@ -182,13 +182,14 @@ Tasks are generated from each run's Ottawa events. The four roles and their dura
 | Role | Task | Duration (ASSUMED) |
 |---|---|---|
 | signaller | each route set at the throat (the recorder's "proceed" entries) | 60 s per route; one continuous post while routes are set |
-| platform_aid | stands outside the doors at each low-level face the train uses while its automatic steps are out (founder) | 600 s after an arrival, 900 s before a departure |
+| platform_aid | one per passenger car (5 for the standard Venture set), standing outside the car's door at a low-level face while its automatic steps are out (founder) | 600 s after an arrival, 900 s before a departure |
 | dispatcher | doors and platform check, departure signal | 300 s before to 60 s after each departure |
 | car_cleaner | turn servicing of a train that ends its trip at Ottawa | 2 people x 1200 s from arrival |
 
 * A greedy roster gives each task to the first free person of its role, so posts = that role's peak overlap.
 * Each run file carries `ottawa_staff` (tasks with the person assigned, and the roster).
 * Not modelled: station agents, ticket office, baggage, and on-board crew.
+* With one aid per car, a train at a low-level face needs 5 aids at once (Wednesday timetable: 5 posts).
 * Because arrivals prefer T1 (the level platform), few platform-aid tasks appear in the VIA timetable runs. If arrivals
   used the low-level islands, aid demand would rise sharply; that depends on the real platform allocation (BLOCKED).
 

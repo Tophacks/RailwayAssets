@@ -8,7 +8,7 @@ way to turn the simulated station events into work so the station's staff needs 
 * ``signaller``     - sets every route at the Ottawa throat (one ``proceed`` in the recorder log = one route set);
                       a continuous post while trains run, with a per-route workload of ``ROUTE_TASK_S``.
 * ``platform_aid``  - stands outside the doors at a low-level face while the train's automatic steps are out (founder:
-                      the Venture deploys its own steps; staff stand outside): ``ALIGHT_S`` after an arrival and
+                      the Venture deploys its own steps; usually one aid per car stands outside): ``ALIGHT_S`` after an arrival and
                       ``BOARD_S`` before a departure. The durations are ASSUMED.
 * ``dispatcher``    - on the platform for each departure, from ``DISPATCH_BEFORE_S`` before to ``DISPATCH_AFTER_S`` after.
 * ``car_cleaner``   - turn servicing of a train that ends its trip at Ottawa: ``CLEAN_CREW`` people for ``CLEAN_S``.
@@ -21,7 +21,7 @@ STATUS = "ASSUMED roles and durations; VIA Rail's real Ottawa staffing and proce
 
 ROLES = {
     "signaller": "sets the routes at the station throat (from a control office)",
-    "platform_aid": "stands outside the doors at a low-level face while the Venture's automatic steps are out (founder)",
+    "platform_aid": "stands outside a car's door at a low-level face while the Venture's automatic steps are out; usually one per car (founder)",
     "dispatcher": "checks doors and platform, gives the departure signal",
     "car_cleaner": "turn servicing (cleaning) of a train that ends its trip at Ottawa",
 }
@@ -45,6 +45,15 @@ def _faces(cor):
     return lvl
 
 
+LOCOMOTIVE_SPECS = {"via-rail.siemens-scv42"}   # the SCV42 locomotive carries no passengers
+
+
+def passenger_cars(doc: dict) -> int:
+    """Passenger cars in the run's consist (every car except the locomotive); 5 for the standard Venture set."""
+    cars = (doc.get("consist") or {}).get("cars") or []
+    return sum(1 for c in cars if c.get("spec") not in LOCOMOTIVE_SPECS) or 1
+
+
 def tasks(doc: dict, cor) -> list[dict]:
     """Staff tasks for one run document (as written by scripts/run_corridor_sim.py)."""
     faces = _faces(cor)
@@ -55,6 +64,15 @@ def tasks(doc: dict, cor) -> list[dict]:
     def low(track):
         return [pid for pid, lv in faces.get(track, []) if lv != "standard"]
 
+    n_cars = passenger_cars(doc)
+
+    def aids(t0, t1, tr, track, what):
+        lo = low(track)
+        if not lo:
+            return
+        for k in range(n_cars):          # founder: usually one aid per car, standing outside its door
+            out.append(dict(role="platform_aid", start=t0, end=t1, train=tr, where=f"{lo[0]} / T{track} car {k + 1}", what=what))
+
     for e in ev:
         if e.get("cp") != "OTT":
             continue
@@ -62,13 +80,11 @@ def tasks(doc: dict, cor) -> list[dict]:
         if e["type"] in ("spawn", "arrive"):
             track_of[tr] = e.get("track")
         if e["type"] == "arrive":
-            for pid in low(e.get("track")):
-                out.append(dict(role="platform_aid", start=t, end=t + ALIGHT_S, train=tr, where=f"{pid} / T{e['track']}", what="alighting"))
+            aids(t, t + ALIGHT_S, tr, e.get("track"), "alighting")
         elif e["type"] == "depart":
             trk = track_of.get(tr)
             out.append(dict(role="dispatcher", start=t - DISPATCH_BEFORE_S, end=t + DISPATCH_AFTER_S, train=tr, where=f"T{trk}", what="departure"))
-            for pid in low(trk):
-                out.append(dict(role="platform_aid", start=t - BOARD_S, end=t, train=tr, where=f"{pid} / T{trk}", what="boarding"))
+            aids(t - BOARD_S, t, tr, trk, "boarding")
         elif e["type"] == "despawn":
             arr = [x for x in ev if x.get("cp") == "OTT" and x["train"] == tr and x["type"] == "arrive"]
             t0 = arr[-1]["t"] if arr else t

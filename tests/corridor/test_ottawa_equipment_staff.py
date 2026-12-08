@@ -32,7 +32,8 @@ def _doc():
         {"t": 2000.0, "train": "U1", "type": "arrive", "cp": "OTT", "track": 4},
         {"t": 2600.0, "train": "U1", "type": "despawn", "cp": "OTT"},
     ]
-    return {"events": ev, "end_time_s": 4000.0, "ottawa": {"log": [[995.0, "proceed", "D1-L", "D1"], [1010.0, "stop", "D1-L", "D1"]]}}
+    cars = [{"spec": "via-rail.siemens-scv42"}] + [{"spec": "via-rail.siemens-venture-coach"}] * 4 + [{"spec": "via-rail.siemens-venture-cab-car"}]
+    return {"events": ev, "end_time_s": 4000.0, "consist": {"cars": cars}, "ottawa": {"log": [[995.0, "proceed", "D1-L", "D1"], [1010.0, "stop", "D1-L", "D1"]]}}
 
 
 def test_staff_tasks_and_roster(cor):
@@ -40,11 +41,11 @@ def test_staff_tasks_and_roster(cor):
     roles = [x["role"] for x in a["tasks"]]
     assert roles.count("dispatcher") == 1 and roles.count("signaller") == 1
     assert roles.count("car_cleaner") == S.CLEAN_CREW
-    low4 = [p.id for p in cor.cps["OTT"].platforms if 4 in p.serves and p.level != "standard"]
-    assert roles.count("platform_aid") == len(low4)          # T1 is the level platform: no aid for the departure
+    assert S.passenger_cars(_doc()) == 5
+    assert roles.count("platform_aid") == 5                  # one aid per passenger car at low-level T4; none at level T1
     ro = a["roster"]
     assert ro["car_cleaner"]["posts"] == S.CLEAN_CREW and ro["dispatcher"]["posts"] == 1 and ro["signaller"]["posts"] == 1
-    assert ro["platform_aid"]["posts"] == len(low4)
+    assert ro["platform_aid"]["posts"] == 5
     # every task has a person, and one person never does two overlapping tasks
     for p in {x["person"] for x in a["tasks"]}:
         ts = sorted((x for x in a["tasks"] if x["person"] == p), key=lambda x: x["start"])
