@@ -1,6 +1,10 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
+### Added — viewer: terminal, throat and door highlighting
+- `viewer/js/station.js` (throat routes as tracks, platform stop, door highlight states), `viewer/tools/run_station.mjs`,
+  `tests/viewer/test_js_station.py`. Viewer: trainset picker (Venture / GO), doors-variant GLBs, terminal platforms
+  and throat drawn, doors at a platform highlighted when stopped, "Open doors".
 ### Added — BiLevel doors and GO consist
 - BiLevel coach doors variant (contract 1.1.0: doorway nodes with two bi-parting panel nodes), spec `doors` group,
   `animatedNodes()` in doors.js, renders/go-bilevel-doors/; consist `go-transit.mp40-bilevel-10` with lab and

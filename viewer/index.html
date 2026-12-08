@@ -20,6 +20,11 @@
   <h1>RailwayAssets <span class="ver">v0.1</span></h1>
   <section>
     <h2>Asset</h2>
+    <div class="row"><label for="consist">Trainset</label>
+      <select id="consist">
+        <option value="via-rail.venture-standard-6">VIA Venture set (Charger + 5 + cab car)</option>
+        <option value="go-transit.mp40-bilevel-10">GO MP40 + 10 BiLevel (illustrative)</option>
+      </select></div>
     <div class="row"><label for="lod">LOD</label>
       <select id="lod"><option value="0">LOD0</option><option value="1">LOD1</option><option value="2">LOD2</option></select></div>
     <div class="row"><label for="show">Show</label>
@@ -31,6 +36,17 @@
       </select></div>
     <div class="row"><label for="track">Track</label><select id="track"></select></div>
     <div id="trackinfo" class="info"></div>
+  </section>
+  <section>
+    <h2>Platform & doors</h2>
+    <div class="row"><label for="opendoors">Open doors</label><input id="opendoors" type="checkbox"></div>
+    <div id="doorinfo" class="info"></div>
+    <p class="note">Pick a "Terminal" track: the train starts stopped, centred on the platform (Reset returns it there).
+      Doors at a platform are highlighted green (amber: doorway only partly alongside) while the train is stopped;
+      "Open doors" opens only those, and they close when it moves. Both sides are shown; which side opens is an
+      operating decision. Door variants: AWAITING VISUAL REVIEW.</p>
+  </section>
+  <section>
     <div id="assetinfo" class="info"></div>
   </section>
   <section>
@@ -49,7 +65,7 @@
     </div>
     <table id="readout"></table>
     <canvas id="chart" width="340" height="170" aria-label="speed-time chart"></canvas>
-    <p class="note">Consist: <span id="consistname"></span>. Locomotive, coaches and cab car: FOUNDER APPROVED.
+    <p class="note">Consist: <span id="consistname"></span>. Each vehicle's review status is the badge under Asset.
       Bodies sit on the chord between bogie pivots and bogies follow the track (geometry only); the browser physics
       uses the gradient set here and has no curve resistance. Physics parameters marked ESTIMATED in the specification affect every number shown. Model output, not operational data.</p>
   </section>

@@ -7,9 +7,12 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { TrainL1JS } from "./physics_l1.js";
 import { Track, vehiclePose, drawStations } from "./track.js";
+import { stationTracks, stopAtPlatform, doorStates } from "./station.js";
+import { doorTranslation, stepDoor } from "./doors.js";
 
 const ROOT = "..";
-const CONSIST = "via-rail.venture-standard-6";
+const TERMINAL = "../assets/stations/terminal.generic-union-style";
+let consistId = "via-rail.venture-standard-6", pos = null;
 const $ = (id) => document.getElementById(id);
 
 // ------------------------------------------------------------------ scene
@@ -37,18 +40,18 @@ controls.target.set(-6, 2, 0);
 
 // track: rails, ties, ballast swept along the selected alignment (viewer/data/tracks.json, js/track.js).
 // World (x east, y north, z up) -> three.js (x, z, -y), the glTF frame; top of rail at height 0.
-const S_START = 200;                       // chainage of the front coupler face when the lab position is 0
+let sStart = 200;                          // chainage of the front coupler face when the lab position is 0
 const GAUGE = 1.435;
-let trackGroup = null, track = null, tracksData = null;
+let trackGroup = null, track = null, trackDef = null, tracksData = null, stationDefs = {}, terminalScene = null;
 const W3 = (x, y, h = 0) => new THREE.Vector3(x, h, -y);
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.MeshStandardMaterial({ color: 0x55603f, roughness: 1 }));
 ground.rotation.x = -Math.PI / 2; ground.position.y = -0.8; ground.receiveShadow = true; scene.add(ground);
 
 // a prism swept along the track: cross-section given as [lateral, height] pairs (left of track = +lateral)
-function sweep(stations, section, material) {
+function sweep(stations, section, material, tr = track) {
   const pos = [], idx = [], m = section.length;
   for (const s of stations) {
-    const p = track.at(s), nx = -Math.sin(p.heading), ny = Math.cos(p.heading);
+    const p = tr.at(s), nx = -Math.sin(p.heading), ny = Math.cos(p.heading);
     for (const [l, h] of section) pos.push(p.x + nx * l, h, -(p.y + ny * l));
   }
   for (let i = 0; i < stations.length - 1; i++)
@@ -61,18 +64,34 @@ function sweep(stations, section, material) {
   const mesh = new THREE.Mesh(g, material); mesh.receiveShadow = true; return mesh;
 }
 
-function buildTrack(key) {
-  track = new Track(tracksData.tracks[key]);
-  if (trackGroup) scene.remove(trackGroup);
-  trackGroup = new THREE.Group(); scene.add(trackGroup);
-  const st = drawStations(track);
-  const railMat = new THREE.MeshStandardMaterial({ color: 0x6b5a4c, metalness: 0.6, roughness: 0.6, side: THREE.DoubleSide });
+const railMat = new THREE.MeshStandardMaterial({ color: 0x6b5a4c, metalness: 0.6, roughness: 0.6, side: THREE.DoubleSide });
+const ballastMat = new THREE.MeshStandardMaterial({ color: 0x5c5955, roughness: 1 });
+function railsAndBallast(tr) {
+  const st = drawStations(tr);
   for (const sg of [1, -1]) {
     const c = sg * (GAUGE / 2 + 0.035);
-    trackGroup.add(sweep(st, [[c + 0.035, -0.17], [c + 0.035, 0], [c - 0.035, 0], [c - 0.035, -0.17]], railMat));
+    trackGroup.add(sweep(st, [[c + 0.035, -0.17], [c + 0.035, 0], [c - 0.035, 0], [c - 0.035, -0.17]], railMat, tr));
   }
-  trackGroup.add(sweep(st, [[2.6, -0.82], [1.55, -0.42], [-1.55, -0.42], [-2.6, -0.82]],
-    new THREE.MeshStandardMaterial({ color: 0x5c5955, roughness: 1 })));
+  trackGroup.add(sweep(st, [[2.6, -0.82], [1.55, -0.42], [-1.55, -0.42], [-2.6, -0.82]], ballastMat, tr));
+}
+
+async function buildTrack(key) {
+  trackDef = tracksData.tracks[key] || stationDefs[key];
+  track = new Track(trackDef);
+  if (trackGroup) scene.remove(trackGroup);
+  trackGroup = new THREE.Group(); scene.add(trackGroup);
+  railsAndBallast(track);
+  if (trackDef.faces) {
+    // terminal: every throat route (they share the approach and the platform tracks) and the platform GLB, which
+    // is in the same world frame as the routes (assets/stations/terminal.generic-union-style/layout.n6.json)
+    for (const d of Object.values(stationDefs)) if (d !== trackDef) railsAndBallast(new Track(d));
+    if (!terminalScene) terminalScene = (await loader.loadAsync(`${ROOT}/${layout.glb.file}`)).scene;
+    const t = terminalScene.clone();
+    t.traverse((o) => { if (o.isMesh) { o.receiveShadow = true; o.castShadow = true; } });
+    trackGroup.add(t);
+  }
+  sStart = (trackDef.faces && pos && stopAtPlatform(pos, trackDef.faces)) ?? 200;
+  if (train) newTrain();
   const n = Math.floor(track.length / 0.61);
   const ties = new THREE.InstancedMesh(new THREE.BoxGeometry(0.28, 0.23, 2.59), new THREE.MeshStandardMaterial({ color: 0x8d8a84, roughness: 0.9 }), n);
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), up = new THREE.Vector3(0, 1, 0);
@@ -87,7 +106,8 @@ function buildTrack(key) {
     const post = new THREE.Mesh(postGeo, new THREE.MeshStandardMaterial({ color: k % 1000 ? 0xdddddd : 0xe0a400 }));
     post.position.copy(W3(p.x - 3.2 * Math.sin(p.heading), p.y + 3.2 * Math.cos(p.heading), -0.2)); trackGroup.add(post);
   }
-  $("trackinfo").textContent = `${track.name} · ${(track.length / 1000).toFixed(3)} km${track.closed ? " loop" : ""}`;
+  $("trackinfo").textContent = `${track.name} · ${(track.length / 1000).toFixed(3)} km${track.closed ? " loop" : ""}` +
+    (trackDef.faces ? `\nplatform faces ${trackDef.faces.map((f) => f.id).join(", ")} · s ${trackDef.faces[0].s0.toFixed(1)}–${trackDef.faces[0].s1.toFixed(1)} m` : "");
   placeTrain(true);
 }
 
@@ -124,7 +144,9 @@ async function loadLOD(lod) {
   const ids = [...new Set(vehicles.map((v) => v.spec))];
   const scenes = {};
   await Promise.all(ids.map(async (id) => {
-    scenes[id] = (await loader.loadAsync(`${ROOT}/exports/glb/${id}.lod${lod}.glb`)).scene;
+    // the doors variant where there is one (door leaves / panels as nodes), otherwise the base GLB
+    const dv = metas[id].variants?.find((x) => x.id === "doors")?.lods.find((x) => x.level === lod);
+    scenes[id] = (await loader.loadAsync(`${ROOT}/${dv ? dv.file : `exports/glb/${id}.lod${lod}.glb`}`)).scene;
   }));
   if (trainGroup) scene.remove(trainGroup);
   trainGroup = new THREE.Group();
@@ -132,9 +154,22 @@ async function loadLOD(lod) {
   for (const v of vehicles) {
     const veh = scenes[v.spec].clone();
     const sk = Object.fromEntries(metas[v.spec].sockets.map((k) => [k.id, k.position]));
-    const bogies = {};
+    const bogies = {}, doors = {}, md = metas[v.spec].doors;
+    if (md) for (const leaf of md.leaves) {
+      const node = veh.getObjectByName(leaf.node);
+      if (!node) continue;
+      const mats = [];
+      node.traverse((o) => {                      // own materials, so a highlight touches only this doorway
+        if (!o.isMesh) return;
+        o.material = Array.isArray(o.material) ? o.material.map((m) => m.clone()) : o.material.clone();
+        for (const m of [o.material].flat()) if (m.emissive) mats.push(m);
+      });
+      const anim = (leaf.panels && leaf.panels.length ? leaf.panels : [leaf])
+        .map((n) => ({ spec: n, node: veh.getObjectByName(n.node) })).filter((a) => a.node);
+      doors[leaf.node] = { leaf, mats, anim, p: 0, hl: null };
+    }
     veh.traverse((o) => { const b = /_bogie_([AB])$/.exec(o.name); if (b) bogies[b[1]] = { node: o, y0: o.rotation.y }; });
-    placed.push({ v, veh, tc: sk.bogie_A_pivot[0] - sk.bogie_B_pivot[0], bogies });
+    placed.push({ v, veh, tc: sk.bogie_A_pivot[0] - sk.bogie_B_pivot[0], bogies, doors, md });
     const r = metas[v.spec].components.find((c) => c.kind === "wheelset_pivot").rolling_radius;
     veh.traverse((o) => {
       if (o.isMesh) {
@@ -217,7 +252,7 @@ function chart() {
 // The lab position is the front coupler face of vehicle 0; vehicle centres are offsets from it (consist data).
 function placeTrain(jump) {
   if (!track || !trainGroup) return;
-  const sFront = S_START + (train ? train.position : 0);
+  const sFront = sStart + (train ? train.position : 0);
   for (const { v, veh, tc, bogies } of placed) {
     const p = vehiclePose(track, sFront + v.centre, tc);
     veh.position.copy(W3(p.x, p.y));
@@ -238,6 +273,41 @@ function placeTrain(jump) {
   }
   sun.target.position.copy(lead); sun.position.copy(lead).add(new THREE.Vector3(60, 80, 40));
   lastLead = lead;
+}
+
+// Door highlighting (station.js): doors alongside a platform face while the train is stopped; "Open doors" opens
+// only those (doors.js contract), and every door closes once the train moves.
+const HL = { board: new THREE.Color(0x1f9d4a), partial: new THREE.Color(0xd08a00) };
+function updateDoors(dt) {
+  if (!track || !placed.length || !pos) return;
+  const faces = trackDef?.faces || [];
+  const sFront = sStart + (train ? train.position : 0);
+  const st = doorStates(track, pos, sFront, faces, train ? train.velocity : 0);
+  const want = $("opendoors").checked;
+  const byKey = new Map(st.doors.map((d) => [`${d.vehicle}|${d.leaf}`, d]));
+  placed.forEach(({ doors, md }, i) => {            // placed[i] is consist vehicle i (same order as pos.vehicles)
+    for (const [name, D] of Object.entries(doors)) {
+      const d = byKey.get(`${i}|${name}`);
+      const hl = d ? d.highlight : null;
+      if (hl !== D.hl) {
+        for (const m of D.mats) { m.emissive = hl ? HL[hl] : new THREE.Color(0); m.emissiveIntensity = hl ? 0.6 : 1; }
+        D.hl = hl;
+      }
+      const target = want && hl === "board" ? 1 : 0;
+      if (D.p !== target) {
+        D.p = stepDoor(md, D.p, target, dt);
+        for (const a of D.anim) a.node.position.fromArray(doorTranslation(md, a.spec, D.p));
+      }
+    }
+  });
+  const sel = st.doors.filter((d) => d.highlight);
+  const gap = sel.map((d) => d.lateral_gap), step = sel.map((d) => d.step_height);
+  const rng = (a) => (a.length ? `${Math.min(...a).toFixed(3)}–${Math.max(...a).toFixed(3)} m` : "–");
+  $("doorinfo").textContent = !faces.length ? "No platforms on this track."
+    : !st.stopped ? `Moving: no doors highlighted (${st.doors.filter((d) => d.status === "at_platform").length} doorways currently alongside a platform).`
+    : `Stopped. Doors at platform: ${st.board}` + (st.partial ? ` · partly: ${st.partial}` : "") +
+      ` · off platform: ${st.doors.length - st.board - st.partial}\nfaces ${st.faces.join(", ") || "–"}\n` +
+      `gap to edge ${rng(gap)} · step down ${rng(step)}`;
 }
 
 // ------------------------------------------------------------------ loop
@@ -269,23 +339,36 @@ function frame() {
     placeTrain(false);
     readout(); chart();
   }
+  updateDoors(dtw);
   controls.update();
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
 
+let layout = null, throat = null;
+async function loadConsist(id) {
+  consistId = id;
+  [data, pos] = await Promise.all([loadJSON(`data/${id}.json`), loadJSON(`data/${id}.positioning.json`)]);
+  for (const s of new Set(data.vehicles.map((v) => v.spec)))
+    metas[s] = metas[s] || await loadJSON(`${ROOT}/assets/vehicles/${s}/metadata.json`);
+  $("consistname").textContent = data.name;
+  await loadLOD(Number($("lod").value));
+}
+
 async function main() {
   resize();
-  [finishes, data, tracksData] = await Promise.all([loadJSON("data/finishes.json"), loadJSON(`data/${CONSIST}.json`), loadJSON("data/tracks.json")]);
-  $("track").innerHTML = Object.entries(tracksData.tracks).map(([k, t]) => `<option value="${k}">${t.name}</option>`).join("");
+  [finishes, tracksData, layout, throat] = await Promise.all([loadJSON("data/finishes.json"), loadJSON("data/tracks.json"),
+    loadJSON(`${TERMINAL}/layout.n6.json`), loadJSON(`${TERMINAL}/throat.n6.json`)]);
+  stationDefs = stationTracks(layout, throat);
+  $("track").innerHTML = [...Object.entries(tracksData.tracks), ...Object.entries(stationDefs)]
+    .map(([k, t]) => `<option value="${k}">${t.name}</option>`).join("");
   $("track").value = "oval600";
-  for (const id of new Set(data.vehicles.map((v) => v.spec))) metas[id] = await loadJSON(`${ROOT}/assets/vehicles/${id}/metadata.json`);
-  $("consistname").textContent = data.name;
-  await loadLOD(0);
-  buildTrack($("track").value);
+  await loadConsist($("consist").value);
+  await buildTrack($("track").value);
   $("track").onchange = () => buildTrack($("track").value);
   $("lod").onchange = () => loadLOD(Number($("lod").value));
   $("show").onchange = () => loadLOD(Number($("lod").value));
+  $("consist").onchange = async () => { await loadConsist($("consist").value); await buildTrack($("track").value); };
   $("livery").onchange = () => applyLivery($("livery").value);
   newTrain();
   frame();

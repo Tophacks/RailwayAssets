@@ -44,6 +44,19 @@ the 315 m faces and all 5 doors on each side are `at_platform`. The closed-door 
 the step down is 1.169 m (the 1.296 m floor against a 127 mm platform). These are illustrative stopping rules, not
 an operator's stop marks.
 
+## Viewer
+`viewer/js/station.js` puts this on screen (`viewer/index.html`, section "Platform & doors"):
+* `stationTracks(layout, throat)`: each throat route of `terminal.generic-union-style.n6` becomes a "Terminal: ..."
+  track, with its platform faces moved into route chainage (`facesOnRoute`). The viewer draws every route (the throat
+  ladder) and the terminal platform GLB, which share the world frame.
+* `stopAtPlatform(pos, faces)`: s_front centring the train on the longest face; the lab starts and resets there.
+* `doorStates(track, pos, sFront, faces, speed)`: `doorPositions` plus `highlight` = `board` (at_platform) or
+  `partial` (partly_at_platform) when |speed| <= 0.05 m/s, else none. Highlighted doorways glow green / amber; "Open
+  doors" opens only `board` doors (doors.js contract; v1.1.0 panels for the BiLevel) and they close once the train moves.
+* Both sides' doors are highlighted where both face a platform (T1 has the side platform and an island). Choosing
+  the side to open is an operating decision and stays in TransitOps. No traction interlock is modelled.
+* Cross-checked against the Python in `tests/viewer/test_js_station.py`.
+
 ## Limits
 Kinematic only: suspension, sway, cant and tolerances are not included in gaps (as docs/STATIONS.md). Door positions
 use the doors variant's leaf geometry (one leaf per side per Venture car, positions estimated, see the doors contract).
