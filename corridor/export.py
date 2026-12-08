@@ -71,6 +71,14 @@ def geometry(cor: N.Corridor) -> dict:
                                     "v0": round(c - p["y1"], 2), "v1": round(c - p["y0"], 2)} for p in ol.platforms]
             d["yard_tracks"] = cp.yard
             d["building_chainage"] = round(cp.building_s, 1)
+            from . import ottawa_signalling as OSIG
+            rt = OSIG.route_table(cor)
+            d["signalling"] = {"status": rt["status"], "signals": rt["signals"], "switches": rt["switches"],
+                               "routes": [{k: r[k] for k in ("id", "entry", "exit", "diverging", "switches")} for r in rt["routes"]],
+                               "ladder": [{"from": a, "to": b, "u0": round(u0, 1), "u1": round(u1, 1)} for a, b, u0, u1, _ in cp.ladder]}
+            from . import ottawa_equipment as OEQ
+            inv = OEQ.inventory(cor)
+            d["equipment"] = {"status": inv["status"], "items": inv["items"], "point_machines": inv["point_machines"]}
         d["platforms"] = [{"id": p.id, "kind": p.kind, "level": p.level, "serves": p.serves, "u0": p.u0, "u1": p.u1} for p in cp.platforms]
         cps[cid] = d
     main = [round(v, 2) for v in _polyline(cor.al, 10.0, 100.0)]

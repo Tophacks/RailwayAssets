@@ -15,7 +15,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(REPO), str(REPO / "src")]
 
 import bpy  # noqa: E402,F401  (station planners import the Blender-based kit)
-from corridor import engine, export, network, scenarios  # noqa: E402
+from corridor import engine, export, network, ottawa_signalling, ottawa_staff, scenarios  # noqa: E402
 
 
 def main(names):
@@ -29,9 +29,16 @@ def main(names):
             continue
         t = time.time()
         e = engine.Engine(sc, cor=network.build())
+        rec_ott = ottawa_signalling.OttawaRecorder(e.cor) if "OTT" in e.cor.cps else None
+        if rec_ott:
+            e.observers.append(rec_ott)
         rec = 6.0 if sc.horizon > 8 * 3600 else 2.0          # long (whole-day) runs: coarser samples
         r = e.run(rec_dt=rec)
         doc = export.pack_run(r, e.samples, rec)
+        if rec_ott:
+            doc["ottawa"] = rec_ott.result()
+            st = ottawa_staff.analyse(doc, e.cor)
+            doc["ottawa_staff"] = {k: st[k] for k in ("status", "roles", "assumptions", "tasks", "roster")}
         p = export.write(DATA / f"run-{sc.name}.json", doc)
         index[sc.name] = {"file": f"run-{sc.name}.json", "description": sc.description, "end_time_s": r["end_time_s"], "trains": r["trains"],
                            "clock_origin_s": sc.clock_origin_s,

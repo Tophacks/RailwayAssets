@@ -122,3 +122,12 @@ NRWN also has a siding in Richmond (L2, mile ~12.5-12.8). Is it a usable passing
 In the model, timetable meets fall at Richmond (or Fallowfield if Richmond is single track), not Dwyer Hill; VIA's schedule also puts the 50 x 45 crossing near Richmond. Which trains meet at Dwyer Hill?
 Schedule check (scripts/natural_meets.py): 50 x 45 wants to meet 40-42 km from Smiths Falls (between Richmond and Fallowfield); 47 x 40 wants to meet 27-31 km south of Smiths Falls, where no passing siding is known. Is there one?
 Still open from H-034: the Smiths Falls track layout (including Smiths Falls East siding length) and the Brockville Sub sidings south of L0.
+
+## H-036 corridor -> founder: Ottawa station signalling, equipment and staff
+Status: OPEN
+The Ottawa station model now has a generic signal plan, route table, equipment inventory and staff roster (docs/STATIONS_OTTAWA.md). All of it is ASSUMED. To replace the assumptions:
+1. The real Ottawa signal plan: signal names and positions, whether there is more than one approach track at the throat (the model has one, so only one train movement can pass at a time), and who controls it (CN or VIA RTC).
+2. Platform allocation practice: which tracks VIA uses for which trains. The model always prefers T1, the level platform.
+3. Whether switches are returned to normal after each move. This affects the point-machine move counts.
+4. The real staffing roles and boarding-aid practice at the low-level platforms (portable lift or steps; how many staff per train).
+5. The real equipment list: point machines, switch heaters, CCTV, PIDS, and whether the platforms have canopies.

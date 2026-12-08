@@ -148,6 +148,7 @@ class Engine:
         self.max_overlap = 0
         self._viol: set = set()
         self.refusals: dict = {}
+        self.observers: list = []        # objects with .sample(engine), called every tick (e.g. corridor.ottawa_signalling.OttawaRecorder)
         self.a_serv = 0.9
         import json
         from pathlib import Path
@@ -653,6 +654,8 @@ class Engine:
             for tr in self.trains:
                 self.step_train(tr)
             self.invariants()
+            for ob in self.observers:
+                ob.sample(self)
             if self.t - last_rec >= rec_dt - 1e-9:
                 self.record(); last_rec = self.t
             if all(tr.phase == "gone" or (tr.phase == "standing" and tr.call_i + 1 >= len(tr.plan.calls) and not tr.plan.despawn_at_end) for tr in self.trains):
