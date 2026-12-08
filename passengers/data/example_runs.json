@@ -1,0 +1,957 @@
+{
+ "schema": "railwayassets.passenger-run-summary/1.0.0",
+ "status": "GENERATED",
+ "not_real": "Assumed demand and behaviour; for testing the model, not a prediction.",
+ "runs": [
+  {
+   "station": "gta.aldershot",
+   "scenario": "gta.aldershot.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 51,
+     "missed": 9,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 3,
+      "pa": 43,
+      "platform_display": 5
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 30,
+      "familiar": 15,
+      "pa": 14
+     }
+    },
+    {
+     "train": "train3",
+     "track": 3,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 15,
+      "familiar": 18,
+      "pa": 27
+     }
+    }
+   ],
+   "events": 1051
+  },
+  {
+   "station": "gta.bloor",
+   "scenario": "gta.bloor.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 1,
+      "pa": 52,
+      "platform_display": 7
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 30,
+      "familiar": 16,
+      "pa": 14
+     }
+    },
+    {
+     "train": "train3",
+     "track": 3,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 15,
+      "familiar": 18,
+      "pa": 27
+     }
+    }
+   ],
+   "events": 1053
+  },
+  {
+   "station": "gta.bramalea",
+   "scenario": "gta.bramalea.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 52,
+     "missed": 8,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 4,
+      "pa": 39,
+      "platform_display": 9
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 23,
+      "familiar": 21,
+      "pa": 15
+     }
+    }
+   ],
+   "events": 729
+  },
+  {
+   "station": "gta.brampton",
+   "scenario": "gta.brampton.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 58,
+     "missed": 2,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 3,
+      "pa": 46,
+      "platform_display": 9
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 57,
+     "missed": 3,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 23,
+      "familiar": 20,
+      "pa": 14
+     }
+    }
+   ],
+   "events": 728
+  },
+  {
+   "station": "gta.burlington",
+   "scenario": "gta.burlington.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 1,
+      "pa": 52,
+      "platform_display": 7
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 30,
+      "familiar": 16,
+      "pa": 14
+     }
+    },
+    {
+     "train": "train3",
+     "track": 3,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 15,
+      "familiar": 18,
+      "pa": 27
+     }
+    }
+   ],
+   "events": 1053
+  },
+  {
+   "station": "gta.etobicoke-north",
+   "scenario": "gta.etobicoke-north.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 3,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
+  },
+  {
+   "station": "gta.georgetown",
+   "scenario": "gta.georgetown.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 51,
+     "missed": 9,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 2,
+      "pa": 39,
+      "platform_display": 10
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 27,
+      "familiar": 18,
+      "pa": 14
+     }
+    }
+   ],
+   "events": 733
+  },
+  {
+   "station": "gta.guelph-central",
+   "scenario": "gta.guelph-central.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
+  },
+  {
+   "station": "gta.guildwood",
+   "scenario": "gta.guildwood.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 52,
+     "missed": 8,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 4,
+      "pa": 39,
+      "platform_display": 9
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 23,
+      "familiar": 21,
+      "pa": 15
+     }
+    }
+   ],
+   "events": 729
+  },
+  {
+   "station": "gta.kitchener",
+   "scenario": "gta.kitchener.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
+  },
+  {
+   "station": "gta.malton",
+   "scenario": "gta.malton.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 52,
+     "missed": 7,
+     "no_accessible_route": 1,
+     "alighted": 40,
+     "exited": 39,
+     "boarded_by_info_source": {
+      "board": 4,
+      "pa": 39,
+      "platform_display": 9
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 58,
+     "missed": 0,
+     "no_accessible_route": 2,
+     "alighted": 40,
+     "exited": 36,
+     "boarded_by_info_source": {
+      "board": 23,
+      "familiar": 20,
+      "pa": 15
+     }
+    }
+   ],
+   "events": 726
+  },
+  {
+   "station": "gta.mount-pleasant",
+   "scenario": "gta.mount-pleasant.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 51,
+     "missed": 9,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 3,
+      "pa": 43,
+      "platform_display": 5
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 30,
+      "familiar": 15,
+      "pa": 14
+     }
+    },
+    {
+     "train": "train3",
+     "track": 3,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 15,
+      "familiar": 18,
+      "pa": 27
+     }
+    }
+   ],
+   "events": 1051
+  },
+  {
+   "station": "gta.oakville",
+   "scenario": "gta.oakville.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 51,
+     "missed": 9,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 3,
+      "pa": 43,
+      "platform_display": 5
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 24,
+      "familiar": 22,
+      "pa": 14
+     }
+    },
+    {
+     "train": "train3",
+     "track": 3,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 12,
+      "familiar": 21,
+      "pa": 27
+     }
+    }
+   ],
+   "events": 1041
+  },
+  {
+   "station": "gta.oshawa",
+   "scenario": "gta.oshawa.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 3,
+      "pa": 45,
+      "platform_display": 11
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 23,
+      "familiar": 24,
+      "pa": 12
+     }
+    },
+    {
+     "train": "train3",
+     "track": 3,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 19,
+      "familiar": 17,
+      "pa": 24
+     }
+    },
+    {
+     "train": "train4",
+     "track": 4,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 24,
+      "familiar": 16,
+      "pa": 20
+     }
+    },
+    {
+     "train": "train5",
+     "track": 5,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 27,
+      "pa": 19
+     }
+    }
+   ],
+   "events": 1645
+  },
+  {
+   "station": "gta.pickering",
+   "scenario": "gta.pickering.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 52,
+     "missed": 8,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 3,
+      "pa": 44,
+      "platform_display": 5
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 29,
+      "familiar": 16,
+      "pa": 14
+     }
+    },
+    {
+     "train": "train3",
+     "track": 3,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 19,
+      "pa": 27
+     }
+    }
+   ],
+   "events": 1049
+  },
+  {
+   "station": "gta.weston",
+   "scenario": "gta.weston.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 51,
+     "missed": 9,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 3,
+      "pa": 43,
+      "platform_display": 5
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 30,
+      "familiar": 15,
+      "pa": 14
+     }
+    },
+    {
+     "train": "train3",
+     "track": 3,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 15,
+      "familiar": 18,
+      "pa": 27
+     }
+    }
+   ],
+   "events": 1051
+  },
+  {
+   "station": "terminal.generic-union-style",
+   "scenario": "terminal.generic-union-style.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 56,
+     "missed": 4,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 1,
+      "pa": 47,
+      "platform_display": 8
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 55,
+     "missed": 5,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 24,
+      "familiar": 15,
+      "pa": 16
+     }
+    },
+    {
+     "train": "train3",
+     "track": 3,
+     "board_demand": 60,
+     "boarded": 58,
+     "missed": 2,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 26
+     }
+    },
+    {
+     "train": "train4",
+     "track": 4,
+     "board_demand": 60,
+     "boarded": 56,
+     "missed": 4,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 25,
+      "familiar": 9,
+      "pa": 22
+     }
+    },
+    {
+     "train": "train5",
+     "track": 5,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 19,
+      "familiar": 17,
+      "pa": 23
+     }
+    },
+    {
+     "train": "train6",
+     "track": 6,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 15,
+      "familiar": 23,
+      "pa": 22
+     }
+    }
+   ],
+   "events": 1978
+  },
+  {
+   "station": "corridor.SF",
+   "scenario": "corridor.SF.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 50,
+     "missed": 10,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 3,
+      "pa": 37,
+      "platform_display": 10
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 27,
+      "familiar": 19,
+      "pa": 14
+     }
+    }
+   ],
+   "events": 733
+  },
+  {
+   "station": "corridor.FF",
+   "scenario": "corridor.FF.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 53,
+     "missed": 7,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 2,
+      "pa": 38,
+      "platform_display": 13
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 57,
+     "missed": 3,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 27,
+      "familiar": 17,
+      "pa": 13
+     }
+    }
+   ],
+   "events": 734
+  },
+  {
+   "station": "corridor.OTT",
+   "scenario": "corridor.OTT.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 33,
+     "missed": 27,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 3,
+      "pa": 23,
+      "platform_display": 7
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 24,
+      "familiar": 20,
+      "pa": 15
+     }
+    },
+    {
+     "train": "train3",
+     "track": 3,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 17,
+      "familiar": 18,
+      "pa": 24
+     }
+    },
+    {
+     "train": "train4",
+     "track": 4,
+     "board_demand": 60,
+     "boarded": 58,
+     "missed": 2,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 22,
+      "familiar": 15,
+      "pa": 21
+     }
+    },
+    {
+     "train": "train5",
+     "track": 5,
+     "board_demand": 60,
+     "boarded": 57,
+     "missed": 3,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 17,
+      "familiar": 15,
+      "pa": 25
+     }
+    }
+   ],
+   "events": 1663
+  }
+ ]
+}

@@ -1,6 +1,10 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
+### Added — passengers at stations
+- `passengers/` (station walking networks with departure boards, PA zones, platform displays, signs and a staff post
+  for 20 stations; individually tracked passenger agents that find out the track, walk, wait, queue, board and alight),
+  `scripts/export_passengers.py`, `passengers/data/`, `tests/passengers`, docs/PASSENGERS.md. Behaviour values assumed.
 ### Added — corridor data for TransitOps
 - Merged `claude/corridor-ottawa` (no paths moved). `corridor/transitops.py`, `scripts/export_corridor_transitops.py`,
   `corridor/data/transitops/` (per-track geometry, routes with switch positions, platform faces, station placement and
