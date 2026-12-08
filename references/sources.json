@@ -892,6 +892,20 @@
         "NOT stated: which track/platform, platform height, platform length, completion date"
       ],
       "notes": "Corroborates founder statement that the platform next to the main building (Track 1, Wikipedia: standard-level side platform) is level-boarding while the three island platforms are low-level (Wikipedia). Operator wording is not a measured height."
+    },
+    "founder-smiths-falls-sub-speed": {
+      "title": "Founder statement: Smiths Falls - Ottawa line reaches 160 km/h",
+      "publisher": "RailwayAssets founder (provisional input)",
+      "year": 2026,
+      "type": "founder_estimate",
+      "accessed": "2026-12-08",
+      "url": "https://otc-cta.gc.ca/eng/ruling/53-r-1991",
+      "retrieval": "partial",
+      "key_facts": [
+        "Founder: passenger trains reach 160 km/h on the line",
+        "Linked CTA Decision 53-R-1991 (dated) gives 60 mph maximum for FREIGHT on the Smiths Falls Subdivision branch line; no current passenger speed found"
+      ],
+      "notes": "Provisional modelling value; replace with the VIA/CN timetable track speeds when available. Where the 160 km/h applies along the line is not stated; modelled as the line maximum, with curve (sqrt(a R)) and station limits."
     }
   }
 }

@@ -41,7 +41,8 @@ GLB_OF = {"via-rail.siemens-scv42": "via-rail.siemens-scv42", "via-rail.siemens-
           "via-rail.siemens-venture-cab-car": "via-rail.siemens-venture-cab-car"}
 
 PARAMS = {
-    "line_speed_kmh": dict(value=100.0, status="assumed", note="Scenario parameter. Real speed restrictions are BLOCKED (NRWN speed fields are -1/unknown)."),
+    "line_speed_kmh": dict(value=160.0, status="founder", source="founder-smiths-falls-sub-speed",
+                           note="Founder (2026-12): the Smiths Falls line reaches 160 km/h. Not verified by a timetable; the only dated public figure found is 60 mph for freight (CTA 1991). Curve and station limits still apply."),
     "lateral_accel_ms2": dict(value=0.8, status="assumed", note="Curve speed cap v = sqrt(a*R) on the ESTIMATED radii; not a documented restriction."),
     "diverging_kmh": dict(value=25.0, status="estimated", note="Ottawa ladder sandbox value (spec operations_sim.diverging_speed_limit)."),
     "station_kmh": dict(value=40.0, status="estimated", note="Ottawa sandbox approach speed (spec operations_sim.approach_speed), applied inside station/loop windows."),
