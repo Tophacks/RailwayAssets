@@ -193,7 +193,7 @@ class Corridor:
 
 LINES = ("brockville-ottawa", "smiths-falls-ottawa")
 DEFAULT_LINE = "brockville-ottawa"
-BRK_TRACK_SPACING = 4.5            # Brockville model boundary: two tracks (ASSUMED, not the real Brockville layout)
+BRK_TRACK_SPACING = 4.5            # Brockville: 3 tracks (founder); spacing ASSUMED
 SF_PASSING_SPACING = 4.5           # Smiths Falls passing track, left of the platform track (ASSUMED)
 
 
@@ -250,9 +250,13 @@ def build(spec_path: Path = OTT_SPEC, blocks: bool = True, line: str = DEFAULT_L
         sf.through_holds = (LEAD_IN + ln + 20.0, sf.ladder[1][2] - 20.0)
         nw = dict(zip(doc["source"]["window_names"], doc["quality"]["straight_windows"]))
         wb, w0 = nw["BRK"], nw["L0"]
-        brk = CP("BRK", "Brockville (model boundary)", "terminal", wb["s0"] + 0.01, wb["length"] - 0.02, [0.0, BRK_TRACK_SPACING],
-                 spacing=[BRK_TRACK_SPACING], platforms=[Platform("P1", "island", "low", [1, 2], 40.0, 40.0 + plat160)], stops=True,
-                 status="ASSUMED model boundary ~2 km north of the Brockville station point: two tracks so trains can enter and leave; NOT the real layout")
+        # founder (2026-12): Brockville has 3 tracks and trains wait there to pass. Positions, spacing and platforms ASSUMED.
+        brk = CP("BRK", "Brockville (model boundary)", "terminal", wb["s0"] + 0.01, wb["length"] - 0.02,
+                 [0.0, BRK_TRACK_SPACING, 2 * BRK_TRACK_SPACING], spacing=[BRK_TRACK_SPACING, BRK_TRACK_SPACING],
+                 platforms=[Platform("P1", "side", "low", [1], 40.0, 40.0 + plat160), Platform("P2", "island", "low", [2, 3], 40.0, 40.0 + plat160)],
+                 stops=True,
+                 status="Track count FOUNDER (3 tracks, trains wait there to pass); placed as a model boundary ~2 km north of the "
+                        "Brockville station point because the line curves tightly before it; spacing and platforms ASSUMED")
         l0 = CP("L0", "Loop 0 (NRWN siding ~10.4-10.9 km south of Smiths Falls)", "loop", w0["s0"] + 0.01, w0["length"] - 0.02, [0.0, 4.5], spacing=[4.5])
         extra = [brk, l0]
     defs = extra + [

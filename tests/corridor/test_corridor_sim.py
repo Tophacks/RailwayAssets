@@ -215,3 +215,10 @@ def test_weekend_timetable_differs_from_weekday():
     wed, sun = load("2026-12-09"), load("2026-12-13")
     assert "41" in wed and "41" not in sun                             # train 41 runs Monday-Saturday
     assert {"43", "647", "646"} <= sun - wed
+
+
+def test_brockville_has_three_tracks_founder(cor):
+    b = cor.cps["BRK"]
+    assert len(b.lateral) == 3 and "FOUNDER" in b.status
+    assert sorted({t for p in b.platforms for t in p.serves}) == [1, 2, 3]
+    assert len([e for e in cor.net.edges if e.startswith("BRK.X") and e.endswith(".diag")]) == 2

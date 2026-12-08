@@ -27,7 +27,7 @@ PATH_CLASSES = sfo.PATH_CLASSES
 STATIONS = ("Brockville", "Smiths Falls", "Fallowfield", "Ottawa")
 # windows relative to the Smiths Falls station chainage (negative = towards Brockville)
 L0_REL = (-10950.0, -10350.0)          # NRWN siding (555 m) attached at ~10.9 km on the Brockville Subdivision
-BRK_WINDOW = (1960.0, 2400.0)          # absolute: model boundary on the first straight ~2 km north of Brockville (tight curves before it)
+BRK_WINDOW = (1960.0, 2480.0)          # absolute: model boundary on the first straight ~2 km north of Brockville (tight curves before it)
 
 
 def _merged():
