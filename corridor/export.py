@@ -40,7 +40,6 @@ def geometry(cor: N.Corridor) -> dict:
                       "pts": _polyline(e.alignment, 10.0 if kind != "section" else 10.0, 100.0 if kind == "section" else 25.0)}
     ospec = OL.load_spec(N.OTT_SPEC)
     ol = OL.layout(ospec)
-    v0_ott = -ol.track_y[0]
     cps = {}
     for cid in cor.order:
         cp = cor.cps[cid]
@@ -56,9 +55,17 @@ def geometry(cor: N.Corridor) -> dict:
             d["station"] = {"asset": sid, "glb": f"exports/glb/stations/{sid}.lod{{lod}}.glb", "u": u_c, "v": round(v0, 3), "mirror": False}
             d["platform_rects"] = [{"kind": p["kind"], "u0": cp.platforms[0].u0, "u1": cp.platforms[0].u1, "v0": round(v0 + p["y_s"], 2), "v1": round(v0 + p["y_n"], 2)} for p in pl]
         if cid == "OTT":
+            # curved window: the exported frame (origin, heading) is the straight platform area, centred on the platforms (u = 0).
+            # Tracks are numbered from the building side, so the station model is mirrored: v = c - y_model (track 1 -> lateral[0]).
             u_c = (cp.platforms[0].u0 + cp.platforms[0].u1) / 2
-            d["station"] = {"asset": "via-rail.ottawa-station-generic-rev2", "glb": "exports/glb/via-rail.ottawa-station-generic-rev2.lod{lod}.glb", "u": u_c, "v": round(v0_ott, 3), "mirror": False}
-            d["platform_rects"] = [{"kind": p["kind"], "level": p["level"], "u0": cp.platforms[0].u0, "u1": cp.platforms[0].u1, "v0": round(v0_ott + p["y0"], 2), "v1": round(v0_ott + p["y1"], 2)} for p in ol.platforms]
+            x, y, h = cor.to_world(cp, u_c, 0.0)
+            d["origin"], d["heading"] = [round(x, 2), round(y, 2)], round(h, 5)
+            c = cp.lateral[0] + ol.track_y[0]
+            d["station"] = {"asset": "via-rail.ottawa-station-generic-rev2", "glb": "exports/glb/via-rail.ottawa-station-generic-rev2.lod{lod}.glb", "u": 0.0, "v": round(c, 3), "mirror": True}
+            d["platform_rects"] = [{"kind": p["kind"], "level": p["level"], "u0": cp.platforms[0].u0 - u_c, "u1": cp.platforms[0].u1 - u_c,
+                                    "v0": round(c - p["y1"], 2), "v1": round(c - p["y0"], 2)} for p in ol.platforms]
+            d["yard_tracks"] = cp.yard
+            d["building_chainage"] = round(cp.building_s, 1)
         d["platforms"] = [{"id": p.id, "kind": p.kind, "level": p.level, "serves": p.serves, "u0": p.u0, "u1": p.u1} for p in cp.platforms]
         cps[cid] = d
     main = [round(v, 2) for v in _polyline(cor.al, 10.0, 100.0)]

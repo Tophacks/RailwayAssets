@@ -147,7 +147,8 @@ async function buildStations() {
     outer.position.copy(W3(x, y)); outer.rotation.y = cp.heading;
     for (const lod of [0, 2]) {
       const src = await loadGLB(`${ROOT}/${st.glb.replace("{lod}", lod)}`);
-      const inner = new THREE.Group(); inner.position.set(0, 0, -st.v); inner.add(src.clone(true)); outer.add(inner); lods.push(inner);
+      const inner = new THREE.Group(); inner.position.set(0, 0, -st.v); if (st.mirror) inner.scale.z = -1;   // mirror: lateral = v - y_model
+      inner.add(src.clone(true)); outer.add(inner); lods.push(inner);
     }
     scene.add(outer);
     stationGroups.push({ id, cp, outer, lods, x, y });

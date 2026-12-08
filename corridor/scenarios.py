@@ -31,11 +31,9 @@ def all_scenarios() -> list[Scenario]:
                  [up(1, 0.0, back=False), down(1, 0.0, back=False)], horizon=H),
         Scenario("service-4", "Two sets each way, staggered; exercises repeated meets, Fallowfield stops and terminal reversals.",
                  [up(1, 0.0, back=False), down(1, 0.0, back=False), up(2, 2400.0, back=False), down(2, 2700.0, back=False)], horizon=H),
-        Scenario("ottawa-staging", "Ottawa tracks 1-3 hold stabled sets; two arrivals must take free platform tracks (fleet staging).",
-                 [TrainPlan("S1", [Call("OTT", math.inf)], track0=1, facing=+1, despawn_at_end=False),
-                  TrainPlan("S2", [Call("OTT", math.inf)], track0=2, facing=+1, despawn_at_end=False),
-                  TrainPlan("S3", [Call("OTT", math.inf)], track0=3, facing=+1, despawn_at_end=False),
-                  up(1, 0.0, back=False), up(2, 900.0, back=False)], horizon=H),
+        Scenario("ottawa-staging", "Ottawa yard tracks 6-8 and platform tracks 1-3 hold stabled sets; two arrivals must take the free platform tracks (fleet staging).",
+                 [TrainPlan(f"S{k}", [Call("OTT", math.inf)], track0=k, facing=+1, despawn_at_end=False) for k in (1, 2, 3, 6, 7, 8)]
+                 + [up(1, 0.0, back=False), up(2, 900.0, back=False)], horizon=H),
         Scenario("ottawa-double-berth", "All five Ottawa tracks hold a stabled set at the far end; an arrival must double-berth in the near half of a platform track, then leave first.",
                  [TrainPlan(f"S{k}", [Call("OTT", math.inf)], track0=k, facing=+1, despawn_at_end=False) for k in (1, 2, 3, 4, 5)]
                  + [up(1, 0.0, back=True)], horizon=H),

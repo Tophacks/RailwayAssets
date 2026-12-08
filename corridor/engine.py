@@ -172,8 +172,8 @@ class Engine:
 
     def route_chainage(self, rt: Route, idx: int, cp: N.CP, u: float) -> float:
         st = rt.steps[idx]
-        ua, ub, _ = self.cor.edge_u(cp, st.edge.id)
-        local = (u - ua) if st.direction > 0 else (ub - u)
+        d = self.cor.local_s(cp, st.edge.id, u)
+        local = d if st.direction > 0 else st.edge.alignment.length - d
         return rt.offsets[idx] + local
 
     def edge_of(self, cp: N.CP, track: int, u: float) -> str:
@@ -494,8 +494,7 @@ class Engine:
             base = a.s0 + a.length
             return base + (loc if st.direction > 0 else st.edge.alignment.length - loc)
         cp = self.cor.cps[eid.split(".")[0]]
-        ua, ub, _ = self.cor.edge_u(cp, eid)
-        return cp.s0 + (ua + loc if st.direction > 0 else ub - loc)
+        return cp.s0 + self.cor.u_along(cp, eid, loc if st.direction > 0 else st.edge.alignment.length - loc)
 
     def record(self):
         row = {"t": round(self.t, 1), "trains": {}}

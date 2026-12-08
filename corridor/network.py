@@ -8,7 +8,8 @@
     L1  loop          - passing loop at an NRWN 'Siding' attach point (~22.4 km)         [loop existence: NRWN class only]
     L2  loop          - passing loop at an NRWN 'Siding' attach point (~35.9 km)         [loop existence: NRWN class only]
     FF  Fallowfield   - 2 tracks, side + island platform                 [counts sourced (Wikipedia)]
-    OTT Ottawa        - 5 tracks west crossover ladder, platforms per rev2 spec (500 m provisional)
+    OTT Ottawa        - 5 platform tracks + 3 yard tracks (founder), platforms centred on the building (founder), west ladder
+                        laid ON THE CURVE west of the station (curved crossovers, geometry.network.bent_diagonal)
   Crossover positions, spacings and the loop lengths are ASSUMED; none is verified infrastructure.
 * Chainage: metres along the fitted alignment from Smiths Falls (0). Tracks of a CP window are straight, laterally offset
   translations of the main line; ``u`` is the along-window coordinate and every CP track edge is oriented to increase u.
@@ -21,7 +22,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from geometry.alignment import Alignment, HorizontalElement, _PiecewiseLinear
-from geometry.network import TrackNetwork, slice_alignment
+from geometry.network import TrackNetwork, offset_alignment, offset_chainage, slice_alignment
 from geometry.turnouts import TurnoutSpec, single_crossover
 from signalling.interlocking import Interlocking
 
@@ -31,6 +32,13 @@ REPO = Path(__file__).resolve().parents[1]
 KMH = 1 / 3.6
 XO_SPEC = "up.no15-136-141lb"      # same crossover type as the Ottawa ladder sandbox (ESTIMATED there)
 LEAD_IN, GAP = 30.0, 30.0          # first crossover offset and gap between ladder crossovers (as ottawa_ops spec)
+# Ottawa (founder 2026-12: yard has 3 tracks; platforms centred on the building). Ladder type, gaps and yard spacing ASSUMED.
+OTT_XO_SPEC = "up.no8-136lb"       # compact ladder so the throat fits west of centred 500 m platforms (ASSUMED type)
+OTT_LEAD_IN, OTT_GAP = 20.0, 10.0  # ASSUMED
+OTT_YARD_TRACKS = 3                # founder
+OTT_YARD_SPACING = 4.5             # ASSUMED (yard track centres, and yard to platform track 5)
+OTT_BUILDING_LONLAT = (-75.65167, 45.41639)   # wikipedia-ottawa-station coordinates (building)
+OTT_TAIL = 150.0                   # track beyond the platform east end (ASSUMED)
 OTT_SPEC = REPO / "specifications/stations/via-rail.ottawa-station-generic-rev2.json"
 CONSIST_LEN = 151.3                # spec operations.design_consist_length (ESTIMATED: Charger + 5 coaches)
 STOP_MARGIN = 4.0                  # spec operations.stop_margin_from_platform_end (ESTIMATED)
@@ -86,6 +94,27 @@ class CP:
     hold: dict = field(default_factory=dict)         # (track, dir) -> window u of the holding point (front end)
     berth: dict = field(default_factory=dict)        # (track, dir) -> window u of the platform stop (front end)
     berth2: dict = field(default_factory=dict)       # (track, dir) -> second (shared-track) stop: set stands in the near half of the platform
+    ref: Alignment | None = None                     # curved window: reference line (u = its chainage, v = left offset); None = straight
+    approach: int = 1                                # track joined to the main line at the window's west end
+    yard: list = field(default_factory=list)         # tracks without platforms (stabling)
+
+    def s_of_u(self, track: int, u: float) -> float:
+        """Chainage along CP track ``track`` (from the window start) abreast of window coordinate ``u``."""
+        if self.ref is None:
+            return u
+        return offset_chainage(self.ref, self.lateral[track - 1], u)
+
+    def u_of_s(self, track: int, s: float) -> float:
+        if self.ref is None:
+            return s
+        lo, hi = 0.0, self.ref.length
+        for _ in range(60):
+            m = 0.5 * (lo + hi)
+            if self.s_of_u(track, m) < s:
+                lo = m
+            else:
+                hi = m
+        return 0.5 * (lo + hi)
 
 
 @dataclass
@@ -101,19 +130,53 @@ class Corridor:
     # --- geometry helpers
     def edge_u(self, cp: CP, eid: str) -> tuple[float, float, float]:
         """(u_start, u_end, lateral) of a CP edge in window coordinates (start/end swapped if the edge is reversed in u)."""
-        a = self.net.edges[eid].alignment
+        e = self.net.edges[eid]
+        if hasattr(e, "_u1") and hasattr(e, "_track"):
+            return e._u0, e._u1, cp.lateral[e._track - 1]
+        a = e.alignment
         w = self.window_frame(cp)
         p0, p1 = a.at(0.0), a.at(a.length)
         u0, v0 = w(p0.x, p0.y); u1, v1 = w(p1.x, p1.y)
         return u0, u1, 0.5 * (v0 + v1)
 
+    def local_s(self, cp: CP, eid: str, u: float) -> float:
+        """Distance along edge ``eid`` from its start to the point abreast of window coordinate ``u``."""
+        e = self.net.edges[eid]
+        u0, u1, _ = self.edge_u(cp, eid)
+        if cp.ref is None or not hasattr(e, "_track"):
+            return (u - u0) if u1 >= u0 else (u0 - u)
+        return cp.s_of_u(e._track, u) - cp.s_of_u(e._track, u0)
+
+    def u_along(self, cp: CP, eid: str, loc: float) -> float:
+        """Window coordinate of the point ``loc`` m from the start of edge ``eid`` (inverse of ``local_s``)."""
+        e = self.net.edges[eid]
+        u0, u1, _ = self.edge_u(cp, eid)
+        if cp.ref is None or not hasattr(e, "_track"):
+            return u0 + loc if u1 >= u0 else u0 - loc
+        return cp.u_of_s(e._track, cp.s_of_u(e._track, u0) + loc)
+
     def window_frame(self, cp: CP):
+        if cp.ref is not None:
+            ref = cp.ref
+            pts = ref.sample(2.0)
+
+            def proj(x, y):
+                i = min(range(len(pts)), key=lambda k: (pts[k].x - x) ** 2 + (pts[k].y - y) ** 2)
+                s = pts[i].s
+                for _ in range(4):                         # Newton on the along-track residual
+                    p = ref.at(s)
+                    s += (x - p.x) * math.cos(p.heading) + (y - p.y) * math.sin(p.heading)
+                p = ref.at(s)
+                return s, -(x - p.x) * math.sin(p.heading) + (y - p.y) * math.cos(p.heading)
+            return proj
         p = self.al.at(cp.s0)
         ch, sh = math.cos(p.heading), math.sin(p.heading)
         return lambda x, y: ((x - p.x) * ch + (y - p.y) * sh, -(x - p.x) * sh + (y - p.y) * ch)
 
     def to_world(self, cp: CP, u: float, v: float):
-        p = self.al.at(cp.s0)
+        p = cp.ref.at(u) if cp.ref is not None else self.al.at(cp.s0)
+        if cp.ref is not None:
+            return (p.x - v * math.sin(p.heading), p.y + v * math.cos(p.heading), p.heading)
         return (p.x + u * math.cos(p.heading) - v * math.sin(p.heading), p.y + u * math.sin(p.heading) + v * math.cos(p.heading), p.heading)
 
     def edge_at(self, cp: CP, track: int, u: float) -> tuple[str, float, float]:
@@ -153,11 +216,10 @@ def build(spec_path: Path = OTT_SPEC) -> Corridor:
         CP("FF", "Fallowfield", "station", W[2]["s0"] + 0.01, W[2]["length"] - 0.02, [0.0, -ff_sp],
            platforms=[Platform("P1", "side", "low", [1], 370.0, 370.0 + plat160), Platform("P2", "island", "low", [1, 2], 370.0, 370.0 + plat160)],
            spacing=[-ff_sp], stops=True),
-        CP("OTT", "Ottawa", "terminal-ladder", L - 300.0, 1400.0, ott_lat, spacing=ott_sp, stops=True),
+        _ottawa_cp(al, doc, ott_sp, ottawa_plat_len),
     ]
-    # Ottawa platforms (rev2): S1 elevated side platform at track 1, then three islands (founder: first platform nearest the building)
-    u_ladder_end = LEAD_IN + sum(single_crossover(TurnoutSpec.load(XO_SPEC), sp, 0.0, True).length_ps_to_ps + GAP for sp in ott_sp)
-    u0 = u_ladder_end + 20.0
+    # Ottawa platforms (rev2): S1 elevated side platform at track 1 (building side), then three islands
+    u0 = defs[-1].platforms_u0
     defs[-1].platforms = [Platform(p["id"], p["kind"], "standard" if p["level"] == "standard" else "low", list(p["serves"]), u0, u0 + ottawa_plat_len)
                           for p in ol.platforms]
     for cp in defs:
@@ -166,6 +228,17 @@ def build(spec_path: Path = OTT_SPEC) -> Corridor:
 
     # ---- track edges per CP
     for cp in defs:
+        if cp.ref is not None:              # curved window (Ottawa): approach track = reference line, others exact parallels
+            for i, lat in enumerate(cp.lateral, start=1):
+                if i == cp.approach:
+                    a, u_start = cp.ref, 0.0
+                else:   # parallel tracks begin 30 m before their first crossover (short stub, not a full-length parallel)
+                    u_start = min([x[3] for x in cp.ladder if x[1] == i] + [x[2] for x in cp.ladder if x[0] == i]) - 30.0
+                    full = offset_alignment(cp.ref, lat, f"{cp.id}.T{i}")
+                    a = slice_alignment(full, cp.s_of_u(i, u_start), full.length, f"{cp.id}.T{i}")
+                e = net.add_edge(f"{cp.id}.T{i}", a, f"{cp.id}.W{i}", f"{cp.id}.E{i}")
+                e._u0, e._u1, e._track = u_start, cp.ref.length, i
+            continue
         for i, lat in enumerate(cp.lateral, start=1):
             if cp.id == "SF" or (i == 1 and cp.id != "OTT"):
                 a = slice_alignment(al, cp.s0, cp.s0 + cp.length, f"{cp.id}.T{i}")     # track 1 IS the fitted main line
@@ -182,6 +255,9 @@ def build(spec_path: Path = OTT_SPEC) -> Corridor:
         if cp.id == "FF":
             # track 2 is to the RIGHT of track 1: build ladder with track order reversed in lateral sense via left=False
             _ff_ladder(net, cp)
+        elif cp.ref is not None:
+            for a_t, b_t, u_a, u_b, sp in cp.ladder:
+                _xo(net, cp, f"T{a_t}", f"T{b_t}", u_a, u_b, sp, True, f"XW{a_t}{b_t}", TurnoutSpec.load(OTT_XO_SPEC))
         else:
             _ladder_tag(net, cp, spacings, west=True, east=cp.kind == "loop")
     # ---- sections between CPs (slices of the fitted alignment)
@@ -190,7 +266,7 @@ def build(spec_path: Path = OTT_SPEC) -> Corridor:
         a, b = cps[a_id], cps[b_id]
         s_a, s_b = a.s0 + a.length, b.s0
         eid = f"SEC.{a_id}-{b_id}"
-        net.add_edge(eid, slice_alignment(al, s_a, s_b, eid), f"{a_id}.E1", f"{b_id}.W1")
+        net.add_edge(eid, slice_alignment(al, s_a, s_b, eid), f"{a_id}.E{a.approach}", f"{b_id}.W{b.approach}")
         sections[eid] = (a_id, b_id, eid)
     for cp in defs:
         _add_joints(net, cp, ottawa_plat_len)
@@ -203,8 +279,14 @@ def build(spec_path: Path = OTT_SPEC) -> Corridor:
 def _joint(net: TrackNetwork, cp: CP, track: int, u: float):
     """Insulated joint (plain two-ended node) on a CP track at window coordinate ``u``: makes occupancy finer than one switch-to-switch piece."""
     eid, u0 = _piece_at(net, f"{cp.id}.T{track}", u)
-    a, b = net._split(eid, u - u0, f"{cp.id}.J{track}@{u:g}")
-    a._u0, b._u0 = u0, u
+    if cp.ref is None:
+        a, b = net._split(eid, u - u0, f"{cp.id}.J{track}@{u:g}")
+        a._u0, b._u0 = u0, u
+        return
+    u1 = net.edges[eid]._u1
+    a, b = net._split(eid, cp.s_of_u(track, u) - cp.s_of_u(track, u0), f"{cp.id}.J{track}@{u:g}")
+    a._u0, a._u1, a._track = u0, u, track
+    b._u0, b._u1, b._track = u, u1, track
 
 
 def _add_joints(net: TrackNetwork, cp: CP, ott_plat_len: float):
@@ -237,6 +319,9 @@ def _add_joints(net: TrackNetwork, cp: CP, ott_plat_len: float):
                     _joint(net, cp, tr, mid)
                 cp.berth2[(tr, +1)] = mid - STOP_MARGIN
                 cp.berth2[(tr, -1)] = mid + STOP_MARGIN
+    for tr in cp.yard:                                   # stabling points on yard tracks, abreast of the platform ends (ASSUMED)
+        cp.berth[(tr, +1)] = cp.platforms[0].u1 - STOP_MARGIN
+        cp.berth[(tr, -1)] = cp.platforms[0].u0 + STOP_MARGIN
 
 
 def _ladder_tag(net, cp: CP, spacings, west: bool, east: bool):
@@ -275,19 +360,103 @@ def _ff_ladder(net, cp: CP):
 def _xo(net, cp: CP, a_name, b_name, u_a, u_b, spacing, left, name, ts):
     pa = _piece_at(net, f"{cp.id}.{a_name}", u_a)
     pb = _piece_at(net, f"{cp.id}.{b_name}", u_b)
-    sw_a, sw_b = net.insert_crossover(pa[0], pb[0], u_a - pa[1], ts, spacing, left, name=f"{cp.id}.{name}")
-    # new split pieces: '<id>.a' keeps u0, '<id>.b' starts at the crossover point
-    for (eid, u0), u in ((pa, u_a), (pb, u_b)):
-        net.edges[f"{eid}.a"]._u0 = u0
-        net.edges[f"{eid}.b"]._u0 = u
+    if cp.ref is None:
+        sw_a, sw_b = net.insert_crossover(pa[0], pb[0], u_a - pa[1], ts, spacing, left, name=f"{cp.id}.{name}")
+        # new split pieces: '<id>.a' keeps u0, '<id>.b' starts at the crossover point
+        for (eid, u0), u in ((pa, u_a), (pb, u_b)):
+            net.edges[f"{eid}.a"]._u0 = u0
+            net.edges[f"{eid}.b"]._u0 = u
+        return
+    ta, tb = int(a_name[1:]), int(b_name[1:])
+    ends = {eid: net.edges[eid]._u1 for eid in (pa[0], pb[0])}
+    s_ps = cp.s_of_u(ta, u_a) - cp.s_of_u(ta, pa[1])
+    s_pb = cp.s_of_u(tb, u_b) - cp.s_of_u(tb, pb[1])
+    net.insert_crossover(pa[0], pb[0], s_ps, ts, spacing, left, name=f"{cp.id}.{name}", s_pb=s_pb)
+    for (eid, u0), u, t in ((pa, u_a, ta), (pb, u_b, tb)):
+        a, b = net.edges[f"{eid}.a"], net.edges[f"{eid}.b"]
+        a._u0, a._u1, a._track = u0, u, t
+        b._u0, b._u1, b._track = u, ends[eid], t
 
 
 def _piece_at(net, track_id: str, u: float):
     for eid, e in net.edges.items():
         if (eid == track_id or eid.startswith(track_id + ".")) and hasattr(e, "_u0") and "diag" not in eid:
-            if e._u0 - 1e-6 <= u <= e._u0 + e.alignment.length + 1e-6:
+            u1 = getattr(e, "_u1", e._u0 + e.alignment.length)
+            if e._u0 - 1e-6 <= u <= u1 + 1e-6:
                 return eid, e._u0
     raise KeyError((track_id, u))
+
+
+def _u_of_s(ref: Alignment, d: float, s: float) -> float:
+    lo, hi = 0.0, ref.length
+    for _ in range(60):
+        m = 0.5 * (lo + hi)
+        if offset_chainage(ref, d, m) < s:
+            lo = m
+        else:
+            hi = m
+    return 0.5 * (lo + hi)
+
+
+def _ottawa_reference(al: Alignment, s0: float, length: float) -> Alignment:
+    """Fitted line from chainage ``s0`` to its end, then a straight extension (ASSUMED) to ``length``."""
+    L = al.length
+    sl = slice_alignment(al, s0, L, "OTT.ref")
+    els = list(sl.elements)
+    if length > sl.length + 1e-6:
+        p = sl.at(sl.length)
+        els.append(HorizontalElement("straight", length - sl.length, 0.0, 0.0, sl.length, p.x, p.y, p.heading))
+    z = _PiecewiseLinear([0.0, max(length, sl.length)], [0.0, 0.0])
+    return Alignment(els, z, z, [(0.0, math.inf)], 0.0, "OTT.ref", {"note": "fitted NRWN line, then ASSUMED straight extension"})
+
+
+def ottawa_building_chainage(al: Alignment, doc: dict) -> tuple[float, float]:
+    """(chainage, left offset) of the Ottawa station building (wikipedia-ottawa-station coordinates) on the fitted line."""
+    from .georef import LocalPlane
+    bx, by = LocalPlane(*doc["source"]["origin_lonlat"]).fwd(*OTT_BUILDING_LONLAT)
+    L = al.length
+    s = min((al.at(L - k).s for k in range(0, 3000, 5)), key=lambda t: (al.at(t).x - bx) ** 2 + (al.at(t).y - by) ** 2)
+    for _ in range(5):
+        p = al.at(s)
+        s = min(L, max(0.0, s + (bx - p.x) * math.cos(p.heading) + (by - p.y) * math.sin(p.heading)))
+    p = al.at(s)
+    return s, -(bx - p.x) * math.sin(p.heading) + (by - p.y) * math.cos(p.heading)
+
+
+def _ottawa_cp(al: Alignment, doc: dict, ott_sp: list, plat_len: float) -> CP:
+    """Ottawa: T1 (building side, elevated platform) ... T5 platform tracks, T6-T8 yard (founder: 3 yard tracks); T8 is the
+    fitted line and the approach. A west ladder T8->T7->...->T1 is laid on the curve so that the platforms are centred on
+    the building (founder). Ladder type, gaps and yard spacing are ASSUMED."""
+    nT = 5 + OTT_YARD_TRACKS
+    gaps = list(ott_sp) + [OTT_YARD_SPACING] * OTT_YARD_TRACKS          # T1-T2 ... T4-T5, T5-T6, T6-T7, T7-T8
+    lat = [0.0] * nT
+    for i in range(nT - 2, -1, -1):
+        lat[i] = lat[i + 1] + gaps[i]
+    ts = TurnoutSpec.load(OTT_XO_SPEC)
+    s_b, _ = ottawa_building_chainage(al, doc)
+
+    def plan(s0):
+        ref = _ottawa_reference(al, s0, al.length - s0 + 2000.0)
+        u, xs = OTT_LEAD_IN, []
+        for a_t in range(nT, 1, -1):
+            b_t = a_t - 1
+            sp = lat[b_t - 1] - lat[a_t - 1]
+            lps = single_crossover(ts, sp, 0.0, True).length_ps_to_ps
+            u_far = _u_of_s(ref, lat[a_t - 1], offset_chainage(ref, lat[a_t - 1], u) + lps)
+            xs.append((a_t, b_t, u, u_far, sp))
+            u = u_far + OTT_GAP
+        return xs, u + 20.0      # joint OTT_GAP after the last crossover, platforms 20 m beyond it (as the straight ladders)
+
+    s0 = s_b - plat_len / 2 - 700.0
+    for _ in range(6):
+        xs, u0 = plan(s0)
+        s0 -= (s0 + u0 + plat_len / 2) - s_b
+    xs, u0 = plan(s0)
+    ref = _ottawa_reference(al, s0, u0 + plat_len + OTT_TAIL)
+    cp = CP("OTT", "Ottawa", "terminal-ladder", s0, ref.length, lat, spacing=gaps, stops=True, ref=ref, approach=nT,
+            yard=list(range(6, nT + 1)), status="ASSUMED layout (founder: 3 yard tracks, platforms centred on the building)")
+    cp.ladder, cp.platforms_u0, cp.building_s = xs, u0, s_b
+    return cp
 
 
 def _index_tracks(cor: Corridor, cp: CP):

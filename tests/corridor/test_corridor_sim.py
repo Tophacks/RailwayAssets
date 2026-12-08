@@ -90,3 +90,26 @@ def test_double_berthing_at_ottawa_when_all_tracks_are_occupied():
     assert stabled, "U1 must stand within one platform length of a stabled set"
     gap = min(abs(ch(tid) - ch("U1")) for tid in stabled)
     assert gap > 151.0, "sets must not overlap on the shared track"
+
+
+def test_ottawa_layout_follows_founder_input(cor):
+    """Founder (2026-12): platforms centred on the building, yard has 3 tracks, track 1 (elevated) nearest the building."""
+    o = cor.cps["OTT"]
+    assert len(o.lateral) == 8 and o.yard == [6, 7, 8]
+    centre = o.s0 + (o.platforms[0].u0 + o.platforms[0].u1) / 2
+    assert abs(centre - o.building_s) < 1.0
+    assert o.lateral[0] == max(o.lateral) and o.lateral[o.approach - 1] == 0.0       # T1 on the building (left/north) side
+    assert all(t not in p.serves for p in o.platforms for t in o.yard)
+    bent = [e for eid, e in cor.net.edges.items() if eid.startswith("OTT.XW") and eid.endswith(".diag")]
+    assert len(bent) == 7 and all(e.alignment.metadata.get("bent_on_curve") for e in bent)
+
+
+def test_ottawa_nodes_join_within_switch_rail_offset(cor):
+    pts = {}
+    for eid, e in cor.net.edges.items():
+        if eid.startswith("OTT."):
+            for node, s in ((e.start_node, 0.0), (e.end_node, e.alignment.length)):
+                p = e.alignment.at(s)
+                pts.setdefault(node, []).append((p.x, p.y))
+    worst = max(math.hypot(a[0] - b[0], a[1] - b[1]) for v in pts.values() for a in v for b in v)
+    assert worst < 0.03        # 2.3 cm is the straight-frame switch-rail P.S. offset, same as on straight track
