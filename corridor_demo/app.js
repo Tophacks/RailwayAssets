@@ -267,17 +267,22 @@ function drawSchematic() {
   g2.strokeStyle = "#566"; g2.lineWidth = 2; g2.beginPath(); g2.moveTo(X(0), H / 2); g2.lineTo(X(L + 1200), H / 2); g2.stroke();
   for (const id of geom.order) {
     const cp = geom.cps[id], x = X(cp.s0), w = Math.max(6, (cp.length / (L + 1500)) * (W - 48));
+    if (cp.kind === "block") { g2.fillStyle = "#7d8c99"; g2.fillRect(x, H / 2 - 5, 2, 10); continue; }   // intermediate block signal: tick only
     g2.fillStyle = cp.kind === "loop" ? "#46607a" : "#6a8a5a"; g2.fillRect(x, H / 2 - 9, w, 18);
     g2.fillStyle = "#c8d4de"; g2.fillText(id === "OTT" ? "Ottawa" : cp.name.split(" (")[0], x - 4, 14);
     g2.fillText(`${(cp.s0 / 1000).toFixed(1)} km`, x - 4, H - 6);
   }
-  for (const [id, p] of pose) {
+  const lastLbl = { "-1": [], "1": [] };
+  for (const [id, p] of [...pose].sort((a, b) => a[1].ch - b[1].ch)) {
     const view = trainsView.get(id), col = "#" + (view ? view.color : 0xffffff).toString(16).padStart(6, "0");
     const x = X(p.ch), lane = p.cars[0][2], up = Math.cos(lane) > 0 ? -1 : 1;
     g2.fillStyle = col; g2.fillRect(x - 151 / (L + 1500) * (W - 48) * (up < 0 ? 1 : 0), H / 2 + (up < 0 ? -26 : 12), Math.max(10, 151 / (L + 1500) * (W - 48)), 12);
-    g2.fillStyle = "#e6ebf0"; g2.fillText(`${id} ${(p.v * 3.6).toFixed(0)} km/h`, x + 2, H / 2 + (up < 0 ? -30 : 36));
+    const lbl = `${id} ${(p.v * 3.6).toFixed(0)} km/h`, lw = g2.measureText(lbl).width, used = lastLbl[up];
+    let row = 0; while (used.some(([r, x1]) => r === row && x < x1 + 6)) row++;     // stack labels of trains running close together
+    used.push([row, x + 2 + lw]);
+    g2.fillStyle = "#e6ebf0"; g2.fillText(lbl, x + 2, H / 2 + (up < 0 ? -30 - 12 * row : 36 + 12 * row));
   }
-  g2.fillStyle = "#9fb0c0"; g2.textAlign = "right"; g2.fillText(`t = ${fmt(T)}`, W - 10, H - 6); g2.textAlign = "left";
+  g2.fillStyle = "#9fb0c0"; g2.textAlign = "right"; g2.fillText(`t = ${fmt(T)}`, W - 10, H / 2 + 26); g2.textAlign = "left";
 }
 const fmt = (t) => `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 
@@ -340,7 +345,7 @@ function frame(now) {
 async function main() {
   geom = await getJSON("data/geometry.json"); runs = await getJSON("data/runs.json");
   $("scenario").innerHTML = Object.keys(runs).map((k) => `<option value="${k}">${k} – ${runs[k].description.slice(0, 60)}</option>`).join("");
-  $("station").innerHTML = geom.order.map((k) => `<option value="${k}">${geom.cps[k].name}</option>`).join("");
+  $("station").innerHTML = geom.order.filter((k) => geom.cps[k].kind !== "block").map((k) => `<option value="${k}">${geom.cps[k].name}</option>`).join("");
   $("station").value = "FF";
   const fitSch = () => { sch.width = Math.max(300, sch.clientWidth); sch.height = 150; }; fitSch(); addEventListener("resize", fitSch);
   buildTracks(); await buildStations();

@@ -34,6 +34,8 @@ def all_scenarios() -> list[Scenario]:
         Scenario("ottawa-staging", "Ottawa yard tracks 6-8 and platform tracks 1-3 hold stabled sets; two arrivals must take the free platform tracks (fleet staging).",
                  [TrainPlan(f"S{k}", [Call("OTT", math.inf)], track0=k, facing=+1, despawn_at_end=False) for k in (1, 2, 3, 6, 7, 8)]
                  + [up(1, 0.0, back=False), up(2, 900.0, back=False)], horizon=H),
+        Scenario("follow", "Three sets Smiths Falls to Ottawa five minutes apart: exercises the intermediate block signals (following moves).",
+                 [up(k, 300.0 * (k - 1), back=False) for k in (1, 2, 3)], horizon=H),
         Scenario("ottawa-double-berth", "All five Ottawa tracks hold a stabled set at the far end; an arrival must double-berth in the near half of a platform track, then leave first.",
                  [TrainPlan(f"S{k}", [Call("OTT", math.inf)], track0=k, facing=+1, despawn_at_end=False) for k in (1, 2, 3, 4, 5)]
                  + [up(1, 0.0, back=True)], horizon=H),

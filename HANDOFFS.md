@@ -90,3 +90,7 @@ NRWN evidence is in docs/CORRIDOR_SIM.md ("Ottawa ladder and yard") and docs/ott
 ## H-028 corridor -> founder: Ottawa centring needs a curved ladder
 Status: DONE (curved-track crossovers added; Ottawa rebuilt; see docs/CORRIDOR_SIM.md). Still open: verify the ~15-25 m northward misfit against imagery.
 Founder: yard has 3 tracks; platforms centred on the building. Centring is not achievable with straight-only crossovers (details in docs/CORRIDOR_SIM.md). Options: curved-track crossovers in geometry/network.py, or accept the offset.
+
+## H-029 corridor -> founder: real signal and siding layout
+Status: OPEN
+Intermediate block signals are ASSUMED every ~3 km (docs/CORRIDOR_SIM.md). Needed to source them: signal locations between Smiths Falls and Ottawa, and the real number, positions and lengths of passing sidings between Smiths Falls and Ottawa (NRWN shows sidings near 22.4 km and 35.9 km only).

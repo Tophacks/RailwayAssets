@@ -139,6 +139,18 @@ class Engine:
         import json
         from pathlib import Path
         self.a_serv = json.loads((N.REPO / "specifications/vehicles/via-rail.siemens-venture-coach.json").read_text())["braking"]["service_brake_rate"]["value"]
+        # single-line stretches between passing places: their sections and block-signal windows share one traffic direction
+        self.territory: dict = {}
+        o = self.cor.order
+        passing = [i for i, c in enumerate(o) if self.cor.cps[c].kind != "block"]
+        for a, b in zip(passing[:-1], passing[1:]):
+            tid = f"{o[a]}-{o[b]}"
+            for i in range(a, b):
+                self.territory[f"SEC.{o[i]}-{o[i + 1]}"] = tid
+                if i > a:
+                    for eid in self.net.edges:
+                        if eid.startswith(o[i] + "."):
+                            self.territory[eid] = tid
 
     # ------------------------------------------------------------------ helpers
     def val(self, k):
@@ -236,6 +248,23 @@ class Engine:
             return [(t, cp.berth[(t, d)]) for t in pref if (t, d) in cp.berth] + [(t, cp.berth2[(t, d)]) for t in pref if (t, d) in cp.berth2]
         return [(t, cp.hold[(t, d)]) for t in (1, 2) if (t, d) in cp.hold]
 
+    def opposing_in_territory(self, tr: Train, path, d: int):
+        """Traffic-direction lock: refuse to enter a single-line stretch that holds (or has authority for) a train
+        travelling the other way, so opposing trains meet only at passing places."""
+        terrs = {self.territory[e] for e, _ in path if e in self.territory}
+        if not terrs:
+            return None
+        for o in self.trains:
+            if o is tr or o.phase not in ("standing", "moving") or o.facing == d:
+                continue
+            edges = set(self.coverage(o))
+            if o.hop_id and o.hop_id in self.il.active:
+                edges |= set(self.il.routes[o.hop_id].edges)
+            for e in edges:
+                if self.territory.get(e) in terrs:
+                    return self.territory[e], o.id
+        return None
+
     def request_hop(self, tr: Train, here: str, d: int) -> bool:
         """Try to extend the train's movement authority from CP ``here`` to the next CP in direction ``d``."""
         goal_cp = tr.plan.calls[tr.call_i + 1].cp
@@ -250,6 +279,10 @@ class Engine:
             ge = self.edge_of(cp, track, u_t)
             path = self.find_path(start, ge)
             if not path or path[-1][1] != d:
+                continue
+            opp = self.opposing_in_territory(tr, path, d)
+            if opp:
+                reasons.append(f"T{track}: single line {opp[0]} is in use by {opp[1]} in the opposite direction")
                 continue
             rid = "R:" + ">".join(f"{e}{'+' if x > 0 else '-'}" for e, x in path)
             try:

@@ -39,6 +39,8 @@ OTT_YARD_TRACKS = 3                # founder
 OTT_YARD_SPACING = 4.5             # ASSUMED (yard track centres, and yard to platform track 5)
 OTT_BUILDING_LONLAT = (-75.65167, 45.41639)   # wikipedia-ottawa-station coordinates (building)
 OTT_TAIL = 150.0                   # track beyond the platform east end (ASSUMED)
+BLOCK_SPACING = 3000.0             # intermediate block signals about every 3 km between passing places (ASSUMED)
+BLOCK_WINDOW = 60.0                # length of the short window that carries a block signal location
 OTT_SPEC = REPO / "specifications/stations/via-rail.ottawa-station-generic-rev2.json"
 CONSIST_LEN = 151.3                # spec operations.design_consist_length (ESTIMATED: Charger + 5 coaches)
 STOP_MARGIN = 4.0                  # spec operations.stop_margin_from_platform_end (ESTIMATED)
@@ -97,6 +99,7 @@ class CP:
     ref: Alignment | None = None                     # curved window: reference line (u = its chainage, v = left offset); None = straight
     approach: int = 1                                # track joined to the main line at the window's west end
     yard: list = field(default_factory=list)         # tracks without platforms (stabling)
+    ladder: list = field(default_factory=list)       # curved-window ladder: (track a, track b, u_a, u_b, spacing)
 
     def s_of_u(self, track: int, u: float) -> float:
         """Chainage along CP track ``track`` (from the window start) abreast of window coordinate ``u``."""
@@ -187,7 +190,7 @@ class Corridor:
         raise KeyError((cp.id, track, u))
 
 
-def build(spec_path: Path = OTT_SPEC) -> Corridor:
+def build(spec_path: Path = OTT_SPEC, blocks: bool = True) -> Corridor:
     doc = json.loads(sfo.OUT.read_text())
     al = sfo.load_alignment(doc)
     L = al.length
@@ -222,6 +225,9 @@ def build(spec_path: Path = OTT_SPEC) -> Corridor:
     u0 = defs[-1].platforms_u0
     defs[-1].platforms = [Platform(p["id"], p["kind"], "standard" if p["level"] == "standard" else "low", list(p["serves"]), u0, u0 + ottawa_plat_len)
                           for p in ol.platforms]
+    if blocks:
+        defs = defs + _block_cps(al, defs)
+    defs.sort(key=lambda c: c.s0)
     for cp in defs:
         cps[cp.id] = cp
     order = [c.id for c in defs]
@@ -385,6 +391,27 @@ def _piece_at(net, track_id: str, u: float):
             if e._u0 - 1e-6 <= u <= u1 + 1e-6:
                 return eid, e._u0
     raise KeyError((track_id, u))
+
+
+def _block_cps(al: Alignment, passing: list) -> list:
+    """Intermediate block signal locations (ASSUMED spacing) on the single line between consecutive passing places.
+    Each is a one-track window; a train may stop at its signal (hold point) and a following train may then enter the
+    block behind it. Opposing movements are kept apart by the engine's traffic-direction lock over the whole stretch."""
+    out, k = [], 1
+    ps = sorted(passing, key=lambda c: c.s0)
+    for a, b in zip(ps[:-1], ps[1:]):
+        start, end = a.s0 + a.length + 300.0, b.s0 - 300.0 - BLOCK_WINDOW
+        n = int((end - start) // BLOCK_SPACING)
+        for i in range(1, n + 1):
+            s0 = start + (end - start) * i / (n + 1)
+            cp = CP(f"B{k:02d}", f"Block signal {s0 / 1000:.1f} km", "block", s0, BLOCK_WINDOW, [0.0],
+                    status="ASSUMED (block spacing not sourced)")
+            cp.ref = slice_alignment(al, s0, s0 + BLOCK_WINDOW, f"{cp.id}.ref")
+            cp.hold[(1, +1)] = BLOCK_WINDOW - 2.0
+            cp.hold[(1, -1)] = 2.0
+            out.append(cp)
+            k += 1
+    return out
 
 
 def _u_of_s(ref: Alignment, d: float, s: float) -> float:

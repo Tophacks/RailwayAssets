@@ -29,12 +29,14 @@ def short_run():
 
 def test_network_is_valid_and_connected(cor):
     assert cor.net.validate() == []
-    assert set(cor.order) == {"SF", "L1", "L2", "FF", "OTT"}
+    assert [c for c in cor.order if cor.cps[c].kind != "block"] == ["SF", "L1", "L2", "FF", "OTT"]
+    assert sum(cor.cps[c].kind == "block" for c in cor.order) >= 10
     assert len(cor.net.edges) > 40
 
 
 def test_cp_order_and_spacing(cor):
     s0 = [cor.cps[k].s0 for k in cor.order]
+    assert all(cor.cps[a].s0 + cor.cps[a].length < cor.cps[b].s0 for a, b in zip(cor.order[:-1], cor.order[1:]))
     assert s0 == sorted(s0) and cor.cps["SF"].s0 < 100
     assert 50000 <= cor.cps["FF"].s0 <= 50100 and cor.cps["OTT"].s0 > 64000
 

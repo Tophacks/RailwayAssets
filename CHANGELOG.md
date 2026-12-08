@@ -140,3 +140,4 @@
 
 ## Smiths Falls - Ottawa corridor (claude/corridor-ottawa, unreleased)
 - NRWN alignment importer (`corridor/georef.py`), connected network (`corridor/network.py`), autonomous multi-train engine (`corridor/engine.py`), scenarios, exporter, three.js demo (`corridor_demo/`), Ottawa rev2 (500 m provisional) and Smiths Falls / Fallowfield stations; docs/CORRIDOR_SIM.md, CORRIDOR_INTEGRATION.md, EXPANSION_UNION_SARNIA.md. Software-simulated only.
+- Intermediate block signals (assumed ~3 km), single-line direction lock, `follow` scenario; curved-track crossovers; Ottawa rebuilt on a curved ladder with a 3-track yard; double berthing.
