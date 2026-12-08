@@ -140,3 +140,32 @@ Decision pending (H-028): extend the library to curved-track crossovers, or acce
 * The Brockville model boundary now has 3 tracks (founder) with a two-crossover ladder towards Smiths Falls; spacing and platforms are ASSUMED, and it still sits about 2 km north of the station point because the line curves tightly before that (window lengthened to 520 m).
 * This confirms the model's behaviour in the train 40 / train 47 case: train 40 waits at Brockville for train 47 to arrive. The wait itself is real, not a model error. What remains is that, after the wait, train 40 reaches Fallowfield late in the model because the section speeds were fitted to stopping trains (whose schedules include padding); a non-stopping express must run faster than that to keep its time. There is no sourced time at Brockville for those trains to fit to.
 * Google Maps could not be used: its data and imagery are not openly licensed and need a paid API. OpenStreetMap (ODbL) would show sidings; the Overpass host was added to the environment, but the query was refused by this session's permission check, so no OSM data was used.
+
+## Founder input: Smiths Falls Sub passing sidings (2026-12-08)
+The founder lists the passing sidings between Smiths Falls and Ottawa as Smiths Falls East, Dwyer Hill and Fallowfield. They give the Smiths Falls Subdivision as 34.4 mi (55.4 km) of single track, with mile 0 at Federal Junction and Fallowfield at mile 3.37. I checked each point against NRWN (stations, mileposts, road crossings and track classes; distances snapped to the fitted alignment).
+
+| Founder | NRWN | Model |
+|---|---|---|
+| Federal Junction, mile 0.0 | Mile post 0 and the "Federal" station point, both 56.07 km from Smiths Falls station | Line edge before Ottawa (Beachburg Sub to the station) |
+| 34.4 mi sub | Federal to Smiths Falls station is 56.07 km = 34.8 mi, so mile 34.4 is about 0.7 km northeast of the station | Consistent |
+| Smiths Falls East | "Siding" piece 0.87–1.0 km northeast of the station (mile ~34.2) | Not separate: length unknown, and the 2-track SF station already lets trains pass (noted in the SF status) |
+| Dwyer Hill, primary meeting point | "Siding" at 22.4–22.8 km (mile ~20.7–20.9); Dwyer Hill Road crossing at 22.0 km | **L1, renamed "Dwyer Hill"**: existence now founder + NRWN; length ASSUMED |
+| Richmond, Twin Elm (line passes through) | "Siding" in Richmond at 35.4–35.9 km (between the McBean St and Ottawa St crossings); nothing at Twin Elm Road (40.2 km) | **L2, renamed "Richmond (NRWN siding)"**: kept, marked UNCONFIRMED because the founder's list does not include it |
+| Fallowfield, mile 3.37, siding beside the platforms | Station point at about mile 3.5 (0.27 km apart, within NRWN accuracy plus station-point placement) | FF already has 2 tracks, with the island platform serving both, so trains can meet while boarding. Status now cites the founder |
+
+Mile values use 1 mi = 1.609344 km, measured from the NRWN mile-0 post, and are ESTIMATED. The founder's list says "most notably", so it may not be exhaustive. That is why Richmond stays as a passing place rather than being removed.
+
+### Where the model's trains meet (2026-12-08 runs)
+Method: opposing trains' sampled positions are checked for where they cross. The scratch scripts were not committed and the method is described here.
+
+| Case | Meets between SF and FF | Arrivals within 2 min (Wed / Sat / Sun) |
+|---|---|---|
+| Model as committed (Richmond is a passing place) | Wed: Richmond ×2 (50/53 × 45; 52/645 × 40/55). Sat: Richmond ×1. Sun: Richmond ×1. Never Dwyer Hill | 21/38, 18/31, 19/34 |
+| Test only, not committed: Richmond single track | The same meets move to Fallowfield (Wed ×3, Sat ×2). Sun: one at Dwyer Hill, one at Fallowfield | 20/38, 16/31, 17/34; all complete, no overlaps |
+
+* VIA's schedule, interpolated linearly between stops (ESTIMATED), puts the 50 × 45 crossing about 36 km from Smiths Falls, which is at Richmond, not Dwyer Hill (22.6 km).
+* So the model does not yet reproduce the founder's statement that trains frequently meet at Dwyer Hill. Likely causes, none of them resolved:
+  * one fitted speed cap for the whole Smiths Falls – Fallowfield section, when real speeds vary along it (BLOCKED);
+  * Richmond may not be a usable passing siding;
+  * the founder's remark may refer to other trains or other days.
+* No change to the model was made on this basis.

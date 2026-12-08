@@ -148,3 +148,4 @@
 - Timetable runs: section speed caps fitted to VIA's schedule (`scripts/fit_section_speeds.py`, estimated); sets turn at Ottawa (assumed first-in-first-out pairing, 15 min minimum); Saturday `via-2026-12-12`; demo table of scheduled vs simulated arrivals.
 - Network extended to Brockville - Smiths Falls - Ottawa (default; old line via `build(line="smiths-falls-ottawa")`): Brockville model boundary, loop L0, Smiths Falls through station with an assumed passing track; timetables and section speeds redone for the whole line.
 - Brockville boundary has 3 tracks (founder).
+- Smiths Falls Sub passing sidings (founder) checked against NRWN mileposts and road crossings: L1 is Dwyer Hill; L2 (Richmond) kept as unconfirmed; Fallowfield and Smiths Falls East noted.

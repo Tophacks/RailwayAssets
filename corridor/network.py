@@ -5,8 +5,8 @@
 * Main line: slices of the fitted centre-line alignment between control points (single track, as NRWN NUMTRACKS=1).
 * Control points are *assumed* layouts built from the existing turnout/crossover kit (``geometry.network``):
     SF  Smiths Falls  - 1 track platform (terminal)                      [track count sourced (Wikipedia)]
-    L1  loop          - passing loop at an NRWN 'Siding' attach point (~22.4 km)         [loop existence: NRWN class only]
-    L2  loop          - passing loop at an NRWN 'Siding' attach point (~35.9 km)         [loop existence: NRWN class only]
+    L1  Dwyer Hill    - passing siding (~22.4 km)                        [existence: founder + NRWN 'Siding' class]
+    L2  Richmond      - passing loop at an NRWN 'Siding' (~35.9 km)      [NRWN class only; not on the founder's list]
     FF  Fallowfield   - 2 tracks, side + island platform                 [counts sourced (Wikipedia)]
     OTT Ottawa        - 5 platform tracks + 3 yard tracks (founder), platforms centred on the building (founder), west ladder
                         laid ON THE CURVE west of the station (curved crossovers, geometry.network.bent_diagonal)
@@ -237,7 +237,9 @@ def build(spec_path: Path = OTT_SPEC, blocks: bool = True, line: str = DEFAULT_L
                            Platform("P2", "side", "low", [2], sf_len / 2 - plat160 / 2, sf_len / 2 + plat160 / 2)], stops=True,
                 status="ASSUMED layout: two tracks, each with a platform (NRWN shows a 292 m siding at Smiths Falls; the VIA "
                        "timetable has trains crossing there; with one platform, stopping trains in both directions can lock "
-                       "each other out). P2 is not drawn in the 3D station model. NOT the real layout")
+                       "each other out). P2 is not drawn in the 3D station model. NOT the real layout. Founder: a passing siding at "
+                       "Smiths Falls East, just northeast of the station; NRWN has a 'Siding' piece ~0.9-1.0 km NE (mile ~34.2). "
+                       "Not modelled separately: its length is unknown and this 2-track station already lets trains pass")
         sf.ref = slice_alignment(al, sf.s0, sf.s0 + sf_len, "SF.ref")     # the station lies on a curve: window follows the line
         ts = TurnoutSpec.load(XO_SPEC)
         ln = single_crossover(ts, SF_PASSING_SPACING, 0.0, True).length_ps_to_ps
@@ -261,11 +263,18 @@ def build(spec_path: Path = OTT_SPEC, blocks: bool = True, line: str = DEFAULT_L
         extra = [brk, l0]
     defs = extra + [
         sf,
-        CP("L1", "Loop 1 (NRWN siding ~22.4 km)", "loop", W[0]["s0"] + 0.01, W[0]["length"] - 0.02, [0.0, 4.5], spacing=[4.5]),
-        CP("L2", "Loop 2 (NRWN siding ~35.9 km)", "loop", W[1]["s0"] + 0.01, W[1]["length"] - 0.02, [0.0, 4.5], spacing=[4.5]),
+        CP("L1", "Dwyer Hill (passing siding)", "loop", W[0]["s0"] + 0.01, W[0]["length"] - 0.02, [0.0, 4.5], spacing=[4.5],
+           status="Passing siding FOUNDER (Dwyer Hill, a primary meeting point). Placed at the NRWN 'Siding' ~22.4-22.8 km "
+                  "from Smiths Falls (Smiths Falls Sub mile ~20.7-20.9), beside the NRWN Dwyer Hill Road crossing (22.0 km). "
+                  "Siding length, crossovers and spacing ASSUMED"),
+        CP("L2", "Richmond (NRWN siding)", "loop", W[1]["s0"] + 0.01, W[1]["length"] - 0.02, [0.0, 4.5], spacing=[4.5],
+           status="NRWN 'Siding' class only, in Richmond between the McBean St and Ottawa St crossings (mile ~12.5-12.8). "
+                  "NOT on the founder's list of passing sidings (2026-12-08); kept as a passing place, UNCONFIRMED"),
         CP("FF", "Fallowfield", "station", W[2]["s0"] + 0.01, W[2]["length"] - 0.02, [0.0, -ff_sp],
            platforms=[Platform("P1", "side", "low", [1], 370.0, 370.0 + plat160), Platform("P2", "island", "low", [1, 2], 370.0, 370.0 + plat160)],
-           spacing=[-ff_sp], stops=True),
+           spacing=[-ff_sp], stops=True,
+           status="Passing siding alongside the platforms FOUNDER (2026-12-08; mile 3.37, NRWN station point ~mile 3.5); "
+                  "2 tracks and platforms per Wikipedia; spacing and crossovers ASSUMED"),
         _ottawa_cp(al, doc, ott_sp, ottawa_plat_len),
     ]
     # Ottawa platforms (rev2): S1 elevated side platform at track 1 (building side), then three islands

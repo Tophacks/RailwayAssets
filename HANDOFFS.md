@@ -114,3 +114,10 @@ The network now runs Brockville - Smiths Falls - Ottawa with ASSUMED passing pla
 ## H-034 corridor -> founder: H-033 partly answered
 Status: PARTLY CLOSED
 Founder: Brockville has 3 tracks and trains wait there to pass (now modelled). Still open: the Smiths Falls layout, and whether any passing siding exists between Brockville and ~10.5 km south of Smiths Falls. OpenStreetMap could answer it if a query is allowed in a future session (overpass-api.de is now on the environment allowlist).
+
+## H-035 corridor -> founder: Smiths Falls Sub passing sidings
+Status: OPEN
+Founder (2026-12-08): the passing sidings are at Smiths Falls East, Dwyer Hill and Fallowfield. All three match NRWN, and L1 is now named Dwyer Hill (docs/CORRIDOR_SIM.md).
+NRWN also has a siding in Richmond (L2, mile ~12.5-12.8). Is it a usable passing siding? If not, it should be removed.
+In the model, timetable meets fall at Richmond (or Fallowfield if Richmond is single track), not Dwyer Hill; VIA's schedule also puts the 50 x 45 crossing near Richmond. Which trains meet at Dwyer Hill?
+Still open from H-034: the Smiths Falls track layout (including Smiths Falls East siding length) and the Brockville Sub sidings south of L0.
