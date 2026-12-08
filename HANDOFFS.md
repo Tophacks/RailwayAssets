@@ -120,4 +120,5 @@ Status: OPEN
 Founder (2026-12-08): the passing sidings are at Smiths Falls East, Dwyer Hill and Fallowfield. All three match NRWN, and L1 is now named Dwyer Hill (docs/CORRIDOR_SIM.md).
 NRWN also has a siding in Richmond (L2, mile ~12.5-12.8). Is it a usable passing siding? If not, it should be removed.
 In the model, timetable meets fall at Richmond (or Fallowfield if Richmond is single track), not Dwyer Hill; VIA's schedule also puts the 50 x 45 crossing near Richmond. Which trains meet at Dwyer Hill?
+Schedule check (scripts/natural_meets.py): 50 x 45 wants to meet 40-42 km from Smiths Falls (between Richmond and Fallowfield); 47 x 40 wants to meet 27-31 km south of Smiths Falls, where no passing siding is known. Is there one?
 Still open from H-034: the Smiths Falls track layout (including Smiths Falls East siding length) and the Brockville Sub sidings south of L0.

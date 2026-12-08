@@ -169,3 +169,21 @@ Method: opposing trains' sampled positions are checked for where they cross. The
   * Richmond may not be a usable passing siding;
   * the founder's remark may refer to other trains or other days.
 * No change to the model was made on this basis.
+
+### Where the schedule wants trains to meet (`scripts/natural_meets.py`, 2026-12-08)
+Method: each timetable train is simulated ALONE, keeping its scheduled stops, and opposing pairs are intersected where both are moving. This gives the place they would cross if neither had to wait. Two speed assumptions bound the result:
+* "fitted": the fitted section caps;
+* "fast": no caps, so the train runs at line speed and waits at its next stop.
+
+All values are ESTIMATED. Results were the same on all three days (Saturday and Sunday have the same pairs under other train numbers, and Sunday adds 43 × 50 near Smiths Falls).
+
+| Pair | Natural crossing (km from Smiths Falls) | Nearest passing place |
+|---|---|---|
+| 50 × 45 (Smiths Falls – Ottawa) | 40.1 to 42.4 | Richmond, 4–6 km away; Fallowfield, 8–10 km away; Dwyer Hill, 17+ km away |
+| 47 × 40 (Brockville Sub) | −27.6 to −31.4 | Brockville, 11–15 km away; L0, 17–21 km away |
+| 59 × 46 (Brockville Sub) | −16.2 to −18.3 | L0, 5.5–7.7 km away |
+
+Reading:
+* The schedule does not need Richmond. Without it, 50 × 45 meets at Fallowfield instead, at a small punctuality cost (above).
+* None of these timetabled pairs naturally meets near Dwyer Hill.
+* The largest gap is on the Brockville Sub, where 47 × 40 wants to cross 27–31 km south of Smiths Falls, far from any passing place the data shows. Either a passing siding exists there, or train 40's estimated Brockville time is wrong.

@@ -149,3 +149,4 @@
 - Network extended to Brockville - Smiths Falls - Ottawa (default; old line via `build(line="smiths-falls-ottawa")`): Brockville model boundary, loop L0, Smiths Falls through station with an assumed passing track; timetables and section speeds redone for the whole line.
 - Brockville boundary has 3 tracks (founder).
 - Smiths Falls Sub passing sidings (founder) checked against NRWN mileposts and road crossings: L1 is Dwyer Hill; L2 (Richmond) kept as unconfirmed; Fallowfield and Smiths Falls East noted.
+- `scripts/natural_meets.py`: where opposing timetable trains would cross if neither waited (each train simulated alone; estimated).
