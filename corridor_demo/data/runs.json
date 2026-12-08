@@ -103,5 +103,27 @@
    "48"
   ],
   "clock_origin_s": 14400.0
+ },
+ "via-2026-12-13": {
+  "file": "run-via-2026-12-13.json",
+  "description": "VIA's published schedule for Sunday 13 Dec 2026 (GTFS): 14 trains between Ottawa and Smiths Falls. Times sourced; 8 Smiths Falls pass times estimated.",
+  "end_time_s": 57345.0,
+  "trains": [
+   "643",
+   "43",
+   "45",
+   "50",
+   "53",
+   "52",
+   "47",
+   "40",
+   "55",
+   "647",
+   "59",
+   "46",
+   "646",
+   "48"
+  ],
+  "clock_origin_s": 28800.0
  }
 }

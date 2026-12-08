@@ -144,3 +144,4 @@
 - Dwell model (passenger counts, level vs step boarding, assumed per-passenger times); timetable loader (`corridor/timetable.py`, no timetable shipped); `boarding` scenario.
 - Expansion phase 1: Smiths Falls - Brockville alignment from NRWN (`corridor/nrwn_segment.py`, `scripts/extract_nrwn_segment.py`), docs/EXPANSION_SMITHS_FALLS_BROCKVILLE.md.
 - VIA GTFS timetable: converter (`scripts/gtfs_to_corridor_timetable.py`), sourced weekday `via-2026-12-09` scenario; demo shows clock time for timetable runs.
+- Weekend timetable day: Sunday `via-2026-12-13` (14 trains).

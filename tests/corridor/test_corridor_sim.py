@@ -168,3 +168,10 @@ def test_committed_via_timetable_is_sourced_and_loads(cor):
             assert not s.get("estimated") or s["cp"] == "SF"
     sc = timetable.load(p, name="via", cps=list(cor.cps))
     assert len(sc.trains) == len(doc["trains"]) and sc.clock_origin_s == 4 * 3600
+
+
+def test_weekend_timetable_differs_from_weekday():
+    load = lambda d: {t["id"] for t in json.loads((REPO / f"corridor/data/timetables/via_{d}.json").read_text())["trains"]}
+    wed, sun = load("2026-12-09"), load("2026-12-13")
+    assert "41" in wed and "41" not in sun                             # train 41 runs Monday-Saturday
+    assert {"43", "647", "646"} <= sun - wed
