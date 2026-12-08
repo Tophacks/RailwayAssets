@@ -54,6 +54,77 @@ def slice_alignment(al: Alignment, s0: float, s1: float, name: str | None = None
     return Alignment(els, _PiecewiseLinear(gs, gv), _PiecewiseLinear(cs, cv), lim, al.elevation(s0), name or al.name, dict(al.metadata))
 
 
+def offset_alignment(al: Alignment, d: float, name: str | None = None) -> Alignment:
+    """Parallel track ``d`` m to the left (negative: right) of an alignment made of straights and constant-curvature
+    arcs. Exact for those elements: an arc of curvature k becomes curvature k / (1 - k d) and length L (1 - k d).
+    Clothoids are refused (their offset is not a clothoid). The result is flat with no speed limit."""
+    els, s = [], 0.0
+    for e in al.elements:
+        if abs(e.k1 - e.k0) > 1e-12:
+            raise ValueError("offset_alignment: clothoid elements are not supported")
+        f = 1.0 - e.k0 * d
+        if f <= 0.0:
+            raise ValueError("offset_alignment: offset exceeds the radius of curvature")
+        k = e.k0 / f if e.k0 else 0.0
+        els.append(HorizontalElement(e.kind, e.length * f, k, k, s, e.x0 - d * math.sin(e.h0), e.y0 + d * math.cos(e.h0), e.h0))
+        s += e.length * f
+    z = _PiecewiseLinear([0.0, s], [0.0, 0.0])
+    return Alignment(els, z, z, [(0.0, math.inf)], al.z0, name or f"{al.name}.off{d:g}", {"offset_of": al.name, "offset_m": d})
+
+
+def offset_chainage(al: Alignment, d: float, s: float) -> float:
+    """Chainage on ``offset_alignment(al, d)`` of the point abreast of chainage ``s`` of ``al``."""
+    out = 0.0
+    for e in al.elements:
+        if s <= e.s0:
+            break
+        out += (min(s, e.s0 + e.length) - e.s0) * (1.0 - e.k0 * d)
+    return out
+
+
+def _is_straight(al: Alignment, s0: float, s1: float) -> bool:
+    return all(e.k0 == 0.0 and e.k1 == 0.0 for e in al.elements if e.s0 < s1 - 1e-9 and e.s0 + e.length > s0 + 1e-9)
+
+
+def bent_diagonal(base: Alignment, s_ps: float, c: Crossover, spec: TurnoutSpec, name: str, step: float = 1.0) -> Alignment:
+    """Crossover diagonal placed on a CURVED base track by curvilinear mapping: a point (x, y) of the straight-frame
+    diagonal goes to base(s_ps + x) + y * left normal. The far end therefore lands exactly on the parallel track
+    ``offset_alignment(base, spacing)`` abreast of base chainage ``s_ps + L``. The bent diagonal is rebuilt as short
+    constant-curvature arcs (``step`` m) whose start points and headings are exact; on a straight base it reproduces
+    the straight-frame diagonal. Geometry status: a curvilinear approximation of a curved crossover, not a
+    manufacturer's curved-turnout design."""
+    diag = c.diagonals[0]
+    Ld = diag.length
+    n = max(2, math.ceil(Ld / step))
+    # uniform samples plus the straight-frame element boundaries (where its curvature jumps), so no arc spans a kink
+    ts = sorted({round(Ld * i / n, 9) for i in range(n + 1)} | {round(e.s0, 9) for e in diag.elements if 0.0 < e.s0 < Ld})
+    n = len(ts) - 1
+
+    def pose(t):
+        q = diag.at(t)                       # straight frame: x along the base, y to the left, heading th
+        b = base.at(s_ps + q.x)
+        nx, ny = -math.sin(b.heading), math.cos(b.heading)
+        px, py = b.x + q.y * nx, b.y + q.y * ny
+        # d/dt = T * cos(th) * (1 - k y) + n * sin(th)
+        f = math.cos(q.heading) * (1.0 - b.curvature * q.y)
+        g = math.sin(q.heading)
+        h = math.atan2(math.sin(b.heading) * f + ny * g, math.cos(b.heading) * f + nx * g)
+        return px, py, h, math.hypot(f, g)
+
+    P = [pose(t) for t in ts]
+    els, s = [], 0.0
+    for i in range(n):
+        (x0, y0, h0, v0), (x1, y1, h1, v1) = P[i], P[i + 1]
+        vm = pose(0.5 * (ts[i] + ts[i + 1]))[3]
+        ln = (ts[i + 1] - ts[i]) * (v0 + 4 * vm + v1) / 6.0          # Simpson: arc length of the mapped piece
+        dh = (h1 - h0 + math.pi) % (2 * math.pi) - math.pi
+        k = dh / ln
+        els.append(HorizontalElement("arc" if k else "straight", ln, k, k, s, x0, y0, h0))
+        s += ln
+    z = _PiecewiseLinear([0.0, s], [0.0, 0.0])
+    return Alignment(els, z, z, list(diag.speed_limits), base.at(s_ps).z, name, {"crossover": spec.id, "bent_on_curve": True})
+
+
 def _cut(fn: _PiecewiseLinear, s0, s1):
     pts = [(s0, fn(s0))] + [(a - 0.0, v) for a, v in zip(fn.s, fn.v) if s0 < a < s1] + [(s1, fn(s1))]
     return [p[0] - s0 for p in pts], [p[1] for p in pts]
@@ -271,13 +342,22 @@ class TrackNetwork:
         return sw
 
     def insert_crossover(self, edge_a: str, edge_b: str, s_ps: float, spec: TurnoutSpec | str, spacing: float,
-                         left: bool = True, name: str = "xo") -> tuple[Switch, Switch]:
-        """Single crossover between two parallel tracks (edge_a at y = 0, edge_b at lateral offset ``spacing``), both
-        straight, same direction. The diagonal leaves ``edge_a`` at ``s_ps`` and joins ``edge_b`` at ``s_ps + L``."""
+                         left: bool = True, name: str = "xo", s_pb: float | None = None) -> tuple[Switch, Switch]:
+        """Single crossover between two parallel tracks (edge_a at y = 0, edge_b at lateral offset ``spacing``), same
+        direction. The diagonal leaves ``edge_a`` at ``s_ps`` and joins ``edge_b`` at ``s_ps + L`` (straight track:
+        unchanged behaviour). On curved track give ``s_pb``, the chainage on ``edge_b`` abreast of ``s_ps + L`` on
+        ``edge_a`` (see ``offset_chainage``); the diagonal is then bent onto the curve (``bent_diagonal``)."""
         spec = TurnoutSpec.load(spec) if isinstance(spec, str) else spec
         c = single_crossover(spec, spacing, 0.0, left)
-        al = self._placed_diagonal(self.edges[edge_a].alignment, s_ps, c, spec, f"{name}.diag", left)
-        s_pb = s_ps + c.length_ps_to_ps
+        base = self.edges[edge_a].alignment
+        if s_pb is None and _is_straight(base, s_ps, s_ps + c.length_ps_to_ps):
+            al = self._placed_diagonal(base, s_ps, c, spec, f"{name}.diag", left)
+            s_pb = s_ps + c.length_ps_to_ps
+        else:
+            # curved track (or explicit far-end chainage): curvilinear placement; edge_b must be parallel to edge_a
+            al = bent_diagonal(base, s_ps, c, spec, f"{name}.diag")
+            if s_pb is None:
+                raise ValueError("insert_crossover on curved track needs s_pb (chainage of the far P.S. on edge_b)")
         na, nb = f"{name}.A", f"{name}.B"
         a1, a2 = self._split(edge_a, s_ps, na)
         b1, b2 = self._split(edge_b, s_pb, nb)

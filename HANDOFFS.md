@@ -54,3 +54,71 @@ Same shape as H-001 for each of: gta.bloor, gta.weston, gta.etobicoke-north, gta
 gta.kitchener, gta.guildwood, gta.oakville, gta.aldershot, gta.oshawa, gta.burlington, gta.pickering (spec `specifications/stations/<id>.json`,
 metadata `assets/stations/<id>/metadata.json`, glb `exports/glb/stations/<id>.lod{0,1,2}.glb`, status AWAITING VISUAL REVIEW, engineering PROVISIONAL, NOT VALIDATED, kind station,
 note "layout from platform/track counts; arrangement assumed"). Also gta.toronto-union (schematic, IN PROGRESS, no metadata.json yet).
+
+## H-020 corridor -> founder: review Ottawa rev2 platforms and corridor assumptions
+Status: OPEN
+Ottawa rev2 (`via-rail.ottawa-station-generic-rev2`, 500 m provisional, AWAITING VISUAL REVIEW) needs per-platform lengths and confirmation of which platforms are low-level. The v1 approved exports are untouched. Loops, loop lengths, line speed and track counts on Smiths Falls - Ottawa are ASSUMED (docs/CORRIDOR_SIM.md).
+
+## H-021 corridor -> stations: GTA platform lengths are placeholders
+Status: OPEN
+All 16 `specifications/stations/gta.*.json` use platform_length 315 m (assumed). Needed: sourced per-station lengths; Toronto Union is schematic only.
+
+## H-022 corridor -> data: ORWN and wider NRWN extract
+Status: OPEN
+ORWN could not be downloaded, so NRWN-only; extend the extract east of Ottawa station (current Ottawa tracks include a 1.1 km ASSUMED extension).
+
+## H-023 corridor -> TransitOps: integration contract
+Status: OPEN
+Read docs/CORRIDOR_INTEGRATION.md (geometry/run schemas, Python API, research hooks). TransitOps was not modified.
+
+## H-024 corridor -> anyone: browser demo untested
+Status: PARTLY CLOSED
+Smoke-tested in headless Chromium (software GL): loads, 12/12 GLBs, no errors. Still needs a check on a real GPU/browser.
+
+## H-025 corridor -> founder: website publication
+Status: OPEN
+Corridor demo is ready for static hosting (`corridor_demo/` + `corridor_demo/data/` + `exports/glb/` + `exports/glb/stations/`; no server code). Pushing it to Tophacks/personal-website was blocked: attaching that repository was refused by the permission classifier. Decide target path in the site and allow the repository attach.
+
+## H-026 corridor -> founder: Ottawa double-berthing rule
+Status: OPEN
+Double berthing is implemented from the founder's observation (assumed rule, docs/CORRIDOR_SIM.md). Needed to source it: which tracks, which sets (stabled vs in service), departure order, times. No VIA document found.
+
+## H-027 corridor -> founder: Ottawa ladder and yard layout inputs
+Status: OPEN
+NRWN evidence is in docs/CORRIDOR_SIM.md ("Ottawa ladder and yard") and docs/ottawa_nrwn_overlay.png. Please tell me: number of yard/stabling tracks and which platform tracks they continue from; where the platforms sit relative to the building; which tracks hold double berths. Then I will rebuild the Ottawa CP.
+
+## H-028 corridor -> founder: Ottawa centring needs a curved ladder
+Status: DONE (curved-track crossovers added; Ottawa rebuilt; see docs/CORRIDOR_SIM.md). Still open: verify the ~15-25 m northward misfit against imagery.
+Founder: yard has 3 tracks; platforms centred on the building. Centring is not achievable with straight-only crossovers (details in docs/CORRIDOR_SIM.md). Options: curved-track crossovers in geometry/network.py, or accept the offset.
+
+## H-029 corridor -> founder: real signal and siding layout
+Status: OPEN
+Intermediate block signals are ASSUMED every ~3 km (docs/CORRIDOR_SIM.md). Needed to source them: signal locations between Smiths Falls and Ottawa, and the real number, positions and lengths of passing sidings between Smiths Falls and Ottawa (NRWN shows sidings near 22.4 km and 35.9 km only).
+
+## H-030 corridor -> founder/TransitOps: timetable and passenger counts
+Status: OPEN
+`corridor/timetable.py` can run a real timetable (format in the module docstring). Needed: the current VIA Smiths Falls/Fallowfield/Ottawa times from a citable source (or a TransitOps export), and, for the dwell model, typical boarding and alighting counts and measured seconds per passenger for level and low-level platforms.
+
+## H-031 corridor -> founder: Smiths Falls - Brockville next steps
+Status: OPEN
+Phase 1 (alignment only) is in docs/EXPANSION_SMITHS_FALLS_BROCKVILLE.md. Before a network is built: how do Ottawa - Toronto trains pass through Smiths Falls (straight through via the connecting track, or with a reversal)? Which NRWN sidings on the Brockville Subdivision (about 10.0, 10.9 and 44.2-44.5 km) are usable for meets? Is a further segment wanted (Brockville - Kingston) or the Montreal side first?
+
+## H-032 corridor -> founder: VIA timetable now sourced (updates H-030)
+Status: PARTLY CLOSED
+Scheduled times come from VIA's GTFS feed (docs/CORRIDOR_SIM.md). Still open from H-030: passenger counts, platform-track use at Ottawa, how sets are turned at Ottawa, and real speed restrictions (the model runs 0.2-12 min faster than the schedule).
+
+## H-033 corridor -> founder: passing places on the Brockville line
+Status: OPEN
+The network now runs Brockville - Smiths Falls - Ottawa with ASSUMED passing places at Smiths Falls (passing track) and L0 (NRWN siding ~10.4-10.9 km south of Smiths Falls). On the Wednesday timetable trains 40 and 47 must cross between Brockville and L0 and cannot in the model (21 min delay). Where do they really cross? Is there a passing siding between Brockville and Smiths Falls other than ~10.5 km south of Smiths Falls? What is the real track layout at Smiths Falls?
+
+## H-034 corridor -> founder: H-033 partly answered
+Status: PARTLY CLOSED
+Founder: Brockville has 3 tracks and trains wait there to pass (now modelled). Still open: the Smiths Falls layout, and whether any passing siding exists between Brockville and ~10.5 km south of Smiths Falls. OpenStreetMap could answer it if a query is allowed in a future session (overpass-api.de is now on the environment allowlist).
+
+## H-035 corridor -> founder: Smiths Falls Sub passing sidings
+Status: OPEN
+Founder (2026-12-08): the passing sidings are at Smiths Falls East, Dwyer Hill and Fallowfield. All three match NRWN, and L1 is now named Dwyer Hill (docs/CORRIDOR_SIM.md).
+NRWN also has a siding in Richmond (L2, mile ~12.5-12.8). Is it a usable passing siding? If not, it should be removed.
+In the model, timetable meets fall at Richmond (or Fallowfield if Richmond is single track), not Dwyer Hill; VIA's schedule also puts the 50 x 45 crossing near Richmond. Which trains meet at Dwyer Hill?
+Schedule check (scripts/natural_meets.py): 50 x 45 wants to meet 40-42 km from Smiths Falls (between Richmond and Fallowfield); 47 x 40 wants to meet 27-31 km south of Smiths Falls, where no passing siding is known. Is there one?
+Still open from H-034: the Smiths Falls track layout (including Smiths Falls East siding length) and the Brockville Sub sidings south of L0.

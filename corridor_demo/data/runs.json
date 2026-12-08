@@ -1,0 +1,977 @@
+{
+ "meet": {
+  "file": "run-meet.json",
+  "description": "Two sets leave opposite ends together on the single track and must meet at a loop or Fallowfield.",
+  "end_time_s": 3060.0,
+  "trains": [
+   "U1",
+   "D1"
+  ],
+  "clock_origin_s": 0.0,
+  "schedule": []
+ },
+ "service-4": {
+  "file": "run-service-4.json",
+  "description": "Two sets each way, staggered; exercises repeated meets, Fallowfield stops and terminal reversals.",
+  "end_time_s": 5759.0,
+  "trains": [
+   "U1",
+   "D1",
+   "U2",
+   "D2"
+  ],
+  "clock_origin_s": 0.0,
+  "schedule": []
+ },
+ "ottawa-staging": {
+  "file": "run-ottawa-staging.json",
+  "description": "Ottawa yard tracks 6-8 and platform tracks 1-3 hold stabled sets; two arrivals must take the free platform tracks (fleet staging).",
+  "end_time_s": 3587.0,
+  "trains": [
+   "S1",
+   "S2",
+   "S3",
+   "S6",
+   "S7",
+   "S8",
+   "U1",
+   "U2"
+  ],
+  "clock_origin_s": 0.0,
+  "schedule": []
+ },
+ "single-train": {
+  "file": "run-single-train.json",
+  "description": "One set Smiths Falls - Fallowfield - Ottawa and back; no opposing traffic.",
+  "end_time_s": 5448.0,
+  "trains": [
+   "U1"
+  ],
+  "clock_origin_s": 0.0,
+  "schedule": []
+ },
+ "ottawa-double-berth": {
+  "file": "run-ottawa-double-berth.json",
+  "description": "All five Ottawa tracks hold a stabled set at the far end; an arrival must double-berth in the near half of a platform track, then leave first.",
+  "end_time_s": 5403.0,
+  "trains": [
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5",
+   "U1"
+  ],
+  "clock_origin_s": 0.0,
+  "schedule": []
+ },
+ "follow": {
+  "file": "run-follow.json",
+  "description": "Three sets Smiths Falls to Ottawa five minutes apart: exercises the intermediate block signals (following moves).",
+  "end_time_s": 3286.0,
+  "trains": [
+   "U1",
+   "U2",
+   "U3"
+  ],
+  "clock_origin_s": 0.0,
+  "schedule": []
+ },
+ "boarding": {
+  "file": "run-boarding.json",
+  "description": "Two sets arrive at Ottawa with 250 passengers each (ASSUMED counts): one on the level-boarding platform (track 1), one at a low-level island (track 3). Dwell comes from the passenger model, not a fixed time.",
+  "end_time_s": 2809.0,
+  "trains": [
+   "U1",
+   "U2"
+  ],
+  "clock_origin_s": 0.0,
+  "schedule": []
+ },
+ "via-2026-12-09": {
+  "file": "run-via-2026-12-09.json",
+  "description": "VIA's published schedule for Wednesday 09 Dec 2026 (GTFS): 15 trains between Ottawa and Brockville. Times sourced; 4 Brockville pass times estimated.",
+  "end_time_s": 72148.0,
+  "trains": [
+   "41",
+   "643",
+   "50/53",
+   "45",
+   "52/645",
+   "47",
+   "40/55",
+   "644",
+   "59",
+   "46",
+   "54",
+   "48"
+  ],
+  "clock_origin_s": 14400.0,
+  "schedule": [
+   {
+    "train": "41",
+    "cp": "FF",
+    "sched": 4380.0,
+    "sim": 4320.0,
+    "late": -60.0,
+    "est": false
+   },
+   {
+    "train": "41",
+    "cp": "SF",
+    "sched": 6180.0,
+    "sim": 6021.0,
+    "late": -159.0,
+    "est": false
+   },
+   {
+    "train": "41",
+    "cp": "BRK",
+    "sched": 8100.0,
+    "sim": 8040.0,
+    "late": -60.0,
+    "est": false
+   },
+   {
+    "train": "643",
+    "cp": "FF",
+    "sched": 17100.0,
+    "sim": 17100.0,
+    "late": 0.0,
+    "est": false
+   },
+   {
+    "train": "643",
+    "cp": "SF",
+    "sched": 19020.0,
+    "sim": 18921.0,
+    "late": -99.0,
+    "est": false
+   },
+   {
+    "train": "643",
+    "cp": "BRK",
+    "sched": 20940.0,
+    "sim": 20940.0,
+    "late": 0.0,
+    "est": false
+   },
+   {
+    "train": "50/53",
+    "cp": "SF",
+    "sched": 23340.0,
+    "sim": 23345.0,
+    "late": 5.0,
+    "est": false
+   },
+   {
+    "train": "45",
+    "cp": "FF",
+    "sched": 24000.0,
+    "sim": 24000.0,
+    "late": 0.0,
+    "est": false
+   },
+   {
+    "train": "50/53",
+    "cp": "FF",
+    "sched": 25260.0,
+    "sim": 25255.0,
+    "late": -5.0,
+    "est": false
+   },
+   {
+    "train": "50/53",
+    "cp": "OTT",
+    "sched": 26460.0,
+    "sim": 26423.0,
+    "late": -37.0,
+    "est": false
+   },
+   {
+    "train": "45",
+    "cp": "BRK",
+    "sched": 27600.0,
+    "sim": 27526.0,
+    "late": -74.0,
+    "est": true
+   },
+   {
+    "train": "50/53",
+    "cp": "FF",
+    "sched": 28800.0,
+    "sim": 28759.0,
+    "late": -41.0,
+    "est": false
+   },
+   {
+    "train": "52/645",
+    "cp": "SF",
+    "sched": 30900.0,
+    "sim": 30545.0,
+    "late": -355.0,
+    "est": false
+   },
+   {
+    "train": "50/53",
+    "cp": "BRK",
+    "sched": 32460.0,
+    "sim": 32299.0,
+    "late": -161.0,
+    "est": false
+   },
+   {
+    "train": "47",
+    "cp": "FF",
+    "sched": 32400.0,
+    "sim": 32340.0,
+    "late": -60.0,
+    "est": false
+   },
+   {
+    "train": "52/645",
+    "cp": "FF",
+    "sched": 32760.0,
+    "sim": 32520.0,
+    "late": -240.0,
+    "est": false
+   },
+   {
+    "train": "52/645",
+    "cp": "OTT",
+    "sched": 34320.0,
+    "sim": 33987.0,
+    "late": -333.0,
+    "est": false
+   },
+   {
+    "train": "47",
+    "cp": "SF",
+    "sched": 34680.0,
+    "sim": 34161.0,
+    "late": -519.0,
+    "est": false
+   },
+   {
+    "train": "47",
+    "cp": "BRK",
+    "sched": 36840.0,
+    "sim": 36532.0,
+    "late": -308.0,
+    "est": false
+   },
+   {
+    "train": "52/645",
+    "cp": "FF",
+    "sched": 38760.0,
+    "sim": 38719.0,
+    "late": -41.0,
+    "est": false
+   },
+   {
+    "train": "40/55",
+    "cp": "FF",
+    "sched": 38640.0,
+    "sim": 40134.0,
+    "late": 1494.0,
+    "est": false
+   },
+   {
+    "train": "40/55",
+    "cp": "OTT",
+    "sched": 40080.0,
+    "sim": 41357.0,
+    "late": 1277.0,
+    "est": false
+   },
+   {
+    "train": "52/645",
+    "cp": "BRK",
+    "sched": 42480.0,
+    "sim": 42406.0,
+    "late": -74.0,
+    "est": true
+   },
+   {
+    "train": "40/55",
+    "cp": "FF",
+    "sched": 42120.0,
+    "sim": 43236.0,
+    "late": 1116.0,
+    "est": false
+   },
+   {
+    "train": "40/55",
+    "cp": "BRK",
+    "sched": 45780.0,
+    "sim": 46625.0,
+    "late": 845.0,
+    "est": false
+   },
+   {
+    "train": "644",
+    "cp": "FF",
+    "sched": 48960.0,
+    "sim": 49833.0,
+    "late": 873.0,
+    "est": false
+   },
+   {
+    "train": "644",
+    "cp": "OTT",
+    "sched": 50340.0,
+    "sim": 51052.0,
+    "late": 712.0,
+    "est": false
+   },
+   {
+    "train": "59",
+    "cp": "FF",
+    "sched": 51600.0,
+    "sim": 52012.0,
+    "late": 412.0,
+    "est": false
+   },
+   {
+    "train": "59",
+    "cp": "SF",
+    "sched": 53400.0,
+    "sim": 53713.0,
+    "late": 313.0,
+    "est": false
+   },
+   {
+    "train": "59",
+    "cp": "BRK",
+    "sched": 55500.0,
+    "sim": 55881.0,
+    "late": 381.0,
+    "est": false
+   },
+   {
+    "train": "46",
+    "cp": "FF",
+    "sched": 56760.0,
+    "sim": 56519.0,
+    "late": -241.0,
+    "est": false
+   },
+   {
+    "train": "46",
+    "cp": "OTT",
+    "sched": 57960.0,
+    "sim": 57923.0,
+    "late": -37.0,
+    "est": false
+   },
+   {
+    "train": "54",
+    "cp": "SF",
+    "sched": 63060.0,
+    "sim": 63065.0,
+    "late": 5.0,
+    "est": false
+   },
+   {
+    "train": "54",
+    "cp": "FF",
+    "sched": 64680.0,
+    "sim": 64685.0,
+    "late": 5.0,
+    "est": false
+   },
+   {
+    "train": "54",
+    "cp": "OTT",
+    "sched": 65940.0,
+    "sim": 65848.0,
+    "late": -92.0,
+    "est": false
+   },
+   {
+    "train": "48",
+    "cp": "SF",
+    "sched": 69300.0,
+    "sim": 69305.0,
+    "late": 5.0,
+    "est": false
+   },
+   {
+    "train": "48",
+    "cp": "FF",
+    "sched": 70920.0,
+    "sim": 70925.0,
+    "late": 5.0,
+    "est": false
+   },
+   {
+    "train": "48",
+    "cp": "OTT",
+    "sched": 72120.0,
+    "sim": 72088.0,
+    "late": -32.0,
+    "est": false
+   }
+  ]
+ },
+ "via-2026-12-13": {
+  "file": "run-via-2026-12-13.json",
+  "description": "VIA's published schedule for Sunday 13 Dec 2026 (GTFS): 14 trains between Ottawa and Brockville. Times sourced; 5 Brockville pass times estimated.",
+  "end_time_s": 57748.0,
+  "trains": [
+   "643",
+   "43",
+   "50/53",
+   "45",
+   "52/55",
+   "47",
+   "40/647",
+   "59",
+   "46",
+   "646",
+   "48"
+  ],
+  "clock_origin_s": 28800.0,
+  "schedule": [
+   {
+    "train": "643",
+    "cp": "FF",
+    "sched": 2700.0,
+    "sim": 2700.0,
+    "late": 0.0,
+    "est": false
+   },
+   {
+    "train": "643",
+    "cp": "SF",
+    "sched": 4620.0,
+    "sim": 4521.0,
+    "late": -99.0,
+    "est": false
+   },
+   {
+    "train": "643",
+    "cp": "BRK",
+    "sched": 6540.0,
+    "sim": 6540.0,
+    "late": 0.0,
+    "est": false
+   },
+   {
+    "train": "43",
+    "cp": "FF",
+    "sched": 6720.0,
+    "sim": 6660.0,
+    "late": -60.0,
+    "est": false
+   },
+   {
+    "train": "50/53",
+    "cp": "SF",
+    "sched": 8940.0,
+    "sim": 9379.0,
+    "late": 439.0,
+    "est": false
+   },
+   {
+    "train": "45",
+    "cp": "FF",
+    "sched": 9600.0,
+    "sim": 9600.0,
+    "late": 0.0,
+    "est": false
+   },
+   {
+    "train": "43",
+    "cp": "BRK",
+    "sched": 10320.0,
+    "sim": 10205.0,
+    "late": -115.0,
+    "est": true
+   },
+   {
+    "train": "50/53",
+    "cp": "FF",
+    "sched": 10860.0,
+    "sim": 11066.0,
+    "late": 206.0,
+    "est": false
+   },
+   {
+    "train": "50/53",
+    "cp": "OTT",
+    "sched": 12060.0,
+    "sim": 12229.0,
+    "late": 169.0,
+    "est": false
+   },
+   {
+    "train": "45",
+    "cp": "BRK",
+    "sched": 13200.0,
+    "sim": 13337.0,
+    "late": 137.0,
+    "est": true
+   },
+   {
+    "train": "50/53",
+    "cp": "FF",
+    "sched": 14400.0,
+    "sim": 14359.0,
+    "late": -41.0,
+    "est": false
+   },
+   {
+    "train": "52/55",
+    "cp": "SF",
+    "sched": 16500.0,
+    "sim": 16145.0,
+    "late": -355.0,
+    "est": false
+   },
+   {
+    "train": "50/53",
+    "cp": "BRK",
+    "sched": 18060.0,
+    "sim": 17899.0,
+    "late": -161.0,
+    "est": false
+   },
+   {
+    "train": "47",
+    "cp": "FF",
+    "sched": 18000.0,
+    "sim": 17940.0,
+    "late": -60.0,
+    "est": false
+   },
+   {
+    "train": "52/55",
+    "cp": "FF",
+    "sched": 18360.0,
+    "sim": 18120.0,
+    "late": -240.0,
+    "est": false
+   },
+   {
+    "train": "52/55",
+    "cp": "OTT",
+    "sched": 19920.0,
+    "sim": 19587.0,
+    "late": -333.0,
+    "est": false
+   },
+   {
+    "train": "47",
+    "cp": "SF",
+    "sched": 20280.0,
+    "sim": 19761.0,
+    "late": -519.0,
+    "est": false
+   },
+   {
+    "train": "47",
+    "cp": "BRK",
+    "sched": 22440.0,
+    "sim": 22132.0,
+    "late": -308.0,
+    "est": false
+   },
+   {
+    "train": "40/647",
+    "cp": "FF",
+    "sched": 24240.0,
+    "sim": 25340.0,
+    "late": 1100.0,
+    "est": false
+   },
+   {
+    "train": "40/647",
+    "cp": "OTT",
+    "sched": 25680.0,
+    "sim": 26559.0,
+    "late": 879.0,
+    "est": false
+   },
+   {
+    "train": "52/55",
+    "cp": "FF",
+    "sched": 27720.0,
+    "sim": 27679.0,
+    "late": -41.0,
+    "est": false
+   },
+   {
+    "train": "52/55",
+    "cp": "BRK",
+    "sched": 31380.0,
+    "sim": 31117.0,
+    "late": -263.0,
+    "est": false
+   },
+   {
+    "train": "40/647",
+    "cp": "FF",
+    "sched": 32040.0,
+    "sim": 31948.0,
+    "late": -92.0,
+    "est": false
+   },
+   {
+    "train": "40/647",
+    "cp": "BRK",
+    "sched": 35580.0,
+    "sim": 35437.0,
+    "late": -143.0,
+    "est": true
+   },
+   {
+    "train": "59",
+    "cp": "FF",
+    "sched": 37200.0,
+    "sim": 37140.0,
+    "late": -60.0,
+    "est": false
+   },
+   {
+    "train": "59",
+    "cp": "SF",
+    "sched": 39000.0,
+    "sim": 38901.0,
+    "late": -99.0,
+    "est": false
+   },
+   {
+    "train": "59",
+    "cp": "BRK",
+    "sched": 41100.0,
+    "sim": 41481.0,
+    "late": 381.0,
+    "est": false
+   },
+   {
+    "train": "46",
+    "cp": "FF",
+    "sched": 42360.0,
+    "sim": 42119.0,
+    "late": -241.0,
+    "est": false
+   },
+   {
+    "train": "46",
+    "cp": "OTT",
+    "sched": 43560.0,
+    "sim": 43523.0,
+    "late": -37.0,
+    "est": false
+   },
+   {
+    "train": "646",
+    "cp": "FF",
+    "sched": 44940.0,
+    "sim": 44788.0,
+    "late": -152.0,
+    "est": false
+   },
+   {
+    "train": "646",
+    "cp": "OTT",
+    "sched": 46320.0,
+    "sim": 46103.0,
+    "late": -217.0,
+    "est": false
+   },
+   {
+    "train": "48",
+    "cp": "SF",
+    "sched": 54900.0,
+    "sim": 54905.0,
+    "late": 5.0,
+    "est": false
+   },
+   {
+    "train": "48",
+    "cp": "FF",
+    "sched": 56520.0,
+    "sim": 56525.0,
+    "late": 5.0,
+    "est": false
+   },
+   {
+    "train": "48",
+    "cp": "OTT",
+    "sched": 57720.0,
+    "sim": 57688.0,
+    "late": -32.0,
+    "est": false
+   }
+  ]
+ },
+ "via-2026-12-12": {
+  "file": "run-via-2026-12-12.json",
+  "description": "VIA's published schedule for Saturday 12 Dec 2026 (GTFS): 12 trains between Ottawa and Brockville. Times sourced; 3 Brockville pass times estimated.",
+  "end_time_s": 65908.0,
+  "trains": [
+   "41",
+   "643",
+   "50/47",
+   "45",
+   "52/55",
+   "40/59",
+   "644",
+   "46",
+   "54"
+  ],
+  "clock_origin_s": 14400.0,
+  "schedule": [
+   {
+    "train": "41",
+    "cp": "FF",
+    "sched": 4380.0,
+    "sim": 4320.0,
+    "late": -60.0,
+    "est": false
+   },
+   {
+    "train": "41",
+    "cp": "SF",
+    "sched": 6180.0,
+    "sim": 6021.0,
+    "late": -159.0,
+    "est": false
+   },
+   {
+    "train": "41",
+    "cp": "BRK",
+    "sched": 8100.0,
+    "sim": 8040.0,
+    "late": -60.0,
+    "est": false
+   },
+   {
+    "train": "643",
+    "cp": "FF",
+    "sched": 17100.0,
+    "sim": 17100.0,
+    "late": 0.0,
+    "est": false
+   },
+   {
+    "train": "643",
+    "cp": "SF",
+    "sched": 19020.0,
+    "sim": 18921.0,
+    "late": -99.0,
+    "est": false
+   },
+   {
+    "train": "643",
+    "cp": "BRK",
+    "sched": 20940.0,
+    "sim": 20940.0,
+    "late": 0.0,
+    "est": false
+   },
+   {
+    "train": "50/47",
+    "cp": "SF",
+    "sched": 23340.0,
+    "sim": 23345.0,
+    "late": 5.0,
+    "est": false
+   },
+   {
+    "train": "45",
+    "cp": "FF",
+    "sched": 24000.0,
+    "sim": 24000.0,
+    "late": 0.0,
+    "est": false
+   },
+   {
+    "train": "50/47",
+    "cp": "FF",
+    "sched": 25260.0,
+    "sim": 25255.0,
+    "late": -5.0,
+    "est": false
+   },
+   {
+    "train": "50/47",
+    "cp": "OTT",
+    "sched": 26460.0,
+    "sim": 26423.0,
+    "late": -37.0,
+    "est": false
+   },
+   {
+    "train": "45",
+    "cp": "BRK",
+    "sched": 27600.0,
+    "sim": 27526.0,
+    "late": -74.0,
+    "est": true
+   },
+   {
+    "train": "52/55",
+    "cp": "SF",
+    "sched": 30900.0,
+    "sim": 30545.0,
+    "late": -355.0,
+    "est": false
+   },
+   {
+    "train": "50/47",
+    "cp": "FF",
+    "sched": 32400.0,
+    "sim": 32359.0,
+    "late": -41.0,
+    "est": false
+   },
+   {
+    "train": "52/55",
+    "cp": "FF",
+    "sched": 32760.0,
+    "sim": 32520.0,
+    "late": -240.0,
+    "est": false
+   },
+   {
+    "train": "52/55",
+    "cp": "OTT",
+    "sched": 34320.0,
+    "sim": 33987.0,
+    "late": -333.0,
+    "est": false
+   },
+   {
+    "train": "50/47",
+    "cp": "SF",
+    "sched": 34680.0,
+    "sim": 34162.0,
+    "late": -518.0,
+    "est": false
+   },
+   {
+    "train": "50/47",
+    "cp": "BRK",
+    "sched": 36840.0,
+    "sim": 36541.0,
+    "late": -299.0,
+    "est": false
+   },
+   {
+    "train": "40/59",
+    "cp": "FF",
+    "sched": 38640.0,
+    "sim": 39749.0,
+    "late": 1109.0,
+    "est": false
+   },
+   {
+    "train": "40/59",
+    "cp": "OTT",
+    "sched": 40080.0,
+    "sim": 40968.0,
+    "late": 888.0,
+    "est": false
+   },
+   {
+    "train": "52/55",
+    "cp": "FF",
+    "sched": 42120.0,
+    "sim": 42079.0,
+    "late": -41.0,
+    "est": false
+   },
+   {
+    "train": "52/55",
+    "cp": "BRK",
+    "sched": 45780.0,
+    "sim": 45517.0,
+    "late": -263.0,
+    "est": false
+   },
+   {
+    "train": "644",
+    "cp": "FF",
+    "sched": 48960.0,
+    "sim": 48808.0,
+    "late": -152.0,
+    "est": false
+   },
+   {
+    "train": "644",
+    "cp": "OTT",
+    "sched": 50340.0,
+    "sim": 50183.0,
+    "late": -157.0,
+    "est": false
+   },
+   {
+    "train": "40/59",
+    "cp": "FF",
+    "sched": 51600.0,
+    "sim": 51568.0,
+    "late": -32.0,
+    "est": false
+   },
+   {
+    "train": "40/59",
+    "cp": "SF",
+    "sched": 53400.0,
+    "sim": 53301.0,
+    "late": -99.0,
+    "est": false
+   },
+   {
+    "train": "40/59",
+    "cp": "BRK",
+    "sched": 55500.0,
+    "sim": 55881.0,
+    "late": 381.0,
+    "est": false
+   },
+   {
+    "train": "46",
+    "cp": "FF",
+    "sched": 56760.0,
+    "sim": 56519.0,
+    "late": -241.0,
+    "est": false
+   },
+   {
+    "train": "46",
+    "cp": "OTT",
+    "sched": 57960.0,
+    "sim": 57923.0,
+    "late": -37.0,
+    "est": false
+   },
+   {
+    "train": "54",
+    "cp": "SF",
+    "sched": 63060.0,
+    "sim": 63065.0,
+    "late": 5.0,
+    "est": false
+   },
+   {
+    "train": "54",
+    "cp": "FF",
+    "sched": 64680.0,
+    "sim": 64685.0,
+    "late": 5.0,
+    "est": false
+   },
+   {
+    "train": "54",
+    "cp": "OTT",
+    "sched": 65940.0,
+    "sim": 65848.0,
+    "late": -92.0,
+    "est": false
+   }
+  ]
+ }
+}

@@ -9,3 +9,4 @@
 | B physics | platform geometry per category and `baselines.json` | A stations | AVAILABLE |
 | B physics | confirmed Venture skirt height (H-003) | C rolling stock | OPEN |
 | D evidence | per-session parameter feeds | A, B, C | A available (`evidence_registry.json`); B, C not yet |
+| D demo | three.js (MIT), vendored in corridor_demo/vendor/three | corridor demo | AVAILABLE |

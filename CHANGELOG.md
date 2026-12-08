@@ -13,6 +13,17 @@
 - `geometry/train_position.py` and `viewer/js/train_position.js`: vehicles and bogies on the track from the physics
   position, every door's chainage, side and status against platform faces, stopping helpers; positioning data
   `viewer/data/<consist>.positioning.json`; example `stops.n6.json`; docs/TRAIN_POSITION.md.
+### Added — generic Ottawa station kit (FOUNDER APPROVED 2026-12-07, branch claude/stations-ottawa)
+- `generators/stations/` (pure-Python layout + Blender builder), `scripts/build_station_ottawa.py`, `scripts/render_station_ottawa.py`:
+  five tracks; one standard-level side platform and three low-level islands; underground walkway with a spiral ramp; stair heads and
+  elevators; generic canopies; massing of the glass-and-steel building with Vierendeel trusses on piers. Unbranded. GLB LOD0–2 (8,772 / 4,296 / 1,380 triangles).
+- `specifications/stations/via-rail.ottawa-station-generic.json` (+ `schemas/station-spec.schema.json`): layout facts sourced from one
+  article; every dimension ESTIMATED with its method; real lengths, heights, assignments and building dimensions BLOCKED.
+- Sources `wikipedia-ottawa-station`, `commons-ottawa-station-category`; photo list `references/ottawa-station/photos.json` (linked only).
+- Functional model `generators/stations/ottawa_function.py` + `scripts/build_station_function.py` → `functional.json` (routes, boarding step/gap vs the approved coach, berths); GLBs unchanged.
+- Operations sandbox `generators/stations/ottawa_ops.py` + `scripts/run_station_ops.py` (generic crossover ladder, interlocking, physics stop-at-berth, parked/waiting scenarios) and merged `claude/turnouts-signalling` and `claude/physics-advanced` into this branch.
+- `tests/stations/test_ottawa.py` (15 tests incl. platform-edge clearance against the approved coach). Notes: `docs/STATIONS_OTTAWA.md`.
+
 ### Added — TransitOps interface 4-6
 - Standard track segment GLB `track.standard-ballasted.straight-50m` and `specifications/track/standard_track_section.json`.
 - `TrainL1JS` options `gradient` as a function of chainage (per vehicle), `speedLimit`, `payload`; `withPayload`;
@@ -110,10 +121,15 @@
 - Browser viewer + L1 physics lab (three.js) with JS↔Python cross-check tests.
 - Experiments A (acceleration), B (braking), D (rail conditions), H (numerical convergence).
 
+## Track network and signalling (claude/turnouts-signalling, unreleased)
+- Added turnout and crossover geometry, track network graph, generic signalling package, turnout and signal models, docs/TRACK_AND_SIGNALLING.md.
+
+
 ## Advanced physics (claude/physics-advanced, unreleased)
 - Experiments E (curving, speed from cant, articulation, curve resistance bounds) and G (parametric duty cycles with sensitivity and seeded Monte Carlo).
 - Optional brake-pipe pressure model (L2), wheel slip/slide model, traction-motor thermal derating, with tests and Experiments M1-M3.
 - Browser L1 port: per-vehicle curve resistance, cross-checked on curved track; docs/PHYSICS.md with the calibration plan.
+
 
 
 ### Added — stations
@@ -133,3 +149,17 @@
 
 ## Track network and signalling (claude/turnouts-signalling, unreleased)
 - Added turnout and crossover geometry, track network graph, generic signalling package, turnout and signal models, docs/TRACK_AND_SIGNALLING.md.
+
+## Smiths Falls - Ottawa corridor (claude/corridor-ottawa, unreleased)
+- NRWN alignment importer (`corridor/georef.py`), connected network (`corridor/network.py`), autonomous multi-train engine (`corridor/engine.py`), scenarios, exporter, three.js demo (`corridor_demo/`), Ottawa rev2 (500 m provisional) and Smiths Falls / Fallowfield stations; docs/CORRIDOR_SIM.md, CORRIDOR_INTEGRATION.md, EXPANSION_UNION_SARNIA.md. Software-simulated only.
+- Intermediate block signals (assumed ~3 km), single-line direction lock, `follow` scenario; curved-track crossovers; Ottawa rebuilt on a curved ladder with a 3-track yard; double berthing.
+- Dwell model (passenger counts, level vs step boarding, assumed per-passenger times); timetable loader (`corridor/timetable.py`, no timetable shipped); `boarding` scenario.
+- Expansion phase 1: Smiths Falls - Brockville alignment from NRWN (`corridor/nrwn_segment.py`, `scripts/extract_nrwn_segment.py`), docs/EXPANSION_SMITHS_FALLS_BROCKVILLE.md.
+- VIA GTFS timetable: converter (`scripts/gtfs_to_corridor_timetable.py`), sourced weekday `via-2026-12-09` scenario; demo shows clock time for timetable runs.
+- Weekend timetable day: Sunday `via-2026-12-13` (14 trains).
+- Timetable runs: section speed caps fitted to VIA's schedule (`scripts/fit_section_speeds.py`, estimated); sets turn at Ottawa (assumed first-in-first-out pairing, 15 min minimum); Saturday `via-2026-12-12`; demo table of scheduled vs simulated arrivals.
+- Network extended to Brockville - Smiths Falls - Ottawa (default; old line via `build(line="smiths-falls-ottawa")`): Brockville model boundary, loop L0, Smiths Falls through station with an assumed passing track; timetables and section speeds redone for the whole line.
+- Brockville boundary has 3 tracks (founder).
+- Smiths Falls Sub passing sidings (founder) checked against NRWN mileposts and road crossings: L1 is Dwyer Hill; L2 (Richmond) kept as unconfirmed; Fallowfield and Smiths Falls East noted.
+- `scripts/natural_meets.py`: where opposing timetable trains would cross if neither waited (each train simulated alone; estimated).
+- Corridor demo view: illustrative sky and fields, train labels, status overlay, travel-direction follow camera, track diagram with passing places drawn as loops, time-distance train graph with VIA scheduled arrivals, coloured event list; site bundle refreshed.

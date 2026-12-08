@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "asset": "via-rail.ottawa-station-generic",
+  "policy": "Photographs are NOT stored in this repository; they are linked only. Authors and licences are as reported by the Wikimedia Commons category listing on 2026-12-07 and must be re-checked on each file page before any derivative (e.g. a comparison sheet) is published. The model was NOT scaled or measured from these photographs.",
+  "category": "https://commons.wikimedia.org/wiki/Category:Ottawa_Train_Station",
+  "photos": [
+    {"file": "File:Ottawa_train_station_2013_1.jpg", "author": "JustSomePics", "licence": "CC BY-SA 3.0", "shows": "platform", "use": "visual context only"},
+    {"file": "File:Ottawa_train_station_2013_2.jpg", "author": "JustSomePics", "licence": "CC BY-SA 3.0", "shows": "front entrance (exterior)", "use": "visual context only"},
+    {"file": "File:Ottawa_train_station_2013_3.jpg", "author": "JustSomePics", "licence": "CC BY-SA 3.0", "shows": "interior", "use": "not used"},
+    {"file": "File:Ottawa_train_station_2013_4.jpg", "author": "JustSomePics", "licence": "CC BY-SA 3.0", "shows": "interior", "use": "not used"},
+    {"file": "BLOCKED: exact Commons file name not recorded", "author": "Matti Blume (2017 photo)", "licence": "CC BY-SA 4.0", "shows": "not recorded", "use": "not used"},
+    {"file": "BLOCKED: exact Commons file name not recorded", "author": "David Wilson (2016 photo)", "licence": "CC BY 2.0", "shows": "not recorded", "use": "not used"}
+  ]
+}

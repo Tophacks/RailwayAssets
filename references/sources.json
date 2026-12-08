@@ -3,7 +3,7 @@
   "notes": "Every source was retrieved and read on the accessed date unless marked 'search_snippet_only'. Siemens documents are copyrighted; they are cited, not redistributed.",
   "sources": {
     "siemens-via-venture-datasheet-2024": {
-      "title": "Venture Trainsets — VIA Rail (data sheet)",
+      "title": "Venture Trainsets \u2014 VIA Rail (data sheet)",
       "publisher": "Siemens Mobility, Inc.",
       "year": 2024,
       "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:49168602-e72b-4c82-866f-6038a4f05411/VIA-Rail-Venture-Trainsets-Data-Sheet_original.pdf",
@@ -65,7 +65,7 @@
       ]
     },
     "siemens-charger-brochure": {
-      "title": "Charger — Diesel-Electric Passenger Locomotive (brochure)",
+      "title": "Charger \u2014 Diesel-Electric Passenger Locomotive (brochure)",
       "publisher": "Siemens Mobility, Inc.",
       "year": 2024,
       "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:1ddf8215-f5a2-4bf4-abd7-6d6118db7718/Charger-Brochure.pdf",
@@ -103,7 +103,7 @@
       ]
     },
     "railfans-ca-via-charger": {
-      "title": "VIA Rail Canada — Siemens SC-44 Charger roster page",
+      "title": "VIA Rail Canada \u2014 Siemens SC-44 Charger roster page",
       "publisher": "Railfans Canada",
       "url": "https://www.railfans.ca/via-rail-canada/engines/siemens-sc-44-charger",
       "type": "enthusiast_database",
@@ -123,14 +123,14 @@
       "accessed": "2026-12-06",
       "retrieval": "search_snippet_only",
       "key_facts": [
-        "Car weight 112,000 lb (50,802 kg) — car type unattributed",
+        "Car weight 112,000 lb (50,802 kg) \u2014 car type unattributed",
         "Cab ends of cab cars identical to locomotive cab sections (VIA)",
         "VIA cab car driving position accessed from passenger compartment; no separate crew doors",
         "Ontario Northland: three trainsets, each Charger + 3 Venture cars incl. one cab car"
       ]
     },
     "ontario-northland-venture-page": {
-      "title": "Siemens Venture Trainset — Northlander",
+      "title": "Siemens Venture Trainset \u2014 Northlander",
       "publisher": "Ontario Northland",
       "url": "https://ontarionorthland.ca/en/northlander/siemens-venture-trainset",
       "type": "operator",
@@ -141,7 +141,7 @@
       ]
     },
     "commons-scv42-category": {
-      "title": "Wikimedia Commons — Category:Siemens SCV-42 and Venture fixed trainsets of Via Rail",
+      "title": "Wikimedia Commons \u2014 Category:Siemens SCV-42 and Venture fixed trainsets of Via Rail",
       "url": "https://commons.wikimedia.org/wiki/Category:Siemens_SCV-42_and_Venture_fixed_trainsets_of_Via_Rail",
       "type": "photo_archive",
       "accessed": "2026-12-06",
@@ -171,7 +171,7 @@
       ]
     },
     "curtius-kniffler-1950": {
-      "title": "Neue Erkenntnisse über die Haftung zwischen Treibrad und Schiene",
+      "title": "Neue Erkenntnisse \u00fcber die Haftung zwischen Treibrad und Schiene",
       "publisher": "E. W. Curtius, A. Kniffler, Elektrische Bahnen 20",
       "year": 1950,
       "type": "journal",
@@ -187,18 +187,18 @@
       "type": "textbook",
       "retrieval": "literature_knowledge",
       "key_facts": [
-        "Röckl curve resistance",
-        "rotating mass allowances: locomotives 1.15–1.30, coaches 1.03–1.08"
+        "R\u00f6ckl curve resistance",
+        "rotating mass allowances: locomotives 1.15\u20131.30, coaches 1.03\u20131.08"
       ]
     },
     "olofsson-lewis-2006": {
-      "title": "Tribology of the wheel–rail contact (Handbook of Railway Vehicle Dynamics, ch. 5)",
+      "title": "Tribology of the wheel\u2013rail contact (Handbook of Railway Vehicle Dynamics, ch. 5)",
       "publisher": "U. Olofsson, R. Lewis, CRC Press",
       "year": 2006,
       "type": "book_chapter",
       "retrieval": "literature_knowledge",
       "key_facts": [
-        "Adhesion ranges: dry 0.4–0.5 (lab) / 0.25–0.35 field, wet 0.15–0.25, leaves < 0.1"
+        "Adhesion ranges: dry 0.4\u20130.5 (lab) / 0.25\u20130.35 field, wet 0.15\u20130.25, leaves < 0.1"
       ]
     },
     "aar-coupler-height": {
@@ -211,7 +211,7 @@
       ]
     },
     "standard-gauge": {
-      "title": "Standard gauge 1,435 mm (4 ft 8½ in) — AAR / CN / VIA track standards",
+      "title": "Standard gauge 1,435 mm (4 ft 8\u00bd in) \u2014 AAR / CN / VIA track standards",
       "type": "standard",
       "retrieval": "literature_knowledge",
       "key_facts": [
@@ -241,6 +241,33 @@
         "Siemens Venture coach mass 50.8 t per coach"
       ],
       "notes": "Founder-supplied value; consistent with the unattributed per-car figure on Wikipedia (50,802 kg). Not a manufacturer document."
+    },
+    "wikipedia-ottawa-station": {
+      "publisher": "Wikimedia Foundation",
+      "title": "Ottawa station (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Ottawa_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text_via_subagent",
+      "key_facts": [
+        "200 Tremblay Road, Ottawa; coordinates 45.41639, -75.65167; opened 31 July 1966",
+        "Five tracks: one standard-level side platform and three low-level island platforms",
+        "Platforms joined to the main building by an underground walkway, reached by a circular ramp, elevator or escalator; elevators added at the ramp and at tracks 3 and 4",
+        "International-style glass and steel building: exposed cantilevered Vierendeel trusses on massive concrete piers, non-loadbearing glass skin, powerful roofline",
+        "Architect John B. Parkin & Associates with a Montreal firm",
+        "NOT stated: platform lengths, platform heights (mm), number of storeys, building dimensions"
+      ]
+    },
+    "commons-ottawa-station-category": {
+      "publisher": "Wikimedia Foundation",
+      "title": "Wikimedia Commons - Category:Ottawa Train Station",
+      "url": "https://commons.wikimedia.org/wiki/Category:Ottawa_Train_Station",
+      "type": "photo_archive",
+      "accessed": "2026-12-07",
+      "retrieval": "listing_only",
+      "key_facts": [
+        "Freely licensed photographs; individual files recorded in references/ottawa-station/photos.json (linked, not committed). Only two exterior/platform shots found; others are interiors."
+      ]
     },
     "wikipedia-mpi-mpxpress": {
       "title": "MPI MPXpress (Wikipedia)",
@@ -782,6 +809,122 @@
         "Crossovers overlapping in an X are called a double crossover, a scissors crossover or scissors"
       ],
       "notes": "Terminology only; no dimensions taken from it."
+    },
+    "nrcan-nrwn-ontario-2.0": {
+      "title": "National Railway Network (NRWN) - Ontario v2.0",
+      "publisher": "Natural Resources Canada",
+      "year": 2017,
+      "url": "https://open.canada.ca/data/dataset/ac26807e-a1e8-49fa-87bf-451175a859b8",
+      "type": "dataset",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text",
+      "licence": "Open Government Licence - Canada",
+      "key_facts": [
+        "Centre-line track segments with TRACKCLASS (Main/Siding/Yard/Spur/Connecting/Crossover), NUMTRACKS, operator, subdivision",
+        "NUMTRACKS = 1 and SPEEDPASSE/SPEEDFREIT = -1 (unknown) on every corridor segment; Z coordinates all 0; GEOACCURA 10 m",
+        "STATION points exist for Smiths Falls, Fallowfield and Ottawa"
+      ],
+      "notes": "Downloaded from ftp.maps.canada.ca (NRWN_ON_2_0 shapefile). Derived corridor extract committed at references/corridor/nrwn_smiths_falls_ottawa.geojson with attribution."
+    },
+    "ontario-orwn": {
+      "title": "Ontario Railway Network (ORWN)",
+      "publisher": "Government of Ontario",
+      "year": 2024,
+      "url": "https://data.ontario.ca/dataset/ontario-railway-network-orwn",
+      "type": "dataset",
+      "accessed": "2026-12-07",
+      "retrieval": "partial",
+      "licence": "Open Government Licence - Ontario",
+      "key_facts": [
+        "Same data model as NRWN; only the dataset hub pages were reachable from this environment, no direct download endpoint verified"
+      ],
+      "notes": "NOT used for geometry yet. Open item: obtain via geohub.lio.gov.on.ca and compare with NRWN (see docs/CORRIDOR_DATA.md)."
+    },
+    "founder-ottawa-platform-length-estimate": {
+      "title": "Founder visual estimate of Ottawa station platform length (~500 m)",
+      "publisher": "RailwayAssets founder (provisional input)",
+      "year": 2026,
+      "url": "https://ottawaproject.wordpress.com/2010/03/29/greyhounded-out-of-downtown-ottawa/",
+      "type": "founder_estimate",
+      "accessed": "2026-12-07",
+      "retrieval": "partial",
+      "key_facts": [
+        "~500 m platform length estimated visually from aerial imagery on the linked page; not surveyed or verified; imagery predates later renovations; may differ per platform"
+      ],
+      "notes": "Provisional modelling value only. The elevated boarding platform is the first platform nearest the main building adjacent to Track 1 per founder; level boarding with any rolling stock is NOT assumed."
+    },
+    "wikipedia-smiths-falls-station": {
+      "title": "Smiths Falls railway station (Wikipedia)",
+      "publisher": "Wikimedia Foundation",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Smiths_Falls_railway_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text",
+      "key_facts": [
+        "VIA Rail station on the CP Smiths Falls/Belleville area; one side platform; coordinates 44.9125 N 76.0239 W (approx. from article: 44 54 45 N 76 01 26 W)"
+      ],
+      "notes": "Orientation only; no dimensions."
+    },
+    "wikipedia-fallowfield-station": {
+      "title": "Fallowfield railway station (Wikipedia)",
+      "publisher": "Wikimedia Foundation",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Fallowfield_railway_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text",
+      "key_facts": [
+        "VIA Rail station in Ottawa (Barrhaven); one low-level side platform and one island platform, two tracks; 45 17 57 N 75 44 12 W"
+      ],
+      "notes": "Orientation only; no dimensions."
+    },
+    "via-ottawa-accessible-milestone-2019": {
+      "publisher": "VIA Rail Canada",
+      "title": "Ottawa station: A milestone in accessible transportation (VIA Rail news, 2019-04-26)",
+      "url": "https://corpo.viarail.ca/en/news/ottawa-station-a-milestone-in-accessible-transportation",
+      "type": "operator news release",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text_via_subagent",
+      "key_facts": [
+        "C$15 million renovation unveiled; two elevators giving universal access to all platforms",
+        "Construction of a heated, tactile boarding platform with an access ramp, 'at level with the train door'",
+        "NOT stated: which track/platform, platform height, platform length, completion date"
+      ],
+      "notes": "Corroborates founder statement that the platform next to the main building (Track 1, Wikipedia: standard-level side platform) is level-boarding while the three island platforms are low-level (Wikipedia). Operator wording is not a measured height."
+    },
+    "founder-smiths-falls-sub-speed": {
+      "title": "Founder statement: Smiths Falls - Ottawa line reaches 160 km/h",
+      "publisher": "RailwayAssets founder (provisional input)",
+      "year": 2026,
+      "type": "founder_estimate",
+      "accessed": "2026-12-08",
+      "url": "https://otc-cta.gc.ca/eng/ruling/53-r-1991",
+      "retrieval": "partial",
+      "key_facts": [
+        "Founder: passenger trains reach 160 km/h on the line",
+        "Linked CTA Decision 53-R-1991 (dated) gives 60 mph maximum for FREIGHT on the Smiths Falls Subdivision branch line; no current passenger speed found"
+      ],
+      "notes": "Provisional modelling value; replace with the VIA/CN timetable track speeds when available. Where the 160 km/h applies along the line is not stated; modelled as the line maximum, with curve (sqrt(a R)) and station limits."
+    },
+    "via-rail-gtfs-2026-11": {
+      "title": "VIA Rail Canada GTFS schedule feed (viarail.zip)",
+      "publisher": "VIA Rail Canada",
+      "year": 2026,
+      "url": "https://www.viarail.ca/sites/all/files/gtfs/viarail.zip",
+      "type": "dataset",
+      "accessed": "2026-12-08",
+      "retrieval": "full_text",
+      "licence": "Open Government Licence - Canada v2 (as stated on https://viarail.ca/en/developer-resources according to search results; that page was not reachable from this session)",
+      "key_facts": [
+        "feed_info: start 2026-11-02, end 2027-03-03; HTTP Last-Modified 2026-11-20; sha256 495cf169e6061ed4c1d823ec0c0824938efe2f04d8732291aac7bf41e5e426c5",
+        "Stops OTTW (Ottawa), FALL (Fallowfield), SMTF (Smiths Falls) with scheduled arrival/departure times",
+        "Train 41 departs Ottawa 04:56 Mon-Sat (service from 2026-10-25)",
+        "Wednesday 2026-12-09: 15 trains between Ottawa and Smiths Falls/Fallowfield; 7 do not stop at Smiths Falls",
+        "Sunday 2026-12-13: 14 trains; 8 do not stop at Smiths Falls (no train 41; trains 43, 647 and 646 run)",
+        "Saturday 2026-12-12: 12 trains; 5 do not stop at Smiths Falls"
+      ],
+      "notes": "Raw feed not committed. Derived timetable committed at corridor/data/timetables/ with attribution (scripts/gtfs_to_corridor_timetable.py)."
     }
   }
 }

@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0
+     Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brockville – Ottawa autonomous corridor demo (RailwayAssets)</title>
+<meta name="description" content="Autonomous multi-train simulation of the Brockville – Smiths Falls – Ottawa corridor: 3D playback, network schematic and event timeline. Software-simulated; assumptions labelled.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the demo</a>
+<header><a href="../index.html">← NP / Projects</a><nav aria-label="Page"><a href="#demo">Demo</a><a href="#status">What is real</a></nav></header>
+<main id="main">
+<p class="eyebrow">Transit simulation / Rolling stock &amp; signalling / 2026</p>
+<h1>Brockville – Ottawa,<br>run by itself.</h1>
+<p class="lead">Venture trainsets run about 109 km from Brockville through Smiths Falls to Ottawa, meet at passing places and turn at Ottawa, with every movement authorised by an interlocking. This page replays a recorded software simulation in 3D.</p>
+<p class="intro-note">Geometry is estimated from NRWN centre-lines. Loops, track counts and signal blocks are assumed; the 160 km/h top speed is founder-provided. The via-2026-12-09/12/13 runs (Wednesday, Saturday, Sunday) use VIA's published GTFS schedule with speeds fitted to it; the other runs are test cases. Details are listed below the demo.</p>
+<section id="demo" class="stage" aria-label="Corridor simulation playback">
+  <div class="view">
+    <div id="scene"><div id="labels" aria-hidden="true"></div>
+      <div id="hud" aria-live="off"><span id="now-clock">0:00</span><span id="now-count"></span><span id="now-train"></span></div>
+    </div>
+    <div class="strip"><p class="strip-title">Line now <span>passing places drawn with their tracks · chips show train and km/h</span></p>
+      <canvas id="schematic" aria-label="Track diagram with train positions"></canvas></div>
+    <div class="strip"><p class="strip-title">Train graph <span>distance against time for the whole run · ○ VIA scheduled arrival · click or drag to jump</span></p>
+      <canvas id="graph" aria-label="Time-distance graph of all trains; click to jump in time"></canvas></div>
+  </div>
+  <aside id="panel">
+    <div class="row"><label for="scenario">Scenario</label><select id="scenario"></select></div>
+    <div class="row"><button id="play">Pause</button>
+      <label for="speed">Speed</label>
+      <select id="speed"><option>1</option><option>5</option><option selected>30</option><option>120</option><option>600</option></select>×</div>
+    <div class="row"><input id="time" type="range" min="0" max="1" step="1" value="0" aria-label="Time"><span id="clock">0:00</span></div>
+    <div class="row"><label for="camera">Camera</label>
+      <select id="camera"><option value="free">Free (orbit)</option><option value="follow" selected>Follow train</option><option value="trackside">Trackside (station)</option><option value="overhead">Overhead (station)</option></select></div>
+    <div class="row"><label for="train">Train</label><select id="train"></select></div>
+    <div class="row"><label for="station">Station</label><select id="station"></select></div>
+    <div class="row"><label for="evfilter">Events</label>
+      <select id="evfilter"><option value="ops">operations</option><option value="train">selected train</option><option value="all">all</option></select></div>
+    <div id="events" aria-label="Event timeline (click to jump)"></div>
+    <details><summary>Diagnostics</summary><pre id="diag"></pre></details>
+  </aside>
+</section>
+<section id="punctuality" class="panel-note" hidden>
+  <p class="label">Timetable vs simulation</p>
+  <p class="small">Arrival times: VIA's published schedule against this simulation. Negative = the model arrives early. "(est.)" marks Brockville times VIA does not publish because the train does not stop there; they are estimated. Differences come from the model (estimated speeds, assumed track use), not from VIA's operation.</p>
+  <div class="tablewrap"><table id="punct"><thead><tr><th>Train</th><th>Stop</th><th>Scheduled</th><th>Simulated</th><th>Difference</th></tr></thead><tbody></tbody></table></div>
+</section>
+<section id="status" class="panel-note">
+  <p class="label">What is real, and what is not</p>
+  <ul>
+    <li><b>Sourced:</b> track centre-lines (NRWN Ontario v2.0, ±10 m).</li>
+    <li><b>Illustrative only:</b> the sky and the patchwork of fields in the 3D view (no terrain or land-use data is used).</li>
+    <li><b>Estimated:</b> station positions and platform lengths (Ottawa 500 m is a visual estimate; the platform next to the building is level-boarding, the other three are low-level).</li>
+    <li><b>Founder-provided:</b> 160 km/h top speed; Ottawa yard of 3 tracks; 3 tracks at Brockville; passing sidings at Dwyer Hill, Fallowfield and Smiths Falls East.</li>
+    <li><b>Assumed:</b> siding lengths and crossover positions; the Richmond loop and Loop 0 (NRWN sidings, unconfirmed); the Smiths Falls layout; the Brockville model boundary sits about 2 km north of the station; block signals every ~3 km, aspects, which set turns into which train at Ottawa. <b>Unknown:</b> elevation, real speed limits, platform tracks, passenger counts.</li>
+    <li><b>Sourced timetable:</b> VIA Rail GTFS (Open Government Licence – Canada); scheduled times only, not actual running.</li>
+  </ul>
+  <p class="small">RailwayAssets by Tophacks, CC BY-NC-SA 4.0; commercial use needs a separate licence. three.js (MIT).</p>
+</section>
+</main>
+<div id="fail" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

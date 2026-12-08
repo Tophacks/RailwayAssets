@@ -82,6 +82,23 @@ Their renders were inspected by the generating agent and compared side-by-side w
   therefore settled. With these masses the set is ~374 t, so the 524.9 t data-sheet figure stays unexplained (it may
   include payload, fuel or another basis); it is recorded here but not used.
 
+## Stations — generic Ottawa station (tests/stations)
+| check | method | status |
+|---|---|---|
+| Spec provenance: every value sourced / estimated (with method) / blocked; sources exist | schema + test | verified |
+| BLOCKED values cannot be read as inputs | test | verified |
+| 5 tracks; 1 standard-level side + 3 low-level islands; tracks 3 and 4 have elevators | layout test | verified |
+| Platform edge clears the approved Venture coach at every platform height (tangent, R = 300 m inside), margin ≥ 0.05 m | `geometry/clearance.platform_extent` on the coach GLB | GENERATED (kinematic check; not a gauge standard) |
+| Canopy underside ≥ Venture height 4.268 m + 0.3 m; modelled platform ≥ six-unit set length | arithmetic on sourced vehicle values | verified |
+| Spiral ramp: path length × gradient = drop; exits on the walkway axis | closed form | verified |
+| Mesh dimension checks, metadata schema, GLB validity, LOD monotonic, digests | built assets | pass |
+| Resemblance to the real station | none attempted: not measured from photos; dimensions ESTIMATED | NOT VALIDATED |
+| Functional model: graph connectivity, ramp edge = layout path length, step-free routes avoid stairs, boarding step/gap vs coach, berth fit | tests/stations/test_ottawa_function.py | verified (arithmetic on ESTIMATED inputs; not validated against real flows) |
+
+## Turnouts, network and signalling (tests/geometry/test_turnouts.py, tests/signalling) — GENERATED
+Closed-form and drawing-table checks only (frog angle to 5″; spread tables No. 8 0.15″, No. 15 0.024″, No. 20 3.7″ with a recorded source discrepancy); interlocking route-conflict cases; GLB structure. No empirical validation.
+
+
 ## Advanced physics (branch claude/physics-advanced; tests/physics, tests/viewer) — MATHEMATICALLY VERIFIED / GENERATED
 | check | method | tolerance | status |
 |---|---|---|---|
@@ -94,6 +111,8 @@ Their renders were inspected by the generating agent and compared side-by-side w
 | JS L1 port on curved track (4 scenarios on tracks.json ovals) | trace comparison | 1e-6 m/s, 1e-5 m, curve force 1e-9 rel | verified |
 Experiments E, G, M1-M3 are model outputs with ESTIMATED parameters (cant deficiency, duty cycles, brake-pipe, creep and thermal
 constants are scenario or estimated values). **Nothing in this block is empirically validated**; no regulatory cant limit has been sourced.
+
+| Operations sandbox: network consistent, ladder west of platforms, interlocking conflicts, stops within the berth margin, parked sets remove platform faces, queue release after a platform clears, determinism | tests/stations/test_ottawa_ops.py | verified (logic on a generic layout with ESTIMATED speeds; not validated against real operations) |
 
 
 ## GO Transit discrepancies (go-rolling-stock; detail in docs/GO_TRANSIT.md)
@@ -125,3 +144,5 @@ Closed-form and drawing-table checks only (frog angle to 5″; spread tables No.
 | BiLevel doors variant | doorway and panel nodes at every LOD, base nodes kept, contract vs spec, JS panel animation = Python (tests/assets/test_bilevel_doors.py); base exports byte-identical | software validated; door positions ESTIMATED from a photograph, kinematics ASSUMED — not empirically validated |
 | Train position system | vehicle centres/ends/yaw and door chainages exact on straight track, door stops exact on R 300, throat route = platform track, offsets = physics, JS = Python (tests/geometry/test_train_position.py) | software validated; mathematically verified for the cases tested; not empirically validated |
 | Browser physics profiles and payload | JS = Python with grade profile, curve, speed limits, payload, cab-car leading (tests/viewer/test_js_profile_payload.py) | software validated; not empirically validated |
+| Corridor alignment fit | p95 deviation 1.4 m, max 7.2 m vs NRWN centre-line (tests/corridor) | software validated; NRWN ±10 m, no ORWN comparison |
+| Corridor simulation | no edge overlaps, stops within 3 m, meets at loops, fleet staging (tests/corridor, experiments/results/corridor_sim.md) | software simulated; not compared with real operations; browser demo smoke-tested in headless Chromium only |
