@@ -35,7 +35,9 @@
    ],
    "board": 60,
    "alight": 40,
-   "consist": "go-transit.mp40-bilevel-10"
+   "consist": "go-transit.mp40-bilevel-10",
+   "front_x": 153.5,
+   "heading": 1
   }
  ],
  "track_changes": []

@@ -63,6 +63,16 @@ terminal stands in), Brockville (no station model), the single generic platform 
 Collisions and crowding (people pass through each other), elevator capacity, fare gates and ticket purchase, people
 giving up, boarding aids for wheelchairs, staff on platforms.
 
+## 3D assets (AWAITING VISUAL REVIEW)
+| Asset | Files | Notes |
+|---|---|---|
+| Simple people: `person.generic`, `-suitcase`, `-backpack`, `person.staff` | `exports/glb/people/`, `assets/people/<id>/metadata.json`, `generators/people/person.py`, `scripts/build_people.py` | low-poly, unbranded, 1.75 m body (assumed proportions); nodes `P_root`, `P_torso`, `P_head`, `P_leg_L/R`, `P_arm_L/R` (+ `P_case`); one `walk` clip (1.1 s gait cycle drawn for 1.2 m/s); tintable materials `person_top/bottom/skin/hair`; staff wear a plain hi-vis vest, no logo or text |
+| Station equipment: departure board, platform display, PA speaker, staff post, wayfinding sign | `exports/glb/equipment/`, `assets/equipment/<id>/metadata.json`, `generators/infrastructure/station_equipment.py` | screens and sign panels blank with UVs (`EQ_screen*`, `EQ_panel*`) for live text; dimensions assumed |
+| Station surroundings for all 20 stations | `exports/glb/surroundings/<station>.glb`, index `passengers/data/surroundings.json`, `generators/infrastructure/station_surroundings.py`, `scripts/build_station_surroundings.py` | entrance plaza, concourse shelter, drop-off driveway, parking with stall markings and lights, street, sidewalks, trees, benches, bins, bike racks, bollards, platform benches, and every information device of the walking network (nodes named by device id). In the walking-network frame. Brampton has no added parking (its model has its own); the terminal gets a plaza and street across the buffer-stop end. Generic and assumed: no site plan, map or photograph used |
+
+Review renders: `renders/people/`, `renders/station-equipment/`, `renders/station-surroundings/<station>/` (Bramalea,
+the terminal, Fallowfield), with passengers placed from a simulation snapshot and the example consist at the platform.
+
 ## Viewer
 `viewer/passengers.html` (linked from the main viewer; serve the repository root with `python3 -m http.server` and open
 `/viewer/passengers.html`). Pick a station, seed and passengers per train. People are simple unbranded figures
@@ -70,7 +80,8 @@ giving up, boarding aids for wheelchairs, staff on platforms.
 each shows what they are doing. The departure board and platform displays show the live departures; trains appear at the
 platform while stopped and their doors light up when open; walking routes are drawn as lines (orange stairs, blue
 elevators, green ramps). Corridor stations are drawn in their CP window frame, straightened; their station models are
-placed with `station_model` (within 0.25 m at Smiths Falls and 1.6 m at Ottawa of the corridor placement, because of the
+placed with `station_model`. With "Station model" ticked the page also loads the surroundings GLB (equipment
+included) and draws the live departures on its screens; otherwise simple placeholders are drawn (within 0.25 m at Smiths Falls and 1.6 m at Ottawa of the corridor placement, because of the
 curve). The page has not been looked at in a browser by the author: it was syntax-checked and its data files are tested.
 
 `viewer/js/passengers.js` is a line-by-line port of `passengers/sim.py`; `tests/passengers/test_js_passengers.py` runs

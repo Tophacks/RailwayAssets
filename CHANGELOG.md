@@ -7,6 +7,9 @@
   `scripts/export_passengers.py`, `passengers/data/`, `tests/passengers`, docs/PASSENGERS.md. Behaviour values assumed.
 - `viewer/js/passengers.js` (JS port, identical events to Python), `viewer/passengers.html` + `passengers_view.js`
   (instanced simple people, live departure board and platform displays, trains with lit doors, walking routes).
+- Simple people GLBs (4 variants, `walk` clip), station equipment GLBs (5), generic surroundings GLBs for all 20
+  stations; `generators/people/`, `station_equipment.py`, `station_surroundings.py`, build and render scripts; review
+  renders in `renders/people/`, `renders/station-equipment/`, `renders/station-surroundings/`. AWAITING VISUAL REVIEW.
 ### Added — corridor data for TransitOps
 - Merged `claude/corridor-ottawa` (no paths moved). `corridor/transitops.py`, `scripts/export_corridor_transitops.py`,
   `corridor/data/transitops/` (per-track geometry, routes with switch positions, platform faces, station placement and

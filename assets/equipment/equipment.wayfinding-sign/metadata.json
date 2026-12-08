@@ -1,0 +1,31 @@
+{
+  "schema_version": "1",
+  "asset_id": "equipment.wayfinding-sign",
+  "category": "station-equipment",
+  "status": "AWAITING VISUAL REVIEW",
+  "status_note": "Generic and unbranded; blank screens/panels with UVs for live text. Dimensions ASSUMED.",
+  "dimensions": {
+    "panel": [
+      1.5,
+      0.42
+    ],
+    "centre_z": 2.5
+  },
+  "nodes": [
+    "EQ_housing",
+    "EQ_panel",
+    "EQ_panel_back",
+    "EQ_root"
+  ],
+  "frame": "origin on the ground under the device; screens and sign faces look along +X (glTF +X)",
+  "triangles": 52,
+  "glb": {
+    "file": "exports/glb/equipment/equipment.wayfinding-sign.glb",
+    "bytes": 6820,
+    "content_digest": "b55df081e22d93ff0ce01ab7fa8eea81206a57dac3a58468863f568204f155e6",
+    "nodes": 4,
+    "meshes": 3
+  },
+  "build_script": "scripts/build_station_surroundings.py",
+  "review": "renders/station-equipment/"
+}

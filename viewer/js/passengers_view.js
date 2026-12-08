@@ -115,7 +115,7 @@ function faceYaw(a) {
 
 // ------------------------------------------------------------------ station drawing
 let nav = null, scenario = null, params = null, sim = null, world = null, staffFigs = [], boardTex = null, pidTex = [], trainGroups = [];
-let playing = true, followId = null, lastBoard = -1;
+let playing = true, followId = null, lastBoard = -1, texById = new Map();
 
 function canvasTex(w, h) {
   const c = document.createElement("canvas"); c.width = w; c.height = h;
@@ -170,32 +170,35 @@ async function buildStation(id) {
     const t = box(4, 2.7, 3.4, mat(0x8d8a84, { transparent: true, opacity: 0.35 })); t.position.copy(V(n.x, n.y, n.z + 1.35)); world.add(t);
   }
   const c = nodes.get("concourse"), en = nodes.get("entrance");
-  const hall = box(24, 0.1, 14, mat(0xd8d2c4)); hall.position.copy(V(c.x, c.y, 0.0)); world.add(hall);
-  const door = box(3, 2.4, 0.3, mat(0x334455)); door.position.copy(V(en.x, en.y, 1.2)); world.add(door);
+  // placeholders, hidden when the generic surroundings + equipment GLB loads (exports/glb/surroundings/<id>.glb)
+  const ph = new THREE.Group(); world.add(ph);
+  texById = new Map();
+  const hall = box(24, 0.1, 14, mat(0xd8d2c4)); hall.position.copy(V(c.x, c.y, 0.0)); ph.add(hall);
+  const door = box(3, 2.4, 0.3, mat(0x334455)); door.position.copy(V(en.x, en.y, 1.2)); ph.add(door);
   // information equipment
   const dark = mat(0x1d232b), pole = mat(0x30343a, { metalness: 0.5 });
   for (const d of nav.devices) {
     if (d.kind === "departure_board") {
-      boardTex = canvasTex(640, 300);
+      boardTex = canvasTex(640, 300); texById.set(d.id, boardTex);
       const m = box(3.2, 1.5, 0.12, dark);
       m.material = [dark, dark, dark, dark, new THREE.MeshBasicMaterial({ map: boardTex.t, toneMapped: false }), dark];
-      m.position.copy(V(d.x, d.y, d.z)); world.add(m);
-      const p = box(0.12, d.z, 0.12, pole); p.position.copy(V(d.x, d.y + 0.15, d.z / 2)); world.add(p);
+      m.position.copy(V(d.x, d.y, d.z)); ph.add(m);
+      const p = box(0.12, d.z, 0.12, pole); p.position.copy(V(d.x, d.y + 0.15, d.z / 2)); ph.add(p);
     } else if (d.kind === "platform_display") {
       const tx = canvasTex(320, 110);
-      pidTex.push({ tex: tx, dev: d });
+      pidTex.push({ tex: tx, dev: d }); texById.set(d.id, tx);
       const m = box(1.4, 0.5, 0.1, dark);
       m.material = [dark, dark, dark, dark, new THREE.MeshBasicMaterial({ map: tx.t, toneMapped: false }), dark];
-      m.position.copy(V(d.x, d.y, d.z)); m.rotation.y = Math.PI / 2; world.add(m);
-      const p = box(0.08, 2.4, 0.08, pole); p.position.copy(V(d.x, d.y, d.z - 1.4)); world.add(p);
+      m.position.copy(V(d.x, d.y, d.z)); m.rotation.y = Math.PI / 2; ph.add(m);
+      const p = box(0.08, 2.4, 0.08, pole); p.position.copy(V(d.x, d.y, d.z - 1.4)); ph.add(p);
     } else if (d.kind === "pa_speaker") {
       const m = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.35, 10, 1, true), mat(0xdddddd, { side: THREE.DoubleSide }));
-      m.position.copy(V(d.x, d.y, d.z)); m.rotation.z = Math.PI / 2; m.userData.speaker = true; world.add(m);
-      const p = box(0.06, 3.2, 0.06, pole); p.position.copy(V(d.x, d.y, d.z - 1.6)); world.add(p);
+      m.position.copy(V(d.x, d.y, d.z)); m.rotation.z = Math.PI / 2; m.userData.speaker = true; ph.add(m);
+      const p = box(0.06, 3.2, 0.06, pole); p.position.copy(V(d.x, d.y, d.z - 1.6)); ph.add(p);
     } else if (d.kind === "wayfinding_sign") {
-      const m = box(1.6, 0.45, 0.08, mat(0x24303c)); m.position.copy(V(d.x, d.y, d.z)); world.add(m);
+      const m = box(1.6, 0.45, 0.08, mat(0x24303c)); m.position.copy(V(d.x, d.y, d.z)); ph.add(m);
     } else if (d.kind === "staff_post") {
-      const desk = box(1.8, 1.05, 0.7, mat(0x6d5a44)); desk.position.copy(V(d.x, d.y, 0.52)); world.add(desk);
+      const desk = box(1.8, 1.05, 0.7, mat(0x6d5a44)); desk.position.copy(V(d.x, d.y, 0.52)); ph.add(desk);
       staffFigs.push({ staff: true, x: d.x, y: d.y + 0.7, z: 0, look: { h: 1.75, top: 0xc8ff00, bottom: 0x1c2433, skin: SKIN[1], yaw: -Math.PI / 2, phase: 0 } });
     }
   }
@@ -211,7 +214,7 @@ async function buildStation(id) {
     g.position.z = -ty;
     trainGroups.push(g);
   }
-  if ($("glb").checked) await loadStationModel(id);
+  if ($("glb").checked) { await loadStationModel(id); await loadSurroundings(id, ph); }
   const cx = 0.5 * (Math.min(...xs) + Math.max(...xs)), cy = 0.5 * (Math.min(...nav.platforms.map((p) => p.y_lo)) + c.y);
   controls.target.copy(V(cx, cy, 0)); camera.position.copy(V(cx - 60, cy - 90, 70));
   $("stinfo").textContent = `${nav.name}. ${nav.platforms.length} platforms, ${nav.tracks.length} tracks, ${nav.devices.length} devices. ` +
@@ -235,6 +238,22 @@ async function loadStationModel(id) {
     }
     world.add(g);
   } catch (e) { $("stinfo").textContent += ` Station model not loaded (${e.message}).`; }
+}
+
+async function loadSurroundings(id, ph) {
+  try {
+    const g = (await loader.loadAsync(`${ROOT}/exports/glb/surroundings/${id}.glb`)).scene;
+    world.add(g);
+    ph.visible = false;
+    // live text on the equipment screens: nodes named "<device id>/EQ_screen*" (sanitised by GLTFLoader)
+    const san = (n) => THREE.PropertyBinding.sanitizeNodeName(n);
+    const byName = new Map();
+    for (const [dev, tx] of texById) for (const sfx of ["", "_back", "_front"]) byName.set(san(`${dev}/EQ_screen${sfx}`), tx);
+    g.traverse((o) => {
+      const tx = o.isMesh ? byName.get(o.name) : null;
+      if (tx) o.material = new THREE.MeshBasicMaterial({ map: tx.t, toneMapped: false });
+    });
+  } catch (e) { $("stinfo").textContent += ` Surroundings not loaded (${e.message}).`; }
 }
 
 function restart() {

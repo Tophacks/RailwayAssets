@@ -1,0 +1,33 @@
+{
+  "schema_version": "1",
+  "asset_id": "equipment.departure-board",
+  "category": "station-equipment",
+  "status": "AWAITING VISUAL REVIEW",
+  "status_note": "Generic and unbranded; blank screens/panels with UVs for live text. Dimensions ASSUMED.",
+  "dimensions": {
+    "screen": [
+      2.4,
+      1.35
+    ],
+    "screen_bottom": 1.9,
+    "post_h": 3.45,
+    "depth": 0.16
+  },
+  "nodes": [
+    "EQ_housing",
+    "EQ_root",
+    "EQ_screen",
+    "EQ_screen_back"
+  ],
+  "frame": "origin on the ground under the device; screens and sign faces look along +X (glTF +X)",
+  "triangles": 160,
+  "glb": {
+    "file": "exports/glb/equipment/equipment.departure-board.glb",
+    "bytes": 13956,
+    "content_digest": "87a0eea47590feb1040f792ba60ff1e2cb5d2a4435de37ae0100073b9e534c6d",
+    "nodes": 4,
+    "meshes": 3
+  },
+  "build_script": "scripts/build_station_surroundings.py",
+  "review": "renders/station-equipment/"
+}

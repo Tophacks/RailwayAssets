@@ -1,0 +1,28 @@
+{
+  "schema_version": "1",
+  "asset_id": "equipment.pa-speaker",
+  "category": "station-equipment",
+  "status": "AWAITING VISUAL REVIEW",
+  "status_note": "Generic and unbranded; blank screens/panels with UVs for live text. Dimensions ASSUMED.",
+  "dimensions": {
+    "pole_h": 3.6,
+    "horn_len": 0.42,
+    "horn_r": 0.17,
+    "tilt_deg": 15.0
+  },
+  "nodes": [
+    "EQ_root",
+    "EQ_speaker"
+  ],
+  "frame": "origin on the ground under the device; screens and sign faces look along +X (glTF +X)",
+  "triangles": 164,
+  "glb": {
+    "file": "exports/glb/equipment/equipment.pa-speaker.glb",
+    "bytes": 11888,
+    "content_digest": "dde591a1f7898f8d5a2f01e1432d69082d579cce154a63919ced5ee8f6c13de1",
+    "nodes": 2,
+    "meshes": 1
+  },
+  "build_script": "scripts/build_station_surroundings.py",
+  "review": "renders/station-equipment/"
+}

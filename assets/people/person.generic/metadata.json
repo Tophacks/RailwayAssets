@@ -1,0 +1,78 @@
+{
+  "schema_version": "1",
+  "asset_id": "person.generic",
+  "name": "Simple person (generic)",
+  "category": "person",
+  "status": "AWAITING VISUAL REVIEW",
+  "status_note": "Generic, unbranded, low-poly figure; proportions ASSUMED (no anthropometric source). Not a likeness of anyone.",
+  "contract": "railwayassets.person/1.0.0",
+  "nodes": [
+    "P_arm_L",
+    "P_arm_R",
+    "P_head",
+    "P_leg_L",
+    "P_leg_R",
+    "P_root",
+    "P_torso"
+  ],
+  "animations": [
+    "walk"
+  ],
+  "walk_cycle_s": 1.1,
+  "walk_speed": 1.2,
+  "frames": 26,
+  "fps": 24,
+  "tintable_materials": [
+    "person_top",
+    "person_bottom",
+    "person_skin",
+    "person_hair"
+  ],
+  "height_m": 1.75,
+  "proportions": {
+    "height": 1.75,
+    "hip_z": 0.9,
+    "hip_half": 0.1,
+    "shoulder_z": 1.44,
+    "shoulder_half": 0.2,
+    "leg": 0.86,
+    "arm": 0.62,
+    "head_r": 0.105,
+    "neck": 0.07,
+    "torso_depth": 0.22
+  },
+  "glb": {
+    "file": "exports/glb/people/person.generic.glb",
+    "bytes": 90472,
+    "content_digest": "c58c2da38d56f4af3f9a19be788167e91511f4d3d8d71b26c90eebedd79876d3",
+    "triangles": 1508,
+    "objects": 6,
+    "per_object_triangles": {
+      "P_arm_L": 164,
+      "P_arm_R": 164,
+      "P_head": 616,
+      "P_leg_L": 152,
+      "P_leg_R": 152,
+      "P_torso": 260
+    },
+    "materials": [
+      "person_bottom",
+      "person_hair",
+      "person_shoes",
+      "person_skin",
+      "person_top"
+    ],
+    "bbox_min": [
+      -0.1185,
+      -0.3,
+      0.04
+    ],
+    "bbox_max": [
+      0.18,
+      0.3,
+      1.754
+    ]
+  },
+  "build_script": "scripts/build_people.py",
+  "review": "renders/people/"
+}

@@ -694,7 +694,7 @@ def example_scenario(nav: dict, seed: int = 7, board: int = 60, alight: int = 40
             doors = [x for x in train_doors(pos, front) if P["x0"] <= x <= P["x1"]]
             k = len(trains)
             trains.append(dict(id=f"train{k + 1}", track=f["track"], arrive_s=t0 + 240.0 * k, depart_s=t0 + 240.0 * k + 120.0,
-                               doors=doors, board=board, alight=alight, consist=consist))
+                               doors=doors, board=board, alight=alight, consist=consist, front_x=front, heading=1))
     sc = dict(schema=SCHEMA_SCENARIO, id=f"{nav['id']}.example", station=nav["id"], seed=seed,
               status="assumed", note="Illustrative demand for testing; not ridership data.", trains=trains, track_changes=[])
     if len(trains) >= 2:

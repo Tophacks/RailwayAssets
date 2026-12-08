@@ -1,0 +1,8 @@
+{
+ "station": "corridor.FF",
+ "t": 933.5,
+ "people_drawn": 128,
+ "train": "train1",
+ "track": 2,
+ "note": "Passenger positions from passengers/sim.py on the example scenario (assumed demand)."
+}

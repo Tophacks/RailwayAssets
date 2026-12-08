@@ -1,0 +1,32 @@
+{
+  "schema_version": "1",
+  "asset_id": "equipment.platform-display",
+  "category": "station-equipment",
+  "status": "AWAITING VISUAL REVIEW",
+  "status_note": "Generic and unbranded; blank screens/panels with UVs for live text. Dimensions ASSUMED.",
+  "dimensions": {
+    "screen": [
+      1.2,
+      0.36
+    ],
+    "centre_z": 2.7,
+    "post_h": 3.0
+  },
+  "nodes": [
+    "EQ_housing",
+    "EQ_root",
+    "EQ_screen_back",
+    "EQ_screen_front"
+  ],
+  "frame": "origin on the ground under the device; screens and sign faces look along +X (glTF +X)",
+  "triangles": 156,
+  "glb": {
+    "file": "exports/glb/equipment/equipment.platform-display.glb",
+    "bytes": 12548,
+    "content_digest": "0361f6170e93bd996f39169959afb90fbdaf29769e23a34126360cf7086e1aec",
+    "nodes": 4,
+    "meshes": 3
+  },
+  "build_script": "scripts/build_station_surroundings.py",
+  "review": "renders/station-equipment/"
+}

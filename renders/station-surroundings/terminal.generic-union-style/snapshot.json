@@ -1,0 +1,8 @@
+{
+ "station": "terminal.generic-union-style",
+ "t": 933.5,
+ "people_drawn": 161,
+ "train": "train1",
+ "track": 2,
+ "note": "Passenger positions from passengers/sim.py on the example scenario (assumed demand)."
+}
