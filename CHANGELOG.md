@@ -1,6 +1,10 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
+### Added — train position system
+- `geometry/train_position.py` and `viewer/js/train_position.js`: vehicles and bogies on the track from the physics
+  position, every door's chainage, side and status against platform faces, stopping helpers; positioning data
+  `viewer/data/<consist>.positioning.json`; example `stops.n6.json`; docs/TRAIN_POSITION.md.
 ### Added — TransitOps interface 4-6
 - Standard track segment GLB `track.standard-ballasted.straight-50m` and `specifications/track/standard_track_section.json`.
 - `TrainL1JS` options `gradient` as a function of chainage (per vehicle), `speedLimit`, `payload`; `withPayload`;

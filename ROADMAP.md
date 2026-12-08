@@ -75,3 +75,4 @@ Coordination documents: SESSION_OWNERSHIP.md, HANDOFFS.md, OPEN_ISSUES.md, ENGIN
 | 5. Browser physics: per-vehicle chainage gradient, speed-limit lookup, per-vehicle payload | done; software validated (JS = Python) |
 | 6a. Lab data for the cab-car-leading Venture consist | done; software validated |
 | 6b. Georeferenced alignment export (lat/lon, curvature, elevation) | BLOCKED: no corridor dataset; format proposed in docs/TRANSITOPS_INTERFACE.md |
+| 7. Train position system: vehicles, bogies and doors on the track, door status against platform faces, stopping positions (docs/TRAIN_POSITION.md) | GENERATED; software validated |

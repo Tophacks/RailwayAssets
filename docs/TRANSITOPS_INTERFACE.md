@@ -148,3 +148,9 @@ additive JSON keys. Validation labels: *mathematically verified* (closed-form ch
   added for the new station specs), and the registry, roadmap, validation and changelog documents.
 * New schema/contract versions: doors contract 1.0.0, platform-asset 1.0.0, terminal-spec 1.0.0, terminal-layout 1.0.0,
   turnout-alignments 1.0.0, track-routes 1.0.0, diverging-speed-spec 1.0.0, track-section-spec 1.0.0.
+
+## 7. Train position system
+See docs/TRAIN_POSITION.md. New files: `geometry/train_position.py`, `viewer/js/train_position.js`,
+`viewer/data/via-rail.venture-standard-6{,-cab-leading}.positioning.json` (schema `railwayassets.train-positioning/1.0.0`),
+`scripts/export_train_positioning.py`, example `assets/stations/terminal.generic-union-style/stops.n6.json`
+(`railwayassets.train-stops-example/1.0.0`). No existing file's behaviour changed. Software validated.
