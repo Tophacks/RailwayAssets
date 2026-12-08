@@ -24,7 +24,7 @@ Control points (CPs) own a section each. A train asks for a *hop*: a route from 
 | Centre-line geometry (65.7 km) | SOURCED NRWN Ontario v2.0 (2016/17, ±10 m); fit p95 deviation 1.4 m, max 7.2 m |
 | Station positions on the line | ESTIMATED from NRWN station points / Wikipedia coordinates |
 | Number of tracks, loops, loop lengths and positions (loops at NRWN siding attach points ≈ 22.4 and 35.9 km) | ASSUMED – NRWN classification only, not verified track layout |
-| Line speed 100 km/h, curve cap √(0.8 R), diverging 25 km/h, station 40 km/h | ASSUMED / ESTIMATED; real speed restrictions BLOCKED |
+| Line top speed 160 km/h (founder; unverified), curve cap √(0.8 R) (assumed), diverging 25 km/h, station 40 km/h (estimated) | real speed restrictions BLOCKED |
 | Elevation / gradient | BLOCKED (NRWN Z = 0); flat assumed |
 | Ottawa platform length 500 m | ESTIMATED – founder visual estimate, unsurveyed, imagery predates renovations, per-platform lengths may differ; elevated platform is next to Track 1, others low-level; level boarding NOT assumed |
 | Ottawa tracks east of the NRWN end | ASSUMED straight extension of 1.1 km |
