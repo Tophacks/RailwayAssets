@@ -22,3 +22,6 @@ Boarding/dwell models (hook: `doors_open` / `boarding_window` events), delay pro
 ## 5. Update (2026-12): timetable hand-over, dwell, blocks
 * Timetable input: `corridor.timetable.load(path_or_dict)` → `Scenario` (`corridor-timetable/0.1`, format in the module docstring). `Call` gained `board`, `alight`, `arr_t`, `dep_t`; arrival rows gained `boarding` and `late_s`.
 * Implemented since section 4 was written: a dwell model (assumed per-passenger times), double berthing, intermediate block signals (assumed ~3 km). Level boarding is now modelled for Ottawa track 1 only (founder statement plus VIA 2019).
+
+## 6. Per-track data for TransitOps (2026-12-08)
+Per-track geometry, routes, platform faces, station placement and block signals: `corridor/data/transitops/`, described in docs/TRANSITOPS_INTERFACE.md section 8.

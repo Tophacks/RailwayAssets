@@ -162,3 +162,133 @@ See docs/TRAIN_POSITION.md. New files: `geometry/train_position.py`, `viewer/js/
 `viewer/data/via-rail.venture-standard-6{,-cab-leading}.positioning.json` (schema `railwayassets.train-positioning/1.0.0`),
 `scripts/export_train_positioning.py`, example `assets/stations/terminal.generic-union-style/stops.n6.json`
 (`railwayassets.train-stops-example/1.0.0`). No existing file's behaviour changed. Software validated.
+
+## 8. Corridor (Brockville – Ottawa): one pin, station placement, per-track geometry, signals
+Everything below is an illustrative model: NRWN centre-lines with ASSUMED control-point (CP) layouts and generic
+station models. None of it describes VIA Rail's (or any railway's) actual track, signalling or operations. Values are
+labelled sourced / estimated / assumed in the data files; no TransitOps file was modified.
+
+### 8.1 One commit for both channels (request 1: done)
+`claude/corridor-ottawa` @ 5ac95d6 was **merged** into `claude/v0.1-engineering-foundation` (merge commit b9f45cf;
+the data in 8.3–8.5 is in the following commit). Both histories are kept; the only conflicts were append-only entries
+in CHANGELOG.md and ROADMAP.md (both sides kept). **No path moved.** The corridor files TransitOps imports are
+byte-identical to 5ac95d6:
+`corridor_demo/data/geometry.json`, `corridor/data/section_speeds.json`, `corridor/data/timetables/via_2026-12-{09,12,13}.json`,
+`assets/stations/{via-rail.ottawa-station-generic-rev2,via-rail.smiths-falls-station-generic,via-rail.fallowfield-station-generic}/metadata.json`.
+Existing files changed since d63dfc4 (the main-channel pin), all additive:
+* from this workstream: BiLevel `metadata.json` / spec (new `doors`, `variants`), `assets/manifest.json` (BiLevel
+  `variants.doors`), `viewer/js/doors.js` (new export `animatedNodes`), `viewer/index.html` + `viewer/js/app.js` (viewer
+  features), `scripts/export_train_positioning.py`, and `assets/stations/terminal.generic-union-style/stops.n6.json`
+  (**content changed**: one case added for the GO consist; existing cases unchanged);
+* from the corridor branch: `geometry/network.py` (optional `s_pb` for curved crossovers; existing calls unchanged,
+  `throat.n6.json` byte-identical), `schemas/station-spec.schema.json` (+35 lines, additive),
+  `references/sources.json`, `specifications/stations/evidence_registry.json`, DEPENDENCIES.md, HANDOFFS.md.
+Full test suite on the merged tree: 492 passed (before 8.3–8.5 were added).
+
+### 8.2 Station placement contract (request 2: done for Ottawa rev2, Smiths Falls, Fallowfield; Brockville has no model)
+Source of truth: `geometry.json` → `cps.<id>` (written by `corridor/export.py`), restated with an explicit matrix in
+`corridor/data/transitops/<id>.routes.json` → `station`.
+* **CP frame.** `cps.<id>.origin` [x, y] and `heading` (rad, CCW from +x/east) define a local frame: **u** along
+  `heading`, **v** to its left (m). For a straight CP window u = 0 is the window start. For a curved window (SF, OTT)
+  the exported origin/heading are the tangent at the **platform centre** and u = 0 there (SF also gives `frame_u0`, the
+  window u of that point); the tracks themselves follow the curve (see "fit" below).
+* **Station model frame.** Blender +X along the tracks, +Y left, +Z up; glTF (x, z, −y). Origin: SF/FF x = 0 at the
+  middle of the platforms, y = 0 at the northernmost element's north edge/centre; Ottawa x = middle of the platforms,
+  y = centreline of track 3. **Height datum: top of rail z = 0** in every model and in the corridor (no elevation).
+* **Placement.** `cps.<id>.station = {asset, glb, u, v, mirror}` puts the model origin at CP-frame point (u, v), model +X
+  along `heading`. A Blender model point (x, y, z) goes to u = station.u + x, v = station.v + y·(−1 if mirror else 1),
+  world = origin + u·(cos h, sin h) + v·(−sin h, cos h), z unchanged. `mirror: true` (Ottawa) flips the model's lateral
+  axis because the corridor numbers Ottawa tracks from the building side (track k of the model ↔ CP track k:
+  lateral = v − y_model). In the place file, `station.gltf_matrix` is the same mapping as a column-major 4×4 from glTF
+  model coordinates to glTF world coordinates (three.js: `object.matrixAutoUpdate = false; object.matrix.fromArray(m)`).
+  When mirrored it has a negative determinant: three.js flips the face winding itself; other engines may need it
+  flipped. `model_origin_world` and `model_yaw` are given too.
+  This is exactly what `corridor_demo/app.js buildStations()` does.
+* **GLB paths.** `station.glb` with `{lod}` = 0, 1, 2. Ottawa rev2 is under `exports/glb/`, SF and FF under `exports/glb/stations/`.
+* **Fit (read this before building the Ottawa scene).** The station GLBs are straight; at SF and OTT the tracks curve.
+  `station.fit` gives, for every track drawn in the model, the lateral offset of the model's track centreline from the
+  exported track along the platform (x_model, misfit m; + = model left of track):
+  Fallowfield ≤ 0.004 m; Smiths Falls 0.25 m (west end) … 0 (centre) … 0.67 m (east end);
+  **Ottawa rev2 ≤ 0.04 m from x = −150 m to the east end, then 0.14 m (−175), 0.38 m (−200), 0.83 m (−225),
+  1.6 m (−250, west end)** on all five tracks. Near the west end the drawn platform deck therefore stands off the
+  track by up to the platform edge offset (1.76 m). The faces below are track-relative, so doors placed with
+  `doorPositions` stand correctly against the faces; only the GLB deck is off. A curved rev3 of the models would fix
+  this; it was not made (it changes GLBs awaiting review — founder decision).
+* **Platform faces.** `corridor/data/transitops/<id>.routes.json` → `faces[]`, in the terminal-layout face form:
+  `id` (`T<n><L|R>`), `platform`, `kind`, `track` (number), `track_id`, `side` (of increasing track chainage), `s0`/`s1`
+  (track chainage, see 8.3), `u0`/`u1` (CP window), `height_above_rail`, `edge_offset`, `edge_lateral`,
+  `edge_strip_width`, `level` (`low`/`standard`), `evidence` (status of each value) and `notes`. Each route also carries
+  its target track's faces already moved into route chainage (`routes[].faces`, sides flipped for routes run against
+  the track direction), so `doorPositions(new Track(route), pos, sFront, route.faces)` works directly.
+
+| Station | Face (track, side) | Height above rail | Edge offset | Notes |
+|---|---|---|---|---|
+| Ottawa rev2 | S1: T1 L (standard) | 1.22 m estimated | 1.76 m estimated | real heights BLOCKED; platform–track assignment illustrative |
+| | I1: T2 R, T3 L · I2: T3 R, T4 L · I3: T4 R, T5 L (low) | 0.15 m estimated | 1.76 m estimated | 500 m long (founder visual estimate) |
+| Smiths Falls | P1: T1 R (low) | 0.127 m estimated | 1.76 m estimated | |
+| | P2: T2 L (low) | 0.127 m | 1.76 m | **not in the GLB** (the spec has 1 track, sourced; the corridor's 2nd track is ASSUMED); side assumed |
+| Fallowfield | P1: T1 L · P2 (island): T1 R, T2 L (low) | 0.127 m estimated | 1.76 m estimated | |
+| Brockville | P1: T1 R · P2 (island): T2 L, T3 R (low) | 0.127 m **assumed** (borrowed) | 1.76 m assumed | **no station model or spec**; P2 is a **geometry conflict**: tracks 4.5 m apart leave 0.98 m of island deck |
+
+Checked: a Venture set (151.3 m) centred on every face has all its doors on that side `at_platform` in Python and in
+JS (`viewer/js/train_position.js`), with positive gaps.
+
+### 8.3 Per-track geometry and routes (request 3: done)
+`corridor/data/transitops/<CP>.routes.json` for every multi-track CP: **BRK** (Brockville boundary, 3 tracks), **L0**
+(siding south of Smiths Falls, 2), **SF** (Smiths Falls, 2), **L1** (Dwyer Hill, 2), **L2** (Richmond, 2), **FF**
+(Fallowfield, 2), **OTT** (Ottawa: platform tracks T1–T5, yard T6–T8; T8 is the approach), listed in `index.json`.
+Schema `railwayassets.track-routes/1.0.0` (as `throat.n6.json`), plus optional keys `tracks`, `faces`, `station`,
+`window`, `cp_status`, `routes[].{from_section, entry, direction_in_window, track_chainage, faces}`.
+* `tracks["<CP>.T<n>"]`: one track.js alignment per track (`new Track(t)` loads it) — `elements`, `length`, `role`
+  (main / passing / siding / platform / yard), `lateral_offset`, `edges` (the network pieces in order with their track
+  chainage `s0`/`s1` and window `u0`/`u1`), `element_gaps` (see limits).
+  **Track chainage** starts at each track's west end (lowest u) and increases eastwards (towards Ottawa).
+* `edges`: every network edge of the CP, with the **same ids as `geometry.json` edges** (documented mapping:
+  `edges[id].track` and `track_s`); crossover diagonals (`*.diag`) carry their own `elements`.
+* `switches`: id (`<CP>.X<W|E><a><b>.<A|B>`), toe / normal / reverse edge ends, turnout type, crossover.
+* `routes`: from the main line to **each** track, from each side the CP is joined to the main line (`entry` west /
+  east; BRK east only, OTT west only). `id` `<CP>.<W|E><n>`, `edges`, `switch_positions` (every switch the route passes,
+  facing and trailing), `elements` (the route as one track.js alignment), `length`, `speed_limits`, `joint_gaps`.
+  Route chainage s = 0 where the main-line section (`from_section`, a `SEC.*` edge of geometry.json) joins the window.
+  `track_chainage = {route_s, track_s, direction}` maps it onto the target track
+  (s_track = track_s + direction·(s_route − route_s)); `platform_track_chainage_offset` (throat convention) is given
+  for west routes and is null for east routes (they run against track chainage).
+* Main-line routes keep every switch normal; diverging routes take the fewest crossovers.
+* `speed_limits`: 25 km/h on crossover spans (estimated: the value the corridor engine uses, `corridor.engine
+  PARAMS["diverging_kmh"]`), null elsewhere — line and section speeds stay in `corridor/data/section_speeds.json`.
+  `turnout_speed_upper_bound` gives the computed (ASSUMED) bound of the turnout type, as in the throat export.
+* Built by `scripts/export_corridor_transitops.py` (`corridor/transitops.py`); tests `tests/corridor/test_transitops_export.py`
+  (edges = geometry.json, polylines on the tracks, routes reproduce themselves when their switch positions are set,
+  JS Track = Python on every track and route, doors on every face).
+* Limits: no elevation, cant or real layouts. Offset tracks inherit small heading kinks of the fitted NRWN line as
+  position steps between elements (`element_gaps`, > 5 cm listed): up to 3.5 cm at SF and **0.05–0.26 m on Ottawa T1–T5**,
+  mostly in the ladder; inside the platform faces the largest are 9 cm (T1 at s 91 m), 8 cm (T2), 6 cm (T3) and 5 cm (T4).
+  track.js draws them as small steps; the same steps are in geometry.json and the corridor runs.
+
+### 8.4 Station GLB status (request 4)
+| Asset | LOD0 / LOD1 / LOD2 triangles | Visual status | Approval digests |
+|---|---|---|---|
+| via-rail.ottawa-station-generic-rev2 | 8,772 / 4,296 / 1,380 (485 / 241 / 80 KB) | AWAITING VISUAL REVIEW; **no renders exist yet** | none (not approved) |
+| via-rail.smiths-falls-station-generic | 2,916 / 2,436 / 952 (141 / 123 / 46 KB) | AWAITING VISUAL REVIEW; no renders | none |
+| via-rail.fallowfield-station-generic | 6,268 / 5,084 / 2,832 (285 / 238 / 126 KB) | AWAITING VISUAL REVIEW; no renders | none |
+| via-rail.ottawa-station-generic (v1) | 8,772 / 4,296 / 1,380 | FOUNDER APPROVED 2026-12-07 | `approval.json`; all three LODs verified identical today |
+Content digests of every LOD match their `metadata.json` (checked 2026-12-08). **rev2 does not replace v1 as an
+approved asset**: v1 (160 m platforms) stays approved and unchanged; rev2 (provisional 500 m platforms, a standard-level
+platform at track 1) is the model the corridor places, and becomes the approved Ottawa model only if the founder approves it.
+LOD: all are light; use **LOD0 within ~500 m and LOD2 beyond** (what `corridor_demo` does); LOD1 adds little.
+
+### 8.5 Block signals (request 5: partial)
+`corridor/data/transitops/block_signals.json` (`railwayassets.block-signals/1.0.0`): two signals per block CP B01–B32
+(64), one per direction, with `position` (world x, y, z = 0), `yaw` (asset +X = direction governed), `chainage`, `edge`
+and `edge_s`. Location ASSUMED at the end of the 60 m block window (the engine's hold point is 2 m before it), right
+of the direction of travel (ASSUMED, `signalling.system.Signal` default), 3.2 m from the track centre (ESTIMATED,
+asset socket); block spacing ~3 km ASSUMED. Asset: `signal.generic-mast-3` (FOUNDER APPROVED, `exports/glb/track/signal.generic-mast-3.lod{0,1,2}.glb`).
+**The aspect lamps are materials, not nodes**: the GLB has one node `signal_generic-mast-3`; drive aspects through
+materials `sig_lamp_red` / `sig_lamp_yellow` / `sig_lamp_green` (`aspect_lamps`: stop / approach / clear; on/off
+finishes in `lamp_states`). Lamp nodes would need a new variant and re-approval: not made.
+
+### 8.6 Compatibility (section 8)
+New files only: `corridor/transitops.py`, `scripts/export_corridor_transitops.py`, `corridor/data/transitops/*.json`,
+`tests/corridor/test_transitops_export.py`. New schema: `railwayassets.block-signals/1.0.0`,
+`railwayassets.corridor-transitops-index/1.0.0`; track-routes 1.0.0 gains optional keys only. No GLB, node name or
+existing data file changed.

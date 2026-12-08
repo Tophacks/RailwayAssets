@@ -83,4 +83,5 @@ Coordination documents: SESSION_OWNERSHIP.md, HANDOFFS.md, OPEN_ISSUES.md, ENGIN
 | 7. Train position system: vehicles, bogies and doors on the track, door status against platform faces, stopping positions (docs/TRAIN_POSITION.md) | GENERATED; software validated |
 | 8. BiLevel coach doors (contract 1.1.0, bi-parting panels) and GO consist for positioning/physics | GENERATED, AWAITING VISUAL REVIEW; software validated |
 | 9. Viewer: terminal platforms, throat routes, door highlighting when stopped | GENERATED; JS logic cross-checked with Python; not yet viewed in a browser |
+| 10. Corridor data for TransitOps: per-track geometry, routes, faces, station placement, block signals (TRANSITOPS_INTERFACE §8) | GENERATED; software validated; Ottawa/Smiths Falls GLB fit on curves open; corridor station renders not made |
 | Corridor: run demo in a browser, ORWN comparison, intermediate block signals, double berthing, sourced speeds/timetable | open (see docs/CORRIDOR_SIM.md) |

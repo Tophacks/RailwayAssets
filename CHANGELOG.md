@@ -1,6 +1,11 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
+### Added — corridor data for TransitOps
+- Merged `claude/corridor-ottawa` (no paths moved). `corridor/transitops.py`, `scripts/export_corridor_transitops.py`,
+  `corridor/data/transitops/` (per-track geometry, routes with switch positions, platform faces, station placement and
+  fit for BRK, L0, SF, L1, L2, FF, OTT; block-signal placements), `tests/corridor/test_transitops_export.py`;
+  docs/TRANSITOPS_INTERFACE.md section 8.
 ### Added — viewer: terminal, throat and door highlighting
 - `viewer/js/station.js` (throat routes as tracks, platform stop, door highlight states), `viewer/tools/run_station.mjs`,
   `tests/viewer/test_js_station.py`. Viewer: trainset picker (Venture / GO), doors-variant GLBs, terminal platforms
