@@ -51,6 +51,10 @@ PARAMS = {
     "dt_physics_s": dict(value=0.2, status="numerical", note="Physics integration step; the dispatcher steps once per second."),
     "door_open_delay_s": dict(value=5.0, status="assumed", note="Delay from stopping to doors open."),
     "door_close_lead_s": dict(value=8.0, status="assumed", note="Doors close this long before departure."),
+    "pax_s_level": dict(value=2.0, status="assumed",
+                        note="Seconds per boarding or alighting passenger per door, level boarding (platform near floor height). Placeholder: no source used."),
+    "pax_s_step": dict(value=3.5, status="assumed",
+                       note="Seconds per passenger per door with steps from a low-level platform. Placeholder: no source used; only the ordering level < step is intended."),
     "hop_lookahead_s": dict(value=60.0, status="assumed", note="Next hop is requested when the MA end is closer than max(braking distance*1.3, v*lookahead)."),
 }
 
@@ -64,6 +68,10 @@ class Call:
     cp: str
     dwell: float = 120.0           # seconds standing here (terminal: turn-around, reversal included)
     track: int | None = None       # preferred platform track
+    board: int | None = None       # passengers boarding here (ASSUMED demand; None = fixed ``dwell``)
+    alight: int | None = None      # passengers alighting here
+    arr_t: float | None = None     # timetabled arrival (scenario seconds), for punctuality only
+    dep_t: float | None = None     # timetabled departure: the train does not leave before it
 
 
 @dataclass
@@ -138,7 +146,9 @@ class Engine:
         self.a_serv = 0.9
         import json
         from pathlib import Path
-        self.a_serv = json.loads((N.REPO / "specifications/vehicles/via-rail.siemens-venture-coach.json").read_text())["braking"]["service_brake_rate"]["value"]
+        coach = json.loads((N.REPO / "specifications/vehicles/via-rail.siemens-venture-coach.json").read_text())
+        self.a_serv = coach["braking"]["service_brake_rate"]["value"]
+        self.door_open_s = coach["doors"]["nominal_open_time"]["value"]          # ESTIMATED in the vehicle spec
         # single-line stretches between passing places: their sections and block-signal windows share one traffic direction
         self.territory: dict = {}
         o = self.cor.order
@@ -462,6 +472,31 @@ class Engine:
             if d < 3.0 and tr.v < 0.05:
                 self.arrive(tr, d)
 
+    def doors_per_side(self) -> int:
+        """Passenger doors per side of the whole consist, from the vehicle specifications (cars with doors only)."""
+        if not hasattr(self, "_doors"):
+            n = 0
+            for car in load_consist(CONSIST_ID).vehicles:
+                n += int(car.spec.raw.get("doors", {}).get("passenger_doors_per_side", {}).get("value", 0))
+            self._doors = n
+        return self._doors
+
+    def dwell_for(self, call: Call, cp_id: str, track: int) -> dict:
+        """Dwell at a call. Without passenger counts it is the call's fixed ``dwell``.  With counts:
+        door-open delay + door opening + (board+alight) x seconds-per-passenger / doors + close lead, and never less than
+        ``call.dwell`` (the scheduled minimum or turn-around).  Level boarding when a standard-height platform serves the track."""
+        if call.board is None and call.alight is None:
+            return {"dwell_s": call.dwell}
+        cp = self.cor.cps[cp_id]
+        level = any(track in p.serves and p.level == "standard" for p in cp.platforms)
+        doors = max(1, self.doors_per_side())
+        k = self.val("pax_s_level") if level else self.val("pax_s_step")
+        pax = (call.board or 0) + (call.alight or 0)
+        flow = pax * k / doors
+        need = self.val("door_open_delay_s") + self.door_open_s + flow + self.val("door_close_lead_s")
+        return {"dwell_s": round(max(call.dwell, need), 1), "boarding": "level" if level else "step",
+                "passengers": pax, "doors": doors, "flow_s": round(flow, 1), "needed_s": round(need, 1), "scheduled_min_s": call.dwell}
+
     def arrive(self, tr: Train, d_err: float):
         cp_id, track = tr.hop_target
         tr.cp, tr.track = cp_id, track
@@ -473,14 +508,19 @@ class Engine:
         if cp_id == goal.cp and not tr.ma_hold:
             tr.call_i += 1
             call = tr.plan.calls[tr.call_i]
-            tr.ready_t = self.t + call.dwell
+            dw = self.dwell_for(call, cp_id, track)
+            tr.ready_t = self.t + dw["dwell_s"]
+            if call.dep_t is not None:
+                tr.ready_t = max(tr.ready_t, call.dep_t)
             self.ev(tr, "arrive", cp=cp_id, track=track, stop_error_m=round(d_err, 2))
             plats = [p.id for p in self.cor.cps[cp_id].platforms if track in p.serves]
             elev = [p.id for p in self.cor.cps[cp_id].platforms if track in p.serves and p.level == "standard"]
             self.ev(tr, "doors_open", cp=cp_id, platforms=plats, delay_s=self.val("door_open_delay_s"),
                     boarding="elevated platform: step/gap not assumed level" if elev else "low-level platform: steps")
-            self.ev(tr, "boarding_window", cp=cp_id, dwell_s=call.dwell)
-            self.rows.append(dict(train=tr.id, kind="arrival", cp=cp_id, track=track, t=self.t, stop_error_m=round(d_err, 2), dwell=call.dwell))
+            self.ev(tr, "boarding_window", cp=cp_id, **dw)
+            self.rows.append(dict(train=tr.id, kind="arrival", cp=cp_id, track=track, t=self.t, stop_error_m=round(d_err, 2), dwell=dw["dwell_s"],
+                                  boarding=dw.get("boarding"),
+                                  late_s=None if call.arr_t is None else round(self.t - call.arr_t, 1)))
         else:
             tr.ready_t = self.t
             self.ev(tr, "hold", cp=cp_id, track=track, stop_error_m=round(d_err, 2))

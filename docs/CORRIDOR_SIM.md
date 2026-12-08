@@ -29,8 +29,8 @@ Control points (CPs) own a section each. A train asks for a *hop*: a route from 
 | Ottawa platform length 500 m | ESTIMATED – founder visual estimate, unsurveyed, imagery predates renovations, per-platform lengths may differ; elevated platform is next to Track 1, others low-level; level boarding NOT assumed |
 | Ottawa tracks east of the NRWN end | ASSUMED straight extension of 1.1 km |
 | Signalling, aspects, block layout | ASSUMED: intermediate automatic block signals about every 3 km (19 block CPs B01–B19, 60 m windows), direction locked per single-line territory between passing places; aspects decorative. Real signal locations BLOCKED |
-| Timetable, dwell, turn-around | BLOCKED (VIA timetable not used); scenario parameters only |
-| Doors / boarding | event log only |
+| Timetable, dwell, turn-around | Timetable BLOCKED (none obtained from a citable source; a loader exists, `corridor/timetable.py`). Dwell: fixed per call, or a passenger model with ASSUMED seconds per passenger (below) |
+| Doors / boarding | Doors per side from vehicle specs (1 per coach and cab car, ESTIMATED → 5 per set); door opening time 3.0 s (ESTIMATED, coach spec); 2.0 s per passenger per door level, 3.5 s step (ASSUMED placeholders); passenger counts in scenarios ASSUMED |
 | Ottawa double berthing | OBSERVED by the founder ("they do it all the time"); no document found. The RULE is ASSUMED: a joint at mid-platform makes two berths per track (240+ m each); a free full track is always preferred; the shared near-half berth is the last resort. When and where VIA really does it is BLOCKED (no operating documents) |
 
 ## Known limitations
@@ -88,3 +88,14 @@ Decision pending (H-028): extend the library to curved-track crossovers, or acce
 * Effect (`follow` scenario, three up trains 300 s apart): total departure delay 613 s → 1 s; Ottawa arrivals 2057/2924/3777 s → 2063/2389/2672 s. `meet` and `service-4` are unchanged, as expected for opposing traffic.
 * `network.build(blocks=False)` gives the previous layout.
 * Real signal positions, aspects and approach control are BLOCKED (no signalling plan for the Smiths Falls Subdivision has been found). The demo draws block signals as small ticks on the schematic and leaves them out of the station list.
+
+## Update: dwell model (2026-12)
+* A call can carry passenger counts (`Call(board=, alight=)`). Then dwell = door-open delay + door opening time + (board + alight) × seconds per passenger ÷ doors + door-close lead, and never less than the call's own `dwell` (the scheduled minimum or turn-around). Without counts nothing changes.
+* Boarding is "level" when a standard-height platform serves the track (Ottawa S1, track 1, per the founder) and "step" otherwise (all other Ottawa platforms, Fallowfield, Smiths Falls).
+* Seconds per passenger (`pax_s_level` 2.0, `pax_s_step` 3.5) are ASSUMED placeholders with no source; only the ordering (level faster than steps) is meant. All doors are assumed to be used evenly, which flatters the result.
+* `boarding` scenario: 250 alighting at Ottawa take 116 s on track 1 (level) and 191 s on track 3 (low-level).
+
+## Update: timetable loader (2026-12)
+* `corridor/timetable.py` turns a `corridor-timetable/0.1` JSON file into a scenario: trains do not leave before their timetabled departure, arrivals get `late_s`, and optional passenger counts feed the dwell model. Every file must state its `status` and `source`.
+* No timetable ships. The only public time found is a news report that train 41 leaves Ottawa at 04:56 from 25 Oct 2026. It came from a search snippet; the article hosts were unreachable from here, so it was not verified and is not used. The test fixture (`tests/corridor/data/timetable_synthetic.json`) has invented round times and is marked `synthetic-test`.
+* Timetables belong to TransitOps (docs/CORRIDOR_INTEGRATION.md); this loader is the hand-over point.

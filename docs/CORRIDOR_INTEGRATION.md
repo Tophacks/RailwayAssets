@@ -18,3 +18,7 @@ RailwayAssets owns specifications, geometry, physics, interlocking and recorded 
 
 ## 4. Research hooks (not implemented)
 Boarding/dwell models (hook: `doors_open` / `boarding_window` events), delay propagation, double berthing and platform reuse, fleet staging and maintenance moves (hook: `ottawa-staging`), accessibility (level boarding NOT assumed; Ottawa has one elevated platform), disruption recovery (hook: `waiting` reasons), intermediate block signalling, real speed restrictions once sourced.
+
+## 5. Update (2026-12): timetable hand-over, dwell, blocks
+* Timetable input: `corridor.timetable.load(path_or_dict)` → `Scenario` (`corridor-timetable/0.1`, format in the module docstring). `Call` gained `board`, `alight`, `arr_t`, `dep_t`; arrival rows gained `boarding` and `late_s`.
+* Implemented since section 4 was written: a dwell model (assumed per-passenger times), double berthing, intermediate block signals (assumed ~3 km). Level boarding is now modelled for Ottawa track 1 only (founder statement plus VIA 2019).

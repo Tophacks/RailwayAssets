@@ -1,0 +1,11 @@
+{"schema": "corridor-timetable/0.1",
+ "status": "synthetic-test",
+ "source": "Invented round times for testing the loader only. NOT a VIA timetable.",
+ "time_origin": "10:00",
+ "trains": [
+  {"id": "T1", "direction": "up",
+   "stops": [{"cp": "FF", "dep": "10:01"}, {"cp": "OTT", "arr": "10:20", "alight": 100}],
+   "tracks": {"OTT": 1}},
+  {"id": "T2", "direction": "down",
+   "stops": [{"cp": "OTT", "dep": "10:00"}, {"cp": "FF", "arr": "10:15", "dep": "10:25"}, {"cp": "SF", "arr": "11:00"}]}
+ ]}

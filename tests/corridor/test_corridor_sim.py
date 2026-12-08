@@ -115,3 +115,39 @@ def test_ottawa_nodes_join_within_switch_rail_offset(cor):
                 pts.setdefault(node, []).append((p.x, p.y))
     worst = max(math.hypot(a[0] - b[0], a[1] - b[1]) for v in pts.values() for a in v for b in v)
     assert worst < 0.03        # 2.3 cm is the straight-frame switch-rail P.S. offset, same as on straight track
+
+
+def test_dwell_model_level_vs_step_boarding(cor):
+    e = engine.Engine(scenarios.Scenario("x", "x", [], horizon=1.0), cor=cor)
+    assert e.doors_per_side() == 5                                     # 4 coaches + cab car, one door per side each (spec)
+    fixed = e.dwell_for(engine.Call("OTT", 90.0), "OTT", 1)
+    assert fixed == {"dwell_s": 90.0}                                  # no counts: the call's fixed dwell
+    lvl = e.dwell_for(engine.Call("OTT", 30.0, alight=250), "OTT", 1)  # S1: standard-height platform
+    stp = e.dwell_for(engine.Call("OTT", 30.0, alight=250), "OTT", 3)  # low-level island
+    assert lvl["boarding"] == "level" and stp["boarding"] == "step"
+    assert lvl["dwell_s"] < stp["dwell_s"]
+    k = e.val("pax_s_level")
+    assert lvl["dwell_s"] == pytest.approx(e.val("door_open_delay_s") + e.door_open_s + 250 * k / 5 + e.val("door_close_lead_s"), abs=0.1)
+    assert e.dwell_for(engine.Call("OTT", 600.0, alight=10), "OTT", 3)["dwell_s"] == 600.0   # never below the scheduled minimum
+    for name in ("pax_s_level", "pax_s_step"):
+        assert engine.PARAMS[name]["status"] == "assumed"
+
+
+def test_timetable_loader_runs_and_holds_departures(cor):
+    from corridor import timetable
+    sc = timetable.load(REPO / "tests/corridor/data/timetable_synthetic.json", name="tt", cps=list(cor.cps))
+    assert "synthetic-test" in sc.description
+    t1, t2 = sc.trains
+    assert t1.depart_t == 60.0 and t2.depart_t == 0.0 and t2.facing == -1
+    e = engine.Engine(sc, cor=network.build())
+    r = e.run(rec_dt=5.0)
+    assert r["completed"] and r["overlaps"] == 0
+    arr = {(x["train"], x["cp"]): x for x in r["rows"] if x["kind"] == "arrival"}
+    assert arr[("T1", "OTT")]["late_s"] is not None and arr[("T1", "OTT")]["boarding"] == "level"
+    dep_ff = [x for x in r["rows"] if x["kind"] == "departure" and x["train"] == "T2" and x["cp"] == "FF"]
+    assert dep_ff and dep_ff[0]["t"] >= 25 * 60.0                      # never leaves before the timetabled departure
+    with pytest.raises(ValueError):
+        timetable.load({"schema": timetable.SCHEMA, "status": "made-up", "trains": []})
+    with pytest.raises(ValueError):
+        timetable.load({"schema": timetable.SCHEMA, "status": "assumed", "trains": [
+            {"id": "x", "direction": "up", "stops": [{"cp": "SF", "dep": "10:00"}, {"cp": "FF", "arr": "09:00"}]}]})

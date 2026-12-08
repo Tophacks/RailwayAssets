@@ -36,6 +36,11 @@ def all_scenarios() -> list[Scenario]:
                  + [up(1, 0.0, back=False), up(2, 900.0, back=False)], horizon=H),
         Scenario("follow", "Three sets Smiths Falls to Ottawa five minutes apart: exercises the intermediate block signals (following moves).",
                  [up(k, 300.0 * (k - 1), back=False) for k in (1, 2, 3)], horizon=H),
+        Scenario("boarding", "Two sets arrive at Ottawa with 250 passengers each (ASSUMED counts): one on the level-boarding platform (track 1), "
+                 "one at a low-level island (track 3). Dwell comes from the passenger model, not a fixed time.",
+                 [TrainPlan("U1", [Call("SF"), Call("FF", 30.0, board=40, alight=10), Call("OTT", 60.0, track=1, alight=250)], depart_t=0.0),
+                  TrainPlan("U2", [Call("SF"), Call("FF", 30.0, board=40, alight=10), Call("OTT", 60.0, track=3, alight=250)], depart_t=600.0)],
+                 horizon=H),
         Scenario("ottawa-double-berth", "All five Ottawa tracks hold a stabled set at the far end; an arrival must double-berth in the near half of a platform track, then leave first.",
                  [TrainPlan(f"S{k}", [Call("OTT", math.inf)], track0=k, facing=+1, despawn_at_end=False) for k in (1, 2, 3, 4, 5)]
                  + [up(1, 0.0, back=True)], horizon=H),

@@ -64,5 +64,14 @@
    "U2",
    "U3"
   ]
+ },
+ "boarding": {
+  "file": "run-boarding.json",
+  "description": "Two sets arrive at Ottawa with 250 passengers each (ASSUMED counts): one on the level-boarding platform (track 1), one at a low-level island (track 3). Dwell comes from the passenger model, not a fixed time.",
+  "end_time_s": 2793.0,
+  "trains": [
+   "U1",
+   "U2"
+  ]
  }
 }

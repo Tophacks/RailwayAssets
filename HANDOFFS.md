@@ -94,3 +94,11 @@ Founder: yard has 3 tracks; platforms centred on the building. Centring is not a
 ## H-029 corridor -> founder: real signal and siding layout
 Status: OPEN
 Intermediate block signals are ASSUMED every ~3 km (docs/CORRIDOR_SIM.md). Needed to source them: signal locations between Smiths Falls and Ottawa, and the real number, positions and lengths of passing sidings between Smiths Falls and Ottawa (NRWN shows sidings near 22.4 km and 35.9 km only).
+
+## H-030 corridor -> founder/TransitOps: timetable and passenger counts
+Status: OPEN
+`corridor/timetable.py` can run a real timetable (format in the module docstring). Needed: the current VIA Smiths Falls/Fallowfield/Ottawa times from a citable source (or a TransitOps export), and, for the dwell model, typical boarding and alighting counts and measured seconds per passenger for level and low-level platforms.
+
+## H-031 corridor -> founder: Smiths Falls - Brockville next steps
+Status: OPEN
+Phase 1 (alignment only) is in docs/EXPANSION_SMITHS_FALLS_BROCKVILLE.md. Before a network is built: how do Ottawa - Toronto trains pass through Smiths Falls (straight through via the connecting track, or with a reversal)? Which NRWN sidings on the Brockville Subdivision (about 10.0, 10.9 and 44.2-44.5 km) are usable for meets? Is a further segment wanted (Brockville - Kingston) or the Montreal side first?
