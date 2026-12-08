@@ -161,9 +161,38 @@ def layout_corridor(cp_id, cor=None):
         x, y, hd = cor.to_world(cp, u, 0.0)
         samples.append([round(u, 2), round(x, 3), round(y, 3), round(hd, 6)])
         u += 5.0
-    return dict(id=f"corridor.{cp_id}", name=d.get("name", cp_id), frame_kind="cp_window", cp=cp_id,
+    model = None
+    if d.get("station"):
+        from corridor import transitops as T
+        st = d["station"]
+        o = _world_to_window(samples, *T.model_to_world(st, 0.0, 0.0))
+        ex = _world_to_window(samples, *T.model_to_world(st, 10.0, 0.0))
+        ey = _world_to_window(samples, *T.model_to_world(st, 0.0, 10.0))
+        yaw = math.atan2(ex[1] - o[1], ex[0] - o[0])
+        # model +y maps to window +y (det > 0) or -y (mirrored)
+        det = (ex[0] - o[0]) * (ey[1] - o[1]) - (ex[1] - o[1]) * (ey[0] - o[0])
+        model = dict(glb=st["glb"], x=round(o[0], 3), y=round(o[1], 3), yaw=round(yaw, 6), mirror=det < 0,
+                     note="Station GLB placement in this frame, from corridor/transitops.py model_to_world (window drawn straight; "
+                          "the model's own fit on curves is in the routes file, station.fit).")
+    return dict(id=f"corridor.{cp_id}", name=d.get("name", cp_id), frame_kind="cp_window", cp=cp_id, station_model=model,
                 tracks=[dict(number=i + 1, y=round(v, 4)) for i, v in enumerate(cp.lateral)], platforms=plats, access=[],
                 ref_samples=samples, source=f"corridor/data/transitops/{cp_id}.routes.json")
+
+
+def _world_to_window(samples, X, Y):
+    """World point -> (u, v) of the CP window, by the nearest sample segment of the reference line."""
+    best = None
+    for a, b in zip(samples, samples[1:]):
+        dx, dy = b[1] - a[1], b[2] - a[2]
+        L2 = dx * dx + dy * dy
+        f = max(0.0, min(1.0, ((X - a[1]) * dx + (Y - a[2]) * dy) / L2))
+        px, py = a[1] + f * dx, a[2] + f * dy
+        d = math.hypot(X - px, Y - py)
+        if best is None or d < best[0]:
+            h = a[3] + (b[3] - a[3]) * f
+            v = -(X - px) * math.sin(h) + (Y - py) * math.cos(h)
+            best = (d, a[0] + f * (b[0] - a[0]), v)
+    return best[1], best[2]
 
 
 # --------------------------------------------------------------------------- the walking network
@@ -334,6 +363,7 @@ def export_station(lay: dict) -> dict:
     if lay.get("ref_samples"):
         out["frame"]["ref_samples"] = lay["ref_samples"]
         out["frame"]["cp"] = lay["cp"]
+        out["station_model"] = lay.get("station_model")
     return out
 
 

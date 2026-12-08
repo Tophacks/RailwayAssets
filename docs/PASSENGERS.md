@@ -63,5 +63,18 @@ terminal stands in), Brockville (no station model), the single generic platform 
 Collisions and crowding (people pass through each other), elevator capacity, fare gates and ticket purchase, people
 giving up, boarding aids for wheelchairs, staff on platforms.
 
+## Viewer
+`viewer/passengers.html` (linked from the main viewer; serve the repository root with `python3 -m http.server` and open
+`/viewer/passengers.html`). Pick a station, seed and passengers per train. People are simple unbranded figures
+(instanced boxes and spheres) with varied heights, clothing and skin colours, suitcases, and a walk cycle; a ring under
+each shows what they are doing. The departure board and platform displays show the live departures; trains appear at the
+platform while stopped and their doors light up when open; walking routes are drawn as lines (orange stairs, blue
+elevators, green ramps). Corridor stations are drawn in their CP window frame, straightened; their station models are
+placed with `station_model` (within 0.25 m at Smiths Falls and 1.6 m at Ottawa of the corridor placement, because of the
+curve). The page has not been looked at in a browser by the author: it was syntax-checked and its data files are tested.
+
+`viewer/js/passengers.js` is a line-by-line port of `passengers/sim.py`; `tests/passengers/test_js_passengers.py` runs
+both on five stations and requires identical events, final states and positions.
+
 ## Determinism
 Fixed 0.5 s step, mulberry32 seeded generator, fixed iteration order. Same scenario and seed give the same events.

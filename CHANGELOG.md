@@ -5,6 +5,8 @@
 - `passengers/` (station walking networks with departure boards, PA zones, platform displays, signs and a staff post
   for 20 stations; individually tracked passenger agents that find out the track, walk, wait, queue, board and alight),
   `scripts/export_passengers.py`, `passengers/data/`, `tests/passengers`, docs/PASSENGERS.md. Behaviour values assumed.
+- `viewer/js/passengers.js` (JS port, identical events to Python), `viewer/passengers.html` + `passengers_view.js`
+  (instanced simple people, live departure board and platform displays, trains with lit doors, walking routes).
 ### Added — corridor data for TransitOps
 - Merged `claude/corridor-ottawa` (no paths moved). `corridor/transitops.py`, `scripts/export_corridor_transitops.py`,
   `corridor/data/transitops/` (per-track geometry, routes with switch positions, platform faces, station placement and
