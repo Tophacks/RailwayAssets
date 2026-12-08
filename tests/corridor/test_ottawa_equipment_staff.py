@@ -19,8 +19,8 @@ def test_inventory_counts_follow_layout(cor):
     assert by["Signals"]["count"] == 1 + len(cp.lateral)
     faces = sum(len(p.serves) for p in cp.platforms)
     assert by["Platform faces"]["count"] == faces
-    assert by["Portable boarding aids (step / lift)"]["count"] == faces - by["Level-boarding faces"]["count"]
-    assert all(i["basis"] in ("layout", "model", "sourced", "rule") for i in inv["items"])
+    assert by["Portable boarding steps"]["count"] == 0 and by["Portable boarding steps"]["basis"] == "founder"   # Venture has its own steps
+    assert all(i["basis"] in ("layout", "model", "sourced", "founder", "rule") for i in inv["items"])
     assert "BLOCKED" in inv["status"]
 
 

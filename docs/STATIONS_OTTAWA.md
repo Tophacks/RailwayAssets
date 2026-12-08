@@ -169,8 +169,10 @@ VIA Rail's staffing and procedures are BLOCKED.
 * **model** (kit parts of the generic station model, not real furniture): 4 stair heads, 3 elevators, 24 canopy
   columns, 16 lamp posts, 16 benches.
 * **rule** (ASSUMED, printed in the report): one point machine and one switch heater per switch (14 each); one
-  passenger information display per face (7); one portable boarding aid per low-level face (6: the Venture floor,
-  1.296 m sourced, is 1.146 m above the placeholder 0.15 m low platform); two platform CCTV cameras per face (14).
+  passenger information display per face (7); two platform CCTV cameras per face (14).
+* **founder**: no portable boarding steps. At low-level VIA platforms the Venture deploys its own automatic staircase
+  once the door opens, and staff stand outside the door (`founder-venture-low-platform-steps`). Step geometry, deploy
+  time and wheelchair lift provision are BLOCKED.
 * Switch moves per run, taken from the signal-box recorder, are in the same report.
 * The model does not return switches to normal after a route is released, so a real station would see more moves.
 
@@ -180,7 +182,7 @@ Tasks are generated from each run's Ottawa events. The four roles and their dura
 | Role | Task | Duration (ASSUMED) |
 |---|---|---|
 | signaller | each route set at the throat (the recorder's "proceed" entries) | 60 s per route; one continuous post while routes are set |
-| platform_aid | portable step or lift at each low-level face the train uses | 600 s after an arrival, 900 s before a departure |
+| platform_aid | stands outside the doors at each low-level face the train uses while its automatic steps are out (founder) | 600 s after an arrival, 900 s before a departure |
 | dispatcher | doors and platform check, departure signal | 300 s before to 60 s after each departure |
 | car_cleaner | turn servicing of a train that ends its trip at Ottawa | 2 people x 1200 s from arrival |
 

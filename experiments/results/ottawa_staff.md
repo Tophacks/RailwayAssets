@@ -10,7 +10,7 @@ Tasks are generated from each run's Ottawa events; the roster assigns them greed
 | Role | Work |
 |---|---|
 | signaller | sets the routes at the station throat (from a control office) |
-| platform_aid | works the portable step / lift at a low-level platform face |
+| platform_aid | stands outside the doors at a low-level face while the Venture's automatic steps are out (founder) |
 | dispatcher | checks doors and platform, gives the departure signal |
 | car_cleaner | turn servicing (cleaning) of a train that ends its trip at Ottawa |
 

@@ -131,3 +131,4 @@ The Ottawa station model now has a generic signal plan, route table, equipment i
 3. Whether switches are returned to normal after each move. This affects the point-machine move counts.
 4. The real staffing roles and boarding-aid practice at the low-level platforms (portable lift or steps; how many staff per train).
 5. The real equipment list: point machines, switch heaters, CCTV, PIDS, and whether the platforms have canopies.
+Update (2026-12-08): item 4 partly answered by the founder: at low-level platforms the Venture deploys its own automatic steps once the door opens, and staff stand outside. Still open: how many staff per train or per door, and how wheelchair users board at the low-level islands.

@@ -7,8 +7,9 @@ way to turn the simulated station events into work so the station's staff needs 
 
 * ``signaller``     - sets every route at the Ottawa throat (one ``proceed`` in the recorder log = one route set);
                       a continuous post while trains run, with a per-route workload of ``ROUTE_TASK_S``.
-* ``platform_aid``  - brings and works the portable boarding aid at a low-level face: from doors open for ``ALIGHT_S``
-                      after an arrival, and for ``BOARD_S`` before a departure.
+* ``platform_aid``  - stands outside the doors at a low-level face while the train's automatic steps are out (founder:
+                      the Venture deploys its own steps; staff stand outside): ``ALIGHT_S`` after an arrival and
+                      ``BOARD_S`` before a departure. The durations are ASSUMED.
 * ``dispatcher``    - on the platform for each departure, from ``DISPATCH_BEFORE_S`` before to ``DISPATCH_AFTER_S`` after.
 * ``car_cleaner``   - turn servicing of a train that ends its trip at Ottawa: ``CLEAN_CREW`` people for ``CLEAN_S``.
 """
@@ -20,7 +21,7 @@ STATUS = "ASSUMED roles and durations; VIA Rail's real Ottawa staffing and proce
 
 ROLES = {
     "signaller": "sets the routes at the station throat (from a control office)",
-    "platform_aid": "works the portable step / lift at a low-level platform face",
+    "platform_aid": "stands outside the doors at a low-level face while the Venture's automatic steps are out (founder)",
     "dispatcher": "checks doors and platform, gives the departure signal",
     "car_cleaner": "turn servicing (cleaning) of a train that ends its trip at Ottawa",
 }

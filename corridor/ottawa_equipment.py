@@ -6,6 +6,7 @@ No equipment list for the real Ottawa station is available (BLOCKED). Each line 
 * ``layout``  - counted from the corridor's ASSUMED track layout (switches, signals, sections, buffer stops);
 * ``model``   - counted in the generic station model (``generators.stations.ottawa_layout``; kit parts, not real furniture);
 * ``sourced`` - stated by the station's source (``wikipedia-ottawa-station``), e.g. that elevators exist;
+* ``founder`` - stated by the founder (``founder-venture-low-platform-steps``);
 * ``rule``    - an ASSUMED rule applied to a counted quantity (e.g. one point machine per switch). The rule is printed with it.
 """
 from __future__ import annotations
@@ -19,7 +20,6 @@ RULES = {
     "point_machine_per_switch": 1,
     "switch_heater_per_switch": 1,          # cold climate: switches are heated so they can move in snow and ice
     "pids_per_platform_face": 1,            # passenger information display
-    "boarding_aid_per_low_level_face": 1,   # portable step or lift: the Venture floor (1.296 m, sourced) is 1.146 m above the placeholder 0.15 m low platform
     "cctv_per_platform_face": 2,            # one at each end of the face (dispatch view along the train)
 }
 
@@ -74,8 +74,8 @@ def inventory(cor) -> dict:
         ("Platforms & access", "Benches", tags.get("bench-seat", 0), "model", "kit benches (LOD0)"),
         # operating equipment
         ("Operating equipment", "Passenger information displays", len(faces) * R["pids_per_platform_face"], "rule", "one per platform face"),
-        ("Operating equipment", "Portable boarding aids (step / lift)", len(low_faces) * R["boarding_aid_per_low_level_face"], "rule",
-         "one per low-level face: 1.146 m step-up from the placeholder 0.15 m platform top to the Venture floor"),
+        ("Operating equipment", "Portable boarding steps", 0, "founder",
+         f"none needed: the Venture deploys its own automatic steps at the {len(low_faces)} low-level faces; staff stand outside the door"),
         ("Operating equipment", "Platform CCTV cameras", len(faces) * R["cctv_per_platform_face"], "rule", "two per face (both ends)"),
     ]
     return {"status": STATUS, "rules": RULES,

@@ -29,7 +29,7 @@ def main():
     (out / "ottawa_equipment.json").write_text(json.dumps(inv, indent=1))
     L = ["# Ottawa station equipment inventory (generated)", "", inv["status"] + ".", "",
          "Basis: **layout** = counted from the assumed track layout; **model** = counted in the generic station model (kit parts);",
-         "**sourced** = stated by the station source (Wikipedia); **rule** = an ASSUMED rule applied to a counted quantity.", ""]
+         "**sourced** = stated by the station source (Wikipedia); **founder** = founder statement; **rule** = an ASSUMED rule applied to a counted quantity.", ""]
     cat = None
     for it in inv["items"]:
         if it["category"] != cat:

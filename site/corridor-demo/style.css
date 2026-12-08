@@ -58,3 +58,4 @@ table.eq td { padding: 2px 4px; vertical-align: top; }
 table.eq td.n { text-align: right; font-variant-numeric: tabular-nums; color: #e8efe6; }
 .basis { display: inline-block; font-size: 10px; padding: 0 4px; border-radius: 3px; background: #2c3632; color: #c8d4de; }
 .basis.rule { background: #4a3d1c; } .basis.sourced { background: #1f4030; } .basis.model { background: #283a4d; }
+.basis.founder { background: #43284a; }

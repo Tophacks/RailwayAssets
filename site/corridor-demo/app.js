@@ -573,7 +573,7 @@ function drawStaff() {
 }
 function renderEquipment() {
   const eq = geom.cps.OTT && geom.cps.OTT.equipment, el = $("equip-body"); if (!eq || !el) { if ($("equip")) $("equip").hidden = true; return; }
-  let cat = "", h = `<p class="small">${eq.status}. Basis: layout = counted from the assumed track layout; model = generic station model; sourced = station source; rule = an assumed rule.</p><table class="eq">`;
+  let cat = "", h = `<p class="small">${eq.status}. Basis: layout = counted from the assumed track layout; model = generic station model; sourced = station source; founder = founder statement; rule = an assumed rule.</p><table class="eq">`;
   for (const it of eq.items) {
     if (it.category !== cat) { cat = it.category; h += `<tr><th colspan="3">${cat}</th></tr>`; }
     h += `<tr><td>${it.item}</td><td class="n">${it.count}</td><td><span class="basis ${it.basis}">${it.basis}</span> ${it.note}</td></tr>`;

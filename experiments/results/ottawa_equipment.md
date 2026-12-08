@@ -3,7 +3,7 @@
 GENERATED from the assumed layout and stated rules; the real Ottawa equipment list is BLOCKED.
 
 Basis: **layout** = counted from the assumed track layout; **model** = counted in the generic station model (kit parts);
-**sourced** = stated by the station source (Wikipedia); **rule** = an ASSUMED rule applied to a counted quantity.
+**sourced** = stated by the station source (Wikipedia); **founder** = founder statement; **rule** = an ASSUMED rule applied to a counted quantity.
 
 
 ## Signalling & track
@@ -36,7 +36,7 @@ Basis: **layout** = counted from the assumed track layout; **model** = counted i
 | Item | Count | Basis | Note |
 |---|---|---|---|
 | Passenger information displays | 7 | rule | one per platform face |
-| Portable boarding aids (step / lift) | 6 | rule | one per low-level face: 1.146 m step-up from the placeholder 0.15 m platform top to the Venture floor |
+| Portable boarding steps | 0 | founder | none needed: the Venture deploys its own automatic steps at the 6 low-level faces; staff stand outside the door |
 | Platform CCTV cameras | 14 | rule | two per face (both ends) |
 
 ## ASSUMED rules
@@ -46,7 +46,6 @@ Basis: **layout** = counted from the assumed track layout; **model** = counted i
 | point_machine_per_switch | 1 |
 | switch_heater_per_switch | 1 |
 | pids_per_platform_face | 1 |
-| boarding_aid_per_low_level_face | 1 |
 | cctv_per_platform_face | 2 |
 
 ## Switch moves per run (point-machine operations)

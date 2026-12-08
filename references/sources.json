@@ -925,6 +925,20 @@
         "Saturday 2026-12-12: 12 trains; 5 do not stop at Smiths Falls"
       ],
       "notes": "Raw feed not committed. Derived timetable committed at corridor/data/timetables/ with attribution (scripts/gtfs_to_corridor_timetable.py)."
+    },
+    "founder-venture-low-platform-steps": {
+      "title": "Founder statement: Venture sets deploy automatic steps at low-level platforms; staff stand outside",
+      "publisher": "RailwayAssets founder (provisional input)",
+      "year": 2026,
+      "type": "founder_estimate",
+      "accessed": "2026-12-08",
+      "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:49168602-e72b-4c82-866f-6038a4f05411/VIA-Rail-Venture-Trainsets-Data-Sheet_original.pdf",
+      "retrieval": "none",
+      "key_facts": [
+        "Founder: at low-level VIA platforms, once the Venture door opens an automatic staircase deploys from the car",
+        "Founder: station staff (aids) stand outside the door; they do not bring a portable step or lift"
+      ],
+      "notes": "The linked data sheet is the vehicle reference; it was not checked for the step mechanism. Step geometry, deploy time and lift provision for wheelchairs are not stated (BLOCKED)."
     }
   }
 }
