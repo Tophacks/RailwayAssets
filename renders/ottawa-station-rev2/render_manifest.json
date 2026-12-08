@@ -1,0 +1,80 @@
+{
+  "11_roofs_aerial": {
+    "camera": {
+      "location": [
+        -330,
+        -220,
+        170
+      ],
+      "target": [
+        0,
+        -10,
+        0
+      ],
+      "ortho_scale": null,
+      "lens_mm": 35
+    },
+    "resolution": [
+      2000,
+      1200
+    ],
+    "samples": 24,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "ground": true,
+    "vehicles_for_scale": false,
+    "render_seconds": 27.9,
+    "blender": "5.3.0"
+  },
+  "12_under_roof": {
+    "camera": {
+      "location": [
+        40,
+        4.3,
+        1.9
+      ],
+      "target": [
+        -30,
+        -1.0,
+        3.2
+      ],
+      "ortho_scale": null,
+      "lens_mm": 24
+    },
+    "resolution": [
+      2000,
+      1200
+    ],
+    "samples": 24,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "ground": true,
+    "vehicles_for_scale": true,
+    "render_seconds": 75.7,
+    "blender": "5.3.0"
+  },
+  "13_roof_section": {
+    "camera": {
+      "location": [
+        262,
+        -4.0,
+        4.0
+      ],
+      "target": [
+        150,
+        -4.0,
+        3.2
+      ],
+      "ortho_scale": null,
+      "lens_mm": 18
+    },
+    "resolution": [
+      2000,
+      1200
+    ],
+    "samples": 24,
+    "engine": "Cycles CPU + OpenImageDenoise",
+    "ground": true,
+    "vehicles_for_scale": true,
+    "render_seconds": 38.2,
+    "blender": "5.3.0"
+  }
+}

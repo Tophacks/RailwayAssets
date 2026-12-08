@@ -925,6 +925,21 @@
         "Saturday 2026-12-12: 12 trains; 5 do not stop at Smiths Falls"
       ],
       "notes": "Raw feed not committed. Derived timetable committed at corridor/data/timetables/ with attribution (scripts/gtfs_to_corridor_timetable.py)."
+    },
+    "founder-ottawa-photos-2026-12-08": {
+      "title": "Founder-supplied images of Ottawa station: platform photo under the roof, street map and aerial view of the station area",
+      "publisher": "RailwayAssets founder (provisional input)",
+      "year": 2026,
+      "url": null,
+      "type": "founder_estimate",
+      "accessed": "2026-12-08",
+      "retrieval": "partial",
+      "key_facts": [
+        "Platform roofs reach over the tracks; a train at the platform stands under the roof (platform photo)",
+        "Founder statement: what looks like a separate structure is not; there is just a roof over the tracks",
+        "Aerial view: two long island roofs (~1100 and ~1335 px) and a building-side roof (~700 px incl. building); no scale bar"
+      ],
+      "notes": "Images were shared in conversation and are not stored in the repository (third-party map imagery and a photo with operator branding). Used only for roof form and relative lengths; nothing was measured."
     }
   }
 }

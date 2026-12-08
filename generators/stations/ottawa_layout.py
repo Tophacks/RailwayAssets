@@ -87,6 +87,54 @@ def platforms_of(spec: dict, ys: list) -> list[dict]:
     return out
 
 
+def _track_spanning_roofs(spec: dict, pls: list, ys: list, cl: float, soffit: float, cs: float):
+    """Roofs that cover each platform AND reach over its tracks (spec canopy.roof_form = spans_tracks, rev2 only).
+
+    Each platform's roof runs from its far edge (side platform) or from the tracks it serves, out to ``ov`` beyond the
+    centre of every track it serves, so a train standing there is under the roof.  Roofs of equal length whose spans
+    overlap are merged into one continuous roof (islands sharing a track).  Columns stand on the platform centrelines
+    only; steel cross-girders at each column line span the whole roof.  All values are ESTIMATED.
+    """
+    V = lambda g, n: val(spec, g, n)
+    ov = V("canopy", "roof_overhang_beyond_track_centre")
+    side_len = V("canopy", "side_canopy_length")
+    canopies, spans = [], []
+    for p in pls:
+        length = side_len if p["kind"] == "side" else cl
+        ty = [ys[t - 1] for t in p["serves"]]
+        y0 = min([p["y0"]] + [y - ov for y in ty])
+        y1 = max([p["y1"]] + [y + ov for y in ty])
+        ncol = int(length // cs)
+        ncol -= ncol % 2                      # even count: no column at x = 0, where the stair head stands
+        cols_x = [(i - (ncol - 1) / 2) * cs for i in range(ncol)]
+        yc_p = (p["y0"] + p["y1"]) / 2
+        canopies.append(dict(platform=p["id"], x0=-length / 2, x1=length / 2, y0=y0, y1=y1, soffit=soffit, columns_x=cols_x, column_y=yc_p,
+                             covers_tracks=list(p["serves"]), top=p["top"]))
+        spans.append([length, y0, y1, [canopies[-1]]])
+    spans.sort(key=lambda s: (s[0], s[1]))
+    merged = []
+    for s in spans:
+        if merged and abs(merged[-1][0] - s[0]) < 1e-9 and s[1] <= merged[-1][2] + 1e-9:
+            merged[-1][2] = max(merged[-1][2], s[2])
+            merged[-1][3] += s[3]
+        else:
+            merged.append(list(s))
+    items = []
+    for length, y0, y1, cs_ in merged:
+        w, yc = y1 - y0, (y0 + y1) / 2
+        items.append(Item("canopy", "concrete", (0, yc, soffit + 0.125), (length, w, 0.25), lod_max=2, tag="canopy-roof"))
+        for c in cs_:
+            items.append(Item("canopy", "steel_dark", (0, c["column_y"], soffit - 0.1), (length, 0.4, 0.2), lod_max=1, tag="canopy-beam"))
+            for x in c["columns_x"]:
+                items.append(Item("canopy", "steel_dark", (x, c["column_y"], (c["top"] + soffit) / 2), (0.28, 0.28, soffit - c["top"]), lod_max=1,
+                                  tag="canopy-column"))
+        for x in cs_[0]["columns_x"]:
+            items.append(Item("canopy", "steel_dark", (x, yc, soffit - 0.1), (0.3, w - 0.2, 0.2), lod_max=1, tag="canopy-cross-girder"))
+    for c in canopies:
+        c.pop("top")
+    return canopies, items
+
+
 def layout(spec: dict | None = None) -> Layout:
     spec = spec or load_spec()
     V = lambda g, n: val(spec, g, n)
@@ -184,17 +232,25 @@ def layout(spec: dict | None = None) -> Layout:
             items.append(Item("access", "steel_dark", (c["x"], c["y"], top + sz + 0.1), (sx + 0.2, sy + 0.2, 0.2), lod_max=2, tag="elevator-roof"))
     # ---------------- canopies ----------------
     cl, soffit, cs = V("canopy", "canopy_length"), V("canopy", "canopy_soffit_height"), V("canopy", "column_spacing")
-    ncol = int(cl // cs)
-    cols_x = [(i - (ncol - 1) / 2) * cs for i in range(ncol)]
+    cgrp = spec["groups"]["canopy"]
+    spans_tracks = cgrp.get("roof_form", {}).get("value") == "spans_tracks"
     canopies = []
+    if spans_tracks:
+        canopies, roof_items = _track_spanning_roofs(spec, pls, ys, cl, soffit, cs)
+        items.extend(roof_items)
     for p in pls:
         yc_p = (p["y0"] + p["y1"]) / 2
-        w = p["y1"] - p["y0"] - 0.4
-        canopies.append(dict(platform=p["id"], x0=-cl / 2, x1=cl / 2, y0=yc_p - w / 2, y1=yc_p + w / 2, soffit=soffit, columns_x=cols_x, column_y=yc_p))
-        items.append(Item("canopy", "concrete", (0, yc_p, soffit + 0.125), (cl, w, 0.25), lod_max=2, tag="canopy-roof"))
-        items.append(Item("canopy", "steel_dark", (0, yc_p, soffit - 0.1), (cl, w - 0.3, 0.2), lod_max=1, tag="canopy-beam"))
-        for x in cols_x:
-            items.append(Item("canopy", "steel_dark", (x, yc_p, (p["top"] + soffit) / 2), (0.28, 0.28, soffit - p["top"]), lod_max=1, tag="canopy-column"))
+        if not spans_tracks:
+            ncol = int(cl // cs)
+            cols_x = [(i - (ncol - 1) / 2) * cs for i in range(ncol)]
+            w = p["y1"] - p["y0"] - 0.4
+            canopies.append(dict(platform=p["id"], x0=-cl / 2, x1=cl / 2, y0=yc_p - w / 2, y1=yc_p + w / 2, soffit=soffit, columns_x=cols_x,
+                                 column_y=yc_p, covers_tracks=[]))
+            items.append(Item("canopy", "concrete", (0, yc_p, soffit + 0.125), (cl, w, 0.25), lod_max=2, tag="canopy-roof"))
+            items.append(Item("canopy", "steel_dark", (0, yc_p, soffit - 0.1), (cl, w - 0.3, 0.2), lod_max=1, tag="canopy-beam"))
+            for x in cols_x:
+                items.append(Item("canopy", "steel_dark", (x, yc_p, (p["top"] + soffit) / 2), (0.28, 0.28, soffit - p["top"]), lod_max=1,
+                                  tag="canopy-column"))
         # furniture (LOD 0 only)
         for x in (-24.0, -12.0, 12.0, 24.0):
             items.append(Item("furniture", "steel_dark", (x, yc_p + 1.3, p["top"] + 0.25), (2.0, 0.5, 0.06), lod_max=0, tag="bench-seat"))

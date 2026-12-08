@@ -48,3 +48,24 @@ def test_rev2_assets_exist_and_are_not_approved():
     m = json.loads((REPO / "assets/stations/via-rail.ottawa-station-generic-rev2/metadata.json").read_text())
     assert m["status"] == "AWAITING VISUAL REVIEW" and m["dimensions"]["length"] == 500.0
     assert not (REPO / "assets/stations/via-rail.ottawa-station-generic-rev2/approval.json").exists()
+
+
+def test_rev2_roofs_span_the_tracks_and_v1_canopies_do_not():
+    from generators.stations import ottawa_layout as OL
+    s2 = OL.load_spec(V2)
+    lay2 = OL.layout(s2)
+    ov = s2["groups"]["canopy"]["roof_overhang_beyond_track_centre"]["value"]
+    assert s2["groups"]["canopy"]["roof_form"]["status"] == "estimated"
+    for c in lay2.canopies:                                  # every served track is under its platform's roof
+        assert c["covers_tracks"]
+        for t in c["covers_tracks"]:
+            y = lay2.track_y[t - 1]
+            assert c["y0"] <= y - ov + 1e-9 and y + ov <= c["y1"] + 1e-9
+    roofs = [i for i in lay2.items if i.tag == "canopy-roof"]
+    assert len(roofs) == 2                                   # islands merge into one roof; the side roof is separate
+    soffit = s2["groups"]["canopy"]["canopy_soffit_height"]["value"]
+    assert min(i.centre[2] - i.size[2] / 2 for i in lay2.items if i.group == "canopy" and i.tag != "canopy-column") >= 4.268 + 0.3
+    assert all(abs(x) > 3.0 for c in lay2.canopies for x in c["columns_x"])  # no column through the stair head at x = 0
+    lay1 = OL.layout(OL.load_spec())
+    assert all(c["covers_tracks"] == [] for c in lay1.canopies)
+    assert soffit == OL.load_spec()["groups"]["canopy"]["canopy_soffit_height"]["value"]

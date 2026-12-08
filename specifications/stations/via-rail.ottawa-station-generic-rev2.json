@@ -8,7 +8,8 @@
     "sources": [
       "wikipedia-ottawa-station",
       "commons-ottawa-station-category",
-      "founder-ottawa-platform-length-estimate"
+      "founder-ottawa-platform-length-estimate",
+      "founder-ottawa-photos-2026-12-08"
     ],
     "notes": "Layout facts are sourced from a single encyclopedia article. All dimensions are generic ESTIMATED values; nothing was measured."
   },
@@ -171,18 +172,22 @@
     },
     "canopy": {
       "canopy_exists_in_prototype": {
-        "status": "blocked",
+        "value": true,
+        "status": "estimated",
         "sources": [
-          "wikipedia-ottawa-station"
+          "founder-ottawa-photos-2026-12-08"
         ],
-        "notes": "Whether and how the real platforms are covered is not stated by the sources found; the canopy is a generic kit part."
+        "notes": "Founder-supplied platform photo and aerial view (2026-12-08) show long roofs over the platforms whose steel structure reaches over the tracks, so a standing train is under the roof. The founder states there is no separate structure: it is a roof over the tracks. Form, length and structure below are read from those images, not measured."
       },
       "canopy_length": {
-        "value": 80.0,
+        "value": 450.0,
         "unit": "m",
         "status": "estimated",
-        "sources": [],
-        "method": "Design assumption for a generic model; no measurement and no source value. ",
+        "sources": [
+          "founder-ottawa-photos-2026-12-08",
+          "founder-ottawa-platform-length-estimate"
+        ],
+        "method": "Island roofs. In the founder-supplied aerial view the two long dark island roofs measure about 1100 and 1335 px; taking the longer as the founder's ~500 m platform estimate gives ~410-500 m. One value (450 m) is used for all islands. Image has no scale bar; not measured.",
         "confidence": "low"
       },
       "canopy_soffit_height": {
@@ -201,6 +206,37 @@
         "status": "estimated",
         "sources": [],
         "method": "Design assumption for a generic model; no measurement and no source value. ",
+        "confidence": "low"
+      },
+      "roof_form": {
+        "value": "spans_tracks",
+        "status": "estimated",
+        "sources": [
+          "founder-ottawa-photos-2026-12-08"
+        ],
+        "method": "Each platform roof extends over every track the platform serves. Roofs of equal length whose spans overlap (islands sharing a track) are merged into one continuous roof. Columns on platform centrelines only; steel cross-girders span the roof at each column line.",
+        "confidence": "low"
+      },
+      "roof_overhang_beyond_track_centre": {
+        "value": 1.7,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [
+          "founder-ottawa-photos-2026-12-08",
+          "siemens-via-venture-datasheet-2024"
+        ],
+        "method": "Half the sourced Venture car width (3.201 m) plus ~0.1 m, so the car body is under the roof as in the founder's photo. Not measured.",
+        "confidence": "low"
+      },
+      "side_canopy_length": {
+        "value": 260.0,
+        "unit": "m",
+        "status": "estimated",
+        "sources": [
+          "founder-ottawa-photos-2026-12-08",
+          "founder-ottawa-platform-length-estimate"
+        ],
+        "method": "Building-side (side platform) roof: about 700 px in the same aerial view, including where it meets the main building, scaled as canopy_length. Not measured.",
         "confidence": "low"
       }
     },
@@ -520,14 +556,16 @@
     "Only counts and topology are sourced (5 tracks, 1 standard-level side + 3 low-level island platforms, underground walkway, circular ramp, elevators); every dimension is an assumption.",
     "Which tracks each platform serves is BLOCKED; the arrangement is illustrative.",
     "Building is a massing study of the described structural idea (Vierendeel trusses on piers, glass skin); not a copy of the real facade, roof profile or interior.",
-    "Canopies, benches, lamps, stair/elevator cores are generic kit parts and are not claimed to exist at the real station.",
+    "Benches, lamps and stair/elevator cores are generic kit parts and are not claimed to exist at the real station. The roofs follow the founder's images in form only.",
     "No signage, wordmarks or logos; the model is unbranded by construction.",
-    "Photographs were listed but not used for scaling; no dimension was measured from any image.",
+    "No dimension was measured from any image. Roof lengths are ratios read from an unscaled aerial view and scaled by the founder's 500 m estimate.",
     "Functional model (routes, times, boarding geometry, berths) is derived from ESTIMATED dimensions and assumed speeds; it compares options, it does not predict real passenger flows or meet any accessibility standard.",
     "Elevators sit at x = +9 m, beside the 5 m wide walkway; their link to the walkway is an assumed, unmodelled spur.",
     "Operations sandbox (ottawa_ops.py) uses a generic crossover ladder, assumed speeds and generated arrivals; parked/waiting behaviour is a scenario parameter, not observed practice.",
-    "Platform length 500 m is a founder visual estimate (provisional, ESTIMATED, unverified); real lengths may differ per platform; canopies/walkway are not scaled to it.",
-    "Platform lengths and heights (actual), building dimensions, storeys and ramp geometry remain BLOCKED."
+    "Platform lengths and heights (actual), building dimensions, storeys and ramp geometry remain BLOCKED.",
+    "Platform length 500 m is a founder visual estimate (provisional, ESTIMATED, unverified); real lengths may differ per platform.",
+    "Roofs span the tracks (founder photo + aerial, 2026-12-08); their lengths are read from an unscaled aerial image, ESTIMATED. The walkway is not scaled to the platforms.",
+    "The aerial view shows two long island roofs plus the building-side roof; the model keeps three islands (Wikipedia). Which reading is right is unresolved."
   ],
   "supersedes_for_review": "via-rail.ottawa-station-generic (founder-approved v1 exports are preserved unchanged)"
 }

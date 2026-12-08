@@ -9584,21 +9584,23 @@
   },
   {
    "station": "via-rail.ottawa-station-generic-rev2",
-   "parameter": "groups.canopy.canopy_length",
-   "value": 80.0,
-   "unit": "m",
+   "parameter": "groups.canopy.canopy_exists_in_prototype",
+   "value": true,
+   "unit": "not recorded",
    "evidence_class": 5,
    "class_name": "Engineering estimate",
    "status": "estimated",
-   "source_ids": [],
+   "source_ids": [
+    "founder-ottawa-photos-2026-12-08"
+   ],
    "source_documents": [
-    "not recorded"
+    "Founder-supplied images of Ottawa station: platform photo under the roof, street map and aerial view of the station area"
    ],
    "issuing_organization": [
-    "not recorded"
+    "RailwayAssets founder (provisional input)"
    ],
    "publication_year": [
-    "not recorded"
+    2026
    ],
    "document_revision": [
     "not recorded"
@@ -9607,7 +9609,41 @@
     "not recorded"
    ],
    "applicable_corridor": "not recorded",
-   "method": "Design assumption for a generic model; no measurement and no source value. ",
+   "method": "not recorded",
+   "known_limitations": "not recorded"
+  },
+  {
+   "station": "via-rail.ottawa-station-generic-rev2",
+   "parameter": "groups.canopy.canopy_length",
+   "value": 450.0,
+   "unit": "m",
+   "evidence_class": 4,
+   "class_name": "Photogrammetric estimate",
+   "status": "estimated",
+   "source_ids": [
+    "founder-ottawa-photos-2026-12-08",
+    "founder-ottawa-platform-length-estimate"
+   ],
+   "source_documents": [
+    "Founder-supplied images of Ottawa station: platform photo under the roof, street map and aerial view of the station area",
+    "Founder visual estimate of Ottawa station platform length (~500 m)"
+   ],
+   "issuing_organization": [
+    "RailwayAssets founder (provisional input)"
+   ],
+   "publication_year": [
+    2026
+   ],
+   "document_revision": [
+    "not recorded",
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded",
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "Island roofs. In the founder-supplied aerial view the two long dark island roofs measure about 1100 and 1335 px; taking the longer as the founder's ~500 m platform estimate gives ~410-500 m. One value (450 m) is used for all islands. Image has no scale bar; not measured.",
    "known_limitations": "not recorded"
   },
   {
@@ -9666,6 +9702,106 @@
    ],
    "applicable_corridor": "not recorded",
    "method": "Design assumption for a generic model; no measurement and no source value. ",
+   "known_limitations": "not recorded"
+  },
+  {
+   "station": "via-rail.ottawa-station-generic-rev2",
+   "parameter": "groups.canopy.roof_form",
+   "value": "spans_tracks",
+   "unit": "not recorded",
+   "evidence_class": 5,
+   "class_name": "Engineering estimate",
+   "status": "estimated",
+   "source_ids": [
+    "founder-ottawa-photos-2026-12-08"
+   ],
+   "source_documents": [
+    "Founder-supplied images of Ottawa station: platform photo under the roof, street map and aerial view of the station area"
+   ],
+   "issuing_organization": [
+    "RailwayAssets founder (provisional input)"
+   ],
+   "publication_year": [
+    2026
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "Each platform roof extends over every track the platform serves. Roofs of equal length whose spans overlap (islands sharing a track) are merged into one continuous roof. Columns on platform centrelines only; steel cross-girders span the roof at each column line.",
+   "known_limitations": "not recorded"
+  },
+  {
+   "station": "via-rail.ottawa-station-generic-rev2",
+   "parameter": "groups.canopy.roof_overhang_beyond_track_centre",
+   "value": 1.7,
+   "unit": "m",
+   "evidence_class": 4,
+   "class_name": "Photogrammetric estimate",
+   "status": "estimated",
+   "source_ids": [
+    "founder-ottawa-photos-2026-12-08",
+    "siemens-via-venture-datasheet-2024"
+   ],
+   "source_documents": [
+    "Founder-supplied images of Ottawa station: platform photo under the roof, street map and aerial view of the station area",
+    "Venture Trainsets \u2014 VIA Rail (data sheet)"
+   ],
+   "issuing_organization": [
+    "RailwayAssets founder (provisional input)",
+    "Siemens Mobility, Inc."
+   ],
+   "publication_year": [
+    2024,
+    2026
+   ],
+   "document_revision": [
+    "not recorded",
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded",
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "Half the sourced Venture car width (3.201 m) plus ~0.1 m, so the car body is under the roof as in the founder's photo. Not measured.",
+   "known_limitations": "not recorded"
+  },
+  {
+   "station": "via-rail.ottawa-station-generic-rev2",
+   "parameter": "groups.canopy.side_canopy_length",
+   "value": 260.0,
+   "unit": "m",
+   "evidence_class": 5,
+   "class_name": "Engineering estimate",
+   "status": "estimated",
+   "source_ids": [
+    "founder-ottawa-photos-2026-12-08",
+    "founder-ottawa-platform-length-estimate"
+   ],
+   "source_documents": [
+    "Founder-supplied images of Ottawa station: platform photo under the roof, street map and aerial view of the station area",
+    "Founder visual estimate of Ottawa station platform length (~500 m)"
+   ],
+   "issuing_organization": [
+    "RailwayAssets founder (provisional input)"
+   ],
+   "publication_year": [
+    2026
+   ],
+   "document_revision": [
+    "not recorded",
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded",
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "Building-side (side platform) roof: about 700 px in the same aerial view, including where it meets the main building, scaled as canopy_length. Not measured.",
    "known_limitations": "not recorded"
   },
   {

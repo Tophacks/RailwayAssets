@@ -33,5 +33,43 @@ p["boarding_assumption"] = {
 s["limitations"] = [l for l in s["limitations"] if not l.startswith("Platform lengths")] + [
     "Platform length 500 m is a founder visual estimate (provisional, ESTIMATED, unverified); real lengths may differ per platform; canopies/walkway are not scaled to it.",
     "Platform lengths and heights (actual), building dimensions, storeys and ramp geometry remain BLOCKED."]
+c = s["groups"]["canopy"]
+PHOTOS = "founder-ottawa-photos-2026-12-08"
+s["prototype"]["sources"] = s["prototype"]["sources"] + [PHOTOS]
+c["canopy_exists_in_prototype"] = {
+    "value": True, "status": "estimated", "sources": [PHOTOS],
+    "notes": ("Founder-supplied platform photo and aerial view (2026-12-08) show long roofs over the platforms whose steel structure reaches over the "
+              "tracks, so a standing train is under the roof. The founder states there is no separate structure: it is a roof over the tracks. "
+              "Form, length and structure below are read from those images, not measured.")}
+c["roof_form"] = {
+    "value": "spans_tracks", "status": "estimated", "sources": [PHOTOS],
+    "method": ("Each platform roof extends over every track the platform serves. Roofs of equal length whose spans overlap (islands sharing a track) "
+               "are merged into one continuous roof. Columns on platform centrelines only; steel cross-girders span the roof at each column line."),
+    "confidence": "low"}
+c["roof_overhang_beyond_track_centre"] = {
+    "value": 1.7, "unit": "m", "status": "estimated", "sources": [PHOTOS, "siemens-via-venture-datasheet-2024"],
+    "method": "Half the sourced Venture car width (3.201 m) plus ~0.1 m, so the car body is under the roof as in the founder's photo. Not measured.",
+    "confidence": "low"}
+c["canopy_length"] = {
+    "value": 450.0, "unit": "m", "status": "estimated", "sources": [PHOTOS, "founder-ottawa-platform-length-estimate"],
+    "method": ("Island roofs. In the founder-supplied aerial view the two long dark island roofs measure about 1100 and 1335 px; taking the longer as "
+               "the founder's ~500 m platform estimate gives ~410-500 m. One value (450 m) is used for all islands. Image has no scale bar; "
+               "not measured."),
+    "confidence": "low"}
+c["side_canopy_length"] = {
+    "value": 260.0, "unit": "m", "status": "estimated", "sources": [PHOTOS, "founder-ottawa-platform-length-estimate"],
+    "method": ("Building-side (side platform) roof: about 700 px in the same aerial view, including where it meets the main building, scaled as "
+               "canopy_length. Not measured."),
+    "confidence": "low"}
+REWORD = {
+    "Canopies, benches, lamps, stair/elevator cores are generic kit parts and are not claimed to exist at the real station.":
+        "Benches, lamps and stair/elevator cores are generic kit parts and are not claimed to exist at the real station. The roofs follow the founder's images in form only.",
+    "Photographs were listed but not used for scaling; no dimension was measured from any image.":
+        "No dimension was measured from any image. Roof lengths are ratios read from an unscaled aerial view and scaled by the founder's 500 m estimate.",
+}
+s["limitations"] = [REWORD.get(l, l) for l in s["limitations"] if "canopies/walkway are not scaled" not in l] + [
+    "Platform length 500 m is a founder visual estimate (provisional, ESTIMATED, unverified); real lengths may differ per platform.",
+    "Roofs span the tracks (founder photo + aerial, 2026-12-08); their lengths are read from an unscaled aerial image, ESTIMATED. The walkway is not scaled to the platforms.",
+    "The aerial view shows two long island roofs plus the building-side roof; the model keeps three islands (Wikipedia). Which reading is right is unresolved."]
 V2.write_text(json.dumps(s, indent=2) + "\n")
 print(V2)

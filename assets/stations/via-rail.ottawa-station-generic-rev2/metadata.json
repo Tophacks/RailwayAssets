@@ -10,7 +10,7 @@
   "status_note": "Generated and rendered; not founder approved. Generic parametric model: topology sourced from one article, all dimensions ESTIMATED.",
   "dimensions": {
     "length": 500.0,
-    "width": 113.585,
+    "width": 114.045,
     "height": 10.4
   },
   "track_gauge": 1.435,
@@ -24,12 +24,12 @@
   "lods": [
     {
       "level": 0,
-      "triangles": 8772,
+      "triangles": 10668,
       "objects": 7,
       "per_object_triangles": {
         "OTT_access": 360,
         "OTT_building": 3192,
-        "OTT_canopy": 384,
+        "OTT_canopy": 2280,
         "OTT_furniture": 1152,
         "OTT_platforms": 132,
         "OTT_ramp": 3492,
@@ -51,22 +51,22 @@
       ],
       "bbox_max": [
         250.0,
-        20.28,
+        20.74,
         10.4
       ],
       "file": "exports/glb/via-rail.ottawa-station-generic-rev2.lod0.glb",
-      "bytes": 484732,
-      "sha256": "7ddb3629bbf58f69cdebf507e9489bd9cdd7ff1e7edf365ee924047c285bd146",
-      "content_digest": "f90a7f9794b8a99080f2b057af29f3462d02ec183bf1188f96ec43d618033121"
+      "bytes": 587272,
+      "sha256": "9dcb02e439276fe5800a90318c26c532c9baa202d1e6d9180b04998a0211aaa7",
+      "content_digest": "412c7c21a4a351f02a8f7817f2319b4725e0670a2f68dde550ebaffc26923460"
     },
     {
       "level": 1,
-      "triangles": 4296,
+      "triangles": 6192,
       "objects": 6,
       "per_object_triangles": {
         "OTT_access": 360,
         "OTT_building": 2184,
-        "OTT_canopy": 384,
+        "OTT_canopy": 2280,
         "OTT_platforms": 132,
         "OTT_ramp": 1176,
         "OTT_walkway": 60
@@ -85,22 +85,22 @@
       ],
       "bbox_max": [
         250.0,
-        20.28,
+        20.74,
         10.4
       ],
       "file": "exports/glb/via-rail.ottawa-station-generic-rev2.lod1.glb",
-      "bytes": 241324,
-      "sha256": "cfffc067196c4b962662d0db4336f2525c0c8a14fe18fc88eff32941fe8f25e3",
-      "content_digest": "328d62d0393a3aa9aa3a65e96ec48711d7605523c05ad45f003c8098399ceb4f"
+      "bytes": 343860,
+      "sha256": "a9f8dbe0eb119aa476cce9073a0db173f7bf42e17f9090e600accdc92ad68a1c",
+      "content_digest": "df8188c9d9e9fa07e079d9c658c11ba53372433a5505c3bf83292cf5b966dfde"
     },
     {
       "level": 2,
-      "triangles": 1380,
+      "triangles": 1356,
       "objects": 6,
       "per_object_triangles": {
         "OTT_access": 120,
         "OTT_building": 516,
-        "OTT_canopy": 48,
+        "OTT_canopy": 24,
         "OTT_platforms": 48,
         "OTT_ramp": 600,
         "OTT_walkway": 48
@@ -117,13 +117,13 @@
       ],
       "bbox_max": [
         250.0,
-        20.28,
+        20.74,
         10.4
       ],
       "file": "exports/glb/via-rail.ottawa-station-generic-rev2.lod2.glb",
-      "bytes": 80084,
-      "sha256": "e0c2966e16d1a933f1277bc7c9e5e910d64d9dde77fd8b84afee45d83de7c0f6",
-      "content_digest": "feecc4f4359524b3f76727f4a4f3c9a255d88fb581e6c0ed235959e2b9e3ca8c"
+      "bytes": 79208,
+      "sha256": "0636596abd05a83b9e72d242338fc2ab637ab3065f8ca044b4f6fc49ea28de3d",
+      "content_digest": "48441eb0c903aa74a7a0d65bdb67b88ba6cca35389700095e40034390c8223c6"
     }
   ],
   "materials": [
@@ -289,6 +289,7 @@
   ],
   "sources": [
     "commons-ottawa-station-category",
+    "founder-ottawa-photos-2026-12-08",
     "founder-ottawa-platform-length-estimate",
     "siemens-via-venture-datasheet-2024",
     "wikipedia-ottawa-station"
@@ -307,18 +308,20 @@
     "Only counts and topology are sourced (5 tracks, 1 standard-level side + 3 low-level island platforms, underground walkway, circular ramp, elevators); every dimension is an assumption.",
     "Which tracks each platform serves is BLOCKED; the arrangement is illustrative.",
     "Building is a massing study of the described structural idea (Vierendeel trusses on piers, glass skin); not a copy of the real facade, roof profile or interior.",
-    "Canopies, benches, lamps, stair/elevator cores are generic kit parts and are not claimed to exist at the real station.",
+    "Benches, lamps and stair/elevator cores are generic kit parts and are not claimed to exist at the real station. The roofs follow the founder's images in form only.",
     "No signage, wordmarks or logos; the model is unbranded by construction.",
-    "Photographs were listed but not used for scaling; no dimension was measured from any image.",
+    "No dimension was measured from any image. Roof lengths are ratios read from an unscaled aerial view and scaled by the founder's 500 m estimate.",
     "Functional model (routes, times, boarding geometry, berths) is derived from ESTIMATED dimensions and assumed speeds; it compares options, it does not predict real passenger flows or meet any accessibility standard.",
     "Elevators sit at x = +9 m, beside the 5 m wide walkway; their link to the walkway is an assumed, unmodelled spur.",
     "Operations sandbox (ottawa_ops.py) uses a generic crossover ladder, assumed speeds and generated arrivals; parked/waiting behaviour is a scenario parameter, not observed practice.",
-    "Platform length 500 m is a founder visual estimate (provisional, ESTIMATED, unverified); real lengths may differ per platform; canopies/walkway are not scaled to it.",
     "Platform lengths and heights (actual), building dimensions, storeys and ramp geometry remain BLOCKED.",
+    "Platform length 500 m is a founder visual estimate (provisional, ESTIMATED, unverified); real lengths may differ per platform.",
+    "Roofs span the tracks (founder photo + aerial, 2026-12-08); their lengths are read from an unscaled aerial image, ESTIMATED. The walkway is not scaled to the platforms.",
+    "The aerial view shows two long island roofs plus the building-side roof; the model keeps three islands (Wikipedia). Which reading is right is unresolved.",
     "Track is not part of this asset; place generators/infrastructure/track.py at the tracks' y positions (sockets track_N_centre).",
     "Platform-to-track assignment is illustrative; the real station's arrangement is BLOCKED.",
     "Ground is not modelled in the GLB; the walkway and ramp well are shown exposed (cutaway)."
   ],
-  "generated_utc": "2026-12-07T19:18:05+00:00",
+  "generated_utc": "2026-12-08T23:11:15+00:00",
   "blender": "5.3.0"
 }

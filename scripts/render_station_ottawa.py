@@ -36,6 +36,10 @@ SHOTS = {
     "05_spiral_ramp": dict(loc=(14, -42, 14), tgt=(-5.5, -31.4, -2.0), lens=30, res=(2000, 1200), ground=True),
     "06_cutaway":     dict(loc=(30, -50, 8), tgt=(-2, -8, -3.0), lens=26, res=(2000, 1200), ground=False),
     "07_canopy_core": dict(loc=(20, -3.0, 3.0), tgt=(0, 4.5, 2.0), lens=30, res=(2000, 1200), ground=True),
+    # rev2 review shots (track-spanning roofs, 500 m platforms)
+    "11_roofs_aerial": dict(loc=(-330, -220, 170), tgt=(0, -10, 0), lens=35, res=(2000, 1200), ground=True),
+    "12_under_roof":   dict(loc=(40, 4.3, 1.9), tgt=(-30, -1.0, 3.2), lens=24, res=(2000, 1200), ground=True, vehicles=True),
+    "13_roof_section": dict(loc=(262, -4.0, 4.0), tgt=(150, -4.0, 3.2), lens=18, res=(2000, 1200), ground=True, vehicles=True),
 }
 
 
@@ -51,12 +55,16 @@ def ground(hole):
     bl.bm_object("ground", bm, mats=[gm], smooth=False)
 
 
+SPEC = None   # --spec: render another revision (default: the approved v1 spec)
+
+
 def build_scene(lod_station, with_ground, with_vehicles):
     sc = bl.reset_scene()
-    col, lay, objs = ottawa.build(lod_station)
+    col, lay, objs = ottawa.build(lod_station, SPEC) if SPEC else ottawa.build(lod_station)
     tm = track_materials()
+    tl = max(320.0, max(p["x1"] - p["x0"] for p in lay.platforms) + 60.0)
     for i, y in enumerate(lay.track_y):
-        t = build_track(bpy.context.scene.collection, tm, length=320, x0=-160, ground=False, name=f"track{i + 1}")
+        t = build_track(bpy.context.scene.collection, tm, length=tl, x0=-tl / 2, ground=False, name=f"track{i + 1}")
         t.location.y = y
     if with_ground:
         cx, cy = lay.ramp["centre"]
@@ -76,7 +84,12 @@ def main(argv):
     ap.add_argument("--samples", type=int, default=48)
     ap.add_argument("--scale", type=float, default=1.0)
     ap.add_argument("--out", default=str(REPO / "renders" / "ottawa-station"))
+    ap.add_argument("--spec", default=None)
     a = ap.parse_args(argv)
+    global SPEC
+    if a.spec:
+        from generators.stations import ottawa_layout
+        SPEC = ottawa_layout.load_spec(Path(a.spec))
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     mp = out / "render_manifest.json"
     manifest = json.loads(mp.read_text()) if mp.exists() else {}
