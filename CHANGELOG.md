@@ -81,6 +81,9 @@
   instead of swinging it with the body. Low-platform values on curves drop to the wheel/bogie reach (coach R150
   inside below 0.30 m: 1.091 → 0.817 m). Clearance study and Brampton gap report regenerated.
 ### Added — GO Transit BiLevel coach (AWAITING VISUAL REVIEW)
+### Added — GO Transit BiLevel cab car (AWAITING VISUAL REVIEW) and standard GO consists
+- Cab-car spec, generator cab end, GLB LOD0–2, renders and photo comparison; `go-transit.mp40-10-bilevel` and `-12-bilevel` consists (estimated, smoke-tested only). BiLevel coach founder approved 2026-12-07.
+### Added — GO Transit BiLevel coach (FOUNDER APPROVED)
 - Spec (Wikipedia values, estimated truck centres), generator, GLB LOD0–2, renders, photo comparison; MP40PH-3C founder approved 2026-12-07.
 ### Added — GO Transit MP40PH-3C (FOUNDER APPROVED)
 - Sourced spec (secondary sources only), procedural model with GLB LOD0–2, metadata, review renders, photo comparisons, tests; docs/GO_TRANSIT.md.

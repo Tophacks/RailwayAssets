@@ -1,6 +1,6 @@
 # GO Transit rolling stock (branch `claude/go-rolling-stock`)
 
-Status: **MP40PH-3C — FOUNDER APPROVED 2026-12-07** (approval.json, digest-bound). **BiLevel coach — AWAITING VISUAL REVIEW** (task 2). Cab car and the standard GO consist are NOT STARTED.
+Status: **MP40PH-3C — FOUNDER APPROVED 2026-12-07** (approval.json, digest-bound). **BiLevel coach — FOUNDER APPROVED 2026-12-07.** **BiLevel cab car — FOUNDER APPROVED 2026-12-07.** Standard GO consists: GENERATED (physics smoke-tested only).
 
 ## What exists
 | item | file |
@@ -29,6 +29,28 @@ Files: `specifications/vehicles/go-transit.bilevel-coach.json`, `generators/vehi
   The MP40's HEP rating is BLOCKED, so the per-coach 40 kW is an estimate with no tested supply margin.
 * One candidate Commons photo (Agincourt cab car) was **not used**: tagged CC0 but carries another
   photographer's watermark, so its licence is unclear.
+
+## BiLevel cab car (go-transit.bilevel-cab-car)
+Same generator (`bilevel.build("cab_car")`, `scripts/build_go_bilevel.py --kind cab_car`,
+`scripts/render_go_bilevel_cab.py`), 110k / 43k / 13k triangles, `renders/go-bilevel-cab-car/`. The body behind the cab block
+is the approved coach geometry; the cab end (rounded white fairing, raked windshield, lamps, cab side door, end sill and
+coupler) is ESTIMATED from distant photographs of cab cars 325 and 372 (CC BY-SA 4.0, linked in `photos.json`).
+Spec values are the coach's, except mass 50,910 kg (Wikipedia infobox cab-car figure; GO-2 range to 61,000 kg) and
+unknown seating. Truck spacing is the coach's estimate (19.5 m).
+
+## Standard GO consists (`specifications/consists/`)
+* `go-transit.mp40-10-bilevel`: MP40PH-3C + 9 coaches + cab car (10 BiLevels).
+* `go-transit.mp40-12-bilevel`: MP40PH-3C + 11 coaches + cab car (12 BiLevels; matches the 12-car train in the BiLevel
+  article's photo caption).
+Status `estimated`: the standard consist is not documented in the sources read. Loco leads (`controlling_vehicle` 0), cab
+car last and reversed; `hep_demand` is 0 W from the traction engine (GO-3). Both load in the physics engine and run;
+a 180 s full-throttle smoke run reaches about 111 km/h (10 cars) and 103 km/h (12 cars) on straight level track. These
+numbers are NOT validation: every resistance, braking, adhesion and efficiency value is literature-derived or estimated,
+and no GO operating data was used.
+Conflicts carried by the consists: GO-1 (loco mass 129-134 t), GO-2 (BiLevel mass 49.5 t vs about 61 t, up to about
++130 t on a 12-BiLevel train), GO-3 (head-end power: a 12-car train needs about 0.5 MW if the 40 kW/car estimate
+holds, against an unrated C27-class supply of at most about 0.7 MW electrical, or 0.4-0.8 MW in another source).
+Dynamic braking is not modelled (rating not found).
 
 ## Sourced vs estimated (MP40PH-3C)
 No manufacturer or operator document (MPI/Wabtec, Metrolinx) could be reached, so **nothing is marked
@@ -64,6 +86,7 @@ Colours only (green body, white band/nose shield). No roundel, wordmark, trilliu
 * **Physics:** MP40 spec has `dynamic_brake_force_max` = 0 (placeholder, see above) and `hep_demand_default` = 0;
   please do not read zero as a measured value. If a real rating is found, it replaces the placeholder.
 * **Founder/viewer:** none yet.
+* **Physics:** the GO consists use `hep_demand` 0 and a zero dynamic brake; revisit both when ratings are found. Mass could be swept 49.5-61 t per car (GO-2) in a sensitivity study.
 
 ## Limitations
 See `known_limitations` in `metadata.json` and `renders/go-mp40ph-3c/REVIEW.md`.

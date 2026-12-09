@@ -28,12 +28,12 @@ from generators.vehicles import venture
 from generators.vehicles.bogie import BogieParams, build_bogie
 from generators.vehicles.venture import (_both_sides, _chamfer_outline, _chamfer_rect_xz, _side_ribbon,
                                          build_gangway_end)
-from generators.vehicles.charger import _xmax, _xmin, _zmax, _zmin
+from generators.vehicles.charger import _xmax, _xmin, _ymax, _ymin, _zmax, _zmin
 from railwayassets.registry import vehicle_spec_path
 from generators.vehicles import mp40  # registers the GO finishes (paint_go_green / paint_go_white)
 
-SPEC_IDS = {"coach": "go-transit.bilevel-coach"}
-PREFIX = {"coach": "BLC"}
+SPEC_IDS = {"coach": "go-transit.bilevel-coach", "cab_car": "go-transit.bilevel-cab-car"}
+PREFIX = {"coach": "BLC", "cab_car": "BLCAB"}
 
 BODY_ROLES = ["paint_primary", "paint_secondary", "accent", "accent_line", "mask", "roof", "rear_end",
               "glass", "lamp_housing", "underframe", "grille"]
@@ -59,6 +59,23 @@ LAYOUT = dict(
     hvac=[(2.2, 3.2), (21.0, 3.2)],                    # roof units (p, length)
 )
 
+#: cab end (ESTIMATED from Commons photographs of cab cars 325 and 372, front three-quarter view; heights from
+#: the roof-to-rail span of the car in the photograph). The cab replaces the +X end vestibule.
+CAB = dict(
+    nose_over=0.10,                    # nose tip ahead of the coach end wall (m)
+    windshield=(2.62, 4.02),           # z range of the windshield glass
+    windshield_hw=1.02,                # half width at the glass
+    windshield_depth=1.7,              # glass region reaches this far behind the tip
+    board_z=(4.10, 4.34),              # destination / number boards (dark band above the glass)
+    lamp_z=1.95, lamp_y=0.92,          # headlamp pair
+    marker_z=2.35,
+    bumper_z=(0.88, 1.20),             # cab-end sill / skirt (dark)
+    door_p=(2.55, 3.40),               # cab side door, from the nose end wall
+    door_window_z=(2.05, 3.10),
+    upper_from_p=5.5,                  # upper-level window row starts behind the cab block
+    mid_from_p=3.9,                    # coach intermediate windows kept only behind this p
+)
+
 
 def _v(spec, group, name):
     return float(spec[group][name]["value"])
@@ -75,7 +92,7 @@ def X(spec, p):
     return lengths(spec)[1] - p
 
 
-def body_profile(spec) -> BodyProfile:
+def body_profile(spec, kind="coach") -> BodyProfile:
     _, x_end, _ = lengths(spec)
     half_w = _v(spec, "geometry", "width") / 2
     zb, zt = LAYOUT["z_bottom"], LAYOUT["z_top"]
@@ -85,40 +102,77 @@ def body_profile(spec) -> BodyProfile:
     def flat(sign):
         return [(zb, sign * x_end), (zt - 0.45, sign * x_end), (zt - 0.22, sign * (x_end - 0.04)),
                 (zt - 0.08, sign * (x_end - 0.12)), (zt, sign * (x_end - 0.30))]
-    return BodyProfile(z_bottom=zb, z_top=zt, half_width=hw, front_tip=flat(+1), front_depth=[(0, 0.15), (6, 0.15)],
-                       front_exp=[(0, 5.0), (6, 5.0)], rear_tip=flat(-1), rear_depth=[(0, 0.15), (6, 0.15)],
-                       rear_exp=[(0, 5.0), (6, 5.0)], roof_crown=0.03)
+    common = dict(z_bottom=zb, z_top=zt, half_width=hw, rear_tip=flat(-1), rear_depth=[(0, 0.15), (6, 0.15)],
+                  rear_exp=[(0, 5.0), (6, 5.0)], roof_crown=0.03)
+    if kind == "coach":
+        return BodyProfile(front_tip=flat(+1), front_depth=[(0, 0.15), (6, 0.15)], front_exp=[(0, 5.0), (6, 5.0)], **common)
+    xn = x_end + CAB["nose_over"]
+    zb = 1.00
+    common["z_bottom"] = zb
+    common["half_width"] = [(zb, half_w - 0.10), (1.25, half_w - 0.03)] + hw[1:]
+    # side-view nose: bulged lower fairing, raked windshield, rounded roof edge
+    front_tip = [(zb, xn - 0.30), (1.4, xn - 0.04), (2.0, xn), (2.5, xn - 0.12), (3.2, xn - 0.40),
+                 (4.15, xn - 0.78), (4.45, xn - 0.95), (zt - 0.12, xn - 1.15), (zt, xn - 1.45)]
+    return BodyProfile(front_tip=front_tip,
+                       front_depth=[(zb, 1.0), (2.0, 1.15), (3.2, 1.25), (4.4, 1.35), (zt, 1.5)],
+                       front_exp=[(zb, 2.6), (2.0, 2.8), (3.2, 3.2), (zt, 3.0)], **common)
 
 
-def livery_regions(mi, spec):
+def livery_regions(mi, spec, kind="coach", prof=None):
     _, x_end, _ = lengths(spec)
     z0, z1 = LAYOUT["band_white"]
     R = []
     R.append((mi["paint_secondary"], [[_zmin(LAYOUT["roof_cap_z"])]]))
     R.append((mi["paint_secondary"], _both_sides([_zmin(z0), _zmax(z1)])))
-    R.append((mi["rear_end"], [[_xmax(-x_end + 0.05)], [_xmin(x_end - 0.05)]]))
+    cab = kind == "cab_car"
+    if cab:
+        # white cab fairing (GO-inspired front), dark sill, windshield glass, boards, lamp housings
+        xf = X(spec, CAB["door_p"][1] + 0.6)
+        R.append((mi["paint_secondary"], [[_xmin(xf)]]))
+        R.append((mi["underframe"], [[_xmin(xf), _zmax(CAB["bumper_z"][1])]]))
+        hw = CAB["windshield_hw"]
+        xg = x_end + CAB["nose_over"] - CAB["windshield_depth"]
+        R.append((mi["mask"], [[_xmin(xg), _zmin(CAB["board_z"][0]), _zmax(CAB["board_z"][1]), _ymax(hw + 0.05), _ymin(-hw - 0.05)]]))
+        R.append((mi["glass"], [[_xmin(xg), _zmin(CAB["windshield"][0]), _zmax(CAB["windshield"][1]), _ymax(hw), _ymin(-hw)]]))
+        R.append((mi["rear_end"], [[_xmax(-x_end + 0.05)]]))
+    else:
+        R.append((mi["rear_end"], [[_xmax(-x_end + 0.05)], [_xmin(x_end - 0.05)]]))
     wins = []
     c = 0.07
-    for w in LAYOUT["upper"]:
+    for w in upper_windows(kind):
         if len(w) == 3:
             continue
         wins += _both_sides(_chamfer_rect_xz(X(spec, w[1]), X(spec, w[0]), *LAYOUT["upper_window"], c))
     for a, b in LAYOUT["lower"]:
         wins += _both_sides(_chamfer_rect_xz(X(spec, b), X(spec, a), *LAYOUT["lower_window"], c))
-    for a, b in LAYOUT["mid"]:
+    for a, b in mid_windows(kind):
         wins += _both_sides(_chamfer_rect_xz(X(spec, b), X(spec, a), *LAYOUT["mid_window"], c))
     for a, b in LAYOUT["doors"]:
         xm = 0.5 * (X(spec, a) + X(spec, b))
         for dx in (-0.30, 0.30):
             wins += _both_sides(_chamfer_rect_xz(xm + dx - 0.10, xm + dx + 0.10, 1.00, 2.45, 0.04))
     R.append((mi["glass"], wins))
-    vent = [w for w in LAYOUT["upper"] if len(w) == 3][0]
-    R.append((mi["grille"], _both_sides(_chamfer_rect_xz(X(spec, vent[1]), X(spec, vent[0]), 3.45, 4.30, 0.03), y=0.5)))
+    vent = [w for w in upper_windows(kind) if len(w) == 3]
+    if vent:
+        vent = vent[0]
+        R.append((mi["grille"], _both_sides(_chamfer_rect_xz(X(spec, vent[1]), X(spec, vent[0]), 3.45, 4.30, 0.03), y=0.5)))
     return R
 
 
-def build_body(spec, mats, col, name, n_levels=90, contour=(12, 120, 12)):
-    prof = body_profile(spec)
+def upper_windows(kind):
+    if kind == "coach":
+        return LAYOUT["upper"]
+    return [w for w in LAYOUT["upper"] if len(w) == 2]      # no roof-vent panel on the cab block
+
+
+def mid_windows(kind):
+    if kind == "coach":
+        return LAYOUT["mid"]
+    return [w for w in LAYOUT["mid"] if w[0] >= CAB["mid_from_p"]]
+
+
+def build_body(spec, mats, col, name, n_levels=90, contour=(12, 120, 12), kind="coach"):
+    prof = body_profile(spec, kind)
     v, f = prof.build(n_levels=n_levels, n_rear=contour[0], n_side=contour[1], n_front=contour[2])
     ob = bl.mesh_object(name, v, f, col=col, smooth=False)
     bm = bmesh.new(); bm.from_mesh(ob.data)
@@ -132,7 +186,7 @@ def build_body(spec, mats, col, name, n_levels=90, contour=(12, 120, 12)):
     bm = bmesh.new(); bm.from_mesh(ob.data)
     for fc in bm.faces:
         fc.material_index = mi["paint_primary"]
-    apply_regions(bm, livery_regions(mi, spec))
+    apply_regions(bm, livery_regions(mi, spec, kind, prof))
     bm.to_mesh(ob.data); bm.free()
     bl.set_smooth_by_angle(ob, 30)
     return ob, prof
@@ -167,19 +221,27 @@ class _Skin:
         return self.prof.side_y(z) if z >= 1.6 else self.prof.side_y(1.6) - 0.03
 
 
-def build_side_details(spec, prof, pb):
+def build_side_details(spec, prof, pb, kind="coach"):
+    full = prof
     prof = _Skin(prof)
     _, x_end, Lb = lengths(spec)
     c = 0.07
     for s in (1, -1):
-        for w in LAYOUT["upper"]:
+        for w in upper_windows(kind):
             if len(w) == 3:
                 continue
             _side_ribbon(pb, prof, _chamfer_outline(X(spec, w[1]), X(spec, w[0]), *LAYOUT["upper_window"], c), 0.03, s, "rubber")
         for a, b in LAYOUT["lower"]:
             _side_ribbon(pb, prof, _chamfer_outline(X(spec, b), X(spec, a), *LAYOUT["lower_window"], c), 0.03, s, "rubber")
-        for a, b in LAYOUT["mid"]:
+        for a, b in mid_windows(kind):
             _side_ribbon(pb, prof, _chamfer_outline(X(spec, b), X(spec, a), *LAYOUT["mid_window"], c), 0.03, s, "rubber")
+        if kind == "cab_car":
+            da, db = CAB["door_p"]
+            x0, x1 = X(spec, db), X(spec, da)
+            _side_ribbon(pb, prof, _chamfer_outline(x0 - 0.01, x1 + 0.01, 1.35, 3.30, 0.05), 0.012, s, "seam")
+            _side_ribbon(pb, prof, _chamfer_outline(X(spec, db - 0.18), X(spec, da + 0.18), *CAB["door_window_z"], 0.05), 0.02, s, "rubber")
+            pb.add("handrail", tube_along, np.array([(x0 - 0.05, s * (prof.side_y(1.8) + 0.03), 1.45), (x0 - 0.05, s * (prof.side_y(3.0) + 0.03), 3.1)]), 0.014, 8)
+            pb.add("underframe", add_box, (x1 - x0 + 0.12, 0.16, 0.04), center=(0.5 * (x0 + x1), s * (prof.side_y(1.5) - 0.06), 1.12))
         for a, b in LAYOUT["doors"]:
             x0, x1 = X(spec, b), X(spec, a)
             z0, z1 = LAYOUT["door_z"]
@@ -208,9 +270,15 @@ def build_belly(spec, prof, pb):
     return pb
 
 
-def build_roof(spec, prof, pb):
+def build_roof(spec, prof, pb, kind="coach"):
     zt = prof.z_top + prof.roof_crown
-    for p, ln in LAYOUT["hvac"]:
+    if kind == "cab_car":
+        xh = X(spec, 3.2)
+        for k, y in enumerate((-0.30, -0.10, 0.10, 0.30)):          # horn cluster
+            pb.add("chrome", add_cylinder, 0.045, 0.08, center=(xh, y, zt + 0.045), segments=12)
+        pb.add("roof_equipment", add_box, (0.5, 1.0, 0.05), center=(xh, 0, zt + 0.01), bevel=0.01)
+        pb.add("plastic", add_cylinder, 0.012, 0.08, center=(X(spec, 6.0), 0.5, zt + 0.05), segments=8)
+    for p, ln in [h for h in LAYOUT["hvac"] if kind == "coach" or h[0] > 10]:
         xc = X(spec, p + ln / 2)
         pb.add("roof_equipment", add_box, (ln, 1.5, 0.05), center=(xc, 0, zt + 0.010), bevel=0.015)
         for k in range(4):
@@ -232,12 +300,47 @@ def build_underframe(spec, prof, pb):
     return pb
 
 
-def build_interior(spec, prof, col, mats, name):
+def build_cab_front(spec, prof, pb):
+    """Lamps, wipers, end sill, pilot and coupler on the cab nose. Positions are placed on the analytic surface."""
+    L, x_end, _ = lengths(spec)
+    xn = x_end + CAB["nose_over"]
+    zc = _v(spec, "couplers", "height_above_rail")
+    fx = prof.front_x
+    for s in (1, -1):
+        y = s * CAB["lamp_y"]
+        pb.add("lamp_housing", add_box, (0.10, 0.34, 0.16), center=(fx(y, CAB["lamp_z"]) - 0.01, y, CAB["lamp_z"]), bevel=0.03)
+        pb.add("lamp_white", add_cylinder, 0.055, 0.03, center=(fx(y, CAB["lamp_z"]) + 0.02, y - s * 0.07, CAB["lamp_z"]), axis="x", segments=16)
+        pb.add("lamp_red", add_cylinder, 0.04, 0.03, center=(fx(y, CAB["marker_z"]) + 0.02, y, CAB["marker_z"]), axis="x", segments=12)
+        # wiper (estimated): arm and blade across the glass
+        yw = s * 0.45
+        zw = CAB["windshield"][0] + 0.10
+        pb.add("handrail", tube_along, np.array([(fx(yw, zw) + 0.012, yw, zw), (fx(yw + s * 0.28, zw + 0.55), yw + s * 0.28, zw + 0.55)]), 0.008, 6)
+        # nose handrail (grab iron) beside the cab door side
+    for y in (-0.30, 0.0, 0.30):          # centre headlight cluster
+        pb.add("lamp_white", add_cylinder, 0.045, 0.03, center=(fx(y, 3.05) + 0.02, y, 3.05) if False else (fx(y, 2.40) + 0.02, y, 2.40), axis="x", segments=12)
+    # end sill, pilot skirt and coupler
+    z0, z1 = CAB["bumper_z"]
+    pb.add("underframe", add_box, (0.45, 2.7, z1 - z0), center=(xn - 0.20, 0, 0.5 * (z0 + z1)), bevel=0.03)
+    pb.add("pilot", add_box, (0.06, 2.6, 0.30), center=(xn - 0.06, 0, 0.62), bevel=0.02)
+    pb.add("coupler", add_box, (0.70, 0.22, 0.20), center=(xn - 0.40, 0, zc))
+    pb.add("coupler", add_box, (0.22, 0.40, 0.28), center=(L / 2 - 0.11, 0.03, zc), bevel=0.04)
+    for s in (1, -1):
+        pb.add("hose", tube_along, np.array([(xn - 0.35, s * 0.42, 0.98), (xn - 0.05, s * 0.42, 0.78), (xn, s * 0.38, 0.66)]), 0.026, 10)
+    return pb
+
+
+def build_interior(spec, prof, col, mats, name, kind="coach"):
     _, x_end, _ = lengths(spec)
     hw = prof.side_y(2.4)
     pb = PartBuilder(name)
-    pb.add("interior", add_box, (2 * x_end - 0.30, 2 * hw - 0.14, 2.9), center=(0, 0, 3.05))
-    pb.add("interior", add_box, (2 * x_end - 0.30, 2 * hw - 0.14, 1.5), center=(0, 0, 1.5))
+    x_front = x_end - 0.15 if kind == "coach" else X(spec, CAB["door_p"][1] + 0.6) 
+    xc = 0.5 * (x_front - x_end + 0.15)
+    ln = x_front + x_end - 0.15
+    pb.add("interior", add_box, (ln, 2 * hw - 0.14, 2.9), center=(xc, 0, 3.05))
+    pb.add("interior", add_box, (ln, 2 * hw - 0.14, 1.5), center=(xc, 0, 1.5))
+    if kind == "cab_car":                      # driver's cab volume behind the windshield (dark proxy, not furnished)
+        xe = x_end + CAB["nose_over"] - 1.30     # stays inside the rounded nose
+        pb.add("interior", add_box, (xe - x_front, 2.30, 2.2), center=(0.5 * (xe + x_front), 0, 3.15))
     return [pb.to_object(col, mats)]
 
 
@@ -338,8 +441,6 @@ def split_doors(sources, spec, col, mats, root, P):
 def build(kind: str = "coach", livery_id: str = "go-transit-inspired", weathering: bool = False, lod: int = 0,
           name: str | None = None, x_offset: float = 0.0, flip: bool = False, separate_doors: bool = False):
     """Build a BiLevel car in the current scene; returns (root, info)."""
-    if kind != "coach":
-        raise NotImplementedError(kind)
     spec_id = SPEC_IDS[kind]
     spec = json.loads(vehicle_spec_path(spec_id).read_text())
     P = name or PREFIX[kind]
@@ -348,17 +449,20 @@ def build(kind: str = "coach", livery_id: str = "go-transit-inspired", weatherin
     col = bl.collection(P)
     root = bl.empty(P, col=col, kind="ARROWS", size=1.0)
     res = {0: (90, (12, 120, 12)), 1: (48, (8, 60, 8)), 2: (22, (6, 24, 6))}[lod]
-    body, prof = build_body(spec, mats, col, f"{P}_body", n_levels=res[0], contour=res[1])
+    body, prof = build_body(spec, mats, col, f"{P}_body", n_levels=res[0], contour=res[1], kind=kind)
     body.parent = root
-    objs = build_interior(spec, prof, col, mats, f"{P}_interior") if lod <= 1 else []
+    objs = build_interior(spec, prof, col, mats, f"{P}_interior", kind) if lod <= 1 else []
     det = PartBuilder(f"{P}_details")
-    build_side_details(spec, prof, det)
+    build_side_details(spec, prof, det, kind)
     build_belly(spec, prof, det)
-    build_roof(spec, prof, det)
+    build_roof(spec, prof, det, kind)
+    if kind == "cab_car":
+        build_cab_front(spec, prof, det)
     d_ob = det.to_object(col, mats, smooth_angle=40)
     ufr = PartBuilder(f"{P}_underframe")
     build_underframe(spec, prof, ufr)
-    build_gangway_end(spec, ufr, +1)
+    if kind == "coach":
+        build_gangway_end(spec, ufr, +1)
     build_gangway_end(spec, ufr, -1)
     u_ob = ufr.to_object(col, mats, smooth_angle=40)
     for o in objs + [d_ob, u_ob]:

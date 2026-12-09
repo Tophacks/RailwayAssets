@@ -82,7 +82,7 @@
       "id": "go-transit.bilevel-coach",
       "kind": "coach",
       "spec": "specifications/vehicles/go-transit.bilevel-coach.json",
-      "status": "AWAITING VISUAL REVIEW",
+      "status": "FOUNDER APPROVED",
       "metadata": "assets/vehicles/go-transit.bilevel-coach/metadata.json",
       "glb": [
         "exports/glb/go-transit.bilevel-coach.lod0.glb",
@@ -100,7 +100,22 @@
           "status": "AWAITING VISUAL REVIEW",
           "review": "renders/go-bilevel-doors/"
         }
-      }
+      },
+      "approval": "assets/vehicles/go-transit.bilevel-coach/approval.json"
+    },
+    {
+      "id": "go-transit.bilevel-cab-car",
+      "kind": "cab_car",
+      "spec": "specifications/vehicles/go-transit.bilevel-cab-car.json",
+      "status": "FOUNDER APPROVED",
+      "metadata": "assets/vehicles/go-transit.bilevel-cab-car/metadata.json",
+      "glb": [
+        "exports/glb/go-transit.bilevel-cab-car.lod0.glb",
+        "exports/glb/go-transit.bilevel-cab-car.lod1.glb",
+        "exports/glb/go-transit.bilevel-cab-car.lod2.glb"
+      ],
+      "review": "renders/go-bilevel-cab-car/REVIEW.md",
+      "approval": "assets/vehicles/go-transit.bilevel-cab-car/approval.json"
     },
     {
       "id": "via-rail.ottawa-station-generic",

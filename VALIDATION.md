@@ -118,6 +118,7 @@ constants are scenario or estimated values). **Nothing in this block is empirica
 ## GO Transit discrepancies (go-rolling-stock; detail in docs/GO_TRANSIT.md)
 * **GO-1 — MP40PH-3C mass.** Figures found range 285,000–295,000 lb; the spec uses 288,000 lb with that range. Open.
 * **GO-2 — BiLevel coach mass.** Wikipedia infobox 49,450 kg (agrees with Transit Toronto snippet ~49.5 t) vs about 61,000 kg in the article body. 49,450 kg used, range to 61,000 kg. Open.
+* **GO-4 — BiLevel cab car mass.** Infobox 50,910 kg vs the same about 61,000 kg body-text figure as GO-2; infobox used.
 * **GO-3 — MP40 HEP.** Separate C27 head-end engine, so `hep_demand_default` = 0; dynamic-brake rating is BLOCKED (placeholder 0).
 
 ## Stations (stations session)

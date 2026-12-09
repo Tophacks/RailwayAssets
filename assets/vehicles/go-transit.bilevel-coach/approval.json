@@ -1,0 +1,19 @@
+{
+  "asset_id": "go-transit.bilevel-coach",
+  "status": "FOUNDER APPROVED",
+  "approved_by": "founder",
+  "date": "2026-12-07",
+  "scope": "BiLevel coach visual model (renders/go-bilevel-coach, renders/go-comparisons/compare_bilevel_a.png, generator v0.1). Known differences in renders/go-bilevel-coach/REVIEW.md were presented and accepted as-is; the founder also accepted the estimated truck centres (19.5 m), the assumed 36 in wheel and the 49,450 kg mass (GO-2).",
+  "approved_commit": "e4f40db3cfb451505456a5d41ce0f5c32c9bb5ba",
+  "approved_glb_sha256": {
+    "0": "e166a97cfaf3aa2bc48cf7c109b488465226571aeb120973874785dace39c7cb",
+    "1": "13adefc5903b37f008390e19e49045cd62d96aeaa6e73c8eb055eba885042b75",
+    "2": "bc3c985a64d0f5378080bb7ee448ef80e990d4506ce4d21b16a6d6165f6b4c0a"
+  },
+  "rule": "scripts/build_go_bilevel.py reports FOUNDER APPROVED only while every exported LOD has the approved content digest (railwayassets.glb.content_digest). Any geometry/material change reverts the asset to AWAITING VISUAL REVIEW until re-approved.",
+  "approved_content_digest": {
+    "0": "af3165d5b580293f6f75e5f432ae8d74018474e60dceeee471950f65c4c1a97a",
+    "1": "7b15d189c4b0f1ad1bfe792a40e88c258ea6f80bcdc11b6a1f54dd8804ded465",
+    "2": "9eb16e1a422e7f949115fc953c133f3815416ae5af96b762b7f5c86fb7a099be"
+  }
+}
