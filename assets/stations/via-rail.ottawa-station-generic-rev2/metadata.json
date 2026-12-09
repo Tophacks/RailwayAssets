@@ -10,8 +10,8 @@
   "status_note": "Generated and rendered; not founder approved. Generic parametric model: topology sourced from one article, all dimensions ESTIMATED.",
   "dimensions": {
     "length": 500.0,
-    "width": 113.585,
-    "height": 10.4
+    "width": 148.18,
+    "height": 10.92
   },
   "track_gauge": 1.435,
   "coordinate_system": {
@@ -24,15 +24,15 @@
   "lods": [
     {
       "level": 0,
-      "triangles": 11556,
+      "triangles": 20820,
       "objects": 7,
       "per_object_triangles": {
         "OTT_access": 360,
-        "OTT_building": 3192,
-        "OTT_canopy": 3168,
+        "OTT_building": 11844,
+        "OTT_canopy": 2664,
         "OTT_furniture": 1152,
         "OTT_platforms": 132,
-        "OTT_ramp": 3492,
+        "OTT_ramp": 4608,
         "OTT_walkway": 60
       },
       "materials": [
@@ -46,29 +46,29 @@
       ],
       "bbox_min": [
         -250.0,
-        -93.305,
+        -127.9,
         -5.1
       ],
       "bbox_max": [
         250.0,
         20.28,
-        10.4
+        10.92
       ],
       "file": "exports/glb/via-rail.ottawa-station-generic-rev2.lod0.glb",
-      "bytes": 635080,
-      "sha256": "98e3ca9e9d4ccf18105dfa599061b20bdbfa5e7b91e6509928d781b0d25236d1",
-      "content_digest": "ecd2e18eb8955c25874f5b168487681adab61c0322903ef1b165bc7d70c989a9"
+      "bytes": 1135940,
+      "sha256": "a5d2ea6880fe4f3c7bf0f48fb51fb1edf4f98217568f42f10ce398715c32c6c6",
+      "content_digest": "3f464e0c839fcef9e4363d91f7c96c4fc968e4597b9f25c540ed515a4519e4ec"
     },
     {
       "level": 1,
-      "triangles": 7080,
+      "triangles": 13260,
       "objects": 6,
       "per_object_triangles": {
         "OTT_access": 360,
-        "OTT_building": 2184,
-        "OTT_canopy": 3168,
+        "OTT_building": 8508,
+        "OTT_canopy": 2664,
         "OTT_platforms": 132,
-        "OTT_ramp": 1176,
+        "OTT_ramp": 1536,
         "OTT_walkway": 60
       },
       "materials": [
@@ -80,29 +80,29 @@
       ],
       "bbox_min": [
         -250.0,
-        -93.305,
+        -127.87,
         -5.1
       ],
       "bbox_max": [
         250.0,
         20.28,
-        10.4
+        10.92
       ],
       "file": "exports/glb/via-rail.ottawa-station-generic-rev2.lod1.glb",
-      "bytes": 391668,
-      "sha256": "2fbb2b0b05d2a5799973b05711264167b438a0e2186369e5db13e8655dc565bd",
-      "content_digest": "90db722055e65a01c4a06ea224a1cc77ad63c557b8f3fe0f51f17607f58c08ee"
+      "bytes": 725980,
+      "sha256": "c525d27a159c418a82ba8aa936e552121a5d1660799ce448729780871ed5f854",
+      "content_digest": "736514ea071d3de04b53d04a00defbd0f5b7eb960ab7b3f60fa9135c5886ca13"
     },
     {
       "level": 2,
-      "triangles": 1380,
+      "triangles": 2196,
       "objects": 6,
       "per_object_triangles": {
         "OTT_access": 120,
-        "OTT_building": 516,
-        "OTT_canopy": 48,
+        "OTT_building": 1176,
+        "OTT_canopy": 36,
         "OTT_platforms": 48,
-        "OTT_ramp": 600,
+        "OTT_ramp": 768,
         "OTT_walkway": 48
       },
       "materials": [
@@ -112,18 +112,18 @@
       ],
       "bbox_min": [
         -250.0,
-        -93.28,
+        -127.87,
         -5.1
       ],
       "bbox_max": [
         250.0,
         20.28,
-        10.4
+        10.92
       ],
       "file": "exports/glb/via-rail.ottawa-station-generic-rev2.lod2.glb",
-      "bytes": 80088,
-      "sha256": "ac42d14cc10d0000b25632be4f84574a59147db9b244078e4d78aa497a35fd2d",
-      "content_digest": "f79d6c544de450a1160b6c0bd4cdd24cbcb50b8fe0cde79a79dfb51d515f17d7"
+      "bytes": 124716,
+      "sha256": "9208df5c93b826163afe34c7432c9f71c0044935bb8493731e10a493195ed047",
+      "content_digest": "de53c3d7391a8d967e340d70668356cca9bb89fa997c040a7c7da93e3cdc5157"
     }
   ],
   "materials": [
@@ -213,7 +213,7 @@
       "id": "ramp_axis",
       "position": [
         -5.5,
-        -31.38,
+        -36.73,
         0.0
       ]
     },
@@ -221,7 +221,7 @@
       "id": "building_centre",
       "position": [
         0.0,
-        -73.78,
+        -77.83,
         0.0
       ]
     }
@@ -290,6 +290,7 @@
   "sources": [
     "commons-ottawa-station-category",
     "founder-ottawa-photos-2026-12-08",
+    "founder-ottawa-photos-2026-12-09",
     "founder-ottawa-platform-length-estimate",
     "siemens-via-venture-datasheet-2024",
     "wikipedia-ottawa-station"
@@ -307,7 +308,6 @@
   "known_limitations": [
     "Only counts and topology are sourced (5 tracks, 1 standard-level side + 3 low-level island platforms, underground walkway, circular ramp, elevators); every dimension is an assumption.",
     "Which tracks each platform serves is BLOCKED; the arrangement is illustrative.",
-    "Building is a massing study of the described structural idea (Vierendeel trusses on piers, glass skin); not a copy of the real facade, roof profile or interior.",
     "Benches, lamps and stair/elevator cores are generic kit parts and are not claimed to exist at the real station. The roofs follow the founder's images in form only.",
     "No signage, wordmarks or logos; the model is unbranded by construction.",
     "No dimension was measured from any image. Roof lengths are ratios read from an unscaled aerial view and scaled by the founder's 500 m estimate.",
@@ -316,12 +316,11 @@
     "Operations sandbox (ottawa_ops.py) uses a generic crossover ladder, assumed speeds and generated arrivals; parked/waiting behaviour is a scenario parameter, not observed practice.",
     "Platform lengths and heights (actual), building dimensions, storeys and ramp geometry remain BLOCKED.",
     "Platform length 500 m is a founder visual estimate (provisional, ESTIMATED, unverified); real lengths may differ per platform.",
-    "The building-side roof covers tracks 1 and 2; the islands have separate long roofs (founder photo, aerial and statement, 2026-12-08/09). Roof lengths are read from an unscaled aerial image, ESTIMATED. The walkway is not scaled to the platforms.",
-    "The aerial view shows two long island roofs plus the building-side roof; the model keeps three islands (Wikipedia). Which reading is right is unresolved.",
+    "Main building (rev2) follows the founder's photos and aerial view in arrangement only: hall at the side platform, trusses over tracks 1-2, ramp inside. Every dimension is ESTIMATED from unscaled images; storeys, interior and real footprint remain BLOCKED.",
     "Track is not part of this asset; place generators/infrastructure/track.py at the tracks' y positions (sockets track_N_centre).",
     "Platform-to-track assignment is illustrative; the real station's arrangement is BLOCKED.",
     "Ground is not modelled in the GLB; the walkway and ramp well are shown exposed (cutaway)."
   ],
-  "generated_utc": "2026-12-09T02:16:52+00:00",
+  "generated_utc": "2026-12-09T02:41:45+00:00",
   "blender": "5.3.0"
 }

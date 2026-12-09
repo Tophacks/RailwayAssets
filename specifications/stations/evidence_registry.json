@@ -10131,6 +10131,298 @@
   },
   {
    "station": "via-rail.ottawa-station-generic-rev2",
+   "parameter": "groups.building.plan_form",
+   "value": "hall_fronting_side_platform",
+   "unit": "not recorded",
+   "evidence_class": 4,
+   "class_name": "Photogrammetric estimate",
+   "status": "estimated",
+   "source_ids": [
+    "founder-ottawa-photos-2026-12-08",
+    "founder-ottawa-photos-2026-12-09"
+   ],
+   "source_documents": [
+    "Founder-supplied images of Ottawa station: platform photo under the roof, street map and aerial view of the station area",
+    "Founder-supplied photos of Ottawa station: inside the hall (circular ramp, elevator) and the side platform under the building trusses"
+   ],
+   "issuing_organization": [
+    "RailwayAssets founder (provisional input)"
+   ],
+   "publication_year": [
+    2026
+   ],
+   "document_revision": [
+    "not recorded",
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded",
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "Founder photos (2026-12-09): the glass hall fronts the side platform across a paved apron and a short flight of steps; deep steel trusses run across the tracks and cantilever from concrete piers by the glass out over the side platform and tracks 1-2, continuing along the platform beyond the hall; the circular ramp and an elevator are inside the hall, with the trains visible through the glass. Aerial view (2026-12-08): behind the hall a main block runs away from the tracks with a wing each side. Replaces the v1 assumption of a building 40 m back from the platforms.",
+   "known_limitations": "not recorded"
+  },
+  {
+   "station": "via-rail.ottawa-station-generic-rev2",
+   "parameter": "groups.building.apron_steps",
+   "value": 4,
+   "unit": "risers",
+   "evidence_class": 4,
+   "class_name": "Photogrammetric estimate",
+   "status": "estimated",
+   "source_ids": [
+    "founder-ottawa-photos-2026-12-09"
+   ],
+   "source_documents": [
+    "Founder-supplied photos of Ottawa station: inside the hall (circular ramp, elevator) and the side platform under the building trusses"
+   ],
+   "issuing_organization": [
+    "RailwayAssets founder (provisional input)"
+   ],
+   "publication_year": [
+    2026
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "Risers counted between the side platform and the apron in the founder's photos; approximate.",
+   "known_limitations": "not recorded"
+  },
+  {
+   "station": "via-rail.ottawa-station-generic-rev2",
+   "parameter": "groups.building.step_rise",
+   "value": 0.175,
+   "unit": "m",
+   "evidence_class": 5,
+   "class_name": "Engineering estimate",
+   "status": "estimated",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "Typical stair riser; assumed, not measured. Sets the apron/floor level below the side platform top.",
+   "known_limitations": "not recorded"
+  },
+  {
+   "station": "via-rail.ottawa-station-generic-rev2",
+   "parameter": "groups.building.step_tread",
+   "value": 0.35,
+   "unit": "m",
+   "evidence_class": 5,
+   "class_name": "Engineering estimate",
+   "status": "estimated",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "Assumed, not measured.",
+   "known_limitations": "not recorded"
+  },
+  {
+   "station": "via-rail.ottawa-station-generic-rev2",
+   "parameter": "groups.building.apron_width",
+   "value": 6.0,
+   "unit": "m",
+   "evidence_class": 4,
+   "class_name": "Photogrammetric estimate",
+   "status": "estimated",
+   "source_ids": [
+    "founder-ottawa-photos-2026-12-09"
+   ],
+   "source_documents": [
+    "Founder-supplied photos of Ottawa station: inside the hall (circular ramp, elevator) and the side platform under the building trusses"
+   ],
+   "issuing_organization": [
+    "RailwayAssets founder (provisional input)"
+   ],
+   "publication_year": [
+    2026
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "Paved strip between the steps and the glass, judged by eye from the photos against people's height.",
+   "known_limitations": "not recorded"
+  },
+  {
+   "station": "via-rail.ottawa-station-generic-rev2",
+   "parameter": "groups.building.main_block_size",
+   "value": [
+    54.0,
+    100.0
+   ],
+   "unit": "m (along, across the tracks)",
+   "evidence_class": 5,
+   "class_name": "Engineering estimate",
+   "status": "estimated",
+   "source_ids": [
+    "founder-ottawa-photos-2026-12-08"
+   ],
+   "source_documents": [
+    "Founder-supplied images of Ottawa station: platform photo under the roof, street map and aerial view of the station area"
+   ],
+   "issuing_organization": [
+    "RailwayAssets founder (provisional input)"
+   ],
+   "publication_year": [
+    2026
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "Aerial view: about 145 x 275 px, scaled at ~0.375 m/px (longest island roof taken as the founder's ~500 m). No scale bar; +/- 20 % or worse.",
+   "known_limitations": "not recorded"
+  },
+  {
+   "station": "via-rail.ottawa-station-generic-rev2",
+   "parameter": "groups.building.wings",
+   "value": [
+    {
+     "id": "west",
+     "x0": -63.0,
+     "x1": -27.0,
+     "depth_from_glass": [
+      22.0,
+      71.0
+     ]
+    },
+    {
+     "id": "east",
+     "x0": 27.0,
+     "x1": 57.0,
+     "depth_from_glass": [
+      34.0,
+      90.0
+     ]
+    }
+   ],
+   "unit": "m",
+   "evidence_class": 5,
+   "class_name": "Engineering estimate",
+   "status": "estimated",
+   "source_ids": [
+    "founder-ottawa-photos-2026-12-08"
+   ],
+   "source_documents": [
+    "Founder-supplied images of Ottawa station: platform photo under the roof, street map and aerial view of the station area"
+   ],
+   "issuing_organization": [
+    "RailwayAssets founder (provisional input)"
+   ],
+   "publication_year": [
+    2026
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "Aerial view, same scale as main_block_size. Positions relative to the hall's platform-side glass line. Uses and storeys unknown.",
+   "known_limitations": "not recorded"
+  },
+  {
+   "station": "via-rail.ottawa-station-generic-rev2",
+   "parameter": "groups.building.truss_back_span",
+   "value": 12.0,
+   "unit": "m",
+   "evidence_class": 4,
+   "class_name": "Photogrammetric estimate",
+   "status": "estimated",
+   "source_ids": [
+    "founder-ottawa-photos-2026-12-09"
+   ],
+   "source_documents": [
+    "Founder-supplied photos of Ottawa station: inside the hall (circular ramp, elevator) and the side platform under the building trusses"
+   ],
+   "issuing_organization": [
+    "RailwayAssets founder (provisional input)"
+   ],
+   "publication_year": [
+    2026
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "How far the trusses reach back over the hall behind the glass line; judged from the photos.",
+   "known_limitations": "not recorded"
+  },
+  {
+   "station": "via-rail.ottawa-station-generic-rev2",
+   "parameter": "groups.building.pier_every_n_trusses",
+   "value": 3,
+   "unit": "",
+   "evidence_class": 4,
+   "class_name": "Photogrammetric estimate",
+   "status": "estimated",
+   "source_ids": [
+    "founder-ottawa-photos-2026-12-09"
+   ],
+   "source_documents": [
+    "Founder-supplied photos of Ottawa station: inside the hall (circular ramp, elevator) and the side platform under the building trusses"
+   ],
+   "issuing_organization": [
+    "RailwayAssets founder (provisional input)"
+   ],
+   "publication_year": [
+    2026
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "Piers appear less often than trusses in the photos; one pier per three trusses, joined by a girder. Assumed.",
+   "known_limitations": "not recorded"
+  },
+  {
+   "station": "via-rail.ottawa-station-generic-rev2",
    "parameter": "groups.walkway.underground_walkway",
    "value": true,
    "unit": "not recorded",

@@ -1,6 +1,11 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
+### Changed — Ottawa rev2 main building (founder photos, 2026-12-09)
+- rev2 hall fronts the side platform across an apron and steps; its trusses (with diagonals, as photographed) cantilever
+  from a pier row over the side platform and tracks 1-2 for 260 m and are that roof; the circular ramp is inside the
+  hall; main block and wings follow the aerial view (optional `building.plan_form` and related keys). All dimensions
+  ESTIMATED. The circulation graph gains a hall -> apron -> side platform step route. Review shots 14-16 added.
 ### Changed — Ottawa rev2 roofs (founder photo, aerial view and correction)
 - rev2 roofs follow the founder's images and correction (2026-12-08/09): one building-side roof covers tracks 1 and 2;
   each island has its own long, separate roof (optional spec keys `canopy.roof_form`, `roof_covers_tracks`,

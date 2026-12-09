@@ -78,5 +78,33 @@ s["limitations"] = [REWORD.get(l, l) for l in s["limitations"] if "canopies/walk
     "Platform length 500 m is a founder visual estimate (provisional, ESTIMATED, unverified); real lengths may differ per platform.",
     "The building-side roof covers tracks 1 and 2; the islands have separate long roofs (founder photo, aerial and statement, 2026-12-08/09). Roof lengths are read from an unscaled aerial image, ESTIMATED. The walkway is not scaled to the platforms.",
     "The aerial view shows two long island roofs plus the building-side roof; the model keeps three islands (Wikipedia). Which reading is right is unresolved."]
+PHOTOS2 = "founder-ottawa-photos-2026-12-09"
+s["prototype"]["sources"] = s["prototype"]["sources"] + [PHOTOS2]
+b = s["groups"]["building"]
+EST = lambda v, unit, src, method: {"value": v, "unit": unit, "status": "estimated", "sources": src, "method": method, "confidence": "low"}
+b["plan_form"] = {
+    "value": "hall_fronting_side_platform", "status": "estimated", "sources": [PHOTOS, PHOTOS2],
+    "method": ("Founder photos (2026-12-09): the glass hall fronts the side platform across a paved apron and a short flight of steps; deep steel "
+               "trusses run across the tracks and cantilever from concrete piers by the glass out over the side platform and tracks 1-2, continuing "
+               "along the platform beyond the hall; the circular ramp and an elevator are inside the hall, with the trains visible through the glass. "
+               "Aerial view (2026-12-08): behind the hall a main block runs away from the tracks with a wing each side. Replaces the v1 "
+               "assumption of a building 40 m back from the platforms."),
+    "confidence": "low"}
+b["apron_steps"] = EST(4, "risers", [PHOTOS2], "Risers counted between the side platform and the apron in the founder's photos; approximate.")
+b["step_rise"] = EST(0.175, "m", [], "Typical stair riser; assumed, not measured. Sets the apron/floor level below the side platform top.")
+b["step_tread"] = EST(0.35, "m", [], "Assumed, not measured.")
+b["apron_width"] = EST(6.0, "m", [PHOTOS2], "Paved strip between the steps and the glass, judged by eye from the photos against people's height.")
+b["main_block_size"] = EST([54.0, 100.0], "m (along, across the tracks)", [PHOTOS],
+    "Aerial view: about 145 x 275 px, scaled at ~0.375 m/px (longest island roof taken as the founder's ~500 m). No scale bar; +/- 20 % or worse.")
+b["wings"] = EST([{"id": "west", "x0": -63.0, "x1": -27.0, "depth_from_glass": [22.0, 71.0]},
+                  {"id": "east", "x0": 27.0, "x1": 57.0, "depth_from_glass": [34.0, 90.0]}], "m", [PHOTOS],
+    "Aerial view, same scale as main_block_size. Positions relative to the hall's platform-side glass line. Uses and storeys unknown.")
+b["truss_back_span"] = EST(12.0, "m", [PHOTOS2], "How far the trusses reach back over the hall behind the glass line; judged from the photos.")
+b["pier_every_n_trusses"] = EST(3, "", [PHOTOS2], "Piers appear less often than trusses in the photos; one pier per three trusses, joined by a girder. Assumed.")
+b["style"]["notes"] = (b["style"].get("notes", "") + " The founder's photos show diagonal members in the trusses; the rev2 trusses have "
+                       "diagonals although the source text says Vierendeel. Unresolved.").strip()
+s["limitations"] = [l for l in s["limitations"] if "building" not in l.lower() or "BLOCKED" in l] + [
+    "Main building (rev2) follows the founder's photos and aerial view in arrangement only: hall at the side platform, trusses over tracks 1-2, "
+    "ramp inside. Every dimension is ESTIMATED from unscaled images; storeys, interior and real footprint remain BLOCKED."]
 V2.write_text(json.dumps(s, indent=2) + "\n")
 print(V2)

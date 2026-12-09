@@ -37,8 +37,11 @@ SHOTS = {
     "06_cutaway":     dict(loc=(30, -50, 8), tgt=(-2, -8, -3.0), lens=26, res=(2000, 1200), ground=False),
     "07_canopy_core": dict(loc=(20, -3.0, 3.0), tgt=(0, 4.5, 2.0), lens=30, res=(2000, 1200), ground=True),
     # rev2 review shots (track-spanning roofs, 500 m platforms)
+    "16_plan":         dict(loc=(0, -40, 300), tgt=(0, -40, 0), ortho=300, res=(2000, 1500), up=(0, 1, 0), ground=True),
     "11_roofs_aerial": dict(loc=(-330, -220, 170), tgt=(0, -10, 0), lens=35, res=(2000, 1200), ground=True),
     "12_under_roof":   dict(loc=(40, 4.3, 1.9), tgt=(-30, -1.0, 3.2), lens=24, res=(2000, 1200), ground=True, vehicles=True),
+    "14_apron":        dict(loc=(45, -24.5, 2.3), tgt=(-20, -17.0, 4.0), lens=22, res=(2000, 1200), ground=True, vehicles=True, veh_track=1),
+    "15_hall_ramp":    dict(loc=(8.0, -47.0, 3.4), tgt=(-4.0, -22.0, 1.5), lens=22, res=(2000, 1200), ground=True, vehicles=True, veh_track=1, hall_light=True),
     "13_roof_section": dict(loc=(262, -4.0, 4.0), tgt=(150, -4.0, 3.2), lens=18, res=(2000, 1200), ground=True, vehicles=True),
 }
 
@@ -58,7 +61,7 @@ def ground(hole):
 SPEC = None   # --spec: render another revision (default: the approved v1 spec)
 
 
-def build_scene(lod_station, with_ground, with_vehicles):
+def build_scene(lod_station, with_ground, with_vehicles, veh_track=3):
     sc = bl.reset_scene()
     col, lay, objs = ottawa.build(lod_station, SPEC) if SPEC else ottawa.build(lod_station)
     tm = track_materials()
@@ -72,9 +75,10 @@ def build_scene(lod_station, with_ground, with_vehicles):
         ground((cx - r, cx + r + 2.5, cy - r, cy + r))
     if with_vehicles:
         coach, _ = venture.build("coach", livery_id="generic-unbranded", lod=1)
-        coach.location = (-8.0, 0.0, 0.0)
+        vy = lay.track_y[veh_track - 1]
+        coach.location = (-8.0, vy, 0.0)
         loco, _ = charger.build(livery_id="generic-unbranded", lod=1)
-        loco.location = (16.5, 0.0, 0.0)
+        loco.location = (16.5, vy, 0.0)
     return sc, lay
 
 
@@ -96,8 +100,13 @@ def main(argv):
     for n in [s for s in a.shots.split(",") if s]:
         s = SHOTS[n]
         t0 = time.time()
-        sc, lay = build_scene(0 if n not in ("01_plan", "02_overview") else 1, s["ground"], s.get("vehicles", False))
+        sc, lay = build_scene(0 if n not in ("01_plan", "02_overview") else 1, s["ground"], s.get("vehicles", False), s.get("veh_track", 3))
         setup_world(sc, True)
+        if s.get("hall_light") and "glass_y" in lay.building:      # no interior lighting is modelled; a review light only
+            b = lay.building
+            bpy.ops.object.light_add(type="AREA", location=(0.0, b["glass_y"] - 20.0, b["floor_z"] + b["glass_height"] - 0.5))
+            lt = bpy.context.object
+            lt.data.shape, lt.data.size, lt.data.size_y, lt.data.energy = "RECTANGLE", 50.0, 35.0, 60000.0
         setup_render(sc, a.samples, a.scale)
         cam = camera(sc)
         aim(cam, s)

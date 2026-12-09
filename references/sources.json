@@ -940,6 +940,23 @@
         "Aerial view: two long island roofs (~1100 and ~1335 px) and a building-side roof (~700 px incl. building); no scale bar"
       ],
       "notes": "Images were shared in conversation and are not stored in the repository (third-party map imagery and a photo with operator branding). Used only for roof form and relative lengths; nothing was measured."
+    },
+    "founder-ottawa-photos-2026-12-09": {
+      "title": "Founder-supplied photos of Ottawa station: inside the hall (circular ramp, elevator) and the side platform under the building trusses",
+      "publisher": "RailwayAssets founder (provisional input)",
+      "year": 2026,
+      "url": null,
+      "type": "founder_estimate",
+      "accessed": "2026-12-09",
+      "retrieval": "partial",
+      "key_facts": [
+        "The circular ramp and an elevator are inside the glass hall; trains are visible through the glass",
+        "The glass hall fronts the side platform across a paved apron and a short flight of steps (about 4 risers)",
+        "Deep steel trusses with diagonal members cantilever from concrete piers by the glass over the side platform and the track",
+        "The truss roof continues along the platform beyond the hall",
+        "Founder statement (2026-12-09): one roof covers tracks 1 and 2; the rest are long separate roofs"
+      ],
+      "notes": "Images shared in conversation and not stored in the repository (third-party photos). Used for arrangement only; nothing was measured."
     }
   }
 }

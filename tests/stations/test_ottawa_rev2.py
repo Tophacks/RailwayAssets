@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: CC-BY-NC-SA-4.0
 # Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 import json
+
+import pytest
 from pathlib import Path
 
 from generators.stations import ottawa_layout as L
@@ -67,8 +69,39 @@ def test_rev2_one_roof_covers_tracks_1_and_2_islands_have_separate_roofs():
         assert plat[pid]["y0"] <= c["y0"] < c["y1"] <= plat[pid]["y1"]
     spans = sorted((c["y0"], c["y1"]) for c in lay2.canopies)
     assert all(a[1] < b[0] for a, b in zip(spans, spans[1:]))  # four separate roofs, no overlap
-    assert len([i for i in lay2.items if i.tag == "canopy-roof"]) == 4
+    assert len([i for i in lay2.items if i.tag == "canopy-roof"]) == 3     # islands; the side roof is the building's trusses
+    assert by["S1"]["carried_by"] == "building trusses"
     assert min(i.centre[2] - i.size[2] / 2 for i in lay2.items if i.group == "canopy" and i.tag != "canopy-column") >= 4.268 + 0.3
     assert all(abs(x) > 3.0 for c in lay2.canopies for x in c["columns_x"])  # no column through the stair head at x = 0
     lay1 = OL.layout(OL.load_spec())
     assert all(c["covers_tracks"] == [] for c in lay1.canopies)
+
+
+def test_rev2_building_fronts_side_platform_with_ramp_inside_and_trusses_over_tracks_1_2():
+    from generators.stations import ottawa_layout as OL
+    from generators.stations import ottawa_function as F
+    s2 = OL.load_spec(V2)
+    lay = OL.layout(s2)
+    b, s1, r = lay.building, lay.platforms[0], lay.ramp
+    assert s2["groups"]["building"]["plan_form"]["status"] == "estimated"
+    # apron + steps between the glass and the side platform, floor below the platform top by the counted risers
+    g = s2["groups"]["building"]
+    assert b["floor_z"] == pytest.approx(s1["top"] - g["apron_steps"]["value"] * g["step_rise"]["value"])
+    assert b["glass_y"] < b["apron"]["y0"] + 1e-9 < s1["y0"]
+    assert s1["y0"] - b["glass_y"] < 12.0                      # right at the platform, not 40 m back as in v1
+    # the circular ramp is inside the main hall and starts at its floor
+    cx, cy = r["centre"]
+    main = b["blocks"][0]
+    ro = r["radius"] + r["width"] / 2
+    assert main["x0"] < cx - ro and cx + ro < main["x1"] and main["y0"] < cy - ro and cy + ro < main["y1"]
+    assert r["z_top"] == pytest.approx(b["floor_z"])
+    # trusses reach over tracks 1 and 2 and clear a Venture
+    y_back, y_front = b["truss_span"]
+    for t in (1, 2):
+        assert y_back < lay.track_y[t - 1] < y_front
+    assert y_front < lay.track_y[2] - 1.6                      # not over track 3
+    assert b["floor_z"] + b["glass_height"] >= 4.268 + 0.3
+    assert any(i.tag == "truss-diagonal" for i in lay.items)
+    # the hall opens onto the side platform by the steps
+    route = F.shortest(F.build_graph(s2, lay), "entrance", "stair_S1")
+    assert route["path"] == ["entrance", "apron", "stair_S1"]

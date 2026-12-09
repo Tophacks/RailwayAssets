@@ -50,9 +50,12 @@ def build_graph(spec: dict | None = None, lay: L.Layout | None = None) -> dict:
         edge(a, b, d, d / v, kind, accessible)
 
     b = lay.building
-    node("entrance", 0.0, b["centre"][1] + b["width"] / 2 + 2.0, 0.0)
+    if "glass_y" in b:                   # rev2: inside the hall, just behind its platform-side glass
+        node("entrance", 0.0, b["glass_y"] - 2.0, b["floor_z"])
+    else:
+        node("entrance", 0.0, b["centre"][1] + b["width"] / 2 + 2.0, 0.0)
     cx, cy = r["centre"]
-    node("ramp_top", cx + r["radius"] * math.cos(r["theta0"]), cy + r["radius"] * math.sin(r["theta0"]), L.GRADE)
+    node("ramp_top", cx + r["radius"] * math.cos(r["theta0"]), cy + r["radius"] * math.sin(r["theta0"]), r["z_top"])
     node("walkway_start", 0.0, w["y0"], w["floor_top"])
     walk("entrance", "ramp_top")
     walk("ramp_top", "walkway_start", kind="ramp", accessible=True, length=r["path_length"])   # slope 1:12 by construction
@@ -66,6 +69,12 @@ def build_graph(spec: dict | None = None, lay: L.Layout | None = None) -> dict:
     walk("walkway_start", f"walk_{ids[0]}", kind="walkway")
     for a, c in zip(ids, ids[1:]):
         walk(f"walk_{a}", f"walk_{c}", kind="walkway")
+    if "apron" in b:                     # rev2: the hall opens onto the side platform by the apron steps (founder photos)
+        p = lay.platforms[0]
+        node("apron", 0.0, (b["apron"]["y0"] + b["apron"]["y1"]) / 2, b["apron"]["z"])
+        walk("entrance", "apron")
+        rise = p["top"] - b["apron"]["z"]
+        walk("apron", f"stair_{p['id']}", kind="stairs", accessible=False, length=math.hypot(rise * run, rise) + (p["y1"] - p["y0"]) / 2)
     for c in lay.cores:
         if c["kind"] != "elevator":
             continue
