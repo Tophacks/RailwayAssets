@@ -71,8 +71,7 @@ Environment: Python 3.13.18, numpy 2.5.3, scipy 1.18.1, Node 22.23.5, **no Blend
 | final, last commit (after the corridor test fix) | **859 passed, 20 skipped, 0 failed** (222 s) |
 
 Skipped tests all need Blender (`bpy`) and are listed by `pytest -rs`. Visual review, GLB generation and render
-checks were **not** executed. The GitHub Actions workflow has been validated locally command by command but had not
-run on GitHub when this report was written.
+checks were **not** executed. The GitHub Actions workflow then ran on GitHub for pull request #1 (run 48377043485): **all 8 jobs passed**.
 
 ## 6. Remaining engineering limitations
 
@@ -104,7 +103,7 @@ and regenerated corridor data (IR-C1).
 * Ready: all outstanding branches merged with conflicts resolved and explained; every approved export unchanged and
   digest-verified; manifest complete and self-checking; downstream interface documented, versioned and tested;
   0 failing tests in a Blender-free environment; CI defined.
-* Blocking a release: (1) the GitHub Actions workflow must run green on GitHub; (2) the Blender-dependent tests
+* Blocking a release: (1) done: CI green on GitHub (8/8 jobs, PR #1); (2) the Blender-dependent tests
   (20 skipped) must be run once in a Blender 5.3 environment; (3) the corridor session should confirm or refit the
   section speeds against the merged engine (IR-C1); (4) founder visual review of the 113 pending assets, or an
   explicit decision to release them as AWAITING VISUAL REVIEW; (5) cab car doors (OI-I4) before GO push-pull
