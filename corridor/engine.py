@@ -238,7 +238,7 @@ class Engine:
             if u is None or not (a - 1e-6 <= u <= b + 1e-6):
                 continue
             sc = self.route_chainage(rt, idx, cp, u)
-            if sc > tr.s + 0.5 and sc <= tr.ma_stop + 0.5:
+            if sc + 2.0 > tr.s + 0.1 and sc <= tr.ma_stop + 0.5:       # signal 2 m beyond its hold point not yet passed
                 out.append((sc, cid))
         out.sort()
         if not tr.ma_hold:                       # MA ends at a platform stop: only signals before it count
@@ -679,7 +679,8 @@ class Engine:
             self.protection_log.append(dict(t=round(self.t, 1), train=tr.id, kind=why, speed_kmh=v_kmh, permitted_kmh=vp_kmh, ch=ch))
             self.ev(tr, "protection", reason=why, speed_kmh=v_kmh, permitted_kmh=vp_kmh)
         if self.lineside:
-            while tr.sigs and tr.sigs[0][0] <= tr.s and tr.sigs[0][0] > s_before - 1e-6:
+            # the signal itself stands 2 m beyond its hold point; a train stopping at the hold does not pass it
+            while tr.sigs and tr.sigs[0][0] + 2.0 <= tr.s and tr.sigs[0][0] + 2.0 > s_before - 1e-6:
                 asp = self.aspect_ahead(tr, 0)
                 tr.aspects_seen[asp.name] = tr.aspects_seen.get(asp.name, 0) + 1
                 if asp in (Aspect.APPROACH, Aspect.ADVANCE_APPROACH):
