@@ -50,22 +50,25 @@ def test_rev2_assets_exist_and_are_not_approved():
     assert not (REPO / "assets/stations/via-rail.ottawa-station-generic-rev2/approval.json").exists()
 
 
-def test_rev2_roofs_span_the_tracks_and_v1_canopies_do_not():
+def test_rev2_one_roof_covers_tracks_1_and_2_islands_have_separate_roofs():
     from generators.stations import ottawa_layout as OL
     s2 = OL.load_spec(V2)
     lay2 = OL.layout(s2)
     ov = s2["groups"]["canopy"]["roof_overhang_beyond_track_centre"]["value"]
-    assert s2["groups"]["canopy"]["roof_form"]["status"] == "estimated"
-    for c in lay2.canopies:                                  # every served track is under its platform's roof
-        assert c["covers_tracks"]
-        for t in c["covers_tracks"]:
-            y = lay2.track_y[t - 1]
-            assert c["y0"] <= y - ov + 1e-9 and y + ov <= c["y1"] + 1e-9
-    roofs = [i for i in lay2.items if i.tag == "canopy-roof"]
-    assert len(roofs) == 2                                   # islands merge into one roof; the side roof is separate
-    soffit = s2["groups"]["canopy"]["canopy_soffit_height"]["value"]
+    by = {c["platform"]: c for c in lay2.canopies}
+    assert by["S1"]["covers_tracks"] == [1, 2]
+    for t in (1, 2):                                         # tracks 1 and 2 under the building-side roof
+        y = lay2.track_y[t - 1]
+        assert by["S1"]["y0"] <= y - ov + 1e-9 and y + ov <= by["S1"]["y1"] + 1e-9
+    plat = {p["id"]: p for p in lay2.platforms}
+    for pid in ("I1", "I2", "I3"):                           # island roofs stay over their own platform
+        c = by[pid]
+        assert c["covers_tracks"] == []
+        assert plat[pid]["y0"] <= c["y0"] < c["y1"] <= plat[pid]["y1"]
+    spans = sorted((c["y0"], c["y1"]) for c in lay2.canopies)
+    assert all(a[1] < b[0] for a, b in zip(spans, spans[1:]))  # four separate roofs, no overlap
+    assert len([i for i in lay2.items if i.tag == "canopy-roof"]) == 4
     assert min(i.centre[2] - i.size[2] / 2 for i in lay2.items if i.group == "canopy" and i.tag != "canopy-column") >= 4.268 + 0.3
     assert all(abs(x) > 3.0 for c in lay2.canopies for x in c["columns_x"])  # no column through the stair head at x = 0
     lay1 = OL.layout(OL.load_spec())
     assert all(c["covers_tracks"] == [] for c in lay1.canopies)
-    assert soffit == OL.load_spec()["groups"]["canopy"]["canopy_soffit_height"]["value"]

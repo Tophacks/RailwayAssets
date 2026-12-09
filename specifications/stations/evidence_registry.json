@@ -9707,7 +9707,7 @@
   {
    "station": "via-rail.ottawa-station-generic-rev2",
    "parameter": "groups.canopy.roof_form",
-   "value": "spans_tracks",
+   "value": "per_platform",
    "unit": "not recorded",
    "evidence_class": 5,
    "class_name": "Engineering estimate",
@@ -9731,7 +9731,45 @@
     "not recorded"
    ],
    "applicable_corridor": "not recorded",
-   "method": "Each platform roof extends over every track the platform serves. Roofs of equal length whose spans overlap (islands sharing a track) are merged into one continuous roof. Columns on platform centrelines only; steel cross-girders span the roof at each column line.",
+   "method": "One roof per platform. A platform's roof reaches over the tracks listed in roof_covers_tracks (out to roof_overhang_beyond_track_centre past the furthest one); a platform with no listed tracks is roofed over its own width only. Roofs never merge. Columns on platform centrelines only; steel cross-girders span each roof at its column lines.",
+   "known_limitations": "not recorded"
+  },
+  {
+   "station": "via-rail.ottawa-station-generic-rev2",
+   "parameter": "groups.canopy.roof_covers_tracks",
+   "value": {
+    "S1": [
+     1,
+     2
+    ],
+    "I1": [],
+    "I2": [],
+    "I3": []
+   },
+   "unit": "not recorded",
+   "evidence_class": 5,
+   "class_name": "Engineering estimate",
+   "status": "estimated",
+   "source_ids": [
+    "founder-ottawa-photos-2026-12-08"
+   ],
+   "source_documents": [
+    "Founder-supplied images of Ottawa station: platform photo under the roof, street map and aerial view of the station area"
+   ],
+   "issuing_organization": [
+    "RailwayAssets founder (provisional input)"
+   ],
+   "publication_year": [
+    2026
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "Founder statement (2026-12-09): the one roof covers tracks 1 and 2; the rest are long separate roofs. Which island roofs, if any, overhang their tracks is not stated, so island roofs cover the platform only. The roof over track 2 is carried from the side platform as a cantilever; its real support is not known.",
    "known_limitations": "not recorded"
   },
   {

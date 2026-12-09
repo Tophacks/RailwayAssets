@@ -22,7 +22,7 @@
     "engine": "Cycles CPU + OpenImageDenoise",
     "ground": true,
     "vehicles_for_scale": false,
-    "render_seconds": 27.9,
+    "render_seconds": 42.4,
     "blender": "5.3.0"
   },
   "12_under_roof": {
@@ -48,7 +48,7 @@
     "engine": "Cycles CPU + OpenImageDenoise",
     "ground": true,
     "vehicles_for_scale": true,
-    "render_seconds": 75.7,
+    "render_seconds": 81.0,
     "blender": "5.3.0"
   },
   "13_roof_section": {
@@ -74,7 +74,7 @@
     "engine": "Cycles CPU + OpenImageDenoise",
     "ground": true,
     "vehicles_for_scale": true,
-    "render_seconds": 38.2,
+    "render_seconds": 40.5,
     "blender": "5.3.0"
   }
 }

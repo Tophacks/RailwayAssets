@@ -38,13 +38,20 @@ PHOTOS = "founder-ottawa-photos-2026-12-08"
 s["prototype"]["sources"] = s["prototype"]["sources"] + [PHOTOS]
 c["canopy_exists_in_prototype"] = {
     "value": True, "status": "estimated", "sources": [PHOTOS],
-    "notes": ("Founder-supplied platform photo and aerial view (2026-12-08) show long roofs over the platforms whose steel structure reaches over the "
-              "tracks, so a standing train is under the roof. The founder states there is no separate structure: it is a roof over the tracks. "
-              "Form, length and structure below are read from those images, not measured.")}
+    "notes": ("Founder-supplied platform photo and aerial view (2026-12-08) show long roofs over the platforms. Founder clarification "
+              "(2026-12-09): one roof covers tracks 1 and 2 (the building-side roof); the island platforms have their own long, separate roofs. "
+              "Form, length and structure below are read from those images and statements, not measured.")}
 c["roof_form"] = {
-    "value": "spans_tracks", "status": "estimated", "sources": [PHOTOS],
-    "method": ("Each platform roof extends over every track the platform serves. Roofs of equal length whose spans overlap (islands sharing a track) "
-               "are merged into one continuous roof. Columns on platform centrelines only; steel cross-girders span the roof at each column line."),
+    "value": "per_platform", "status": "estimated", "sources": [PHOTOS],
+    "method": ("One roof per platform. A platform's roof reaches over the tracks listed in roof_covers_tracks (out to roof_overhang_beyond_track_centre "
+               "past the furthest one); a platform with no listed tracks is roofed over its own width only. Roofs never merge. Columns on platform "
+               "centrelines only; steel cross-girders span each roof at its column lines."),
+    "confidence": "low"}
+c["roof_covers_tracks"] = {
+    "value": {"S1": [1, 2], "I1": [], "I2": [], "I3": []}, "status": "estimated", "sources": [PHOTOS],
+    "method": ("Founder statement (2026-12-09): the one roof covers tracks 1 and 2; the rest are long separate roofs. Which island roofs, if any, "
+               "overhang their tracks is not stated, so island roofs cover the platform only. The roof over track 2 is carried from the side "
+               "platform as a cantilever; its real support is not known."),
     "confidence": "low"}
 c["roof_overhang_beyond_track_centre"] = {
     "value": 1.7, "unit": "m", "status": "estimated", "sources": [PHOTOS, "siemens-via-venture-datasheet-2024"],
@@ -69,7 +76,7 @@ REWORD = {
 }
 s["limitations"] = [REWORD.get(l, l) for l in s["limitations"] if "canopies/walkway are not scaled" not in l] + [
     "Platform length 500 m is a founder visual estimate (provisional, ESTIMATED, unverified); real lengths may differ per platform.",
-    "Roofs span the tracks (founder photo + aerial, 2026-12-08); their lengths are read from an unscaled aerial image, ESTIMATED. The walkway is not scaled to the platforms.",
+    "The building-side roof covers tracks 1 and 2; the islands have separate long roofs (founder photo, aerial and statement, 2026-12-08/09). Roof lengths are read from an unscaled aerial image, ESTIMATED. The walkway is not scaled to the platforms.",
     "The aerial view shows two long island roofs plus the building-side roof; the model keeps three islands (Wikipedia). Which reading is right is unresolved."]
 V2.write_text(json.dumps(s, indent=2) + "\n")
 print(V2)

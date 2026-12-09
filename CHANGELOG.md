@@ -1,11 +1,11 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
-### Changed — Ottawa rev2 roofs span the tracks
-- From the founder's platform photo and aerial view (2026-12-08): rev2 platform roofs now reach over the tracks
-  (optional spec keys `canopy.roof_form`, `roof_overhang_beyond_track_centre`, `side_canopy_length`). The island roofs
-  merge into one continuous roof. Roof lengths are 450 m (islands) and 260 m (side), read from the unscaled aerial
-  view and ESTIMATED. Review renders in `renders/ottawa-station-rev2/`. The v1 approved exports are unchanged.
+### Changed — Ottawa rev2 roofs (founder photo, aerial view and correction)
+- rev2 roofs follow the founder's images and correction (2026-12-08/09): one building-side roof covers tracks 1 and 2;
+  each island has its own long, separate roof (optional spec keys `canopy.roof_form`, `roof_covers_tracks`,
+  `roof_overhang_beyond_track_centre`, `side_canopy_length`). Roof lengths 450 m (islands) and 260 m (side) are read
+  from the unscaled aerial view and ESTIMATED. Review renders in `renders/ottawa-station-rev2/`. v1 approved exports unchanged.
 ### Added — passengers at stations
 - `passengers/` (station walking networks with departure boards, PA zones, platform displays, signs and a staff post
   for 20 stations; individually tracked passenger agents that find out the track, walk, wait, queue, board and alight),
