@@ -9,7 +9,14 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(REPO), str(REPO / "src")]
-bpy = pytest.importorskip("bpy")
+# Only tests that build station geometry need Blender. A module-level importorskip used to skip the whole file
+# (integration 2026-12-09), so the corridor simulation never ran in plain Python or CI.
+try:
+    import bpy  # noqa: F401
+    HAVE_BPY = True
+except ImportError:
+    HAVE_BPY = False
+needs_bpy = pytest.mark.skipif(not HAVE_BPY, reason="needs Blender (bpy): station geometry")
 from corridor import engine, network, scenarios  # noqa: E402
 
 
