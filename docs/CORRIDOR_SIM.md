@@ -201,3 +201,48 @@ These are presentation changes only. The recorded runs and the model are unchang
 * **"Train graph":** distance against time for every train over the whole run, with VIA's scheduled arrivals as circles (timetable runs) and the selected train highlighted. Click or drag to jump in time.
 * **Event list:** a colour dot per train; waits, holds and late departures are highlighted; it scrolls with playback; there is a "selected train" filter.
 * `scripts/bundle_corridor_demo.py` rebuilt `site/corridor-demo`. Its data had been stale since the Brockville extension and is now current.
+
+## Update: train control (2026-12-09)
+Everything below is a GENERIC model (ASSUMED rules, labelled in `corridor/engine.py` `PARAMS`). It is not VIA's or CN's signalling, rulebook or train protection, which remain BLOCKED.
+
+**Signals now drive the trains (`signal_mode: "lineside"`, the new default).**
+* Every hold point is a signal (the B-block signals and the passing-place exits). Its aspect follows the repository's four-aspect cascade (`signalling/aspects.py`, rule R2), counted back from the end of the train's movement authority: STOP at the end, then APPROACH, then ADVANCE APPROACH, then CLEAR.
+* The line is cleared up to 4 signals ahead when free (`signals_ahead`), so an unobstructed train sees CLEAR everywhere.
+* Passing an APPROACH signal, the driver reduces at once to 48 km/h (`approach_kmh`, a placeholder) and is ready to stop at the next signal. The earlier model, braking exactly to the end of the authority (closer to cab signalling), is kept as `signal_mode: "cab"`.
+* Dispatching rule: the road past a passing place into the next single-line stretch is set early only when no opposing train holds that stretch or the one after it. Otherwise it is set as late as in cab mode, so a train does not lock out an opposing train it will meet anyway.
+
+**Driver model** (both modes):
+* Holds each speed limit until the rear of the train clears it.
+* Starts braking earlier to allow for brake build-up, and brakes harder the further it is over the braking curve.
+* Cuts power early enough for the diesel's power response (`engine_response_s` 8 s, from the consist physics data, itself ESTIMATED).
+* Before this change, the protection check (below) showed the driver running up to 14 km/h over curve limits and 35 km/h over the 25 km/h turnout limit.
+
+**Protection check** (`protection`, on by default). Every second it compares the train with the modelled limit plus 5 km/h, and checks whether the train has passed a signal at STOP. If either happens, it applies the emergency brake and logs a `protection` event and an entry in the result's `protection` list. In every scenario and timetable day run on the final code, it never intervenes.
+
+**Meet priority** (`meet_priority`, default `first_come`). With `late_first`, a train waits at its passing place when an opposing train that is more than 2 min later (`meet_priority_margin_s`) is already holding at the far end of the single line. On Wednesday 9 Dec it never applied, so the results are identical to `first_come`. VIA's real priorities are BLOCKED.
+
+**Rail condition** (`rail_condition`: dry / wet / leaves). Scales the planned braking and the power used. The factors in `RAIL_CONDITION` are ASSUMED placeholders, not measured adhesion.
+
+**Outputs.** Results and exports gain optional keys `signal_mode`, `aspects_seen` (per train) and `protection`. Events gain `signal` (a restrictive aspect passed) and `protection`. Existing keys are unchanged, and the demo describes the new events.
+
+**Bug fixed.** A route signal was missing when two engines shared one corridor, so its interlocking routes already existed. Running several scenarios on one `network.build()` crashed with a KeyError.
+
+**Section caps refitted** to the new driver (`corridor/data/section_speeds.json`, ESTIMATED): Fallowfield – Ottawa 66.4 km/h, Smiths Falls – Fallowfield 152.1 km/h, Brockville – Smiths Falls 96.5 km/h.
+
+**Results** (all complete, 0 overlaps, 0 protection interventions; software only):
+
+| Run | Before (5c451da) | Now, cab | Now, lineside |
+|---|---|---|---|
+| single-train, end time | 5448 s | 5882 s | 5885 s |
+| follow (3 sets 5 min apart), end / total departure delay | 3286 s / 1 s | 3737 s / 93 s | 4160 s / 89 s |
+| meet, total delay | 254 s | 350 s | 341 s |
+| service-4, total delay | 385 s | 450 s | 448 s |
+| Wed 9 Dec, arrivals within 2 min | 21/38 | 21/38 | 19/38 |
+| Sat 12 Dec | 18/31 | – | 18/31 |
+| Sun 13 Dec | 19/34 | – | 18/34 |
+
+The Saturday and Sunday lineside rows come from the run just before the last small fix (2a16cff), which changed how passed signals are counted. All other rows were run on the final code.
+
+* Trains are slower than before because each limit now holds until the rear has cleared it and braking starts earlier.
+* In `follow`, the followers now see ADVANCE APPROACH and APPROACH aspects and slow down behind the leader, which spreads arrivals out.
+* Timetable agreement is about the same; the late tail is still the train 40 / 47 crossing on the Brockville Sub (see above).

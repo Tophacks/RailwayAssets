@@ -1,6 +1,12 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
+### Changed — corridor train control (2026-12-09)
+- Block and passing-place signals now show a generic four-aspect cascade and trains obey them (lineside mode, new default; `cab` mode keeps the earlier behaviour).
+- Driver model: holds limits until the rear clears, anticipates brake build-up and diesel power response.
+- New: a generic protection check (never triggered on the final runs), optional late-train-first meet priority, and a rail-condition setting.
+- Section caps refitted. Fixed a crash when several engines share one corridor. All rules are ASSUMED and generic, not VIA or CN practice. See docs/CORRIDOR_SIM.md.
+
 ### Added — Brockville station (generic)
 - `via-rail.brockville-station-generic`: one side platform (Wikipedia) beside 3 tracks (founder), built with the
   generic station kit (`scripts/make_corridor_station_specs.py`, `scripts/build_station_corridor.py`). Station building
