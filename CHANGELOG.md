@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.0-dev — integration baseline (`claude/integration-v0.2`, awaiting founder review)
+### Integrated
+- Merged `claude/go-rolling-stock`, `claude/stations-gta`, `claude/corridor-ottawa`; verified `physics-advanced`, `stations-ottawa` and
+  `turnouts-signalling` already contained. Conflict resolutions: docs/INTEGRATION_REPORT.md.
+### Fixed
+- Yard planner: mixed-length occupancy in metres (D-Y1); reservations released when a plan fails (D-Y2).
+- `build_go_bilevel.py --kind cab_car --doors-only` built a coach (merge defect).
+- Tests that skipped or failed without Blender or across numpy builds (yards, corridor simulation, train control, doors).
+### Added
+- `scripts/build_manifest.py`: manifest (130 assets, 5 consists) and ASSET_REGISTRY.md generated, with separate classification axes.
+- `docs/INTERFACE.md` 1.0.0, `docs/DOWNSTREAM_GUIDE.md`, `docs/ENVIRONMENT.md`, `requirements-ci.txt`, `.github/workflows/ci.yml`.
+- `station.best_fit` placement on curved track; positioning `doors_status`; positioning for GO push-pull consists.
+- Passenger walking networks for 46 more GTA stations.
+### Changed
+- Corridor runs, Ottawa reports and the site bundle regenerated with the merged engine (IR-C1).
+
 ## 0.1.0-dev — engineering foundation (unreleased)
 ### Added — Brockville station (generic)
 - `via-rail.brockville-station-generic`: one side platform (Wikipedia) beside 3 tracks (founder), built with the
