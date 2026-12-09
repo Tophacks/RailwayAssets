@@ -1,0 +1,614 @@
+{
+  "schema_version": "0.1.0",
+  "asset_id": "go.willowbrook-rmf",
+  "name": "Willowbrook Rail Maintenance Facility - GENERIC LAYOUT, PLANNING MODEL",
+  "category": "yard",
+  "prototype_manufacturer": "n/a (infrastructure)",
+  "operator": "GO Transit",
+  "model_version": "0.1.0",
+  "status": "AWAITING VISUAL REVIEW",
+  "status_note": "Generated from the yard spec: sourced facts about what the facility has and does; the track plan is an assumed generic ladder; not founder approved.",
+  "dimensions": {
+    "length": 1993.955,
+    "width": 165.2,
+    "height": 14.1
+  },
+  "track_gauge": 1.435,
+  "coordinate_system": {
+    "units": "m",
+    "forward": "+X (Blender, the yard lead); glTF +X",
+    "up": "+Z (Blender); glTF +Y",
+    "origin": "x = 0 at the start of the lead ladder; y = 0 on the lead; top of rail z = 0",
+    "reference": "docs/YARDS.md"
+  },
+  "lods": [
+    {
+      "level": 0,
+      "triangles": 156100,
+      "objects": 3,
+      "per_object_triangles": {
+        "yard_facilities": 3636,
+        "yard_ground": 12,
+        "yard_tracks": 152452
+      },
+      "materials": [
+        "stn_brick",
+        "stn_canopy_roof",
+        "stn_fence_wire",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tunnel_concrete",
+        "yrd_ballast",
+        "yrd_concrete_sleeper",
+        "yrd_rail_head"
+      ],
+      "bbox_min": [
+        -35.0,
+        -82.6,
+        -0.77
+      ],
+      "bbox_max": [
+        1958.9545,
+        82.6,
+        14.1
+      ],
+      "file": "exports/glb/stations/yards/go.willowbrook-rmf.lod0.glb",
+      "bytes": 6584264,
+      "content_digest": "5bd65230c3eac09b2ac088c27ad0349347c169a97e6c876df6b1a2b7e6fb28ef"
+    },
+    {
+      "level": 1,
+      "triangles": 66172,
+      "objects": 3,
+      "per_object_triangles": {
+        "yard_facilities": 1764,
+        "yard_ground": 12,
+        "yard_tracks": 64396
+      },
+      "materials": [
+        "stn_brick",
+        "stn_canopy_roof",
+        "stn_fence_wire",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tunnel_concrete",
+        "yrd_ballast",
+        "yrd_concrete_sleeper",
+        "yrd_rail_head"
+      ],
+      "bbox_min": [
+        -35.0,
+        -82.6,
+        -0.77
+      ],
+      "bbox_max": [
+        1958.9545,
+        82.6,
+        14.1
+      ],
+      "file": "exports/glb/stations/yards/go.willowbrook-rmf.lod1.glb",
+      "bytes": 2093576,
+      "content_digest": "e1a34a119efff646bca5ea449754b8aa25fb7fa37486f54a0cb7c7a496f461c1"
+    },
+    {
+      "level": 2,
+      "triangles": 3964,
+      "objects": 3,
+      "per_object_triangles": {
+        "yard_facilities": 300,
+        "yard_ground": 12,
+        "yard_tracks": 3652
+      },
+      "materials": [
+        "stn_brick",
+        "stn_canopy_roof",
+        "stn_fence_wire",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tunnel_concrete",
+        "yrd_ballast",
+        "yrd_concrete_sleeper",
+        "yrd_rail_head"
+      ],
+      "bbox_min": [
+        -35.0,
+        -82.6,
+        -0.77
+      ],
+      "bbox_max": [
+        1958.9545,
+        82.6,
+        8.4
+      ],
+      "file": "exports/glb/stations/yards/go.willowbrook-rmf.lod2.glb",
+      "bytes": 147468,
+      "content_digest": "d86364b3165c9465ea851e910ce2b430404687e62cbaef2f20be7c643b943b10"
+    }
+  ],
+  "materials": [
+    "stn_brick",
+    "stn_canopy_roof",
+    "stn_fence_wire",
+    "stn_ground_grass",
+    "stn_lamp_white_off",
+    "stn_platform_concrete",
+    "stn_pole_black",
+    "stn_roof_metal",
+    "stn_steel_dark",
+    "stn_tunnel_concrete",
+    "yrd_ballast",
+    "yrd_concrete_sleeper",
+    "yrd_rail_head"
+  ],
+  "liveries": [
+    "generic-unbranded"
+  ],
+  "signage_option": "neutral",
+  "components": [
+    {
+      "id": "yard_tracks",
+      "kind": "lead_and_branch_tracks"
+    },
+    {
+      "id": "yard_facilities",
+      "kind": "sheds_wash_fuel_fence_lights"
+    },
+    {
+      "id": "yard_ground",
+      "kind": "ground"
+    }
+  ],
+  "sockets": [
+    {
+      "id": "origin",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "note": "see coordinate_system"
+    }
+  ],
+  "physical_spec": "specifications/stations/yards/go.willowbrook-rmf.json",
+  "generator": "generators/infrastructure/yard_builder.py (yard_kit.py, yard_layout.py)",
+  "build_script": "scripts/build_yard.py",
+  "dimension_checks": [
+    {
+      "name": "track_count",
+      "spec": 16,
+      "model": 16,
+      "tolerance": 0,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.willowbrook-rmf.T1]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.willowbrook-rmf.T1]",
+      "spec": -7.35,
+      "model": -7.35,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.willowbrook-rmf.T1]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.willowbrook-rmf.T2]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.willowbrook-rmf.T2]",
+      "spec": 7.35,
+      "model": 7.35,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.willowbrook-rmf.T2]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.willowbrook-rmf.T3]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.willowbrook-rmf.T3]",
+      "spec": -14.7,
+      "model": -14.7,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.willowbrook-rmf.T3]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.willowbrook-rmf.T4]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.willowbrook-rmf.T4]",
+      "spec": 14.7,
+      "model": 14.7,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.willowbrook-rmf.T4]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.willowbrook-rmf.T5]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.willowbrook-rmf.T5]",
+      "spec": -22.05,
+      "model": -22.05,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.willowbrook-rmf.T5]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.willowbrook-rmf.T6]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.willowbrook-rmf.T6]",
+      "spec": 22.05,
+      "model": 22.05,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.willowbrook-rmf.T6]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.willowbrook-rmf.T7]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.willowbrook-rmf.T7]",
+      "spec": -29.4,
+      "model": -29.4,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.willowbrook-rmf.T7]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.willowbrook-rmf.T8]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.willowbrook-rmf.T8]",
+      "spec": 29.4,
+      "model": 29.4,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.willowbrook-rmf.T8]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.willowbrook-rmf.T9]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.willowbrook-rmf.T9]",
+      "spec": -36.75,
+      "model": -36.75,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.willowbrook-rmf.T9]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.willowbrook-rmf.T10]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.willowbrook-rmf.T10]",
+      "spec": 36.75,
+      "model": 36.75,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.willowbrook-rmf.T10]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.willowbrook-rmf.T11]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.willowbrook-rmf.T11]",
+      "spec": -44.1,
+      "model": -44.1,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.willowbrook-rmf.T11]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.willowbrook-rmf.T12]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.willowbrook-rmf.T12]",
+      "spec": 44.1,
+      "model": 44.1,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.willowbrook-rmf.T12]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.willowbrook-rmf.T13]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.willowbrook-rmf.T13]",
+      "spec": -51.45,
+      "model": -51.45,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.willowbrook-rmf.T13]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.willowbrook-rmf.T14]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.willowbrook-rmf.T14]",
+      "spec": 51.45,
+      "model": 51.45,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.willowbrook-rmf.T14]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.willowbrook-rmf.T15]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.willowbrook-rmf.T15]",
+      "spec": -58.8,
+      "model": -58.8,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.willowbrook-rmf.T15]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.willowbrook-rmf.T16]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.willowbrook-rmf.T16]",
+      "spec": 58.8,
+      "model": 58.8,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.willowbrook-rmf.T16]",
+      "spec": 721.642,
+      "model": 721.642,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "stabling_capacity_ge_sourced",
+      "spec": 21,
+      "model": 22,
+      "tolerance": 0,
+      "passed": true,
+      "source": "wikipedia-willowbrook-rmf"
+    }
+  ],
+  "sources": [
+    "metrolinx-layover-article-2025",
+    "metrolinx-rmf-std-001",
+    "wikipedia-willowbrook-rmf"
+  ],
+  "licence": "CC-BY-NC-SA-4.0",
+  "copyright": "(c) 2026 Tophacks",
+  "attribution": "RailwayAssets by Tophacks - https://github.com/Tophacks/railwayassets (CC BY-NC-SA 4.0)",
+  "commercial_use": "Not permitted without a separate written licence from Tophacks (COMMERCIAL-LICENSING.md).",
+  "branding": "No trademarks, wordmarks or logos reproduced; blank signage only.",
+  "validation": {
+    "visual": "AWAITING VISUAL REVIEW",
+    "geometric": "GENERATED",
+    "physical": "NOT STARTED"
+  },
+  "known_limitations": [
+    "Track counts, spacing (apart from the sourced 7.35 m service-road value), frog number, radii and lengths are assumptions; the real yard differs.",
+    "Turnouts are drawn as S-curves with a curvature step (planning geometry), not turnout components with frogs and switches.",
+    "Facilities are generic sheds, a wash portal and a fuel stand; no real building outlines.",
+    "No photograph or map was used; do not treat the geometry as a depiction.",
+    "Signs are blank; no operator logos or lettering.",
+    "Not modelled: control centre and administration building; the drop pit; which of the seven buildings is which; signalling and interlocking; crossovers and the real turnout ladder; buildings other than generic sheds; roads, parking and the exact yard outline; grades and drainage; overhead/wayside power equipment details"
+  ],
+  "generated_utc": "2026-12-07T14:24:24+00:00",
+  "blender": "5.3.0"
+}

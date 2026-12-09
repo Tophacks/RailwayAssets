@@ -91,3 +91,14 @@ No photograph or map of these stations was used, so the geometry is a layout fro
 platform lengths are not modelled. Not built: **Acton** (its infobox has no platform or track data). Georgetown's article text (north yard island platform) differs from its
 infobox (2 side platforms); the infobox is used. Dimension checks measured on each mesh: platform height per face, platform and track counts. Renders: `renders/stations/<id>/` (plan + aerial).
 Rebuild: `scripts/build_station_generic.py [ids]`, `scripts/render_station_generic.py [ids]`.
+
+## More GTA stations (2026-12-07, same method)
+Forty-two more stations are generated the same way (`scripts/build_station_generic.py`, spec `specifications/stations/gta.<key>.json`, sources `wikipedia-<key>-go`):
+**Lakeshore** Exhibition, Mimico, Long Branch, Port Credit, Clarkson, Bronte, Appleby, Danforth, Scarborough, Eglinton, Rouge Hill, Ajax, Whitby; **Barrie** Downsview Park, Rutherford,
+Maple, King City, Aurora, Newmarket, East Gwillimbury, Bradford; **Richmond Hill** Oriole, Old Cummer, Langstaff, Richmond Hill, Gormley; **Stouffville** Agincourt, Milliken, Unionville,
+Centennial, Markham, Mount Joy, Stouffville, Old Elm; **Milton** Kipling, Dixie, Cooksville, Erindale, Streetsville, Meadowvale, Lisgar, Milton. All **AWAITING VISUAL REVIEW**, none
+founder approved or validated; the same sourced/assumed split applies as above. Overview renders are at a lower scale (0.45) to limit repository size.
+**Not built**: Kennedy, Acton, Courtice and Bowmanville (the infobox data needed was missing or not read). Counts and orders are listed in `evidence_registry.json`.
+
+## Yards
+See `docs/YARDS.md` (GO and VIA yards, what each does, and the planning model).

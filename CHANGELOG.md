@@ -194,3 +194,9 @@
 - Smiths Falls Sub passing sidings (founder) checked against NRWN mileposts and road crossings: L1 is Dwyer Hill; L2 (Richmond) kept as unconfirmed; Fallowfield and Smiths Falls East noted.
 - `scripts/natural_meets.py`: where opposing timetable trains would cross if neither waited (each train simulated alone; estimated).
 - Corridor demo view: illustrative sky and fields, train labels, status overlay, travel-direction follow camera, track diagram with passing places drawn as loops, time-distance train graph with VIA scheduled arrivals, coloured event list; site bundle refreshed.
+- Stations: 42 further spec-driven GTA stations (Lakeshore, Barrie, Richmond Hill, Stouffville, Milton) - GLB LOD0-2, metadata, renders, tests.
+- Yards: `yard_layout.py` (turnout geometry, capacity, routes, greedy service plan), `yard_spec.py`, `yard_kit.py`, `yard_builder.py`, `scripts/build_yard.py`, `render_yard.py`, `yard_service_report.py`;
+  8 yard specs (Willowbrook, Whitby, VIA Toronto Maintenance Centre, Bathurst North, Don, Barrie, Georgetown, Heritage Road) with sourced facilities and assumed layouts; `docs/YARDS.md`; sources registered.
+- Brampton: founder visual approval recorded (2026-12-07, `assets/stations/gta.brampton/approval.json`, bound to the export digests); metadata status FOUNDER APPROVED.
+- Stations: Kennedy (Stouffville-line platform), Acton and Courtice (counts assumed), Bowmanville (planned) added. Yards: 11 more layovers from the Wikipedia layover table (trains stored, addresses) incl. UP Express storage and two planned facilities; existing layovers resized to the sourced train counts (19 yards).
+- Baselines: 254 mm, UP Express and mini-platform values upgraded to evidence class 2 on the founder's verification (2026-12-07); evidence registry regenerated. DS-04 island rule still awaiting a decision.

@@ -13,3 +13,9 @@ Each entry: decision, who authorised it, date, evidence status. Only decisions r
 | ED-7 | CC BY-SA photographs may be shown downsized in comparison sheets with author, source URL, licence version, cropping/resizing disclosure and share-alike respected; they are never bundled as repository assets. | founder 2026-12-07 | `references/stations/photos.json` |
 | ED-8 | Visual approval is bound to export content digests; a material change needs renewed approval. Brampton: development baseline approved, final visual approval pending. Production release not approved. | founder 2026-12-07 | `approval.json` rule |
 | ED-9 | Station kit is reusable: station-specific meshes are avoided; per-face height/offset/width, curves, subdivisions and double berthing are parameters. | founder 2026-12-07 | `station_kit.py`, `union_layout.py` |
+
+## ED 2026-12-07: platform baselines verified by the founder
+The founder reports that the source documents verify the 254 mm / 1,632 mm, UP Express 1,220/1,791 and 1,220/1,730 mm, and mini-platform 533/1,988 mm values as stated.
+`baselines.json` now records them as evidence class 2 (status sourced, source `founder-verification-2026-12-07`). The documents themselves (Track Standards Table 19-7, DS-04 MINI-001..003)
+were not supplied to this repository, so their names/revisions are still to be recorded. Per-station specs that cite `founder-directive-2026-12-07` keep that citation (the values are unchanged).
+The DS-04 island rule (7.8 m width vs 10.67 m spacing, H-005) has NOT been decided: the founder's answer did not state which governs; generators keep 7.8 m width / 11.064 m derived spacing.

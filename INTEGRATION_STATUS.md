@@ -24,3 +24,8 @@ Details in docs/TRANSITOPS_INTERFACE.md section 8. Illustrative model only; not 
 | 3 | Per-track geometry and routes (SF, Dwyer Hill, Fallowfield, Richmond, Brockville, Ottawa 5+3, plus L0) | **done**: track.js tracks, routes with switch_positions (track-routes/1.0.0), edge ids = geometry.json; JS = Python tested | §8.3 |
 | 4 | Corridor station GLB status | **done (report)**: all three AWAITING VISUAL REVIEW with **no renders yet** and no approval; v1 Ottawa approved and unchanged; rev2 does not replace v1 unless the founder approves it; LOD0 < 500 m, LOD2 beyond | §8.4 |
 | 5 | Block-signal mast with lamp node names | **partial**: approved `signal.generic-mast-3` + 64 placements at B01–B32; lamps are materials (`sig_lamp_*`), not nodes; a lamp-node variant would need re-approval | §8.5 |
+| Spec-driven GTA stations: 42 more (Lakeshore, Barrie, Richmond Hill, Stouffville, Milton lines) | GENERATED (AWAITING VISUAL REVIEW; layouts assumed, not surveyed) |
+| GO and VIA yards (8): specs, planning model, GLB LOD0-2, renders | GENERATED (AWAITING VISUAL REVIEW; track plan assumed; facts sourced) |
+| Not built: Kennedy, Acton, Courtice, Bowmanville; other layovers | NOT STARTED |
+| gta.brampton | FOUNDER APPROVED (visual, 2026-12-07); engineering NOT VALIDATED |
+| Stations Kennedy, Acton, Courtice, Bowmanville; 19 yards in total | GENERATED (AWAITING VISUAL REVIEW) |

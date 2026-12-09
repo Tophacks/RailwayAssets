@@ -1,0 +1,318 @@
+{
+  "schema_version": "0.1.0",
+  "asset_id": "go.lewis-road-layover",
+  "name": "Lewis Road Layover - GENERIC LAYOUT, PLANNING MODEL",
+  "category": "yard",
+  "prototype_manufacturer": "n/a (infrastructure)",
+  "operator": "GO Transit",
+  "model_version": "0.1.0",
+  "status": "AWAITING VISUAL REVIEW",
+  "status_note": "Generated from the yard spec: sourced facts about what the facility has and does; the track plan is an assumed generic ladder; not founder approved.",
+  "dimensions": {
+    "length": 744.212,
+    "width": 77.0,
+    "height": 14.1
+  },
+  "track_gauge": 1.435,
+  "coordinate_system": {
+    "units": "m",
+    "forward": "+X (Blender, the yard lead); glTF +X",
+    "up": "+Z (Blender); glTF +Y",
+    "origin": "x = 0 at the start of the lead ladder; y = 0 on the lead; top of rail z = 0",
+    "reference": "docs/YARDS.md"
+  },
+  "lods": [
+    {
+      "level": 0,
+      "triangles": 20224,
+      "objects": 3,
+      "per_object_triangles": {
+        "yard_facilities": 1232,
+        "yard_ground": 12,
+        "yard_tracks": 18980
+      },
+      "materials": [
+        "stn_brick",
+        "stn_canopy_roof",
+        "stn_fence_wire",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tunnel_concrete",
+        "yrd_ballast",
+        "yrd_concrete_sleeper",
+        "yrd_rail_head"
+      ],
+      "bbox_min": [
+        -35.0,
+        -38.5,
+        -0.77
+      ],
+      "bbox_max": [
+        709.2116,
+        38.5,
+        14.1
+      ],
+      "file": "exports/glb/stations/yards/go.lewis-road-layover.lod0.glb",
+      "bytes": 834492,
+      "content_digest": "fe135437c5c405e9ddd309073f5fcb9d36c433b0e0b19fdec43829dfef6eb566"
+    },
+    {
+      "level": 1,
+      "triangles": 8676,
+      "objects": 3,
+      "per_object_triangles": {
+        "yard_facilities": 568,
+        "yard_ground": 12,
+        "yard_tracks": 8096
+      },
+      "materials": [
+        "stn_brick",
+        "stn_canopy_roof",
+        "stn_fence_wire",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tunnel_concrete",
+        "yrd_ballast",
+        "yrd_concrete_sleeper",
+        "yrd_rail_head"
+      ],
+      "bbox_min": [
+        -35.0,
+        -38.5,
+        -0.77
+      ],
+      "bbox_max": [
+        709.2116,
+        38.5,
+        14.1
+      ],
+      "file": "exports/glb/stations/yards/go.lewis-road-layover.lod1.glb",
+      "bytes": 295792,
+      "content_digest": "467c440cf25d66ee97018b3d7381b3ee7687fbe88dfe464b82d54c3c3c4bb3a4"
+    },
+    {
+      "level": 2,
+      "triangles": 532,
+      "objects": 3,
+      "per_object_triangles": {
+        "yard_facilities": 24,
+        "yard_ground": 12,
+        "yard_tracks": 496
+      },
+      "materials": [
+        "stn_brick",
+        "stn_canopy_roof",
+        "stn_fence_wire",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tunnel_concrete",
+        "yrd_ballast",
+        "yrd_concrete_sleeper",
+        "yrd_rail_head"
+      ],
+      "bbox_min": [
+        -35.0,
+        -38.5,
+        -0.77
+      ],
+      "bbox_max": [
+        709.2116,
+        38.5,
+        3.4
+      ],
+      "file": "exports/glb/stations/yards/go.lewis-road-layover.lod2.glb",
+      "bytes": 24236,
+      "content_digest": "87a32b5984f4cbddfa0a2013c16488d4f203a7c5ffaff560dd78df3bf4826308"
+    }
+  ],
+  "materials": [
+    "stn_brick",
+    "stn_canopy_roof",
+    "stn_fence_wire",
+    "stn_ground_grass",
+    "stn_lamp_white_off",
+    "stn_platform_concrete",
+    "stn_pole_black",
+    "stn_roof_metal",
+    "stn_steel_dark",
+    "stn_tunnel_concrete",
+    "yrd_ballast",
+    "yrd_concrete_sleeper",
+    "yrd_rail_head"
+  ],
+  "liveries": [
+    "generic-unbranded"
+  ],
+  "signage_option": "neutral",
+  "components": [
+    {
+      "id": "yard_tracks",
+      "kind": "lead_and_branch_tracks"
+    },
+    {
+      "id": "yard_facilities",
+      "kind": "sheds_wash_fuel_fence_lights"
+    },
+    {
+      "id": "yard_ground",
+      "kind": "ground"
+    }
+  ],
+  "sockets": [
+    {
+      "id": "origin",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "note": "see coordinate_system"
+    }
+  ],
+  "physical_spec": "specifications/stations/yards/go.lewis-road-layover.json",
+  "generator": "generators/infrastructure/yard_builder.py (yard_kit.py, yard_layout.py)",
+  "build_script": "scripts/build_yard.py",
+  "dimension_checks": [
+    {
+      "name": "track_count",
+      "spec": 4,
+      "model": 4,
+      "tolerance": 0,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.lewis-road-layover.T1]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.lewis-road-layover.T1]",
+      "spec": -7.35,
+      "model": -7.35,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.lewis-road-layover.T1]",
+      "spec": 363.321,
+      "model": 363.321,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.lewis-road-layover.T2]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.lewis-road-layover.T2]",
+      "spec": 7.35,
+      "model": 7.35,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.lewis-road-layover.T2]",
+      "spec": 363.321,
+      "model": 363.321,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.lewis-road-layover.T3]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.lewis-road-layover.T3]",
+      "spec": -14.7,
+      "model": -14.7,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.lewis-road-layover.T3]",
+      "spec": 363.321,
+      "model": 363.321,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    },
+    {
+      "name": "frog_angle[go.lewis-road-layover.T4]",
+      "spec": 0.124838,
+      "model": 0.124838,
+      "tolerance": 0.0001,
+      "passed": true,
+      "source": "2*atan(1/(2N)), N from spec (assumed)"
+    },
+    {
+      "name": "track_offset[go.lewis-road-layover.T4]",
+      "spec": 14.7,
+      "model": 14.7,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "track spacing 7.35 m (metrolinx-rmf-std-001)"
+    },
+    {
+      "name": "track_length[go.lewis-road-layover.T4]",
+      "spec": 363.321,
+      "model": 363.321,
+      "tolerance": 0.01,
+      "passed": true,
+      "source": "spec (assumed)"
+    }
+  ],
+  "sources": [
+    "metrolinx-layover-article-2025",
+    "metrolinx-rmf-std-001",
+    "wikipedia-go-rail-services"
+  ],
+  "licence": "CC-BY-NC-SA-4.0",
+  "copyright": "(c) 2026 Tophacks",
+  "attribution": "RailwayAssets by Tophacks - https://github.com/Tophacks/railwayassets (CC BY-NC-SA 4.0)",
+  "commercial_use": "Not permitted without a separate written licence from Tophacks (COMMERCIAL-LICENSING.md).",
+  "branding": "No trademarks, wordmarks or logos reproduced; blank signage only.",
+  "validation": {
+    "visual": "AWAITING VISUAL REVIEW",
+    "geometric": "GENERATED",
+    "physical": "NOT STARTED"
+  },
+  "known_limitations": [
+    "Track counts, spacing (apart from the sourced 7.35 m service-road value), frog number, radii and lengths are assumptions; the real yard differs.",
+    "Turnouts are drawn as S-curves with a curvature step (planning geometry), not turnout components with frogs and switches.",
+    "Facilities are generic sheds, a wash portal and a fuel stand; no real building outlines.",
+    "No photograph or map was used; do not treat the geometry as a depiction.",
+    "Signs are blank; no operator logos or lettering.",
+    "Not modelled: signalling and interlocking; crossovers and the real turnout ladder; buildings other than generic sheds; roads, parking and the exact yard outline; grades and drainage; overhead/wayside power equipment details"
+  ],
+  "generated_utc": "2026-12-07T14:24:19+00:00",
+  "blender": "5.3.0"
+}

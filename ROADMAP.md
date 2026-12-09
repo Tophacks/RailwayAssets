@@ -86,3 +86,4 @@ Coordination documents: SESSION_OWNERSHIP.md, HANDOFFS.md, OPEN_ISSUES.md, ENGIN
 | 10. Corridor data for TransitOps: per-track geometry, routes, faces, station placement, block signals (TRANSITOPS_INTERFACE §8) | GENERATED; software validated; Ottawa/Smiths Falls GLB fit on curves open; corridor station renders not made |
 | 11. Passengers at stations: walking networks, information devices, boarding agents (docs/PASSENGERS.md) | GENERATED; software tested; behaviour values assumed |
 | Corridor: run demo in a browser, ORWN comparison, intermediate block signals, double berthing, sourced speeds/timetable | open (see docs/CORRIDOR_SIM.md) |
+- Stations: remaining GTA stations added (42) and the GO/VIA yards (8, `docs/YARDS.md`). Next: founder review of the new assets; verify counts/orders against as-built sources; Kennedy, Acton, Courtice, Bowmanville; further layovers once their facts are retrievable.

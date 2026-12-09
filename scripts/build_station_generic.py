@@ -27,8 +27,15 @@ from railwayassets.glb import content_digest  # noqa: E402
 
 KITCHENER_LINE = ["gta.bloor", "gta.weston", "gta.etobicoke-north", "gta.malton", "gta.bramalea", "gta.mount-pleasant",
                   "gta.georgetown", "gta.guelph-central", "gta.kitchener"]
-LAKESHORE = ["gta.guildwood", "gta.oakville", "gta.aldershot", "gta.oshawa", "gta.burlington", "gta.pickering"]
-ALL = KITCHENER_LINE + LAKESHORE
+LAKESHORE = ["gta.guildwood", "gta.oakville", "gta.aldershot", "gta.oshawa", "gta.burlington", "gta.pickering",
+             "gta.exhibition", "gta.mimico", "gta.long-branch", "gta.port-credit", "gta.clarkson", "gta.bronte", "gta.appleby",
+             "gta.danforth", "gta.scarborough", "gta.eglinton", "gta.rouge-hill", "gta.ajax", "gta.whitby"]
+BARRIE = ["gta.downsview-park", "gta.rutherford", "gta.maple", "gta.king-city", "gta.aurora", "gta.newmarket", "gta.east-gwillimbury", "gta.bradford"]
+RICHMOND_HILL = ["gta.oriole", "gta.old-cummer", "gta.langstaff", "gta.richmond-hill", "gta.gormley"]
+STOUFFVILLE = ["gta.agincourt", "gta.milliken", "gta.unionville", "gta.centennial", "gta.markham", "gta.mount-joy", "gta.stouffville", "gta.old-elm"]
+MILTON = ["gta.kipling", "gta.dixie", "gta.cooksville", "gta.erindale", "gta.streetsville", "gta.meadowvale", "gta.lisgar", "gta.milton"]
+MISSING = ["gta.kennedy", "gta.acton", "gta.courtice", "gta.bowmanville"]   # Acton/Courtice counts are assumed (no data); Courtice/Bowmanville are planned
+ALL = KITCHENER_LINE + LAKESHORE + BARRIE + RICHMOND_HILL + STOUFFVILLE + MILTON + MISSING
 WIKI = lambda sid: f"wikipedia-{sid.split('.')[1]}-go"
 
 
