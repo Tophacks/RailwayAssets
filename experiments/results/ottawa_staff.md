@@ -23,7 +23,7 @@ route set 60 s · aid after arrival 600 s · aid before departure 900 s · dispa
 | Run | signaller | platform_aid | dispatcher | car_cleaner | tasks |
 |---|---|---|---|---|---|
 | boarding | 1 (0.03 h) | 5 (0.83 h) | 0 (0.0 h) | 4 (1.33 h) | 11 |
-| follow | 1 (0.05 h) | 10 (1.67 h) | 0 (0.0 h) | 6 (2.0 h) | 19 |
+| follow | 1 (0.05 h) | 5 (0.83 h) | 0 (0.0 h) | 4 (2.0 h) | 14 |
 | meet | 1 (0.03 h) | 0 (0.0 h) | 1 (0.02 h) | 2 (0.67 h) | 5 |
 | ottawa-double-berth | 1 (0.03 h) | 0 (0.0 h) | 1 (0.1 h) | 0 (0.0 h) | 3 |
 | ottawa-staging | 1 (0.03 h) | 5 (1.67 h) | 0 (0.0 h) | 4 (1.33 h) | 16 |

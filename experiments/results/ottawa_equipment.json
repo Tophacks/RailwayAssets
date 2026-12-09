@@ -94,7 +94,7 @@
   {
    "category": "Platforms & access",
    "item": "Canopy columns",
-   "count": 24,
+   "count": 108,
    "basis": "model",
    "note": "generic kit canopies (whether the real platforms have canopies is BLOCKED)"
   },
@@ -280,9 +280,9 @@
    "OTT.XW87.B": 1
   },
   "follow": {
-   "OTT.XW21.A": 2,
+   "OTT.XW21.A": 3,
    "OTT.XW21.B": 1,
-   "OTT.XW32.A": 2,
+   "OTT.XW32.A": 1,
    "OTT.XW32.B": 1,
    "OTT.XW43.A": 1,
    "OTT.XW43.B": 1,
@@ -334,7 +334,7 @@
    "OTT.XW32.B": 0,
    "OTT.XW43.A": 0,
    "OTT.XW43.B": 0,
-   "OTT.XW54.A": 1,
+   "OTT.XW54.A": 2,
    "OTT.XW54.B": 1,
    "OTT.XW65.A": 1,
    "OTT.XW65.B": 1,

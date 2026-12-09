@@ -27,7 +27,7 @@ Basis: **layout** = counted from the assumed track layout; **model** = counted i
 | Level-boarding faces | 1 | sourced | the side platform is standard level |
 | Stair heads | 4 | model | one per platform in the station model |
 | Elevators | 3 | model | the source says elevators exist at the ramp and at tracks 3 and 4; the model places them on the islands |
-| Canopy columns | 24 | model | generic kit canopies (whether the real platforms have canopies is BLOCKED) |
+| Canopy columns | 108 | model | generic kit canopies (whether the real platforms have canopies is BLOCKED) |
 | Lamp posts | 16 | model | kit lamp posts (LOD0) |
 | Benches | 16 | model | kit benches (LOD0) |
 
@@ -55,13 +55,13 @@ The modelled interlocking does not return switches to normal after a route is re
 
 | Switch | boarding | follow | meet | ottawa-double-berth | ottawa-staging | service-4 | single-train | via-2026-12-09 | via-2026-12-12 | via-2026-12-13 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| XW21.A | 1 | 2 | 1 | 1 | 0 | 1 | 1 | 3 | 5 | 5 |
+| XW21.A | 1 | 3 | 1 | 1 | 0 | 1 | 1 | 3 | 5 | 5 |
 | XW21.B | 1 | 1 | 1 | 1 | 0 | 1 | 1 | 1 | 1 | 1 |
-| XW32.A | 2 | 2 | 1 | 1 | 0 | 1 | 1 | 1 | 1 | 1 |
+| XW32.A | 2 | 1 | 1 | 1 | 0 | 1 | 1 | 1 | 1 | 1 |
 | XW32.B | 1 | 1 | 1 | 1 | 0 | 1 | 1 | 1 | 1 | 1 |
 | XW43.A | 1 | 1 | 1 | 1 | 0 | 1 | 1 | 1 | 1 | 1 |
 | XW43.B | 1 | 1 | 1 | 1 | 0 | 1 | 1 | 1 | 1 | 1 |
-| XW54.A | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| XW54.A | 1 | 1 | 1 | 1 | 2 | 1 | 1 | 1 | 1 | 1 |
 | XW54.B | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | XW65.A | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | XW65.B | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
@@ -69,4 +69,4 @@ The modelled interlocking does not return switches to normal after a route is re
 | XW76.B | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | XW87.A | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | XW87.B | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-| **total** | 15 | 16 | 14 | 14 | 8 | 14 | 14 | 16 | 18 | 18 |
+| **total** | 15 | 16 | 14 | 14 | 9 | 14 | 14 | 16 | 18 | 18 |

@@ -13,17 +13,17 @@
      "posts": 1,
      "task_count": 2,
      "task_hours": 0.03,
-     "on_duty_from_s": 1781.0,
-     "on_duty_to_s": 2440.0,
+     "on_duty_from_s": 1713.0,
+     "on_duty_to_s": 2430.0,
      "shifts": 1,
-     "utilisation": 0.182
+     "utilisation": 0.167
     },
     "platform_aid": {
      "posts": 5,
      "task_count": 5,
      "task_hours": 0.83,
-     "on_duty_from_s": 2618.0,
-     "on_duty_to_s": 3218.0,
+     "on_duty_from_s": 2916.0,
+     "on_duty_to_s": 3516.0,
      "shifts": 5,
      "utilisation": 1.0
     },
@@ -40,10 +40,10 @@
      "posts": 4,
      "task_count": 4,
      "task_hours": 1.33,
-     "on_duty_from_s": 2020.0,
-     "on_duty_to_s": 3818.0,
+     "on_duty_from_s": 2273.0,
+     "on_duty_to_s": 4116.0,
      "shifts": 4,
-     "utilisation": 0.667
+     "utilisation": 0.651
     }
    },
    "peak": {
@@ -53,7 +53,7 @@
     "car_cleaner": 4
    },
    "task_count": 11,
-   "end_time_s": 2809.0
+   "end_time_s": 3107.0
   },
   "follow": {
    "roster": {
@@ -61,19 +61,19 @@
      "posts": 1,
      "task_count": 3,
      "task_hours": 0.05,
-     "on_duty_from_s": 1850.0,
-     "on_duty_to_s": 2509.0,
+     "on_duty_from_s": 1782.0,
+     "on_duty_to_s": 3014.0,
      "shifts": 1,
-     "utilisation": 0.273
+     "utilisation": 0.146
     },
     "platform_aid": {
-     "posts": 10,
-     "task_count": 10,
-     "task_hours": 1.67,
-     "on_duty_from_s": 2403.0,
-     "on_duty_to_s": 3286.0,
-     "shifts": 10,
-     "utilisation": 0.68
+     "posts": 5,
+     "task_count": 5,
+     "task_hours": 0.83,
+     "on_duty_from_s": 2948.0,
+     "on_duty_to_s": 3548.0,
+     "shifts": 5,
+     "utilisation": 1.0
     },
     "dispatcher": {
      "posts": 0,
@@ -85,23 +85,23 @@
      "utilisation": 0.0
     },
     "car_cleaner": {
-     "posts": 6,
+     "posts": 4,
      "task_count": 6,
      "task_hours": 2.0,
-     "on_duty_from_s": 2089.0,
-     "on_duty_to_s": 3886.0,
-     "shifts": 6,
-     "utilisation": 0.668
+     "on_duty_from_s": 2342.0,
+     "on_duty_to_s": 4756.0,
+     "shifts": 4,
+     "utilisation": 0.746
     }
    },
    "peak": {
     "signaller": 1,
-    "platform_aid": 10,
+    "platform_aid": 5,
     "dispatcher": 0,
-    "car_cleaner": 6
+    "car_cleaner": 4
    },
-   "task_count": 19,
-   "end_time_s": 3286.0
+   "task_count": 14,
+   "end_time_s": 4156.0
   },
   "meet": {
    "roster": {
@@ -110,9 +110,9 @@
      "task_count": 2,
      "task_hours": 0.03,
      "on_duty_from_s": 1.0,
-     "on_duty_to_s": 2281.0,
+     "on_duty_to_s": 2410.0,
      "shifts": 1,
-     "utilisation": 0.053
+     "utilisation": 0.05
     },
     "platform_aid": {
      "posts": 0,
@@ -136,8 +136,8 @@
      "posts": 2,
      "task_count": 2,
      "task_hours": 0.67,
-     "on_duty_from_s": 2460.0,
-     "on_duty_to_s": 3660.0,
+     "on_duty_from_s": 2911.0,
+     "on_duty_to_s": 4111.0,
      "shifts": 2,
      "utilisation": 1.0
     }
@@ -149,7 +149,7 @@
     "car_cleaner": 2
    },
    "task_count": 5,
-   "end_time_s": 3060.0
+   "end_time_s": 3511.0
   },
   "ottawa-double-berth": {
    "roster": {
@@ -157,10 +157,10 @@
      "posts": 1,
      "task_count": 2,
      "task_hours": 0.03,
-     "on_duty_from_s": 1850.0,
-     "on_duty_to_s": 2728.0,
+     "on_duty_from_s": 1782.0,
+     "on_duty_to_s": 2971.0,
      "shifts": 1,
-     "utilisation": 0.137
+     "utilisation": 0.101
     },
     "platform_aid": {
      "posts": 0,
@@ -175,8 +175,8 @@
      "posts": 1,
      "task_count": 1,
      "task_hours": 0.1,
-     "on_duty_from_s": 2368.0,
-     "on_duty_to_s": 2728.0,
+     "on_duty_from_s": 2611.0,
+     "on_duty_to_s": 2971.0,
      "shifts": 1,
      "utilisation": 1.0
     },
@@ -197,7 +197,7 @@
     "car_cleaner": 0
    },
    "task_count": 3,
-   "end_time_s": 5403.0
+   "end_time_s": 5833.0
   },
   "ottawa-staging": {
    "roster": {
@@ -205,8 +205,8 @@
      "posts": 1,
      "task_count": 2,
      "task_hours": 0.03,
-     "on_duty_from_s": 1850.0,
-     "on_duty_to_s": 2809.0,
+     "on_duty_from_s": 1782.0,
+     "on_duty_to_s": 2741.0,
      "shifts": 1,
      "utilisation": 0.125
     },
@@ -214,10 +214,10 @@
      "posts": 5,
      "task_count": 10,
      "task_hours": 1.67,
-     "on_duty_from_s": 2088.0,
-     "on_duty_to_s": 3587.0,
+     "on_duty_from_s": 2319.0,
+     "on_duty_to_s": 3810.0,
      "shifts": 5,
-     "utilisation": 0.801
+     "utilisation": 0.805
     },
     "dispatcher": {
      "posts": 0,
@@ -232,10 +232,10 @@
      "posts": 4,
      "task_count": 4,
      "task_hours": 1.33,
-     "on_duty_from_s": 2088.0,
-     "on_duty_to_s": 4187.0,
+     "on_duty_from_s": 2319.0,
+     "on_duty_to_s": 4410.0,
      "shifts": 4,
-     "utilisation": 0.572
+     "utilisation": 0.574
     }
    },
    "peak": {
@@ -245,7 +245,7 @@
     "car_cleaner": 4
    },
    "task_count": 16,
-   "end_time_s": 3587.0
+   "end_time_s": 3810.0
   },
   "service-4": {
    "roster": {
@@ -254,9 +254,9 @@
      "task_count": 4,
      "task_hours": 0.07,
      "on_duty_from_s": 1.0,
-     "on_duty_to_s": 4980.0,
+     "on_duty_to_s": 5321.0,
      "shifts": 1,
-     "utilisation": 0.048
+     "utilisation": 0.045
     },
     "platform_aid": {
      "posts": 0,
@@ -272,18 +272,18 @@
      "task_count": 2,
      "task_hours": 0.12,
      "on_duty_from_s": 0.0,
-     "on_duty_to_s": 2760.0,
+     "on_duty_to_s": 2972.0,
      "shifts": 1,
-     "utilisation": 0.153
+     "utilisation": 0.142
     },
     "car_cleaner": {
      "posts": 2,
      "task_count": 4,
      "task_hours": 1.33,
-     "on_duty_from_s": 2460.0,
-     "on_duty_to_s": 6359.0,
+     "on_duty_from_s": 2911.0,
+     "on_duty_to_s": 7022.0,
      "shifts": 2,
-     "utilisation": 0.616
+     "utilisation": 0.584
     }
    },
    "peak": {
@@ -293,7 +293,7 @@
     "car_cleaner": 2
    },
    "task_count": 10,
-   "end_time_s": 5759.0
+   "end_time_s": 6422.0
   },
   "single-train": {
    "roster": {
@@ -301,10 +301,10 @@
      "posts": 1,
      "task_count": 2,
      "task_hours": 0.03,
-     "on_duty_from_s": 1850.0,
-     "on_duty_to_s": 2749.0,
+     "on_duty_from_s": 1782.0,
+     "on_duty_to_s": 3002.0,
      "shifts": 1,
-     "utilisation": 0.133
+     "utilisation": 0.098
     },
     "platform_aid": {
      "posts": 0,
@@ -319,8 +319,8 @@
      "posts": 1,
      "task_count": 1,
      "task_hours": 0.1,
-     "on_duty_from_s": 2389.0,
-     "on_duty_to_s": 2749.0,
+     "on_duty_from_s": 2642.0,
+     "on_duty_to_s": 3002.0,
      "shifts": 1,
      "utilisation": 1.0
     },
@@ -341,7 +341,7 @@
     "car_cleaner": 0
    },
    "task_count": 3,
-   "end_time_s": 5448.0
+   "end_time_s": 5885.0
   },
   "via-2026-12-09": {
    "roster": {
@@ -350,7 +350,7 @@
      "task_count": 15,
      "task_hours": 0.25,
      "on_duty_from_s": 3360.0,
-     "on_duty_to_s": 71778.0,
+     "on_duty_to_s": 71402.0,
      "shifts": 3,
      "utilisation": 0.013
     },
@@ -358,8 +358,8 @@
      "posts": 5,
      "task_count": 5,
      "task_hours": 0.83,
-     "on_duty_from_s": 51052.0,
-     "on_duty_to_s": 51652.0,
+     "on_duty_from_s": 51501.0,
+     "on_duty_to_s": 52101.0,
      "shifts": 5,
      "utilisation": 1.0
     },
@@ -368,18 +368,18 @@
      "task_count": 8,
      "task_hours": 0.8,
      "on_duty_from_s": 3060.0,
-     "on_duty_to_s": 51112.0,
+     "on_duty_to_s": 51561.0,
      "shifts": 2,
-     "utilisation": 0.06
+     "utilisation": 0.059
     },
     "car_cleaner": {
      "posts": 2,
      "task_count": 8,
      "task_hours": 2.67,
-     "on_duty_from_s": 51052.0,
-     "on_duty_to_s": 73288.0,
+     "on_duty_from_s": 51501.0,
+     "on_duty_to_s": 73316.0,
      "shifts": 2,
-     "utilisation": 0.216
+     "utilisation": 0.22
     }
    },
    "peak": {
@@ -389,7 +389,7 @@
     "car_cleaner": 2
    },
    "task_count": 36,
-   "end_time_s": 72148.0
+   "end_time_s": 72176.0
   },
   "via-2026-12-12": {
    "roster": {
@@ -398,7 +398,7 @@
      "task_count": 12,
      "task_hours": 0.2,
      "on_duty_from_s": 3360.0,
-     "on_duty_to_s": 65538.0,
+     "on_duty_to_s": 65162.0,
      "shifts": 3,
      "utilisation": 0.012
     },
@@ -406,10 +406,10 @@
      "posts": 5,
      "task_count": 10,
      "task_hours": 2.08,
-     "on_duty_from_s": 40968.0,
+     "on_duty_from_s": 41072.0,
      "on_duty_to_s": 50580.0,
      "shifts": 5,
-     "utilisation": 0.156
+     "utilisation": 0.158
     },
     "dispatcher": {
      "posts": 1,
@@ -424,8 +424,8 @@
      "posts": 2,
      "task_count": 6,
      "task_hours": 2.0,
-     "on_duty_from_s": 50183.0,
-     "on_duty_to_s": 67048.0,
+     "on_duty_from_s": 50194.0,
+     "on_duty_to_s": 67076.0,
      "shifts": 2,
      "utilisation": 0.213
     }
@@ -437,7 +437,7 @@
     "car_cleaner": 2
    },
    "task_count": 34,
-   "end_time_s": 65908.0
+   "end_time_s": 65936.0
   },
   "via-2026-12-13": {
    "roster": {
@@ -446,7 +446,7 @@
      "task_count": 14,
      "task_hours": 0.23,
      "on_duty_from_s": 1740.0,
-     "on_duty_to_s": 57378.0,
+     "on_duty_to_s": 57002.0,
      "shifts": 2,
      "utilisation": 0.015
     },
@@ -454,10 +454,10 @@
      "posts": 5,
      "task_count": 10,
      "task_hours": 2.08,
-     "on_duty_from_s": 26559.0,
+     "on_duty_from_s": 26672.0,
      "on_duty_to_s": 30960.0,
      "shifts": 5,
-     "utilisation": 0.341
+     "utilisation": 0.35
     },
     "dispatcher": {
      "posts": 1,
@@ -472,8 +472,8 @@
      "posts": 2,
      "task_count": 6,
      "task_hours": 2.0,
-     "on_duty_from_s": 43523.0,
-     "on_duty_to_s": 58888.0,
+     "on_duty_from_s": 43542.0,
+     "on_duty_to_s": 58916.0,
      "shifts": 2,
      "utilisation": 0.234
     }
@@ -485,7 +485,7 @@
     "car_cleaner": 2
    },
    "task_count": 38,
-   "end_time_s": 57748.0
+   "end_time_s": 57776.0
   }
  }
 }
