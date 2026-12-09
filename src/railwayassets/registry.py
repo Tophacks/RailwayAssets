@@ -20,6 +20,35 @@ def load_manifest(path: str | Path | None = None) -> dict:
     return json.loads(Path(path or MANIFEST).read_text())
 
 
+INTERFACE_VERSION = "1.0.0"     # docs/INTERFACE.md
+
+
+def list_assets(kind: str | None = None, visual: str | None = None, manifest: dict | None = None) -> list[dict]:
+    """Manifest rows, optionally filtered by ``kind`` (e.g. "station", "coach", "yard") and visual status
+    (e.g. "FOUNDER APPROVED"). Each row has id, kind, glb (list of repo-relative paths), status and classification."""
+    rows = (manifest or load_manifest())["assets"]
+    return [r for r in rows if (kind is None or r["kind"] == kind)
+            and (visual is None or r.get("classification", {}).get("visual", r.get("status")) == visual)]
+
+
+def get_asset(asset_id: str, manifest: dict | None = None) -> dict:
+    for r in (manifest or load_manifest())["assets"]:
+        if r["id"] == asset_id:
+            return r
+    raise KeyError(asset_id)
+
+
+def asset_glb(asset_id: str, lod: int = 0, variant: str | None = None, manifest: dict | None = None) -> Path:
+    """Absolute path of an asset's GLB (LOD index into its glb list, or a variant's list)."""
+    r = get_asset(asset_id, manifest)
+    files = r["variants"][variant]["glb"] if variant else r["glb"]
+    return REPO_ROOT / files[min(lod, len(files) - 1)]
+
+
+def list_consists(manifest: dict | None = None) -> list[dict]:
+    return list((manifest or load_manifest()).get("consists", []))
+
+
 def vehicle_spec_path(spec_id: str, spec_root: str | Path | None = None) -> Path:
     p = Path(spec_id)
     if p.suffix == ".json" and p.exists():
