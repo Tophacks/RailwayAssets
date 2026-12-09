@@ -8836,6 +8836,361 @@
    "known_limitations": "per-face canopy nodes in the GLB (placeholder flat canopies, not a train shed)"
   },
   {
+   "station": "via-rail.brockville-station-generic",
+   "parameter": "layout.arrangement",
+   "value": [
+    "P:side",
+    "T",
+    "T",
+    "T"
+   ],
+   "unit": "1",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "Side platform on the building side next to track 1 (founder's photo: platform between the brick building and the track); order and spacing of the other two tracks assumed."
+  },
+  {
+   "station": "via-rail.brockville-station-generic",
+   "parameter": "layout.platform_counts",
+   "value": {
+    "side": 1
+   },
+   "unit": "1",
+   "evidence_class": 5,
+   "class_name": "Engineering estimate",
+   "status": "sourced",
+   "source_ids": [
+    "wikipedia-brockville-station"
+   ],
+   "source_documents": [
+    "Brockville station (Wikipedia)"
+   ],
+   "issuing_organization": [
+    "Wikimedia Foundation"
+   ],
+   "publication_year": [
+    2026
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "Secondary web text; may be out of date."
+  },
+  {
+   "station": "via-rail.brockville-station-generic",
+   "parameter": "layout.track_count",
+   "value": 3,
+   "unit": "1",
+   "evidence_class": 4,
+   "class_name": "Photogrammetric estimate",
+   "status": "estimated",
+   "source_ids": [
+    "founder-brockville-photos-2026-12-09"
+   ],
+   "source_documents": [
+    "Founder-supplied photos of Brockville station"
+   ],
+   "issuing_organization": [
+    "RailwayAssets founder (provisional input)"
+   ],
+   "publication_year": [
+    2026
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "Founder statement (2026-12): Brockville has 3 tracks and trains wait there to pass. The article gives no track count; the founder's photo shows at least two tracks at the platform. Not sourced.",
+   "known_limitations": "not recorded"
+  },
+  {
+   "station": "via-rail.brockville-station-generic",
+   "parameter": "layout.track_spacing",
+   "value": 4.5,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "No source or measurement."
+  },
+  {
+   "station": "via-rail.brockville-station-generic",
+   "parameter": "layout.platform_length",
+   "value": 160.0,
+   "unit": "m",
+   "evidence_class": 5,
+   "class_name": "Engineering estimate",
+   "status": "estimated",
+   "source_ids": [
+    "siemens-via-venture-datasheet-2024",
+    "siemens-marc-charger-datasheet-2024"
+   ],
+   "source_documents": [
+    "Venture Trainsets \u2014 VIA Rail (data sheet)",
+    "MARC Charger Diesel-Electric Locomotive (data sheet)"
+   ],
+   "issuing_organization": [
+    "Siemens Mobility, Inc."
+   ],
+   "publication_year": [
+    2024
+   ],
+   "document_revision": [
+    "not recorded",
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded",
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "Covers one six-unit VIA set: 21.793 m Charger + 5 x 25.908 m coaches = 151.3 m over couplers (sourced, Siemens data sheets), rounded up to 160 m. NOT the real platform length (blocked).",
+   "known_limitations": "not recorded"
+  },
+  {
+   "station": "via-rail.brockville-station-generic",
+   "parameter": "layout.side_platform_width",
+   "value": 4.0,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "Placeholder for a generic model."
+  },
+  {
+   "station": "via-rail.brockville-station-generic",
+   "parameter": "layout.island_platform_width",
+   "value": 6.0,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "Placeholder for a generic model."
+  },
+  {
+   "station": "via-rail.brockville-station-generic",
+   "parameter": "platform.height_atr",
+   "value": 0.127,
+   "unit": "m above top of rail",
+   "evidence_class": 5,
+   "class_name": "Engineering estimate",
+   "status": "estimated",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "Generic low-level placeholder equal to the kit default used by the existing island-platform builder (generators/infrastructure/union_layout.py), so side and island platforms agree. It is NOT a VIA value; no measurement or source. Real height BLOCKED.",
+   "known_limitations": "not recorded"
+  },
+  {
+   "station": "via-rail.brockville-station-generic",
+   "parameter": "platform.edge_offset_tangent",
+   "value": 1.76,
+   "unit": "m",
+   "evidence_class": 5,
+   "class_name": "Engineering estimate",
+   "status": "estimated",
+   "source_ids": [
+    "siemens-via-venture-datasheet-2024"
+   ],
+   "source_documents": [
+    "Venture Trainsets \u2014 VIA Rail (data sheet)"
+   ],
+   "issuing_organization": [
+    "Siemens Mobility, Inc."
+   ],
+   "publication_year": [
+    2024
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "Venture coach half-width 3.201/2 = 1.6005 m (sourced) + 0.15 m assumed margin, rounded up to 0.01 m.",
+   "known_limitations": "not recorded"
+  },
+  {
+   "station": "via-rail.brockville-station-generic",
+   "parameter": "platform.edge_strip_width",
+   "value": 0.6,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "Generic edge band, no markings."
+  },
+  {
+   "station": "via-rail.brockville-station-generic",
+   "parameter": "furniture.shelter_spacing",
+   "value": 40.0,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "not recorded"
+  },
+  {
+   "station": "via-rail.brockville-station-generic",
+   "parameter": "furniture.light_pole_spacing",
+   "value": 25.0,
+   "unit": "m",
+   "evidence_class": 6,
+   "class_name": "Assumed simulation parameter",
+   "status": "assumed",
+   "source_ids": [],
+   "source_documents": [
+    "not recorded"
+   ],
+   "issuing_organization": [
+    "not recorded"
+   ],
+   "publication_year": [
+    "not recorded"
+   ],
+   "document_revision": [
+    "not recorded"
+   ],
+   "page_or_section": [
+    "not recorded"
+   ],
+   "applicable_corridor": "not recorded",
+   "method": "not recorded",
+   "known_limitations": "not recorded"
+  },
+  {
    "station": "via-rail.fallowfield-station-generic",
    "parameter": "layout.arrangement",
    "value": [

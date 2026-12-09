@@ -1,6 +1,10 @@
 # Changelog
 
 ## 0.1.0-dev — engineering foundation (unreleased)
+### Added — Brockville station (generic)
+- `via-rail.brockville-station-generic`: one side platform (Wikipedia) beside 3 tracks (founder), built with the
+  generic station kit (`scripts/make_corridor_station_specs.py`, `scripts/build_station_corridor.py`). Station building
+  not modelled; not placed in the corridor (its control point is a model boundary ~2 km north). AWAITING VISUAL REVIEW.
 ### Changed — Ottawa rev2 main building (founder photos, 2026-12-09)
 - rev2 hall fronts the side platform across an apron and steps; its trusses (with diagonals, as photographed) cantilever
   from a pier row over the side platform and tracks 1-2 for 260 m and are that roof; the circular ramp is inside the

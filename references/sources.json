@@ -957,6 +957,37 @@
         "Founder statement (2026-12-09): one roof covers tracks 1 and 2; the rest are long separate roofs"
       ],
       "notes": "Images shared in conversation and not stored in the repository (third-party photos). Used for arrangement only; nothing was measured."
+    },
+    "wikipedia-brockville-station": {
+      "title": "Brockville station (Wikipedia)",
+      "publisher": "Wikimedia Foundation",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Brockville_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "full_text",
+      "key_facts": [
+        "Infobox: Platforms 1; Platform levels 1; Parking yes; Accessible yes; Opened 1872; Rebuilt 2014 (text says renovations completed July 2015)",
+        "141 Perth Street, Brockville; coordinates 44.59222 N 75.69278 W",
+        "Wheelchair access to the platform and trains; indoor waiting area; staffed ticket counter",
+        "Track count, platform type and dimensions are not stated"
+      ],
+      "notes": "Revision oldid 1390364357. Orientation only; no dimensions."
+    },
+    "founder-brockville-photos-2026-12-09": {
+      "title": "Founder-supplied photos of Brockville station",
+      "publisher": "RailwayAssets founder (provisional input)",
+      "year": 2026,
+      "url": null,
+      "type": "founder_estimate",
+      "accessed": "2026-12-09",
+      "retrieval": "partial",
+      "key_facts": [
+        "A low side platform with a yellow edge band runs beside a single-storey brick station building with a projecting roof",
+        "At least one further track beside the platform track; a signal mast stands at the platform end",
+        "Earlier founder statement (2026-12): Brockville has 3 tracks and trains wait there to pass"
+      ],
+      "notes": "Images shared in conversation, not stored (third-party photographs). Arrangement only; nothing was measured. A second photo (train under a road bridge on multiple tracks) is not identifiable as the station and was not used."
     }
   }
 }

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: CC-BY-NC-SA-4.0
 # Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
-"""Write the Smiths Falls and Fallowfield station specs (generic-station spec format, sourced/estimated/assumed/blocked)."""
+"""Write the Smiths Falls, Fallowfield and Brockville station specs (generic-station spec format, sourced/estimated/assumed/blocked)."""
 import json
 from pathlib import Path
 
@@ -58,6 +58,20 @@ out = [
          "wikipedia-fallowfield-station", ["P:side", "T", "P:island", "T"], {"side": 1, "island": 1}, 2,
          {"lat": 45.2992756, "lon": -75.7367625, "position_source": "nrcan-nrwn-ontario-2.0 (NRWN station point, ~10 m accuracy)"}),
 ]
+brk = spec("via-rail.brockville-station-generic", "Brockville station (VIA Rail) - generic parametric model, unbranded", "Brockville, Ontario",
+           "wikipedia-brockville-station", ["P:side", "T", "T", "T"], {"side": 1}, 3,
+           {"lat": 44.59222, "lon": -75.69278, "position_source": "wikipedia-brockville-station (article coordinates)"})
+BRKF = "founder-brockville-photos-2026-12-09"
+brk["layout"]["track_count"] = P(3, "1", "estimated", [BRKF], method=(
+    "Founder statement (2026-12): Brockville has 3 tracks and trains wait there to pass. The article gives no track count; the founder's photo "
+    "shows at least two tracks at the platform. Not sourced."))
+brk["layout"]["platform_counts"]["note"] = "Article infobox: Platforms 1. Its type (side) is from the founder's photo."
+brk["layout"]["arrangement"]["note"] = ("Side platform on the building side next to track 1 (founder's photo: platform between the brick building and the "
+                                        "track); order and spacing of the other two tracks assumed.")
+brk["recency_caveat"] = "Station layouts change; the platform count is sourced, the platform type and track count come from the founder. Nothing was measured from imagery."
+brk["not_modelled"] = ["the 1872 brick station building (seen in the founder's photo), parking, signals, level crossings, sidings",
+                       "real platform length/height (blocked); the layout is generic, not a copy of the real station"]
+out.append(brk)
 for s in out:
     p = REPO / "specifications/stations" / f"{s['id']}.json"
     p.write_text(json.dumps(s, indent=2) + "\n"); print(p)
