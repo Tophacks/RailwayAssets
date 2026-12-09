@@ -1,0 +1,13 @@
+# Pinned environment in which the v0.2 integration test suite was executed (2026-12-09, Python 3.13.18, Node 22.23.5).
+# Install with:  pip install -r requirements-ci.txt && pip install --no-deps -e .
+# Blender (bpy) is NOT included: tests that need it skip; see docs/ENVIRONMENT.md.
+numpy==2.5.3
+scipy==1.18.1
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rpds-py==2026.6.3
+attrs==26.1.0
+pytest==9.1.1
+matplotlib==3.11.2
+setuptools==84.2.1     # needed by `pip install --no-build-isolation -e .`

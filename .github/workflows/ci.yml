@@ -1,0 +1,145 @@
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+# RailwayAssets continuous integration (integration v0.2, 2026-12-09).
+# Blender is not installed on the runners: tests that need bpy skip and are listed in the job summary.
+# Every job installs the pinned environment from requirements-ci.txt (docs/ENVIRONMENT.md).
+name: ci
+
+on:
+  push:
+    branches: ["claude/**", "main", "master"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  python-regression:
+    name: Python regression tests (full suite)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { lfs: true }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install -r requirements-ci.txt && pip install --no-deps --no-build-isolation -e .
+      - run: python -m pytest -q -rs -p no:cacheprovider | tee pytest.txt
+      - if: always()
+        run: |
+          { echo '```'; tail -40 pytest.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  js-python-consistency:
+    name: JavaScript / Python numerical consistency
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install -r requirements-ci.txt && pip install --no-deps --no-build-isolation -e .
+      - run: node --version
+      - run: >-
+          python -m pytest -q -rs -p no:cacheprovider
+          tests/viewer tests/passengers/test_js_passengers.py tests/geometry/test_train_position.py
+          tests/geometry/test_throat.py tests/corridor/test_transitops_export.py tests/infrastructure/test_terminal.py
+
+  spec-metadata-validation:
+    name: Specification and metadata validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements-ci.txt && pip install --no-deps --no-build-isolation -e .
+      - run: >-
+          python -m pytest -q -rs -p no:cacheprovider
+          tests/assets/test_specifications.py tests/infrastructure/test_station_spec.py
+          tests/infrastructure/test_evidence_registry.py tests/test_interface_contract.py
+      - name: evidence registry is current
+        run: python scripts/build_station_evidence.py && git diff --exit-code -- specifications/stations/evidence_registry.json
+
+  manifest-integrity:
+    name: Asset manifest integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements-ci.txt && pip install --no-deps --no-build-isolation -e .
+      - run: python scripts/build_manifest.py --check
+      - run: python -m pytest -q -rs -p no:cacheprovider tests/assets/test_manifest_integrity.py
+
+  glb-and-lfs:
+    name: GLB and Git LFS availability
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { lfs: true }
+      - name: no GLB is stored in Git LFS (repository must work without an LFS endpoint)
+        run: |
+          if git lfs ls-files --name-only | grep -E '\.glb$'; then echo "GLB files are in LFS"; exit 1; fi
+      - name: every GLB is a real binary glTF (no LFS pointer files)
+        run: |
+          bad=0
+          while IFS= read -r -d '' f; do
+            if [ "$(head -c 4 "$f")" != "glTF" ]; then echo "not a GLB: $f"; bad=1; fi
+          done < <(find exports site -name '*.glb' -print0)
+          exit $bad
+      - name: LFS-tracked binaries (.blend, .exr) are available, not pointers
+        run: |
+          git lfs ls-files --name-only > lfs.txt || true
+          if [ -s lfs.txt ]; then git lfs fsck --pointers; fi
+
+  approved-digests:
+    name: Approved asset digest verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements-ci.txt && pip install --no-deps --no-build-isolation -e .
+      - run: python -m pytest -q -rs -p no:cacheprovider tests/assets/test_approvals.py tests/assets/test_manifest_integrity.py -k "approv or digest"
+
+  corridor-regression:
+    name: Corridor simulation regression tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install -r requirements-ci.txt && pip install --no-deps --no-build-isolation -e .
+      - run: python -m pytest -q -rs -p no:cacheprovider tests/corridor tests/stations
+      - name: TransitOps export is current
+        run: python scripts/export_corridor_transitops.py && git diff --exit-code -- corridor/data/transitops
+
+  yard-and-passengers:
+    name: Yard scheduling and passenger simulation tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install -r requirements-ci.txt && pip install --no-deps --no-build-isolation -e .
+      - run: >-
+          python -m pytest -q -rs -p no:cacheprovider
+          tests/infrastructure/test_yards.py tests/infrastructure/test_yard_integration_defects.py tests/passengers
+      - name: yard service report is reproducible
+        run: python scripts/yard_service_report.py > /tmp/a.md && python scripts/yard_service_report.py > /tmp/b.md && cmp /tmp/a.md /tmp/b.md
