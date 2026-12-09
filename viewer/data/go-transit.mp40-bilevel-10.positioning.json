@@ -13,7 +13,8 @@
    "reversed": false,
    "front_offset": 0.0,
    "centre_offset": -10.3632,
-   "doors": null
+   "doors": null,
+   "doors_status": "none expected (locomotive)"
   },
   {
    "index": 1,
@@ -70,7 +71,8 @@
       "y_surface": -1.4955
      }
     ]
-   }
+   },
+   "doors_status": "contract 1.1.0"
   },
   {
    "index": 2,
@@ -127,7 +129,8 @@
       "y_surface": -1.4955
      }
     ]
-   }
+   },
+   "doors_status": "contract 1.1.0"
   },
   {
    "index": 3,
@@ -184,7 +187,8 @@
       "y_surface": -1.4955
      }
     ]
-   }
+   },
+   "doors_status": "contract 1.1.0"
   },
   {
    "index": 4,
@@ -241,7 +245,8 @@
       "y_surface": -1.4955
      }
     ]
-   }
+   },
+   "doors_status": "contract 1.1.0"
   },
   {
    "index": 5,
@@ -298,7 +303,8 @@
       "y_surface": -1.4955
      }
     ]
-   }
+   },
+   "doors_status": "contract 1.1.0"
   },
   {
    "index": 6,
@@ -355,7 +361,8 @@
       "y_surface": -1.4955
      }
     ]
-   }
+   },
+   "doors_status": "contract 1.1.0"
   },
   {
    "index": 7,
@@ -412,7 +419,8 @@
       "y_surface": -1.4955
      }
     ]
-   }
+   },
+   "doors_status": "contract 1.1.0"
   },
   {
    "index": 8,
@@ -469,7 +477,8 @@
       "y_surface": -1.4955
      }
     ]
-   }
+   },
+   "doors_status": "contract 1.1.0"
   },
   {
    "index": 9,
@@ -526,7 +535,8 @@
       "y_surface": -1.4955
      }
     ]
-   }
+   },
+   "doors_status": "contract 1.1.0"
   },
   {
    "index": 10,
@@ -583,7 +593,8 @@
       "y_surface": -1.4955
      }
     ]
-   }
+   },
+   "doors_status": "contract 1.1.0"
   }
  ],
  "convention": "s_front = chainage of vehicle 0's outer coupler face (= TrainL1.position). orientation +1: vehicle 0 at the high-chainage end (physics); -1: the consist turned round. Vehicle +X = No. 1 end."

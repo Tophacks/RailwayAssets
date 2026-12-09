@@ -16,7 +16,8 @@ sys.path[:0] = [str(REPO), str(REPO / "src")]
 from generators.infrastructure.terminal_layout import track_alignment  # noqa: E402
 from geometry import train_position as tp  # noqa: E402
 
-CONSISTS = ["via-rail.venture-standard-6", "via-rail.venture-standard-6-cab-leading", "go-transit.mp40-bilevel-10"]
+CONSISTS = ["via-rail.venture-standard-6", "via-rail.venture-standard-6-cab-leading", "go-transit.mp40-bilevel-10",
+            "go-transit.mp40-10-bilevel", "go-transit.mp40-12-bilevel"]
 
 
 def stops_report(n=6):
