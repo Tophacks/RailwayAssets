@@ -66,7 +66,7 @@ def test_contract_against_spec(meta, spec):
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node not available")
 def test_js_animation_of_panels(meta, tmp_path):
-    import bpy  # noqa: F401  (bmesh for the generator import)
+    pytest.importorskip("bpy")  # bmesh for the generator import; skip without Blender
     from generators.vehicles import bilevel
     d = meta["doors"]
     ps = [0.0, 0.1, 0.2, 0.5, 1.0]

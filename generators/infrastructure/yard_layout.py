@@ -132,30 +132,38 @@ class ServiceEvent:
     end: float
 
 
+def fits(track_length: float, lengths: list[float], gap: float = 5.0) -> bool:
+    """True if units of the given lengths fit on one track with ``gap`` between them and at the clearance point:
+    gap + sum(length + gap) <= track_length. For identical units this is exactly ``Yard.capacity``."""
+    return gap + sum(l + gap for l in lengths) <= track_length + 1e-9
+
+
 def service_plan(yard: Yard, units: list[tuple[str, float, float]], dwell: dict[str, float], speed: float,
                  gap: float = 5.0) -> dict:
     """Greedy servicing plan. ``units`` = [(name, arrival_time_s, length_m)] in arrival order. Each unit goes through the
     yard's inspection, fuelling and wash tracks (when the yard has them; a missing facility is skipped) and ends on a
-    stabling track. A track holds as many units as ``capacity`` allows at once; a unit occupies it for ``dwell[role]``
-    seconds; moves between tracks take distance / speed. Returns events, per-unit finish time and units that could not
-    be stabled (no capacity). Deterministic; kinematic planning only."""
-    busy: dict[str, list[tuple[float, float]]] = {t.id: [] for t in yard.tracks}
+    stabling track. A track accepts a unit while the units on it at the same time fit by length (``fits``: the sum of
+    their lengths and gaps, so mixed train lengths are handled); a unit occupies it for ``dwell[role]`` seconds; moves
+    between tracks take distance / speed. A unit that cannot complete its plan (no room on some track) is listed in
+    ``unserved`` and every reservation it took is released (``released``), so it does not block later units.
+    Returns events, per-unit finish time, unserved units and released reservations. Deterministic; kinematic planning only."""
+    busy: dict[str, list[tuple[float, float, float, str]]] = {t.id: [] for t in yard.tracks}
     events: list[ServiceEvent] = []
-    finish, unserved = {}, []
+    finish, unserved, released = {}, [], {}
 
     def free_at(t: YardTrack, length: float, t0: float, hold: float):
-        cap = yard.capacity(t.id, length, gap)
-        if cap == 0:
+        if not fits(t.length, [length], gap):
             return None
-        times = sorted({t0} | {e for _, e in busy[t.id] if t0 < e < 1e8})
+        stays = busy[t.id]
+        times = sorted({t0} | {e for _, e, _, _ in stays if t0 < e < 1e8})
         for s in times:
-            win = [a for a, b in busy[t.id] if s < a < s + hold]                 # concurrency can only rise where another stay starts
-            if all(sum(1 for a, b in busy[t.id] if a <= p < b) < cap for p in [s] + win):
+            win = [a for a, _, _, _ in stays if s < a < s + hold]          # occupancy can only rise where another stay starts
+            if all(fits(t.length, [l for a, b, l, _ in stays if a <= p < b] + [length], gap) for p in [s] + win):
                 return s
         return None
 
     for name, arr, length in units:
-        pos, clock, plan = "lead", arr, []
+        pos, clock, plan, taken = "lead", arr, [], []
         for role in ("inspection", "fuelling", "wash", "stabling"):
             cands = yard.of_role(role)
             if not cands:
@@ -168,15 +176,20 @@ def service_plan(yard: Yard, units: list[tuple[str, float, float]], dwell: dict[
                 if s is not None and (best is None or s < best[1]):
                     best = (t, s, move)
             if best is None:
+                for tid, stay in taken:                                   # release this unit's earlier reservations
+                    busy[tid].remove(stay)
+                released[name] = [dict(track=tid, start=st[0], end=st[1]) for tid, st in taken]
                 plan = None
                 unserved.append(name)
                 break
             t, s, move = best
             end = s + (dwell.get(role, 0.0) if role != "stabling" else 0.0)
-            busy[t.id].append((s, end if role != "stabling" else 1e9))
+            stay = (s, end if role != "stabling" else 1e9, length, name)
+            busy[t.id].append(stay)
+            taken.append((t.id, stay))
             plan.append(ServiceEvent(name, role, t.id, s, end))
             pos, clock = t.id, end
         if plan is not None:
             events += plan
             finish[name] = clock
-    return dict(events=events, finish=finish, unserved=unserved)
+    return dict(events=events, finish=finish, unserved=unserved, released=released)

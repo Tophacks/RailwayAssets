@@ -177,8 +177,15 @@ def test_layover_facts_not_overstated():
     assert g["layout"]["unit_length"]["status"] == "assumed" and ys.v(g, "facts", "twelve_car_storage") is False
 
 
-# ---- built assets (need Blender) ----
-bpy = pytest.importorskip("bpy")
+# ---- built assets ----
+# Only the geometry test below needs Blender. A module-level importorskip here used to skip the whole file
+# (including the planner tests above) whenever bpy was missing, so the yard model never ran in plain Python.
+try:
+    import bpy  # noqa: F401
+    HAVE_BPY = True
+except ImportError:
+    HAVE_BPY = False
+needs_bpy = pytest.mark.skipif(not HAVE_BPY, reason="needs Blender (bpy)")
 
 
 @pytest.mark.parametrize("yid", IDS)
@@ -195,6 +202,7 @@ def test_built_yard_metadata(yid):
         assert f.exists() and f.stat().st_size == l["bytes"]
 
 
+@needs_bpy
 @pytest.mark.parametrize("yid", ["go.heritage-road-layover", "via.toronto-maintenance-centre"])
 def test_built_geometry_matches_spec(yid):
     import numpy as np

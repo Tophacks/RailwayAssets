@@ -34,7 +34,7 @@ light cleaning. Heavy repair, paint and wheel work are only at the maintenance f
 A single lead with a ladder of turnouts; each track leaves through an S-curve of two arcs of angle alpha = 2 atan(1/(2N)) (N frog number) with a straight between. The model gives
 **capacity** (whole units per track with gaps), **route** (distance and turnouts between two tracks; a move reverses on the lead) and a greedy **service plan** (arrival -> inspection ->
 fuelling -> wash -> stabling, with dwell times and move speed). It is **kinematic and static**: no signalling, interlocking, timetable, crew, locomotive power or conflict-free scheduling is
-modelled, and the greedy plan is not optimal. A facility a yard does not have is skipped; units that find no stabling space are reported as unserved. `scripts/yard_service_report.py`
+modelled, and the greedy plan is not optimal. A facility a yard does not have is skipped; units that find no stabling space are reported as unserved. Track occupancy is checked in metres (gap + sum of unit length + gap <= track length), so trains of different lengths can share a track only if they physically fit; a unit that fails part-way releases the reservations it already took (integration fixes D-Y1, D-Y2, 2026-12-09; `tests/infrastructure/test_yard_integration_defects.py`). `scripts/yard_service_report.py`
 prints the capacity table below.
 
 Values taken from the Metrolinx standard MX-RMF-STD-001 (cited, not redistributed): 12-car 2L train 353.321 m; track centres 7.35 m with a one-way service road; fence at least 3.8 m from the
