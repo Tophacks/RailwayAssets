@@ -199,6 +199,8 @@ class Engine:
         o = self.cor.order
         # passing places: multi-track control points and the line ends (a single-track station is part of the single line)
         passing = [i for i, c in enumerate(o) if self.cor.cps[c].kind != "block" and (len(self.cor.cps[c].lateral) > 1 or i in (0, len(o) - 1))]
+        self.passing = {o[i] for i in passing}
+        self.terr_order = [f"{o[a]}-{o[b]}" for a, b in zip(passing[:-1], passing[1:])]
         for a, b in zip(passing[:-1], passing[1:]):
             tid = f"{o[a]}-{o[b]}"
             for i in range(a, b):
@@ -242,6 +244,46 @@ class Engine:
         if not tr.ma_hold:                       # MA ends at a platform stop: only signals before it count
             out = [x for x in out if x[0] < tr.ma_stop - 1.0]
         return out
+
+    def may_clear_beyond(self, tr, d: float) -> bool:
+        """Lineside mode: the line is cleared ahead freely within one single-line stretch. Past a passing place into the next
+        stretch it is cleared early only if no opposing train is ahead; otherwise only when the train is as close as the
+        dispatcher would set it in cab mode (``hop_lookahead_s``), because clearing earlier would lock the next stretch's
+        direction against the opposing train long before this one gets there. ASSUMED dispatching rule."""
+
+        def nxt_far(self, terr, d):
+            a, b = terr.split("-", 1)
+            return b if d > 0 else a
+        here = tr.hop_target[0]
+        o = self.cor.order
+        j = o.index(here) + tr.facing
+        if not 0 <= j < len(o):
+            return False
+        a, b = sorted((here, o[j]), key=o.index)
+        nxt = self.territory.get(f"SEC.{a}-{b}")
+        held = {self.territory.get(st.edge.id) for st in tr.rt.steps}
+        if nxt is None or nxt in held:
+            return True
+        # set early unless an opposing train holds the next stretch or the one after it (or stands at the passing place between)
+        k = self.terr_order.index(nxt)
+        near = set(self.terr_order[k:k + 2] if tr.facing > 0 else self.terr_order[max(0, k - 1):k + 1])
+        if not any(o is not tr and o.phase in ("standing", "moving") and o.facing != tr.facing
+                   and (self.train_territories(o) & near or self.passing_place_of(o) == nxt_far(self, nxt, tr.facing))
+                   for o in self.trains):
+            return True
+        brake_d = tr.v * tr.v / (2 * self.brake_plan())
+        return d < max(1.3 * brake_d + 200.0, tr.v * self.val("hop_lookahead_s"))
+
+    def train_territories(self, o) -> set:
+        edges = set(self.coverage(o))
+        if o.hop_id and o.hop_id in self.il.active:
+            edges |= set(self.il.routes[o.hop_id].edges)
+        return {self.territory[e] for e in edges if e in self.territory}
+
+    def passing_place_of(self, o):
+        """Passing place (CP id) a train stands in or is stopping at, else None."""
+        cp = o.cp if o.phase == "standing" else (o.hop_target[0] if o.hop_target else None)
+        return cp if cp and cp in self.passing else None
 
     def aspect_ahead(self, tr, k: int) -> Aspect:
         """Aspect of the k-th signal ahead (cascade R2 from the MA end; a platform stop is not a signal)."""
@@ -701,7 +743,7 @@ class Engine:
             if tr.ma_hold and self.lineside:
                 # the line ahead clears signal by signal as far as it is free (anticipatory requests are quiet); only a train that
                 # is down to its last signal logs a wait
-                if self.t >= tr.next_try and len(tr.sigs) < self.val("signals_ahead"):
+                if self.t >= tr.next_try and len(tr.sigs) < self.val("signals_ahead") and self.may_clear_beyond(tr, d):
                     if not self.request_hop(tr, tr.hop_target[0], tr.facing, quiet=len(tr.sigs) > 1):
                         tr.next_try = self.t + 5.0
                     d = tr.ma_stop - tr.s
