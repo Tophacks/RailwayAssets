@@ -4,6 +4,102 @@
  "not_real": "Assumed demand and behaviour; for testing the model, not a prediction.",
  "runs": [
   {
+   "station": "gta.acton",
+   "scenario": "gta.acton.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
+  },
+  {
+   "station": "gta.agincourt",
+   "scenario": "gta.agincourt.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 51,
+     "missed": 9,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 2,
+      "pa": 39,
+      "platform_display": 10
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 27,
+      "familiar": 18,
+      "pa": 14
+     }
+    }
+   ],
+   "events": 733
+  },
+  {
+   "station": "gta.ajax",
+   "scenario": "gta.ajax.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 3,
+      "pa": 47,
+      "platform_display": 10
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 30,
+      "familiar": 17,
+      "pa": 13
+     }
+    }
+   ],
+   "events": 738
+  },
+  {
    "station": "gta.aldershot",
    "scenario": "gta.aldershot.example",
    "trains": [
@@ -56,6 +152,65 @@
    "events": 1051
   },
   {
+   "station": "gta.appleby",
+   "scenario": "gta.appleby.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 52,
+     "missed": 8,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 4,
+      "pa": 39,
+      "platform_display": 9
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 23,
+      "familiar": 21,
+      "pa": 15
+     }
+    }
+   ],
+   "events": 729
+  },
+  {
+   "station": "gta.aurora",
+   "scenario": "gta.aurora.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
+  },
+  {
    "station": "gta.bloor",
    "scenario": "gta.bloor.example",
    "trains": [
@@ -106,6 +261,80 @@
     }
    ],
    "events": 1053
+  },
+  {
+   "station": "gta.bowmanville",
+   "scenario": "gta.bowmanville.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 3,
+      "pa": 47,
+      "platform_display": 10
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 30,
+      "familiar": 17,
+      "pa": 13
+     }
+    }
+   ],
+   "events": 738
+  },
+  {
+   "station": "gta.bradford",
+   "scenario": "gta.bradford.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 51,
+     "missed": 9,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 2,
+      "pa": 39,
+      "platform_display": 10
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 27,
+      "familiar": 18,
+      "pa": 14
+     }
+    }
+   ],
+   "events": 733
   },
   {
    "station": "gta.bramalea",
@@ -182,6 +411,43 @@
    "events": 728
   },
   {
+   "station": "gta.bronte",
+   "scenario": "gta.bronte.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 52,
+     "missed": 7,
+     "no_accessible_route": 1,
+     "alighted": 40,
+     "exited": 39,
+     "boarded_by_info_source": {
+      "board": 4,
+      "pa": 39,
+      "platform_display": 9
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 58,
+     "missed": 0,
+     "no_accessible_route": 2,
+     "alighted": 40,
+     "exited": 36,
+     "boarded_by_info_source": {
+      "board": 23,
+      "familiar": 20,
+      "pa": 15
+     }
+    }
+   ],
+   "events": 726
+  },
+  {
    "station": "gta.burlington",
    "scenario": "gta.burlington.example",
    "trains": [
@@ -234,6 +500,301 @@
    "events": 1053
   },
   {
+   "station": "gta.centennial",
+   "scenario": "gta.centennial.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
+  },
+  {
+   "station": "gta.clarkson",
+   "scenario": "gta.clarkson.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 52,
+     "missed": 8,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 4,
+      "pa": 39,
+      "platform_display": 9
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 23,
+      "familiar": 21,
+      "pa": 15
+     }
+    }
+   ],
+   "events": 729
+  },
+  {
+   "station": "gta.cooksville",
+   "scenario": "gta.cooksville.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
+  },
+  {
+   "station": "gta.courtice",
+   "scenario": "gta.courtice.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 3,
+      "pa": 47,
+      "platform_display": 10
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 30,
+      "familiar": 17,
+      "pa": 13
+     }
+    }
+   ],
+   "events": 738
+  },
+  {
+   "station": "gta.danforth",
+   "scenario": "gta.danforth.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 52,
+     "missed": 8,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 4,
+      "pa": 39,
+      "platform_display": 9
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 23,
+      "familiar": 21,
+      "pa": 15
+     }
+    }
+   ],
+   "events": 729
+  },
+  {
+   "station": "gta.dixie",
+   "scenario": "gta.dixie.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
+  },
+  {
+   "station": "gta.downsview-park",
+   "scenario": "gta.downsview-park.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
+  },
+  {
+   "station": "gta.east-gwillimbury",
+   "scenario": "gta.east-gwillimbury.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
+  },
+  {
+   "station": "gta.eglinton",
+   "scenario": "gta.eglinton.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 3,
+     "board_demand": 60,
+     "boarded": 50,
+     "missed": 9,
+     "no_accessible_route": 1,
+     "alighted": 40,
+     "exited": 39,
+     "boarded_by_info_source": {
+      "board": 4,
+      "pa": 37,
+      "platform_display": 9
+     }
+    },
+    {
+     "train": "train2",
+     "track": 3,
+     "board_demand": 60,
+     "boarded": 57,
+     "missed": 0,
+     "no_accessible_route": 3,
+     "alighted": 40,
+     "exited": 36,
+     "boarded_by_info_source": {
+      "board": 24,
+      "familiar": 17,
+      "pa": 16
+     }
+    }
+   ],
+   "events": 728
+  },
+  {
+   "station": "gta.erindale",
+   "scenario": "gta.erindale.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 3,
+      "pa": 47,
+      "platform_display": 10
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 30,
+      "familiar": 17,
+      "pa": 13
+     }
+    }
+   ],
+   "events": 738
+  },
+  {
    "station": "gta.etobicoke-north",
    "scenario": "gta.etobicoke-north.example",
    "trains": [
@@ -254,6 +815,43 @@
     }
    ],
    "events": 309
+  },
+  {
+   "station": "gta.exhibition",
+   "scenario": "gta.exhibition.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 4,
+     "board_demand": 60,
+     "boarded": 49,
+     "missed": 11,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 4,
+      "pa": 36,
+      "platform_display": 9
+     }
+    },
+    {
+     "train": "train2",
+     "track": 4,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 26,
+      "familiar": 19,
+      "pa": 14
+     }
+    }
+   ],
+   "events": 730
   },
   {
    "station": "gta.georgetown",
@@ -291,6 +889,28 @@
     }
    ],
    "events": 733
+  },
+  {
+   "station": "gta.gormley",
+   "scenario": "gta.gormley.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
   },
   {
    "station": "gta.guelph-central",
@@ -352,6 +972,87 @@
    "events": 729
   },
   {
+   "station": "gta.kennedy",
+   "scenario": "gta.kennedy.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
+  },
+  {
+   "station": "gta.king-city",
+   "scenario": "gta.king-city.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
+  },
+  {
+   "station": "gta.kipling",
+   "scenario": "gta.kipling.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 3,
+      "pa": 47,
+      "platform_display": 10
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 30,
+      "familiar": 17,
+      "pa": 13
+     }
+    }
+   ],
+   "events": 738
+  },
+  {
    "station": "gta.kitchener",
    "scenario": "gta.kitchener.example",
    "trains": [
@@ -372,6 +1073,102 @@
     }
    ],
    "events": 309
+  },
+  {
+   "station": "gta.langstaff",
+   "scenario": "gta.langstaff.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
+  },
+  {
+   "station": "gta.lisgar",
+   "scenario": "gta.lisgar.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 3,
+      "pa": 47,
+      "platform_display": 10
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 30,
+      "familiar": 17,
+      "pa": 13
+     }
+    }
+   ],
+   "events": 738
+  },
+  {
+   "station": "gta.long-branch",
+   "scenario": "gta.long-branch.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 52,
+     "missed": 8,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 4,
+      "pa": 39,
+      "platform_display": 9
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 23,
+      "familiar": 21,
+      "pa": 15
+     }
+    }
+   ],
+   "events": 729
   },
   {
    "station": "gta.malton",
@@ -409,6 +1206,190 @@
     }
    ],
    "events": 726
+  },
+  {
+   "station": "gta.maple",
+   "scenario": "gta.maple.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
+  },
+  {
+   "station": "gta.markham",
+   "scenario": "gta.markham.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
+  },
+  {
+   "station": "gta.meadowvale",
+   "scenario": "gta.meadowvale.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
+  },
+  {
+   "station": "gta.milliken",
+   "scenario": "gta.milliken.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 51,
+     "missed": 8,
+     "no_accessible_route": 1,
+     "alighted": 40,
+     "exited": 38,
+     "boarded_by_info_source": {
+      "board": 2,
+      "pa": 39,
+      "platform_display": 10
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 37,
+     "boarded_by_info_source": {
+      "board": 27,
+      "familiar": 18,
+      "pa": 14
+     }
+    }
+   ],
+   "events": 732
+  },
+  {
+   "station": "gta.milton",
+   "scenario": "gta.milton.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
+  },
+  {
+   "station": "gta.mimico",
+   "scenario": "gta.mimico.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 52,
+     "missed": 7,
+     "no_accessible_route": 1,
+     "alighted": 40,
+     "exited": 39,
+     "boarded_by_info_source": {
+      "board": 4,
+      "pa": 39,
+      "platform_display": 9
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 58,
+     "missed": 0,
+     "no_accessible_route": 2,
+     "alighted": 40,
+     "exited": 36,
+     "boarded_by_info_source": {
+      "board": 23,
+      "familiar": 20,
+      "pa": 15
+     }
+    }
+   ],
+   "events": 726
+  },
+  {
+   "station": "gta.mount-joy",
+   "scenario": "gta.mount-joy.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
   },
   {
    "station": "gta.mount-pleasant",
@@ -463,6 +1444,28 @@
    "events": 1051
   },
   {
+   "station": "gta.newmarket",
+   "scenario": "gta.newmarket.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
+  },
+  {
    "station": "gta.oakville",
    "scenario": "gta.oakville.example",
    "trains": [
@@ -513,6 +1516,72 @@
     }
    ],
    "events": 1041
+  },
+  {
+   "station": "gta.old-cummer",
+   "scenario": "gta.old-cummer.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
+  },
+  {
+   "station": "gta.old-elm",
+   "scenario": "gta.old-elm.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
+  },
+  {
+   "station": "gta.oriole",
+   "scenario": "gta.oriole.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
   },
   {
    "station": "gta.oshawa",
@@ -649,6 +1718,272 @@
    "events": 1049
   },
   {
+   "station": "gta.port-credit",
+   "scenario": "gta.port-credit.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 52,
+     "missed": 8,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 4,
+      "pa": 39,
+      "platform_display": 9
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 23,
+      "familiar": 21,
+      "pa": 15
+     }
+    }
+   ],
+   "events": 729
+  },
+  {
+   "station": "gta.richmond-hill",
+   "scenario": "gta.richmond-hill.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
+  },
+  {
+   "station": "gta.rouge-hill",
+   "scenario": "gta.rouge-hill.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 51,
+     "missed": 9,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 2,
+      "pa": 39,
+      "platform_display": 10
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 27,
+      "familiar": 18,
+      "pa": 14
+     }
+    }
+   ],
+   "events": 733
+  },
+  {
+   "station": "gta.rutherford",
+   "scenario": "gta.rutherford.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 51,
+     "missed": 9,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 2,
+      "pa": 39,
+      "platform_display": 10
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 27,
+      "familiar": 18,
+      "pa": 14
+     }
+    }
+   ],
+   "events": 733
+  },
+  {
+   "station": "gta.scarborough",
+   "scenario": "gta.scarborough.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 52,
+     "missed": 8,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 4,
+      "pa": 39,
+      "platform_display": 9
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 23,
+      "familiar": 21,
+      "pa": 15
+     }
+    }
+   ],
+   "events": 729
+  },
+  {
+   "station": "gta.stouffville",
+   "scenario": "gta.stouffville.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 1,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 14,
+      "familiar": 18,
+      "pa": 28
+     }
+    }
+   ],
+   "events": 309
+  },
+  {
+   "station": "gta.streetsville",
+   "scenario": "gta.streetsville.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 3,
+      "pa": 47,
+      "platform_display": 10
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 30,
+      "familiar": 17,
+      "pa": 13
+     }
+    }
+   ],
+   "events": 738
+  },
+  {
+   "station": "gta.unionville",
+   "scenario": "gta.unionville.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 52,
+     "missed": 8,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 4,
+      "pa": 39,
+      "platform_display": 9
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 59,
+     "missed": 1,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 23,
+      "familiar": 21,
+      "pa": 15
+     }
+    }
+   ],
+   "events": 729
+  },
+  {
    "station": "gta.weston",
    "scenario": "gta.weston.example",
    "trains": [
@@ -699,6 +2034,43 @@
     }
    ],
    "events": 1051
+  },
+  {
+   "station": "gta.whitby",
+   "scenario": "gta.whitby.example",
+   "trains": [
+    {
+     "train": "train1",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 3,
+      "pa": 47,
+      "platform_display": 10
+     }
+    },
+    {
+     "train": "train2",
+     "track": 2,
+     "board_demand": 60,
+     "boarded": 60,
+     "missed": 0,
+     "no_accessible_route": 0,
+     "alighted": 40,
+     "exited": 40,
+     "boarded_by_info_source": {
+      "board": 30,
+      "familiar": 17,
+      "pa": 13
+     }
+    }
+   ],
+   "events": 738
   },
   {
    "station": "terminal.generic-union-style",

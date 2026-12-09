@@ -367,9 +367,9 @@ def export_station(lay: dict) -> dict:
     return out
 
 
-GTA = ["gta.aldershot", "gta.bloor", "gta.bramalea", "gta.brampton", "gta.burlington", "gta.etobicoke-north", "gta.georgetown",
-       "gta.guelph-central", "gta.guildwood", "gta.kitchener", "gta.malton", "gta.mount-pleasant", "gta.oakville", "gta.oshawa",
-       "gta.pickering", "gta.weston"]
+# Every GTA station spec is covered unless listed in NOT_COVERED (integration 2026-12-09: the hard-coded list of 16
+# missed the 46 stations merged from claude/stations-gta).
+GTA = sorted(p.stem for p in (REPO / "specifications" / "stations").glob("gta.*.json") if p.stem != "gta.toronto-union")
 CORRIDOR = ["SF", "FF", "OTT"]
 NOT_COVERED = {
     "gta.toronto-union": "Schematic model only: no platform faces in the data. The generic terminal (terminal.generic-union-style) is covered.",
