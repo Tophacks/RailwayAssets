@@ -68,7 +68,7 @@ Environment: Python 3.13.18, numpy 2.5.3, scipy 1.18.1, Node 22.23.5, **no Blend
 | after stations-gta merge | 497 passed, 1 failed (passenger coverage, D-X1), 16 skipped |
 | after corridor-ottawa merge | 503 passed, 16 skipped (2 deselected) |
 | final, before CI file commit | 837 passed, 20 skipped, 0 failed |
-| final, after the corridor test fix | see the pull request description (full suite re-run on the last commit) |
+| final, last commit (after the corridor test fix) | **859 passed, 20 skipped, 0 failed** (222 s) |
 
 Skipped tests all need Blender (`bpy`) and are listed by `pytest -rs`. Visual review, GLB generation and render
 checks were **not** executed. The GitHub Actions workflow has been validated locally command by command but had not

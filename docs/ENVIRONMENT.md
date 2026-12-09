@@ -21,7 +21,7 @@ python -m pytest -q
 ```
 
 ## Without Blender
-Tests that build geometry import `bpy` and **skip** when it is absent (`pytest -rs` lists them; 15 skips in the
+Tests that build geometry import `bpy` and **skip** when it is absent (`pytest -rs` lists them; 20 skips in the
 integration run). Nothing that needs Blender is claimed as tested by CI. Generating GLBs, renders, the BiLevel cab
 car doors variant and station surroundings requires Blender 5.3 (`.venv/bin/python` with `bpy`).
 
