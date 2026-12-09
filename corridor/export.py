@@ -91,6 +91,8 @@ def pack_run(result: dict, samples: list, rec_dt: float) -> dict:
     out = {"schema": RUN_SCHEMA, "scenario": result["scenario"], "description": result["description"], "sample_dt_s": rec_dt,
            "end_time_s": result["end_time_s"], "completed": result["completed"], "params": result["params"], "events": result["events"],
            "rows": result["rows"], "metrics": {k: result[k] for k in ("max_stop_error_m", "total_delay_s", "overlaps", "refusals")},
+           # optional (2026-12, train control): signal mode, aspects each train passed, protection interventions
+           **{k: result[k] for k in ("signal_mode", "aspects_seen", "protection") if k in result},
            "consist": {"id": "via-rail.venture-standard-6", "cars": [
                {"spec": "via-rail.siemens-scv42", "reversed": False}, {"spec": "via-rail.siemens-venture-coach", "reversed": False},
                {"spec": "via-rail.siemens-venture-coach", "reversed": False}, {"spec": "via-rail.siemens-venture-coach", "reversed": False},

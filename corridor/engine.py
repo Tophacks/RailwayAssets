@@ -57,8 +57,33 @@ PARAMS = {
                         note="Seconds per boarding or alighting passenger per door, level boarding (platform near floor height). Placeholder: no source used."),
     "pax_s_step": dict(value=3.5, status="assumed",
                        note="Seconds per passenger per door with steps from a low-level platform. Placeholder: no source used; only the ordering level < step is intended."),
-    "hop_lookahead_s": dict(value=60.0, status="assumed", note="Next hop is requested when the MA end is closer than max(braking distance*1.3, v*lookahead)."),
+    "hop_lookahead_s": dict(value=60.0, status="assumed", note="Cab mode only: next hop is requested when the MA end is closer than max(braking distance*1.3, v*lookahead)."),
+    "signal_mode": dict(value="lineside", status="assumed",
+                        note="'lineside': drivers read the aspect of each signal they pass (generic four-aspect cascade, signalling/aspects.py) and obey it; "
+                             "'cab': the earlier model, the train brakes exactly to the end of its movement authority (closer to cab signalling). "
+                             "Neither is claimed to be VIA's or CN's practice; the real signalling of these subdivisions is BLOCKED."),
+    "signals_ahead": dict(value=4, status="assumed",
+                          note="Lineside mode: the line is cleared up to this many signals ahead of the train when free, so a signal shows CLEAR only with "
+                               "three clear blocks beyond it (cascade rule R2)."),
+    "approach_kmh": dict(value=48.0, status="assumed",
+                         note="Lineside mode: passing an APPROACH signal the driver reduces at once to this speed and is ready to stop at the next signal. "
+                              "Generic placeholder, not a rulebook value."),
+    "protection": dict(value=True, status="assumed",
+                       note="Generic train protection check every second: overspeed above the modelled limit + margin, or passing the end of the "
+                            "movement authority, applies the emergency brake and is logged. Not a model of PTC, ITCS or any VIA/CN system."),
+    "protection_margin_kmh": dict(value=5.0, status="assumed", note="Overspeed tolerance before the protection check intervenes."),
+    "meet_priority": dict(value="first_come", status="assumed",
+                          note="'first_come': the first train to ask gets the single line. 'late_first': a train waits at a passing place for an opposing "
+                               "train that is already holding at the far end of the single line and is later than it by more than meet_priority_margin_s. "
+                               "VIA's real dispatching priorities are BLOCKED."),
+    "meet_priority_margin_s": dict(value=120.0, status="assumed", note="Lateness difference needed before 'late_first' makes a train yield."),
+    "rail_condition": dict(value="dry", status="assumed",
+                           note="dry | wet | leaves: scales the planned braking rate and the traction effort the driver uses (adhesion). "
+                                "Factors in RAIL_CONDITION are ASSUMED placeholders, not measured adhesion."),
 }
+
+#: ASSUMED adhesion placeholders: (fraction of planned braking kept, max throttle the driver uses)
+RAIL_CONDITION = {"dry": (1.0, 1.0), "wet": (0.8, 0.85), "leaves": (0.55, 0.6)}
 
 
 class OccupiedError(Exception):
@@ -124,6 +149,11 @@ class Train:
         self.cons = load_consist(CONSIST_ID)
         self.L = float(self.cons.length)
         self.odo = 0.0
+        self.sigs: list = []          # (route chainage, cp id) of signals between the front and the MA end (lineside mode)
+        self.lim = None               # (ds, permitted speed) along the route, for the protection check
+        self.aspects_seen: dict = {}  # aspect name -> count of signals passed showing it
+        self.late_s = 0.0             # latest known lateness against the timetable (0 without one)
+        self.next_try = 0.0           # lineside mode: next time to try clearing further ahead
 
     @property
     def cab_leading(self):
@@ -154,6 +184,13 @@ class Engine:
         coach = json.loads((N.REPO / "specifications/vehicles/via-rail.siemens-venture-coach.json").read_text())
         self.a_serv = coach["braking"]["service_brake_rate"]["value"]
         self.door_open_s = coach["doors"]["nominal_open_time"]["value"]          # ESTIMATED in the vehicle spec
+        self.protection_log: list = []
+        # edge -> (cp id, track, u0, u1): where a hold point (signal) can sit
+        self.edge_track = {}
+        for cid, c in self.cor.cps.items():
+            for t, pieces in c.track_edges.items():
+                for a, b, eid in pieces:
+                    self.edge_track[eid] = (cid, t, a, b)
         # single-line stretches between passing places: their sections and block-signal windows share one traffic direction
         self.territory: dict = {}
         o = self.cor.order
@@ -171,6 +208,44 @@ class Engine:
     # ------------------------------------------------------------------ helpers
     def val(self, k):
         return self.P[k]["value"]
+
+    @property
+    def lineside(self) -> bool:
+        return self.val("signal_mode") == "lineside"
+
+    def adhesion(self):
+        return RAIL_CONDITION[self.val("rail_condition")]
+
+    def brake_plan(self) -> float:
+        """Planned braking deceleration (m/s^2): plan fraction x service rate x rail-condition factor."""
+        return self.val("brake_plan_fraction") * self.a_serv * self.adhesion()[0]
+
+    def signals_on_route(self, tr) -> list:
+        """Signals (hold points in direction of travel) ahead of the front, up to the MA end, as (route chainage, cp id)."""
+        rt, d, out = tr.rt, tr.facing, []
+        for idx, st in enumerate(rt.steps):
+            info = self.edge_track.get(st.edge.id)
+            if not info:
+                continue
+            cid, t, a, b = info
+            cp = self.cor.cps[cid]
+            u = cp.hold.get((t, d))
+            if u is None or not (a - 1e-6 <= u <= b + 1e-6):
+                continue
+            sc = self.route_chainage(rt, idx, cp, u)
+            if sc > tr.s + 0.5 and sc <= tr.ma_stop + 0.5:
+                out.append((sc, cid))
+        out.sort()
+        if not tr.ma_hold:                       # MA ends at a platform stop: only signals before it count
+            out = [x for x in out if x[0] < tr.ma_stop - 1.0]
+        return out
+
+    def aspect_ahead(self, tr, k: int) -> Aspect:
+        """Aspect of the k-th signal ahead (cascade R2 from the MA end; a platform stop is not a signal)."""
+        if not tr.ma_hold:
+            return Aspect.CLEAR
+        left = len(tr.sigs) - 1 - k           # signals beyond this one up to the MA end
+        return (Aspect.STOP, Aspect.APPROACH, Aspect.ADVANCE_APPROACH)[left] if left < 3 else Aspect.CLEAR
 
     def ev(self, tr, kind, **kw):
         self.events.append(dict(t=round(self.t, 1), train=tr.id if tr else None, type=kind, **kw))
@@ -321,8 +396,34 @@ class Engine:
                 return x.id
         return None
 
-    def request_hop(self, tr: Train, here: str, d: int) -> bool:
-        """Try to extend the train's movement authority from CP ``here`` to the next CP in direction ``d``."""
+    def yields_to(self, tr: Train, path, d: int):
+        """Meet priority 'late_first': return the id of an opposing train that already stands (or is braking) at the far end of the
+        single line this path enters and is later than ``tr`` by more than the margin; ``tr`` then waits at its passing place."""
+        if self.val("meet_priority") != "late_first":
+            return None
+        terrs = {self.territory[e] for e, _ in path if e in self.territory}
+        if not terrs:
+            return None
+        margin = self.val("meet_priority_margin_s")
+        for o in self.trains:
+            if o is tr or o.phase not in ("standing", "moving") or o.facing == d or not o.hop_target:
+                continue
+            if o.late_s <= tr.late_s + margin:
+                continue
+            o_cp = o.hop_target[0] if o.phase == "moving" else o.cp
+            nxt = self.cor.order.index(o_cp) + o.facing
+            if not 0 <= nxt < len(self.cor.order):
+                continue
+            a, b = sorted((o_cp, self.cor.order[nxt]), key=self.cor.order.index)
+            if self.territory.get(f"SEC.{a}-{b}") in terrs:
+                if o.phase == "moving" and not o.ma_hold:
+                    continue                       # it is running to a stop of its own, not waiting for the single line
+                return o.id
+        return None
+
+    def request_hop(self, tr: Train, here: str, d: int, quiet: bool = False) -> bool:
+        """Try to extend the train's movement authority from CP ``here`` to the next CP in direction ``d``.
+        ``quiet``: an anticipatory request (lineside mode, clearing further ahead); a refusal is not logged or counted."""
         goal_cp = tr.plan.calls[tr.call_i + 1].cp
         tgt = self.next_cp(here, d)
         final = tgt == goal_cp
@@ -340,15 +441,20 @@ class Engine:
             if opp:
                 reasons.append(f"T{track}: single line {opp[0]} is in use by {opp[1]} in the opposite direction")
                 continue
+            yl = self.yields_to(tr, path, d)
+            if yl:
+                reasons.append(f"T{track}: gives way to the later train {yl} (meet priority)")
+                continue
             blk = self.would_block_passing_place(tr, cp, track, d)
             if blk:
                 reasons.append(f"T{track}: would take the last free track at {cp.id} while {blk} is coming the other way")
                 continue
             rid = "R:" + ">".join(f"{e}{'+' if x > 0 else '-'}" for e, x in path)
             try:
+                sid = "S:" + rid[2:].split(">")[0]
                 if rid not in self.il.routes:
-                    sid = "S:" + rid[2:].split(">")[0]
                     self.il.define_route(rid, path, sid, None, self.val("diverging_kmh") * KMH)
+                if sid not in self.ss.signals:                 # the corridor (and its interlocking) may be shared between engines
                     self.ss.signals[sid] = Signal(sid, path[0][0], path[0][1], 0.0, (), True)
                 r = self.il.routes[rid]
             except Exception as e:                          # invalid path through switches
@@ -375,6 +481,8 @@ class Engine:
             self.ev(tr, "authority", to=tgt, track=track, route=rid, aspect=asp.name, final=final, hold=not final)
             tr.log_once.discard("refused")
             return True
+        if quiet:
+            return False
         if "refused" not in tr.log_once:
             tr.log_once.add("refused")
             self.ev(tr, "waiting", at=here, next=tgt, reason=reasons[0] if reasons else "no path")
@@ -396,6 +504,7 @@ class Engine:
         tr.ma_hold = not final
         tr.hop_id = rid
         tr.hop_target = (cp.id, track)
+        tr.sigs = self.signals_on_route(tr)
         tr.va = self.speed_profile(tr)
         tr.sim = Simulation.from_ids(CONSIST_ID, new, dt=self.val("dt_physics_s"), s0=s_new, v0=tr.v)
         tr.sim.record = False
@@ -419,7 +528,7 @@ class Engine:
         rt = tr.rt
         ds = 10.0
         n = int(rt.length / ds) + 2
-        a_b = self.val("brake_plan_fraction") * self.a_serv
+        a_b = self.brake_plan()
         vl, a_lat = self.val("line_speed_kmh") * KMH, self.val("lateral_accel_ms2")
         v_div, v_st = self.val("diverging_kmh") * KMH, self.val("station_kmh") * KMH
         caps = self.val("section_kmh")
@@ -439,12 +548,24 @@ class Engine:
             if cap:
                 v = min(v, cap * KMH)
             lim.append(v)
+        # a limit holds until the REAR of the train has cleared it: the front may not accelerate before then
+        k = int(math.ceil(tr.L / ds))
+        lim = [min(lim[max(0, i - k):i + 1]) for i in range(n)]
+        tr.lim = (ds, lim)
         i_end = min(n - 1, int(round(tr.ma_stop / ds)))
         va = lim[:]
         for i in range(i_end, n):
             va[i] = 0.0
         for i in range(i_end - 1, -1, -1):
             va[i] = min(lim[i], math.sqrt(va[i + 1] ** 2 + 2 * a_b * ds))
+        if self.lineside and tr.ma_hold:
+            # the last signal before the MA end shows APPROACH: from there (not before: the driver reacts on passing it) the train
+            # runs at no more than approach speed. With no signal left before the MA end the train is already past it.
+            before = [x for x, _ in tr.sigs if x < tr.ma_stop - 1.0]
+            s_app = before[-1] if before else tr.s
+            v_app = self.val("approach_kmh") * KMH
+            for i in range(max(0, int(s_app / ds) + 1), i_end):
+                va[i] = min(va[i], v_app)
         return (ds, va)
 
     def target_speed(self, tr: Train, s: float) -> float:
@@ -454,32 +575,58 @@ class Engine:
         return va[i] * (1 - f) + va[i + 1] * f
 
     def advance(self, tr: Train):
-        frac, lag = self.val("brake_plan_fraction"), self.val("brake_lag_s")
+        lag = self.val("brake_lag_s")
         a_serv = self.a_serv
+        frac = self.brake_plan() / a_serv
+        thr = self.adhesion()[1]
         ma = tr.ma_stop
+        prot = self.val("protection")
+        margin = self.val("protection_margin_kmh") * KMH
+        hit = {}
+        # the hold point is 2 m before the block/home signal at the window end; a platform stop mark is not a signal
+        spad_at = ma + 2.0 if tr.ma_hold else None
 
         def ctl(t):
             s, v = t.position, t.velocity
+            if prot:
+                ds_, lim = tr.lim
+                vp = lim[min(int(s / ds_), len(lim) - 1)]
+                why = "overspeed" if v > vp + margin else ("passed a stop signal" if spad_at is not None and s > spad_at else None)
+                if why:
+                    hit.setdefault(why, (round(s, 1), round(v * 3.6, 1), round(vp * 3.6, 1)))
+                    t.set_throttle(0.0); t.set_train_brake(1.0); return
             d = ma - s
             need = v * v / (2 * max(d - v * lag, 0.3))
             if v > 0.05 and (need > frac * a_serv or d < v * v / (2 * frac * a_serv) + v * lag):
                 t.set_throttle(0.0); t.set_train_brake(min(1.0, max(need / a_serv, 0.3))); return
-            vt = self.target_speed(tr, s)
+            vt = min(self.target_speed(tr, s), self.target_speed(tr, min(s + v * (lag + 2.0), ma)))   # brakes take ``lag`` (+ release/apply response) to build: act early
             if d > 1.0:
                 vt = max(vt, min(1.0, 0.5 * math.sqrt(d)))      # creep the last metres instead of stopping short
             if d < 1.0 and v < 0.3:
                 t.set_throttle(0.0); t.set_train_brake(1.0); return
-            if v > vt + 1.0:
-                t.set_throttle(0.0); t.set_train_brake(0.35)
+            if v > vt + 1.0:                                   # above the target: brake harder the further behind the curve
+                t.set_throttle(0.0); t.set_train_brake(min(1.0, max(0.35, frac + 0.3 * (v - vt - 1.0))))
             elif v > vt + 0.2:
                 t.set_throttle(0.0); t.set_train_brake(0.0)
-            elif v < vt - 0.3 and d > 2.0:
-                t.set_throttle(1.0); t.set_train_brake(0.0)
+            elif v < vt - 0.3 and d > 2.0 and v < self.target_speed(tr, min(s + v * (lag + 4.0), ma)) - 0.3:
+                t.set_throttle(thr); t.set_train_brake(0.0)       # power only if the target a few seconds ahead is not falling below v
             else:
                 t.set_throttle(0.0); t.set_train_brake(0.0)
 
+        s_before = tr.s
         tr.sim.advance(1.0, ctl)
         tr.s, tr.v = tr.sim.position(), tr.sim.velocity()
+        for why, (s_at, v_kmh, vp_kmh) in hit.items():
+            ch = round(self.corridor_chainage(tr), 1)
+            self.protection_log.append(dict(t=round(self.t, 1), train=tr.id, kind=why, speed_kmh=v_kmh, permitted_kmh=vp_kmh, ch=ch))
+            self.ev(tr, "protection", reason=why, speed_kmh=v_kmh, permitted_kmh=vp_kmh)
+        if self.lineside:
+            while tr.sigs and tr.sigs[0][0] <= tr.s and tr.sigs[0][0] > s_before - 1e-6:
+                asp = self.aspect_ahead(tr, 0)
+                tr.aspects_seen[asp.name] = tr.aspects_seen.get(asp.name, 0) + 1
+                if asp in (Aspect.APPROACH, Aspect.ADVANCE_APPROACH):
+                    self.ev(tr, "signal", cp=tr.sigs[0][1], aspect=asp.name)
+                tr.sigs.pop(0)
 
     # ------------------------------------------------------------------ state machine (1 s)
     def depart_ready(self, tr: Train) -> bool:
@@ -526,14 +673,24 @@ class Engine:
                 if self.request_hop(tr, tr.cp, self.dir_to(tr.cp, goal_cp)):
                     tr.phase = "moving"
                     delay = round(self.t - tr.ready_t, 1)
+                    here = P.calls[tr.call_i]
+                    if here.dep_t is not None:
+                        tr.late_s = self.t - here.dep_t
                     self.ev(tr, "depart", cp=tr.cp, ready_at=round(tr.ready_t, 1), delay_s=delay)
                     self.rows.append(dict(train=tr.id, kind="departure", cp=tr.cp, t=self.t, ready=tr.ready_t, delay=delay))
             return
         if tr.phase == "moving":
             self.advance(tr)
             d = tr.ma_stop - tr.s
-            if tr.ma_hold:                                        # authority ends at a holding point: ask for the next hop early
-                brake_d = tr.v * tr.v / (2 * self.val("brake_plan_fraction") * self.a_serv)
+            if tr.ma_hold and self.lineside:
+                # the line ahead clears signal by signal as far as it is free (anticipatory requests are quiet); only a train that
+                # is down to its last signal logs a wait
+                if self.t >= tr.next_try and len(tr.sigs) < self.val("signals_ahead"):
+                    if not self.request_hop(tr, tr.hop_target[0], tr.facing, quiet=len(tr.sigs) > 1):
+                        tr.next_try = self.t + 5.0
+                    d = tr.ma_stop - tr.s
+            elif tr.ma_hold:                                      # authority ends at a holding point: ask for the next hop early
+                brake_d = tr.v * tr.v / (2 * self.brake_plan())
                 if d < max(1.3 * brake_d + 200.0, tr.v * self.val("hop_lookahead_s")):
                     self.request_hop(tr, tr.hop_target[0], tr.facing)
                     d = tr.ma_stop - tr.s
@@ -578,6 +735,8 @@ class Engine:
             call = tr.plan.calls[tr.call_i]
             dw = self.dwell_for(call, cp_id, track)
             tr.ready_t = self.t + dw["dwell_s"]
+            if call.arr_t is not None:
+                tr.late_s = self.t - call.arr_t
             if call.dep_t is not None:
                 tr.ready_t = max(tr.ready_t, call.dep_t)
             self.ev(tr, "arrive", cp=cp_id, track=track, stop_error_m=round(d_err, 2))
@@ -667,4 +826,6 @@ class Engine:
         return dict(scenario=self.sc.name, description=self.sc.description, end_time_s=self.t, completed=done,
                     trains=[tr.id for tr in self.trains], rows=self.rows, events=self.events, overlaps=self.max_overlap,
                     params=self.P, max_stop_error_m=max((abs(r["stop_error_m"]) for r in arr), default=0.0),
-                    total_delay_s=round(sum(r["delay"] for r in dep), 1), refusals=self.refusals)
+                    total_delay_s=round(sum(r["delay"] for r in dep), 1), refusals=self.refusals,
+                    signal_mode=self.val("signal_mode"), aspects_seen={tr.id: dict(tr.aspects_seen) for tr in self.trains},
+                    protection=self.protection_log)

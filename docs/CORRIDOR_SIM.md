@@ -28,13 +28,13 @@ Control points (CPs) own a section each. A train asks for a *hop*: a route from 
 | Elevation / gradient | BLOCKED (NRWN Z = 0); flat assumed |
 | Ottawa platform length 500 m | ESTIMATED – founder visual estimate, unsurveyed, imagery predates renovations, per-platform lengths may differ; elevated platform is next to Track 1, others low-level; level boarding NOT assumed |
 | Ottawa tracks east of the NRWN end | ASSUMED straight extension of 1.1 km |
-| Signalling, aspects, block layout | ASSUMED: intermediate automatic block signals about every 3 km (19 block CPs B01–B19, 60 m windows), direction locked per single-line territory between passing places; aspects decorative. Real signal locations BLOCKED |
+| Signalling, aspects, block layout | ASSUMED: intermediate automatic block signals about every 3 km (19 block CPs B01–B19, 60 m windows), direction locked per single-line territory between passing places. Since 2026-12 the aspects drive the trains (generic four-aspect cascade, see "Train control" below). Real signal locations and VIA/CN rules BLOCKED |
 | Timetable, dwell, turn-around | Timetable SOURCED for one day: VIA GTFS, Wed 9 Dec 2026 (`via-2026-12-09`); Smiths Falls pass times of non-stopping trains ESTIMATED. Dwell: fixed per call, or a passenger model with ASSUMED seconds per passenger (below) |
 | Doors / boarding | Doors per side from vehicle specs (1 per coach and cab car, ESTIMATED → 5 per set); door opening time 3.0 s (ESTIMATED, coach spec); 2.0 s per passenger per door level, 3.5 s step (ASSUMED placeholders); passenger counts in scenarios ASSUMED |
 | Ottawa double berthing | OBSERVED by the founder ("they do it all the time"); no document found. The RULE is ASSUMED: a joint at mid-platform makes two berths per track (240+ m each); a free full track is always preferred; the shared near-half berth is the last resort. When and where VIA really does it is BLOCKED (no operating documents) |
 
 ## Known limitations
-- Section locked until the train enters the next CP (no intermediate blocks), so headways are pessimistic.
+- Following trains are spaced by the ASSUMED 3 km blocks (B-signals), not by real signal positions (BLOCKED).
 - Occupancy is per edge: one train per piece. Double berthing exists only at Ottawa (below); elsewhere one train per track.
 - Cab-leading running reuses forward physics with mirrored poses.
 - SF platform sits on a gently curved fitted alignment; the straight station model is a chord.

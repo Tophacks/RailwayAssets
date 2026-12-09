@@ -468,6 +468,8 @@ function describe(e) {
     case "reverse": return `reverses at ${e.cp} (${e.leading} leading)`;
     case "despawn": return `leaves service at ${e.cp}`;
     case "authority": return `movement authority to ${e.to} T${e.track} [${e.aspect}]`;
+    case "signal": return `passes ${e.cp} signal at ${e.aspect.replace("_", " ").toLowerCase()}`;
+    case "protection": return `PROTECTION: ${e.reason} (${e.speed_kmh} km/h, limit ${e.permitted_kmh})`;
     default: return JSON.stringify(e);
   }
 }
@@ -482,7 +484,7 @@ function buildEvents() {
     const dot = document.createElement("i"); dot.style.background = v ? css(v.color) : "#999";
     const tm = document.createElement("b"); tm.textContent = fmt(e.t);
     d.append(dot, tm, ` ${e.train || ""}  ${describe(e)}`);
-    if (["waiting", "hold"].includes(e.type) || (e.type === "depart" && e.delay_s > 60)) d.className = "warn";
+    if (["waiting", "hold", "signal", "protection"].includes(e.type) || (e.type === "depart" && e.delay_s > 60)) d.className = "warn";
     d.onclick = () => { T = Math.max(0, e.t - 15); if (e.train) $("train").value = e.train; };
     box.appendChild(d); evEls.push([e.t, d]);
   }
