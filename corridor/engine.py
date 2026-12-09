@@ -68,6 +68,9 @@ PARAMS = {
     "approach_kmh": dict(value=48.0, status="assumed",
                          note="Lineside mode: passing an APPROACH signal the driver reduces at once to this speed and is ready to stop at the next signal. "
                               "Generic placeholder, not a rulebook value."),
+    "engine_response_s": dict(value=8.0, status="estimated",
+                              note="Driver allowance for the power still building after shut-off: the Venture consist's diesel response time constant "
+                                   "(tau_engine 8 s in the consist physics data, itself ESTIMATED)."),
     "protection": dict(value=True, status="assumed",
                        note="Generic train protection check every second: overspeed above the modelled limit + margin, or passing the end of the "
                             "movement authority, applies the emergency brake and is logged. Not a model of PTC, ITCS or any VIA/CN system."),
@@ -586,8 +589,19 @@ class Engine:
         # the hold point is 2 m before the block/home signal at the window end; a platform stop mark is not a signal
         spad_at = ma + 2.0 if tr.ma_hold else None
 
+        tau = self.val("engine_response_s")
+        prev = {}
+
         def ctl(t):
             s, v = t.position, t.velocity
+            ts = getattr(t, "t", None)
+            acc = 0.0
+            if "v" in prev and ts is not None and ts > prev["t"]:
+                acc = (v - prev["v"]) / (ts - prev["t"])
+            elif "v" in prev:
+                acc = (v - prev["v"]) / self.val("dt_physics_s")
+            prev.update(v=v, t=ts if ts is not None else 0.0)
+            carry = max(acc, 0.0) * tau
             if prot:
                 ds_, lim = tr.lim
                 vp = lim[min(int(s / ds_), len(lim) - 1)]
@@ -608,8 +622,10 @@ class Engine:
                 t.set_throttle(0.0); t.set_train_brake(min(1.0, max(0.35, frac + 0.3 * (v - vt - 1.0))))
             elif v > vt + 0.2:
                 t.set_throttle(0.0); t.set_train_brake(0.0)
-            elif v < vt - 0.3 and d > 2.0 and v < self.target_speed(tr, min(s + v * (lag + 4.0), ma)) - 0.3:
-                t.set_throttle(thr); t.set_train_brake(0.0)       # power only if the target a few seconds ahead is not falling below v
+            elif d > 2.0 and v + carry < min(vt, self.target_speed(tr, min(s + v * (lag + 4.0), ma))) - 0.3:
+                # power only if the speed the train will still gain after shutting off (engine response) stays under the target
+                # here and a few seconds ahead
+                t.set_throttle(thr); t.set_train_brake(0.0)
             else:
                 t.set_throttle(0.0); t.set_train_brake(0.0)
 
