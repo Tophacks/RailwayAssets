@@ -1,0 +1,427 @@
+{
+ "status": "GENERATED from the assumed layout and stated rules; the real Ottawa equipment list is BLOCKED",
+ "rules": {
+  "point_machine_per_switch": 1,
+  "switch_heater_per_switch": 1,
+  "pids_per_platform_face": 1,
+  "cctv_per_platform_face": 2
+ },
+ "items": [
+  {
+   "category": "Signalling & track",
+   "item": "Switches (turnouts)",
+   "count": 14,
+   "basis": "layout",
+   "note": "7 crossovers in the west ladder, two switches each"
+  },
+  {
+   "category": "Signalling & track",
+   "item": "Point machines",
+   "count": 14,
+   "basis": "rule",
+   "note": "one per switch"
+  },
+  {
+   "category": "Signalling & track",
+   "item": "Switch heaters",
+   "count": 14,
+   "basis": "rule",
+   "note": "one set per switch (winter operation)"
+  },
+  {
+   "category": "Signalling & track",
+   "item": "Signals",
+   "count": 9,
+   "basis": "layout",
+   "note": "home H + departure D1-D8 (generic plan)"
+  },
+  {
+   "category": "Signalling & track",
+   "item": "Train-detection sections",
+   "count": 42,
+   "basis": "layout",
+   "note": "one per modelled track piece in the station (track circuits or axle-counter sections)"
+  },
+  {
+   "category": "Signalling & track",
+   "item": "Buffer stops",
+   "count": 8,
+   "basis": "layout",
+   "note": "east end of every track (Ottawa is a terminal in the model)"
+  },
+  {
+   "category": "Signalling & track",
+   "item": "Interlocking routes",
+   "count": 16,
+   "basis": "layout",
+   "note": "see experiments/results/ottawa_route_table.md"
+  },
+  {
+   "category": "Platforms & access",
+   "item": "Platforms",
+   "count": 4,
+   "basis": "sourced",
+   "note": "one side platform and three islands (Wikipedia)"
+  },
+  {
+   "category": "Platforms & access",
+   "item": "Platform faces",
+   "count": 7,
+   "basis": "layout",
+   "note": "faces that serve a track"
+  },
+  {
+   "category": "Platforms & access",
+   "item": "Level-boarding faces",
+   "count": 1,
+   "basis": "sourced",
+   "note": "the side platform is standard level"
+  },
+  {
+   "category": "Platforms & access",
+   "item": "Stair heads",
+   "count": 4,
+   "basis": "model",
+   "note": "one per platform in the station model"
+  },
+  {
+   "category": "Platforms & access",
+   "item": "Elevators",
+   "count": 3,
+   "basis": "model",
+   "note": "the source says elevators exist at the ramp and at tracks 3 and 4; the model places them on the islands"
+  },
+  {
+   "category": "Platforms & access",
+   "item": "Canopy columns",
+   "count": 24,
+   "basis": "model",
+   "note": "generic kit canopies (whether the real platforms have canopies is BLOCKED)"
+  },
+  {
+   "category": "Platforms & access",
+   "item": "Lamp posts",
+   "count": 16,
+   "basis": "model",
+   "note": "kit lamp posts (LOD0)"
+  },
+  {
+   "category": "Platforms & access",
+   "item": "Benches",
+   "count": 16,
+   "basis": "model",
+   "note": "kit benches (LOD0)"
+  },
+  {
+   "category": "Operating equipment",
+   "item": "Passenger information displays",
+   "count": 7,
+   "basis": "rule",
+   "note": "one per platform face"
+  },
+  {
+   "category": "Operating equipment",
+   "item": "Portable boarding steps",
+   "count": 0,
+   "basis": "founder",
+   "note": "none needed: the Venture deploys its own automatic steps at the 6 low-level faces; staff stand outside the door"
+  },
+  {
+   "category": "Operating equipment",
+   "item": "Platform CCTV cameras",
+   "count": 14,
+   "basis": "rule",
+   "note": "two per face (both ends)"
+  }
+ ],
+ "point_machines": [
+  {
+   "id": "OTT.XW21.A",
+   "xy": [
+    28290.4,
+    56681.97
+   ],
+   "heading": 0.16955,
+   "turnout": "up.no8-136lb"
+  },
+  {
+   "id": "OTT.XW21.B",
+   "xy": [
+    28343.78,
+    56695.67
+   ],
+   "heading": 0.16452,
+   "turnout": "up.no8-136lb"
+  },
+  {
+   "id": "OTT.XW32.A",
+   "xy": [
+    28189.12,
+    56655.6
+   ],
+   "heading": 0.19364,
+   "turnout": "up.no8-136lb"
+  },
+  {
+   "id": "OTT.XW32.B",
+   "xy": [
+    28280.83,
+    56680.36
+   ],
+   "heading": 0.16269,
+   "turnout": "up.no8-136lb"
+  },
+  {
+   "id": "OTT.XW43.A",
+   "xy": [
+    28091.34,
+    56612.92
+   ],
+   "heading": 0.49049,
+   "turnout": "up.no8-136lb"
+  },
+  {
+   "id": "OTT.XW43.B",
+   "xy": [
+    28178.79,
+    56653.49
+   ],
+   "heading": 0.21021,
+   "turnout": "up.no8-136lb"
+  },
+  {
+   "id": "OTT.XW54.A",
+   "xy": [
+    28015.65,
+    56537.1
+   ],
+   "heading": 0.90652,
+   "turnout": "up.no8-136lb"
+  },
+  {
+   "id": "OTT.XW54.B",
+   "xy": [
+    28081.74,
+    56607.53
+   ],
+   "heading": 0.53431,
+   "turnout": "up.no8-136lb"
+  },
+  {
+   "id": "OTT.XW65.A",
+   "xy": [
+    27985.92,
+    56478.37
+   ],
+   "heading": 1.15885,
+   "turnout": "up.no8-136lb"
+  },
+  {
+   "id": "OTT.XW65.B",
+   "xy": [
+    28009.31,
+    56528.66
+   ],
+   "heading": 0.94749,
+   "turnout": "up.no8-136lb"
+  },
+  {
+   "id": "OTT.XW76.A",
+   "xy": [
+    27970.66,
+    56414.56
+   ],
+   "heading": 1.35963,
+   "turnout": "up.no8-136lb"
+  },
+  {
+   "id": "OTT.XW76.B",
+   "xy": [
+    27981.98,
+    56468.8
+   ],
+   "heading": 1.19708,
+   "turnout": "up.no8-136lb"
+  },
+  {
+   "id": "OTT.XW87.A",
+   "xy": [
+    27965.22,
+    56349.51
+   ],
+   "heading": 1.45653,
+   "turnout": "up.no8-136lb"
+  },
+  {
+   "id": "OTT.XW87.B",
+   "xy": [
+    27968.67,
+    56404.65
+   ],
+   "heading": 1.38384,
+   "turnout": "up.no8-136lb"
+  }
+ ],
+ "switch_moves_by_run": {
+  "boarding": {
+   "OTT.XW21.A": 1,
+   "OTT.XW21.B": 1,
+   "OTT.XW32.A": 2,
+   "OTT.XW32.B": 1,
+   "OTT.XW43.A": 1,
+   "OTT.XW43.B": 1,
+   "OTT.XW54.A": 1,
+   "OTT.XW54.B": 1,
+   "OTT.XW65.A": 1,
+   "OTT.XW65.B": 1,
+   "OTT.XW76.A": 1,
+   "OTT.XW76.B": 1,
+   "OTT.XW87.A": 1,
+   "OTT.XW87.B": 1
+  },
+  "follow": {
+   "OTT.XW21.A": 2,
+   "OTT.XW21.B": 1,
+   "OTT.XW32.A": 2,
+   "OTT.XW32.B": 1,
+   "OTT.XW43.A": 1,
+   "OTT.XW43.B": 1,
+   "OTT.XW54.A": 1,
+   "OTT.XW54.B": 1,
+   "OTT.XW65.A": 1,
+   "OTT.XW65.B": 1,
+   "OTT.XW76.A": 1,
+   "OTT.XW76.B": 1,
+   "OTT.XW87.A": 1,
+   "OTT.XW87.B": 1
+  },
+  "meet": {
+   "OTT.XW21.A": 1,
+   "OTT.XW21.B": 1,
+   "OTT.XW32.A": 1,
+   "OTT.XW32.B": 1,
+   "OTT.XW43.A": 1,
+   "OTT.XW43.B": 1,
+   "OTT.XW54.A": 1,
+   "OTT.XW54.B": 1,
+   "OTT.XW65.A": 1,
+   "OTT.XW65.B": 1,
+   "OTT.XW76.A": 1,
+   "OTT.XW76.B": 1,
+   "OTT.XW87.A": 1,
+   "OTT.XW87.B": 1
+  },
+  "ottawa-double-berth": {
+   "OTT.XW21.A": 1,
+   "OTT.XW21.B": 1,
+   "OTT.XW32.A": 1,
+   "OTT.XW32.B": 1,
+   "OTT.XW43.A": 1,
+   "OTT.XW43.B": 1,
+   "OTT.XW54.A": 1,
+   "OTT.XW54.B": 1,
+   "OTT.XW65.A": 1,
+   "OTT.XW65.B": 1,
+   "OTT.XW76.A": 1,
+   "OTT.XW76.B": 1,
+   "OTT.XW87.A": 1,
+   "OTT.XW87.B": 1
+  },
+  "ottawa-staging": {
+   "OTT.XW21.A": 0,
+   "OTT.XW21.B": 0,
+   "OTT.XW32.A": 0,
+   "OTT.XW32.B": 0,
+   "OTT.XW43.A": 0,
+   "OTT.XW43.B": 0,
+   "OTT.XW54.A": 1,
+   "OTT.XW54.B": 1,
+   "OTT.XW65.A": 1,
+   "OTT.XW65.B": 1,
+   "OTT.XW76.A": 1,
+   "OTT.XW76.B": 1,
+   "OTT.XW87.A": 1,
+   "OTT.XW87.B": 1
+  },
+  "service-4": {
+   "OTT.XW21.A": 1,
+   "OTT.XW21.B": 1,
+   "OTT.XW32.A": 1,
+   "OTT.XW32.B": 1,
+   "OTT.XW43.A": 1,
+   "OTT.XW43.B": 1,
+   "OTT.XW54.A": 1,
+   "OTT.XW54.B": 1,
+   "OTT.XW65.A": 1,
+   "OTT.XW65.B": 1,
+   "OTT.XW76.A": 1,
+   "OTT.XW76.B": 1,
+   "OTT.XW87.A": 1,
+   "OTT.XW87.B": 1
+  },
+  "single-train": {
+   "OTT.XW21.A": 1,
+   "OTT.XW21.B": 1,
+   "OTT.XW32.A": 1,
+   "OTT.XW32.B": 1,
+   "OTT.XW43.A": 1,
+   "OTT.XW43.B": 1,
+   "OTT.XW54.A": 1,
+   "OTT.XW54.B": 1,
+   "OTT.XW65.A": 1,
+   "OTT.XW65.B": 1,
+   "OTT.XW76.A": 1,
+   "OTT.XW76.B": 1,
+   "OTT.XW87.A": 1,
+   "OTT.XW87.B": 1
+  },
+  "via-2026-12-09": {
+   "OTT.XW21.A": 3,
+   "OTT.XW21.B": 1,
+   "OTT.XW32.A": 1,
+   "OTT.XW32.B": 1,
+   "OTT.XW43.A": 1,
+   "OTT.XW43.B": 1,
+   "OTT.XW54.A": 1,
+   "OTT.XW54.B": 1,
+   "OTT.XW65.A": 1,
+   "OTT.XW65.B": 1,
+   "OTT.XW76.A": 1,
+   "OTT.XW76.B": 1,
+   "OTT.XW87.A": 1,
+   "OTT.XW87.B": 1
+  },
+  "via-2026-12-12": {
+   "OTT.XW21.A": 5,
+   "OTT.XW21.B": 1,
+   "OTT.XW32.A": 1,
+   "OTT.XW32.B": 1,
+   "OTT.XW43.A": 1,
+   "OTT.XW43.B": 1,
+   "OTT.XW54.A": 1,
+   "OTT.XW54.B": 1,
+   "OTT.XW65.A": 1,
+   "OTT.XW65.B": 1,
+   "OTT.XW76.A": 1,
+   "OTT.XW76.B": 1,
+   "OTT.XW87.A": 1,
+   "OTT.XW87.B": 1
+  },
+  "via-2026-12-13": {
+   "OTT.XW21.A": 5,
+   "OTT.XW21.B": 1,
+   "OTT.XW32.A": 1,
+   "OTT.XW32.B": 1,
+   "OTT.XW43.A": 1,
+   "OTT.XW43.B": 1,
+   "OTT.XW54.A": 1,
+   "OTT.XW54.B": 1,
+   "OTT.XW65.A": 1,
+   "OTT.XW65.B": 1,
+   "OTT.XW76.A": 1,
+   "OTT.XW76.B": 1,
+   "OTT.XW87.A": 1,
+   "OTT.XW87.B": 1
+  }
+ }
+}

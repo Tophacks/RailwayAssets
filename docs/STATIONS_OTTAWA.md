@@ -107,3 +107,96 @@ no reverse moves, no shunting, no coupling/uncoupling, no passenger flow; the 70
   stabled and for how long, dwell times, and any timetable (public timetables show times but not track use or stabling).
 * Decide whether the sandbox should model through running only (as now) or reversing/shunting moves.
 * The merges of the turnouts and physics branches into this branch conflicted only in append-only files (kept both sides).
+
+## Station management: signalling (added 2026-12-08, founder: "improve Ottawa station including signalling management, staff and equipment")
+Ottawa now has a fixed, generic signal plan over the corridor's ASSUMED track layout (west ladder T8 → T1; platform tracks T1–T5; yard T6–T8). The real Ottawa signal plan, names, aspects and rules are BLOCKED, so every element below is ASSUMED.
+
+**Signals** (`corridor/ottawa_signalling.py`):
+* One home signal **H** on the approach track T8, 15 m before the first switch.
+* Departure signals **D1–D8**, one per track, 6 m east of the end of the ladder (u = 585 m), facing west. They stand ahead of a standing train's west end (berths at u = 603 m).
+
+**Route table** (`scripts/ottawa_route_table.py` → `experiments/results/ottawa_route_table.{md,json}`):
+* 16 routes: H-T1…H-T8 into the station, D1-L…D8-L out to the line.
+* Each route lists the switches it needs reversed and its length from the signal.
+* Routes into and out of the same track use the same crossovers. Only T8 runs straight; the other 14 routes are diverging, so their signals show at most RESTRICTING (rule R3).
+* **Finding:** all 120 route pairs conflict. Every movement passes the single approach track T8 at the throat, so in this assumed layout only one train can move through the throat at a time. A second lead track or a scissors crossover would allow parallel moves; that is a design option, not a claim about the real station.
+
+**Signal-box recorder:**
+* `OttawaRecorder` is an engine observer called every simulated second. `scripts/run_corridor_sim.py` attaches it to every run.
+* It records, whenever anything changes:
+  * the 14 switch positions;
+  * each signal's aspect;
+  * which train occupies each of T1–T8;
+  * a route log, written when a signal clears for a train ("proceed") and when it returns to STOP after the train passes;
+  * the number of moves per switch.
+* Each run file stores this under `ottawa`.
+* A signal clears only while:
+  1. a live interlocking route passes it in its direction;
+  2. the train the route was set for has not yet passed it;
+  3. no other train is on the route ahead.
+
+  This follows rules R1, R3 and R4 of `signalling/aspects.py`. Arrivals into a buffer-stop track, and departures, show APPROACH when not diverging.
+* The fixed route table is built on a private interlocking, so it never changes the live switches (a test checks this).
+
+**Demo** (`corridor_demo`):
+* An "Ottawa signal box" strip shows:
+  * the eight tracks, each coloured by the train occupying it;
+  * the crossovers, lit when they are set across;
+  * the platforms, with S1 marked level-boarding;
+  * the nine signals with their recorded aspect;
+  * the last route event.
+* In 3D, the nine signals stand at their positions, with lamps showing the recorded aspect.
+* A new "Ottawa throat (signals)" camera looks over the whole ladder.
+
+**Wednesday timetable (`via-2026-12-09`):**
+* Arrivals take T1, the level-boarding side platform, whenever it is free. That is because of the engine's track preference order, not a sourced practice.
+* T2 was used once, when train 59 was standing on T1.
+* No train used T3–T8.
+* Switch moves: XW21.A 3, every other switch 1. The ladder is set reverse in the morning and left there, because the interlocking does not restore switches to normal after a route is released.
+
+Tests: `tests/corridor/test_ottawa_signalling.py` (4).
+
+## Station management: equipment and staff (added 2026-12-08)
+
+Status: GENERATED from the assumed layout, the generic station model and ASSUMED rules. The real Ottawa equipment list and
+VIA Rail's staffing and procedures are BLOCKED.
+
+**Equipment inventory** (`corridor/ottawa_equipment.py`; report `scripts/ottawa_equipment.py` →
+`experiments/results/ottawa_equipment.{md,json}`). Each count states its basis:
+* **layout** (counted from the assumed track layout): 14 switches (7 crossovers), 9 signals, 42 train-detection
+  sections (one per modelled track piece), 8 buffer stops, 16 interlocking routes, 7 platform faces.
+* **sourced**: 4 platforms (one side platform, three islands); 1 level-boarding face (S1).
+* **model** (kit parts of the generic station model, not real furniture): 4 stair heads, 3 elevators, 24 canopy
+  columns, 16 lamp posts, 16 benches.
+* **rule** (ASSUMED, printed in the report): one point machine and one switch heater per switch (14 each); one
+  passenger information display per face (7); two platform CCTV cameras per face (14).
+* **founder**: no portable boarding steps. At low-level VIA platforms the Venture deploys its own automatic staircase
+  once the door opens, and staff stand outside the door (`founder-venture-low-platform-steps`). Step geometry, deploy
+  time and wheelchair lift provision are BLOCKED.
+* Switch moves per run, taken from the signal-box recorder, are in the same report.
+* The model does not return switches to normal after a route is released, so a real station would see more moves.
+
+**Staff** (`corridor/ottawa_staff.py`; report `scripts/ottawa_staff.py` → `experiments/results/ottawa_staff.{md,json}`).
+Tasks are generated from each run's Ottawa events. The four roles and their durations are ASSUMED:
+
+| Role | Task | Duration (ASSUMED) |
+|---|---|---|
+| signaller | each route set at the throat (the recorder's "proceed" entries) | 60 s per route; one continuous post while routes are set |
+| platform_aid | one per passenger car (5 for the standard Venture set), standing outside the car's door at a low-level face while its automatic steps are out (founder) | 600 s after an arrival, 900 s before a departure |
+| dispatcher | doors and platform check, departure signal | 300 s before to 60 s after each departure |
+| car_cleaner | turn servicing of a train that ends its trip at Ottawa | 2 people x 1200 s from arrival |
+
+* A greedy roster gives each task to the first free person of its role, so posts = that role's peak overlap.
+* Each run file carries `ottawa_staff` (tasks with the person assigned, and the roster).
+* Not modelled: station agents, ticket office, baggage, and on-board crew.
+* With one aid per car, a train at a low-level face needs 5 aids at once (Wednesday timetable: 5 posts).
+* Because arrivals prefer T1 (the level platform), few platform-aid tasks appear in the VIA timetable runs. If arrivals
+  used the low-level islands, aid demand would rise sharply; that depends on the real platform allocation (BLOCKED).
+
+**Demo:**
+* An "Ottawa staff" strip shows one row per rostered person over a one-hour window around the current time, with bars
+  coloured by role and underlined in the train's colour, plus a count of who is busy now.
+* An "Ottawa equipment inventory" panel lists the inventory with its basis.
+* In 3D, a point machine (grey box with a yellow cap) stands beside each of the 14 switches.
+
+Tests: `tests/corridor/test_ottawa_equipment_staff.py` (2).

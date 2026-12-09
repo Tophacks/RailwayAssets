@@ -1,0 +1,491 @@
+{
+ "status": "ASSUMED roles and durations; VIA Rail's real Ottawa staffing and procedures are BLOCKED",
+ "roles": {
+  "signaller": "sets the routes at the station throat (from a control office)",
+  "platform_aid": "stands outside a car's door at a low-level face while the Venture's automatic steps are out; usually one per car (founder)",
+  "dispatcher": "checks doors and platform, gives the departure signal",
+  "car_cleaner": "turn servicing (cleaning) of a train that ends its trip at Ottawa"
+ },
+ "runs": {
+  "boarding": {
+   "roster": {
+    "signaller": {
+     "posts": 1,
+     "task_count": 2,
+     "task_hours": 0.03,
+     "on_duty_from_s": 1781.0,
+     "on_duty_to_s": 2440.0,
+     "shifts": 1,
+     "utilisation": 0.182
+    },
+    "platform_aid": {
+     "posts": 5,
+     "task_count": 5,
+     "task_hours": 0.83,
+     "on_duty_from_s": 2618.0,
+     "on_duty_to_s": 3218.0,
+     "shifts": 5,
+     "utilisation": 1.0
+    },
+    "dispatcher": {
+     "posts": 0,
+     "task_count": 0,
+     "task_hours": 0.0,
+     "on_duty_from_s": 0.0,
+     "on_duty_to_s": 0.0,
+     "shifts": 0,
+     "utilisation": 0.0
+    },
+    "car_cleaner": {
+     "posts": 4,
+     "task_count": 4,
+     "task_hours": 1.33,
+     "on_duty_from_s": 2020.0,
+     "on_duty_to_s": 3818.0,
+     "shifts": 4,
+     "utilisation": 0.667
+    }
+   },
+   "peak": {
+    "signaller": 1,
+    "platform_aid": 5,
+    "dispatcher": 0,
+    "car_cleaner": 4
+   },
+   "task_count": 11,
+   "end_time_s": 2809.0
+  },
+  "follow": {
+   "roster": {
+    "signaller": {
+     "posts": 1,
+     "task_count": 3,
+     "task_hours": 0.05,
+     "on_duty_from_s": 1850.0,
+     "on_duty_to_s": 2509.0,
+     "shifts": 1,
+     "utilisation": 0.273
+    },
+    "platform_aid": {
+     "posts": 10,
+     "task_count": 10,
+     "task_hours": 1.67,
+     "on_duty_from_s": 2403.0,
+     "on_duty_to_s": 3286.0,
+     "shifts": 10,
+     "utilisation": 0.68
+    },
+    "dispatcher": {
+     "posts": 0,
+     "task_count": 0,
+     "task_hours": 0.0,
+     "on_duty_from_s": 0.0,
+     "on_duty_to_s": 0.0,
+     "shifts": 0,
+     "utilisation": 0.0
+    },
+    "car_cleaner": {
+     "posts": 6,
+     "task_count": 6,
+     "task_hours": 2.0,
+     "on_duty_from_s": 2089.0,
+     "on_duty_to_s": 3886.0,
+     "shifts": 6,
+     "utilisation": 0.668
+    }
+   },
+   "peak": {
+    "signaller": 1,
+    "platform_aid": 10,
+    "dispatcher": 0,
+    "car_cleaner": 6
+   },
+   "task_count": 19,
+   "end_time_s": 3286.0
+  },
+  "meet": {
+   "roster": {
+    "signaller": {
+     "posts": 1,
+     "task_count": 2,
+     "task_hours": 0.03,
+     "on_duty_from_s": 1.0,
+     "on_duty_to_s": 2281.0,
+     "shifts": 1,
+     "utilisation": 0.053
+    },
+    "platform_aid": {
+     "posts": 0,
+     "task_count": 0,
+     "task_hours": 0.0,
+     "on_duty_from_s": 0.0,
+     "on_duty_to_s": 0.0,
+     "shifts": 0,
+     "utilisation": 0.0
+    },
+    "dispatcher": {
+     "posts": 1,
+     "task_count": 1,
+     "task_hours": 0.02,
+     "on_duty_from_s": 0.0,
+     "on_duty_to_s": 61.0,
+     "shifts": 1,
+     "utilisation": 1.0
+    },
+    "car_cleaner": {
+     "posts": 2,
+     "task_count": 2,
+     "task_hours": 0.67,
+     "on_duty_from_s": 2460.0,
+     "on_duty_to_s": 3660.0,
+     "shifts": 2,
+     "utilisation": 1.0
+    }
+   },
+   "peak": {
+    "signaller": 1,
+    "platform_aid": 0,
+    "dispatcher": 1,
+    "car_cleaner": 2
+   },
+   "task_count": 5,
+   "end_time_s": 3060.0
+  },
+  "ottawa-double-berth": {
+   "roster": {
+    "signaller": {
+     "posts": 1,
+     "task_count": 2,
+     "task_hours": 0.03,
+     "on_duty_from_s": 1850.0,
+     "on_duty_to_s": 2728.0,
+     "shifts": 1,
+     "utilisation": 0.137
+    },
+    "platform_aid": {
+     "posts": 0,
+     "task_count": 0,
+     "task_hours": 0.0,
+     "on_duty_from_s": 0.0,
+     "on_duty_to_s": 0.0,
+     "shifts": 0,
+     "utilisation": 0.0
+    },
+    "dispatcher": {
+     "posts": 1,
+     "task_count": 1,
+     "task_hours": 0.1,
+     "on_duty_from_s": 2368.0,
+     "on_duty_to_s": 2728.0,
+     "shifts": 1,
+     "utilisation": 1.0
+    },
+    "car_cleaner": {
+     "posts": 0,
+     "task_count": 0,
+     "task_hours": 0.0,
+     "on_duty_from_s": 0.0,
+     "on_duty_to_s": 0.0,
+     "shifts": 0,
+     "utilisation": 0.0
+    }
+   },
+   "peak": {
+    "signaller": 1,
+    "platform_aid": 0,
+    "dispatcher": 1,
+    "car_cleaner": 0
+   },
+   "task_count": 3,
+   "end_time_s": 5403.0
+  },
+  "ottawa-staging": {
+   "roster": {
+    "signaller": {
+     "posts": 1,
+     "task_count": 2,
+     "task_hours": 0.03,
+     "on_duty_from_s": 1850.0,
+     "on_duty_to_s": 2809.0,
+     "shifts": 1,
+     "utilisation": 0.125
+    },
+    "platform_aid": {
+     "posts": 5,
+     "task_count": 10,
+     "task_hours": 1.67,
+     "on_duty_from_s": 2088.0,
+     "on_duty_to_s": 3587.0,
+     "shifts": 5,
+     "utilisation": 0.801
+    },
+    "dispatcher": {
+     "posts": 0,
+     "task_count": 0,
+     "task_hours": 0.0,
+     "on_duty_from_s": 0.0,
+     "on_duty_to_s": 0.0,
+     "shifts": 0,
+     "utilisation": 0.0
+    },
+    "car_cleaner": {
+     "posts": 4,
+     "task_count": 4,
+     "task_hours": 1.33,
+     "on_duty_from_s": 2088.0,
+     "on_duty_to_s": 4187.0,
+     "shifts": 4,
+     "utilisation": 0.572
+    }
+   },
+   "peak": {
+    "signaller": 1,
+    "platform_aid": 5,
+    "dispatcher": 0,
+    "car_cleaner": 4
+   },
+   "task_count": 16,
+   "end_time_s": 3587.0
+  },
+  "service-4": {
+   "roster": {
+    "signaller": {
+     "posts": 1,
+     "task_count": 4,
+     "task_hours": 0.07,
+     "on_duty_from_s": 1.0,
+     "on_duty_to_s": 4980.0,
+     "shifts": 1,
+     "utilisation": 0.048
+    },
+    "platform_aid": {
+     "posts": 0,
+     "task_count": 0,
+     "task_hours": 0.0,
+     "on_duty_from_s": 0.0,
+     "on_duty_to_s": 0.0,
+     "shifts": 0,
+     "utilisation": 0.0
+    },
+    "dispatcher": {
+     "posts": 1,
+     "task_count": 2,
+     "task_hours": 0.12,
+     "on_duty_from_s": 0.0,
+     "on_duty_to_s": 2760.0,
+     "shifts": 1,
+     "utilisation": 0.153
+    },
+    "car_cleaner": {
+     "posts": 2,
+     "task_count": 4,
+     "task_hours": 1.33,
+     "on_duty_from_s": 2460.0,
+     "on_duty_to_s": 6359.0,
+     "shifts": 2,
+     "utilisation": 0.616
+    }
+   },
+   "peak": {
+    "signaller": 1,
+    "platform_aid": 0,
+    "dispatcher": 1,
+    "car_cleaner": 2
+   },
+   "task_count": 10,
+   "end_time_s": 5759.0
+  },
+  "single-train": {
+   "roster": {
+    "signaller": {
+     "posts": 1,
+     "task_count": 2,
+     "task_hours": 0.03,
+     "on_duty_from_s": 1850.0,
+     "on_duty_to_s": 2749.0,
+     "shifts": 1,
+     "utilisation": 0.133
+    },
+    "platform_aid": {
+     "posts": 0,
+     "task_count": 0,
+     "task_hours": 0.0,
+     "on_duty_from_s": 0.0,
+     "on_duty_to_s": 0.0,
+     "shifts": 0,
+     "utilisation": 0.0
+    },
+    "dispatcher": {
+     "posts": 1,
+     "task_count": 1,
+     "task_hours": 0.1,
+     "on_duty_from_s": 2389.0,
+     "on_duty_to_s": 2749.0,
+     "shifts": 1,
+     "utilisation": 1.0
+    },
+    "car_cleaner": {
+     "posts": 0,
+     "task_count": 0,
+     "task_hours": 0.0,
+     "on_duty_from_s": 0.0,
+     "on_duty_to_s": 0.0,
+     "shifts": 0,
+     "utilisation": 0.0
+    }
+   },
+   "peak": {
+    "signaller": 1,
+    "platform_aid": 0,
+    "dispatcher": 1,
+    "car_cleaner": 0
+   },
+   "task_count": 3,
+   "end_time_s": 5448.0
+  },
+  "via-2026-12-09": {
+   "roster": {
+    "signaller": {
+     "posts": 1,
+     "task_count": 15,
+     "task_hours": 0.25,
+     "on_duty_from_s": 3360.0,
+     "on_duty_to_s": 71778.0,
+     "shifts": 3,
+     "utilisation": 0.013
+    },
+    "platform_aid": {
+     "posts": 5,
+     "task_count": 5,
+     "task_hours": 0.83,
+     "on_duty_from_s": 51052.0,
+     "on_duty_to_s": 51652.0,
+     "shifts": 5,
+     "utilisation": 1.0
+    },
+    "dispatcher": {
+     "posts": 1,
+     "task_count": 8,
+     "task_hours": 0.8,
+     "on_duty_from_s": 3060.0,
+     "on_duty_to_s": 51112.0,
+     "shifts": 2,
+     "utilisation": 0.06
+    },
+    "car_cleaner": {
+     "posts": 2,
+     "task_count": 8,
+     "task_hours": 2.67,
+     "on_duty_from_s": 51052.0,
+     "on_duty_to_s": 73288.0,
+     "shifts": 2,
+     "utilisation": 0.216
+    }
+   },
+   "peak": {
+    "signaller": 1,
+    "platform_aid": 5,
+    "dispatcher": 1,
+    "car_cleaner": 2
+   },
+   "task_count": 36,
+   "end_time_s": 72148.0
+  },
+  "via-2026-12-12": {
+   "roster": {
+    "signaller": {
+     "posts": 1,
+     "task_count": 12,
+     "task_hours": 0.2,
+     "on_duty_from_s": 3360.0,
+     "on_duty_to_s": 65538.0,
+     "shifts": 3,
+     "utilisation": 0.012
+    },
+    "platform_aid": {
+     "posts": 5,
+     "task_count": 10,
+     "task_hours": 2.08,
+     "on_duty_from_s": 40968.0,
+     "on_duty_to_s": 50580.0,
+     "shifts": 5,
+     "utilisation": 0.156
+    },
+    "dispatcher": {
+     "posts": 1,
+     "task_count": 6,
+     "task_hours": 0.6,
+     "on_duty_from_s": 3060.0,
+     "on_duty_to_s": 50640.0,
+     "shifts": 2,
+     "utilisation": 0.045
+    },
+    "car_cleaner": {
+     "posts": 2,
+     "task_count": 6,
+     "task_hours": 2.0,
+     "on_duty_from_s": 50183.0,
+     "on_duty_to_s": 67048.0,
+     "shifts": 2,
+     "utilisation": 0.213
+    }
+   },
+   "peak": {
+    "signaller": 1,
+    "platform_aid": 5,
+    "dispatcher": 1,
+    "car_cleaner": 2
+   },
+   "task_count": 34,
+   "end_time_s": 65908.0
+  },
+  "via-2026-12-13": {
+   "roster": {
+    "signaller": {
+     "posts": 1,
+     "task_count": 14,
+     "task_hours": 0.23,
+     "on_duty_from_s": 1740.0,
+     "on_duty_to_s": 57378.0,
+     "shifts": 2,
+     "utilisation": 0.015
+    },
+    "platform_aid": {
+     "posts": 5,
+     "task_count": 10,
+     "task_hours": 2.08,
+     "on_duty_from_s": 26559.0,
+     "on_duty_to_s": 30960.0,
+     "shifts": 5,
+     "utilisation": 0.341
+    },
+    "dispatcher": {
+     "posts": 1,
+     "task_count": 8,
+     "task_hours": 0.8,
+     "on_duty_from_s": 1440.0,
+     "on_duty_to_s": 36240.0,
+     "shifts": 2,
+     "utilisation": 0.083
+    },
+    "car_cleaner": {
+     "posts": 2,
+     "task_count": 6,
+     "task_hours": 2.0,
+     "on_duty_from_s": 43523.0,
+     "on_duty_to_s": 58888.0,
+     "shifts": 2,
+     "utilisation": 0.234
+    }
+   },
+   "peak": {
+    "signaller": 1,
+    "platform_aid": 5,
+    "dispatcher": 1,
+    "car_cleaner": 2
+   },
+   "task_count": 38,
+   "end_time_s": 57748.0
+  }
+ }
+}

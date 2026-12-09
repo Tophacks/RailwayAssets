@@ -3,7 +3,7 @@
 ## single-train
 One set Smiths Falls - Fallowfield - Ottawa and back; no opposing traffic.
 
-* completed: True; end 5448 s; edge overlaps (must be 0): 0; max stop error 1.67 m; total departure delay 1.0 s; wall 17 s
+* completed: True; end 5448 s; edge overlaps (must be 0): 0; max stop error 1.67 m; total departure delay 1.0 s; wall 16 s
 
 | train | arrival | CP | track | t [s] | stop err [m] |
 |---|---|---|---|---|---|
@@ -27,7 +27,7 @@ Two sets leave opposite ends together on the single track and must meet at a loo
 ## service-4
 Two sets each way, staggered; exercises repeated meets, Fallowfield stops and terminal reversals.
 
-* completed: True; end 5759 s; edge overlaps (must be 0): 0; max stop error 1.67 m; total departure delay 385.0 s; wall 34 s
+* completed: True; end 5759 s; edge overlaps (must be 0): 0; max stop error 1.67 m; total departure delay 385.0 s; wall 33 s
 
 | train | arrival | CP | track | t [s] | stop err [m] |
 |---|---|---|---|---|---|
@@ -43,7 +43,7 @@ Two sets each way, staggered; exercises repeated meets, Fallowfield stops and te
 ## ottawa-staging
 Ottawa yard tracks 6-8 and platform tracks 1-3 hold stabled sets; two arrivals must take the free platform tracks (fleet staging).
 
-* completed: True; end 3587 s; edge overlaps (must be 0): 0; max stop error 2.26 m; total departure delay 1.0 s; wall 20 s
+* completed: True; end 3587 s; edge overlaps (must be 0): 0; max stop error 2.26 m; total departure delay 1.0 s; wall 19 s
 
 | train | arrival | CP | track | t [s] | stop err [m] |
 |---|---|---|---|---|---|
@@ -55,7 +55,7 @@ Ottawa yard tracks 6-8 and platform tracks 1-3 hold stabled sets; two arrivals m
 ## follow
 Three sets Smiths Falls to Ottawa five minutes apart: exercises the intermediate block signals (following moves).
 
-* completed: True; end 3286 s; edge overlaps (must be 0): 0; max stop error 2.02 m; total departure delay 1.0 s; wall 27 s
+* completed: True; end 3286 s; edge overlaps (must be 0): 0; max stop error 2.02 m; total departure delay 1.0 s; wall 25 s
 
 | train | arrival | CP | track | t [s] | stop err [m] |
 |---|---|---|---|---|---|
@@ -81,7 +81,7 @@ Two sets arrive at Ottawa with 250 passengers each (ASSUMED counts): one on the 
 ## ottawa-double-berth
 All five Ottawa tracks hold a stabled set at the far end; an arrival must double-berth in the near half of a platform track, then leave first.
 
-* completed: True; end 5403 s; edge overlaps (must be 0): 0; max stop error 1.67 m; total departure delay 1.0 s; wall 20 s
+* completed: True; end 5403 s; edge overlaps (must be 0): 0; max stop error 1.67 m; total departure delay 1.0 s; wall 19 s
 
 | train | arrival | CP | track | t [s] | stop err [m] |
 |---|---|---|---|---|---|
@@ -93,7 +93,7 @@ All five Ottawa tracks hold a stabled set at the far end; an arrival must double
 ## via-2026-12-09
 VIA's published schedule for Wednesday 09 Dec 2026 (GTFS): 15 trains between Ottawa and Brockville. Times sourced; 4 Brockville pass times estimated.
 
-* completed: True; end 72148 s; edge overlaps (must be 0): 0; max stop error 2.8 m; total departure delay 3470.0 s; wall 258 s
+* completed: True; end 72148 s; edge overlaps (must be 0): 0; max stop error 2.8 m; total departure delay 3470.0 s; wall 249 s
 
 | train | arrival | CP | track | t [s] | stop err [m] |
 |---|---|---|---|---|---|
@@ -139,7 +139,7 @@ VIA's published schedule for Wednesday 09 Dec 2026 (GTFS): 15 trains between Ott
 ## via-2026-12-13
 VIA's published schedule for Sunday 13 Dec 2026 (GTFS): 14 trains between Ottawa and Brockville. Times sourced; 5 Brockville pass times estimated.
 
-* completed: True; end 57748 s; edge overlaps (must be 0): 0; max stop error 2.8 m; total departure delay 2363.0 s; wall 237 s
+* completed: True; end 57748 s; edge overlaps (must be 0): 0; max stop error 2.8 m; total departure delay 2363.0 s; wall 226 s
 
 | train | arrival | CP | track | t [s] | stop err [m] |
 |---|---|---|---|---|---|
@@ -181,7 +181,7 @@ VIA's published schedule for Sunday 13 Dec 2026 (GTFS): 14 trains between Ottawa
 ## via-2026-12-12
 VIA's published schedule for Saturday 12 Dec 2026 (GTFS): 12 trains between Ottawa and Brockville. Times sourced; 3 Brockville pass times estimated.
 
-* completed: True; end 65908 s; edge overlaps (must be 0): 0; max stop error 2.65 m; total departure delay 2011.0 s; wall 206 s
+* completed: True; end 65908 s; edge overlaps (must be 0): 0; max stop error 2.65 m; total departure delay 2011.0 s; wall 198 s
 
 | train | arrival | CP | track | t [s] | stop err [m] |
 |---|---|---|---|---|---|
