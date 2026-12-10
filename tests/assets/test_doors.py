@@ -63,7 +63,7 @@ def test_door_metadata_matches_spec(aid):
 def test_js_door_contract_matches_python(aid):
     import sys
     sys.path.insert(0, str(REPO))
-    import bpy  # noqa: F401  (makes bmesh importable for the generator module)
+    pytest.importorskip("bpy")  # makes bmesh importable for the generator module; skip without Blender
     from generators.vehicles.venture import door_open_offset
     m = meta(aid)
     d = m["doors"]

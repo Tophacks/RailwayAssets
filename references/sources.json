@@ -447,7 +447,8 @@
       "key_facts": [
         "Served by GO Kitchener line and VIA Rail",
         "Second platform on the south side built 2009-2011 with covered section, lighting, snow melting",
-        "Passenger tunnel; track owned by CN, shared with freight"
+        "Passenger tunnel; track owned by CN, shared with freight",
+        "43.68694 N, 79.76472 W; 2 side platforms; 2 tracks; Halton Subdivision"
       ]
     },
     "via-station-brampton": {
@@ -502,7 +503,8 @@
         "train shed with platforms numbered 3-27; platform 3 serves one track",
         "platform number rule: south of track n = 2n, north = 2n-1 (track 1 north = 3)",
         "UP Express uses a separate station west of the main building",
-        "shed roof too low for electrification (2016)"
+        "shed roof too low for electrification (2016)",
+        "43.64444 N, 79.38028 W; 16 tracks; 1 side and 11 island platforms (WebFetch 2026-12-09)"
       ]
     },
     "metrolinx-union-platform-numbers": {
@@ -577,7 +579,8 @@
         "3 tracks",
         "pedestrian tunnel to new platforms",
         "platforms have canopies rather than shelters",
-        "VIA ended service at Malton from 2026-10-25"
+        "VIA ended service at Malton from 2026-10-25",
+        "43.70500 N, 79.63861 W; 1 side and 1 island platform; 3 tracks; Weston Subdivision"
       ]
     },
     "wikipedia-bramalea-go": {
@@ -622,7 +625,8 @@
         "2 side platforms, 2 tracks (infobox)",
         "text: north-side yard with four layover tracks and an island platform used by GO; VIA uses a side platform",
         "heritage station building",
-        "two mainline tracks shared by CN, VIA, GEXR and GO"
+        "two mainline tracks shared by CN, VIA, GEXR and GO",
+        "43.65528 N, 79.91889 W; 2 side platforms; 2 tracks"
       ]
     },
     "wikipedia-guelph-central-go": {
@@ -637,7 +641,8 @@
         "1 side platform, 1 track",
         "opened 1911",
         "accessible",
-        "bus platforms are separate (not rail)"
+        "bus platforms are separate (not rail)",
+        "43.54417 N, 80.24694 W; 1 side platform; 1 track"
       ]
     },
     "wikipedia-kitchener-go": {
@@ -652,7 +657,8 @@
         "1 side platform, 2 tracks",
         "heritage station building",
         "opened 1856",
-        "accessible"
+        "accessible",
+        "43.45556 N, 80.49306 W; 1 side platform; 2 tracks; Guelph Subdivision"
       ]
     },
     "wikipedia-guildwood-go": {
@@ -667,7 +673,8 @@
         "1 side platform and 1 island platform",
         "3 tracks",
         "unstaffed; tunnels and elevators to all tracks",
-        "accessible"
+        "accessible",
+        "43.75500 N, 79.19833 W; 1 side and 1 island platform; 3 tracks; CN Kingston Subdivision"
       ]
     },
     "wikipedia-oakville-go": {
@@ -713,7 +720,8 @@
         "1 island platform for GO; 1 island and 1 side platform for VIA",
         "5 tracks (2 GO, 3 VIA)",
         "VIA building; GO shelters",
-        "accessible"
+        "accessible",
+        "43.87056 N, 78.88556 W; 5 tracks (2 GO, 3 VIA); WebFetch summary 2026-12-09 said 1 side platform for VIA (conflicts with the 2026-12-07 reading above: 1 island + 1 side for VIA)"
       ]
     },
     "wikipedia-burlington-go": {
@@ -988,6 +996,1105 @@
         "Earlier founder statement (2026-12): Brockville has 3 tracks and trains wait there to pass"
       ],
       "notes": "Images shared in conversation, not stored (third-party photographs). Arrangement only; nothing was measured. A second photo (train under a road bridge on multiple tracks) is not identifiable as the station and was not used."
+    },
+    "wikipedia-exhibition-go": {
+      "title": "Exhibition GO station (Wikipedia: Exhibition GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Exhibition_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "2 side platform(s)",
+        "0 island platform(s)",
+        "4 track(s) modelled"
+      ]
+    },
+    "wikipedia-mimico-go": {
+      "title": "Mimico GO station (Wikipedia: Mimico GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Mimico_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "1 island platform(s)",
+        "3 track(s) modelled"
+      ]
+    },
+    "wikipedia-long-branch-go": {
+      "title": "Long Branch GO station (Wikipedia: Long Branch GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Long_Branch_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "1 island platform(s)",
+        "3 track(s) modelled"
+      ]
+    },
+    "wikipedia-port-credit-go": {
+      "title": "Port Credit GO station (Wikipedia: Port Credit GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Port_Credit_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "1 island platform(s)",
+        "3 track(s) modelled"
+      ]
+    },
+    "wikipedia-clarkson-go": {
+      "title": "Clarkson GO station (Wikipedia: Clarkson GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Clarkson_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "1 island platform(s)",
+        "3 track(s) modelled"
+      ]
+    },
+    "wikipedia-bronte-go": {
+      "title": "Bronte GO station (Wikipedia: Bronte GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Bronte_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "1 island platform(s)",
+        "3 track(s) modelled"
+      ]
+    },
+    "wikipedia-appleby-go": {
+      "title": "Appleby GO station (Wikipedia: Appleby GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Appleby_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "1 island platform(s)",
+        "3 track(s) modelled"
+      ]
+    },
+    "wikipedia-danforth-go": {
+      "title": "Danforth GO station (Wikipedia: Danforth GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Danforth_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "1 island platform(s)",
+        "3 track(s) modelled"
+      ]
+    },
+    "wikipedia-scarborough-go": {
+      "title": "Scarborough GO station (Wikipedia: Scarborough GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Scarborough_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "1 island platform(s)",
+        "4 track(s) modelled"
+      ]
+    },
+    "wikipedia-eglinton-go": {
+      "title": "Eglinton GO station (Wikipedia: Eglinton GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Eglinton_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "2 side platform(s)",
+        "0 island platform(s)",
+        "3 track(s) modelled"
+      ]
+    },
+    "wikipedia-rouge-hill-go": {
+      "title": "Rouge Hill GO station (Wikipedia: Rouge Hill GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Rouge_Hill_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "2 side platform(s)",
+        "0 island platform(s)",
+        "2 track(s) modelled"
+      ]
+    },
+    "wikipedia-ajax-go": {
+      "title": "Ajax GO station (Wikipedia: Ajax GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Ajax_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "0 side platform(s)",
+        "1 island platform(s)",
+        "2 track(s) modelled"
+      ]
+    },
+    "wikipedia-whitby-go": {
+      "title": "Whitby GO station (Wikipedia: Whitby GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Whitby_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "0 side platform(s)",
+        "1 island platform(s)",
+        "2 track(s) modelled"
+      ]
+    },
+    "wikipedia-downsview-park-go": {
+      "title": "Downsview Park GO station (Wikipedia: Downsview Park station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Downsview_Park_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "0 island platform(s)",
+        "1 track(s) modelled"
+      ]
+    },
+    "wikipedia-rutherford-go": {
+      "title": "Rutherford GO station (Wikipedia: Rutherford GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Rutherford_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "2 side platform(s)",
+        "0 island platform(s)",
+        "2 track(s) modelled"
+      ]
+    },
+    "wikipedia-maple-go": {
+      "title": "Maple GO station (Wikipedia: Maple GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Maple_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "0 island platform(s)",
+        "1 track(s) modelled"
+      ]
+    },
+    "wikipedia-king-city-go": {
+      "title": "King City GO station (Wikipedia: King City GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/King_City_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "0 island platform(s)",
+        "1 track(s) modelled"
+      ]
+    },
+    "wikipedia-aurora-go": {
+      "title": "Aurora GO station (Wikipedia: Aurora GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Aurora_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "0 island platform(s)",
+        "1 track(s) modelled"
+      ]
+    },
+    "wikipedia-newmarket-go": {
+      "title": "Newmarket GO station (Wikipedia: Newmarket GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Newmarket_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "0 island platform(s)",
+        "1 track(s) modelled"
+      ]
+    },
+    "wikipedia-east-gwillimbury-go": {
+      "title": "East Gwillimbury GO station (Wikipedia: East Gwillimbury GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/East_Gwillimbury_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "0 island platform(s)",
+        "1 track(s) modelled"
+      ]
+    },
+    "wikipedia-bradford-go": {
+      "title": "Bradford GO station (Wikipedia: Bradford GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Bradford_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "2 side platform(s)",
+        "0 island platform(s)",
+        "2 track(s) modelled"
+      ]
+    },
+    "wikipedia-oriole-go": {
+      "title": "Oriole GO station (Wikipedia: Oriole GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Oriole_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "0 island platform(s)",
+        "1 track(s) modelled"
+      ]
+    },
+    "wikipedia-old-cummer-go": {
+      "title": "Old Cummer GO station (Wikipedia: Old Cummer GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Old_Cummer_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "0 island platform(s)",
+        "1 track(s) modelled"
+      ]
+    },
+    "wikipedia-langstaff-go": {
+      "title": "Langstaff GO station (Wikipedia: Langstaff GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Langstaff_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "0 island platform(s)",
+        "2 track(s) modelled"
+      ]
+    },
+    "wikipedia-richmond-hill-go": {
+      "title": "Richmond Hill GO station (Wikipedia: Richmond Hill GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Richmond_Hill_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "0 island platform(s)",
+        "3 track(s) modelled"
+      ]
+    },
+    "wikipedia-gormley-go": {
+      "title": "Gormley GO station (Wikipedia: Gormley GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Gormley_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "0 island platform(s)",
+        "2 track(s) modelled"
+      ]
+    },
+    "wikipedia-agincourt-go": {
+      "title": "Agincourt GO station (Wikipedia: Agincourt GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Agincourt_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "2 side platform(s)",
+        "0 island platform(s)",
+        "2 track(s) modelled"
+      ]
+    },
+    "wikipedia-milliken-go": {
+      "title": "Milliken GO station (Wikipedia: Milliken GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Milliken_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "2 side platform(s)",
+        "0 island platform(s)",
+        "2 track(s) modelled"
+      ]
+    },
+    "wikipedia-unionville-go": {
+      "title": "Unionville GO station (Wikipedia: Unionville GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Unionville_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "1 island platform(s)",
+        "3 track(s) modelled"
+      ]
+    },
+    "wikipedia-centennial-go": {
+      "title": "Centennial GO station (Wikipedia: Centennial GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Centennial_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "0 island platform(s)",
+        "1 track(s) modelled"
+      ]
+    },
+    "wikipedia-markham-go": {
+      "title": "Markham GO station (Wikipedia: Markham GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Markham_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "2 side platform(s)",
+        "0 island platform(s)",
+        "1 track(s) modelled"
+      ]
+    },
+    "wikipedia-mount-joy-go": {
+      "title": "Mount Joy GO station (Wikipedia: Mount Joy GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Mount_Joy_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "0 island platform(s)",
+        "1 track(s) modelled"
+      ]
+    },
+    "wikipedia-stouffville-go": {
+      "title": "Stouffville GO station (Wikipedia: Stouffville GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Stouffville_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "0 island platform(s)",
+        "1 track(s) modelled"
+      ]
+    },
+    "wikipedia-old-elm-go": {
+      "title": "Old Elm GO station (Wikipedia: Old Elm GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Old_Elm_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "0 island platform(s)",
+        "1 track(s) modelled"
+      ]
+    },
+    "wikipedia-kipling-go": {
+      "title": "Kipling GO station (Wikipedia: Kipling GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Kipling_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "0 side platform(s)",
+        "1 island platform(s)",
+        "3 track(s) modelled"
+      ]
+    },
+    "wikipedia-dixie-go": {
+      "title": "Dixie GO station (Wikipedia: Dixie GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Dixie_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "0 island platform(s)",
+        "2 track(s) modelled"
+      ]
+    },
+    "wikipedia-cooksville-go": {
+      "title": "Cooksville GO station (Wikipedia: Cooksville GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Cooksville_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "0 island platform(s)",
+        "2 track(s) modelled"
+      ]
+    },
+    "wikipedia-erindale-go": {
+      "title": "Erindale GO station (Wikipedia: Erindale GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Erindale_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "0 side platform(s)",
+        "1 island platform(s)",
+        "3 track(s) modelled"
+      ]
+    },
+    "wikipedia-streetsville-go": {
+      "title": "Streetsville GO station (Wikipedia: Streetsville GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Streetsville_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "0 side platform(s)",
+        "1 island platform(s)",
+        "2 track(s) modelled"
+      ]
+    },
+    "wikipedia-meadowvale-go": {
+      "title": "Meadowvale GO station (Wikipedia: Meadowvale GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Meadowvale_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "0 island platform(s)",
+        "2 track(s) modelled"
+      ]
+    },
+    "wikipedia-lisgar-go": {
+      "title": "Lisgar GO station (Wikipedia: Lisgar GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Lisgar_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "0 side platform(s)",
+        "1 island platform(s)",
+        "2 track(s) modelled"
+      ]
+    },
+    "wikipedia-milton-go": {
+      "title": "Milton GO station (Wikipedia: Milton GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Milton_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "0 island platform(s)",
+        "3 track(s) modelled"
+      ]
+    },
+    "metrolinx-rmf-std-001": {
+      "title": "Rail Maintenance & Storage Facilities Standard MX-RMF-STD-001, Rev 00",
+      "publisher": "Metrolinx",
+      "year": 2023,
+      "url": "https://assets.metrolinx.com/image/upload/v1738255786/Documents/Engineering/Rail_maintenance_and_storage_facilities_standard.pdf",
+      "type": "owner_standard",
+      "accessed": "2026-12-07",
+      "retrieval": "full_text (text search)",
+      "key_facts": [
+        "Maximum length of a 2L + 12-car train (2 MP40 + 11 coaches + 1 cab car): 353.321 m (Table 4)",
+        "Progressive maintenance bay at least 364 m long for an L12CL train (5.9.1)",
+        "One-way service road: track centres 7.35 m; with poles/ditch 8.55 m; two-way 9.75 m; fence to track centre 5.52 m (4.2.3)",
+        "Perimeter fence at least 3.8 m from the adjacent layover track centre (4.8.1)"
+      ],
+      "notes": "Metrolinx publications are copyrighted; only cited numeric values are recorded, the document is not redistributed."
+    },
+    "metrolinx-layover-article-2025": {
+      "title": "Where do GO trains sleep at night?",
+      "publisher": "Metrolinx",
+      "year": 2025,
+      "url": "https://www.metrolinx.com/en/discover/where-do-go-trains-sleep-at-night",
+      "type": "owner_article",
+      "accessed": "2026-12-07",
+      "retrieval": "page text; the URL is the page as retrieved, re-check before relying on it",
+      "key_facts": [
+        "About 68 train sets stored overnight, 47 in outlying layovers; the rest at Willowbrook and Whitby",
+        "14 layover yards (some double as bus garages) and two maintenance facilities",
+        "Bathurst North and Don Yards busy on weekdays after the morning peak; Lewis Road (Hamilton) and Barrie busier overnight",
+        "Wayside power lets engines shut off while onboard systems stay powered",
+        "Heritage Road Layover under construction near Brampton: up to 12 cars, fuelling, toilet-tank servicing, light cleaning, minor maintenance; Georgetown Layover cannot store 12-car trains"
+      ]
+    },
+    "wikipedia-willowbrook-rmf": {
+      "title": "Willowbrook Rail Maintenance Facility (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Willowbrook_Rail_Maintenance_Facility",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw)",
+      "key_facts": [
+        "Opened 7 Nov 1980 (the Mimico Yard article gives 1978, the start of construction)",
+        "Storage yard for 21 trains; 28 trains serviced per day (2021)",
+        "Diesel shop for 4-6 locomotives; coach shop with drop pit; semi-automatic wash bay; 8-day inspection bay; fuelling for up to 4 locomotives at 200 gal/min; seven buildings"
+      ]
+    },
+    "wikipedia-whitby-rmf": {
+      "title": "Whitby Rail Maintenance Facility (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Whitby_Rail_Maintenance_Facility",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw)",
+      "key_facts": [
+        "Capacity for 22 twelve-car trains",
+        "13 storage bays: 2 preventative-maintenance bays + 11 canopy tracks",
+        "11 locomotive repair bays; 12 coach repair bays",
+        "Paint shop, locomotive wash, track maintenance, train wash, wheel shop",
+        "Over 13 miles of track; 68 switches",
+        "Substantial completion 14 Mar 2018"
+      ]
+    },
+    "wikipedia-via-tmc": {
+      "title": "Via Toronto Maintenance Centre (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Via_Toronto_Maintenance_Centre",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw)",
+      "key_facts": [
+        "South half of the former CN Mimico Yard; main entrance 50 Drummond Street",
+        "Opened 1985; operational turntable at the west end; wye built from an industrial spur on the east",
+        "Bisected by the Islington Avenue flyover; GO's Lakeshore West line separates it from Willowbrook"
+      ]
+    },
+    "wikipedia-kennedy-go": {
+      "title": "Kennedy GO station (Wikipedia: Kennedy station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Kennedy_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "1 side platform(s)",
+        "0 island platform(s)",
+        "1 track(s) modelled"
+      ]
+    },
+    "wikipedia-acton-go": {
+      "title": "Acton GO station (Wikipedia: Acton GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Acton_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "no platform/track counts stated; layout counts are assumptions"
+      ]
+    },
+    "wikipedia-courtice-go": {
+      "title": "Courtice GO (planned) station (Wikipedia: Courtice GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Courtice_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "no platform/track counts stated; layout counts are assumptions"
+      ]
+    },
+    "wikipedia-bowmanville-go": {
+      "title": "Bowmanville GO (planned) station (Wikipedia: Bowmanville GO station)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Bowmanville_GO_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw); infobox and article text",
+      "key_facts": [
+        "0 side platform(s)",
+        "1 island platform(s)",
+        "2 track(s) modelled"
+      ]
+    },
+    "wikipedia-go-rail-services": {
+      "title": "GO Transit rail services (Wikipedia), section 'Train layovers'",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/GO_Transit_rail_services",
+      "type": "encyclopedia",
+      "accessed": "2026-12-07",
+      "retrieval": "raw wikitext (index.php action=raw)",
+      "key_facts": [
+        "Table of 14 layover facilities with address and number of trains stored (undated, partly marked 'as of September 2023')",
+        "Stouffville Yard (Old Elm GO) consists of 6 tracks and stores 6 trains",
+        "Planned: a storage facility on the Richmond Hill line south of Oriole GO near York Mills Road; a layover for five trains parallel to Lakeshore East just east of Midland Avenue"
+      ]
+    },
+    "founder-verification-2026-12-07": {
+      "title": "Founder verification of the provisional platform values (254 mm; UP Express 1,220/1,791 and 1,220/1,730 mm; mini-platform 533/1,988 mm)",
+      "publisher": "Founder, RailwayAssets",
+      "year": 2026,
+      "url": "",
+      "type": "founder_statement",
+      "accessed": "2026-12-07",
+      "retrieval": "stated in session; the underlying Metrolinx documents were not supplied to this repository",
+      "key_facts": [
+        "Values confirmed as stated in the 2026-12-07 baselines",
+        "Document names/revisions not recorded; add them when available"
+      ]
+    },
+    "founder-directive-2026-12-07": {
+      "title": "RailwayAssets Founder Approval and Coordinated Development Directive (platform baselines table)",
+      "publisher": "Founder, RailwayAssets",
+      "year": 2026,
+      "url": "",
+      "type": "founder_statement",
+      "accessed": "2026-12-07",
+      "retrieval": "session message",
+      "key_facts": [
+        "Baselines: 127/1632 mm mixed use; 254/1632; UP Express 1220/1791 and 1220/1730; mini-platform 533/1988; side platform 4.9 m; island at least 7.8 m; length 315 m"
+      ]
+    },
+    "founder-venture-low-platform-steps": {
+      "title": "Founder statement: Venture sets deploy automatic steps at low-level platforms; staff stand outside",
+      "publisher": "RailwayAssets founder (provisional input)",
+      "year": 2026,
+      "type": "founder_estimate",
+      "accessed": "2026-12-08",
+      "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:49168602-e72b-4c82-866f-6038a4f05411/VIA-Rail-Venture-Trainsets-Data-Sheet_original.pdf",
+      "retrieval": "none",
+      "key_facts": [
+        "Founder: at low-level VIA platforms, once the Venture door opens an automatic staircase deploys from the car",
+        "Founder: station staff (aids) stand outside the door; they do not bring a portable step or lift",
+        "Founder: usually one aid per car"
+      ],
+      "notes": "The linked data sheet is the vehicle reference; it was not checked for the step mechanism. Step geometry, deploy time and lift provision for wheelchairs are not stated (BLOCKED)."
+    },
+    "wikipedia-kingston-subdivision": {
+      "title": "Kingston Subdivision / CN Kingston Subdivision (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Kingston_Subdivision",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch summary + search snippets",
+      "key_facts": [
+        "Entire subdivision double track; triple track between Union Station and Pickering Junction",
+        "Interlocking crossovers permit up to 45 mph",
+        "Ottawa trains turn north onto the Brockville Subdivision east of Brockville station",
+        "Metrolinx bought Union - Pickering section in March 2011",
+        "Signalling: centralized traffic control (infobox)"
+      ],
+      "notes": "Pages state no mileposts or passenger speed limits."
+    },
+    "tsb-r05t0030": {
+      "title": "Railway Investigation Report R05T0030 (Brockville, Kingston Subdivision mile 124.88)",
+      "publisher": "Transportation Safety Board of Canada",
+      "year": 2005,
+      "url": "https://bst.gc.ca/eng/rapports-reports/rail/2005/r05t0030/r05t0030.html",
+      "type": "government_report",
+      "accessed": "2026-12-09",
+      "retrieval": "search snippet",
+      "key_facts": [
+        "CN Kingston Subdivision extends from Montreal (Mile 0.0) to Toronto (Mile 333.8)",
+        "Bartholomew Street crossing, Brockville: Mile 124.88"
+      ]
+    },
+    "via-timetable-2007-ottawa-toronto": {
+      "title": "VIA Rail Corridor timetable May 2007 (Ottawa - Kingston - Toronto), archived",
+      "publisher": "VIA Rail Canada (archived by Library and Archives Canada)",
+      "year": 2007,
+      "url": "https://bac-lac.wayback.archive-it.org/web/20071116141751/http://www.viarail.ca/pdf/2007/timetable/VIA200705_Corridor_SouthQuebec-SouthOntario2.pdf",
+      "type": "operator_timetable",
+      "accessed": "2026-12-09",
+      "retrieval": "search snippet of the archived PDF",
+      "key_facts": [
+        "km from Ottawa: Fallowfield 16, Smiths Falls 66, Brockville 111, Gananoque 156, Kingston 191, Napanee 228, Belleville 264, Trenton Jct 283, Cobourg 333, Port Hope 344, Oshawa 394, Guildwood 425, Toronto 446"
+      ]
+    },
+    "via-timetable-2007-toronto-sarnia": {
+      "title": "VIA Rail timetable May 2007 (Toronto - London - Sarnia), archived",
+      "publisher": "VIA Rail Canada (archived by Library and Archives Canada)",
+      "year": 2007,
+      "url": "https://bac-lac.wayback.archive-it.org/web/20071116141751/http://www.viarail.ca/pdf/2007/timetable/VIA200705_Toronto-London-Sarnia.pdf",
+      "type": "operator_timetable",
+      "accessed": "2026-12-09",
+      "retrieval": "search snippet of the archived PDF",
+      "key_facts": [
+        "km from Toronto: Brampton 34, Georgetown 47, Guelph 79, Kitchener 101, Stratford 143, St. Marys 161, London 195, Strathroy 227, Wyoming 267, Sarnia 290",
+        "Train 85: Toronto 1050, Brampton 1131, Georgetown 1143, Guelph 1209, Kitchener 1234, Stratford 1306, St. Marys 1326, London 1404, Strathroy 1424, Sarnia 1500"
+      ]
+    },
+    "via-express-bulletin-2026": {
+      "title": "Express trains - passenger travel advisory bulletin",
+      "publisher": "VIA Rail Canada",
+      "year": 2026,
+      "url": "https://service-pages.viarail.ca/express-trains--passenger-travel-advisory-bulletin-en",
+      "type": "operator_timetable",
+      "accessed": "2026-12-09",
+      "retrieval": "search snippet",
+      "key_facts": [
+        "Train 52: Toronto 8:32; Guildwood 8:50/8:52; Oshawa 9:09/9:13; Cobourg 9:44/9:47; Belleville 10:20/10:23; Kingston 11:00/11:05; Brockville 11:57/12:00; Smiths Falls 12:35/12:37; Fallowfield 13:11/13:15; Ottawa 13:32"
+      ]
+    },
+    "niagararails-guelph-subdivision": {
+      "title": "CN Guelph Subdivision - trackside guide (timetable listing)",
+      "publisher": "niagararails.com (enthusiast site)",
+      "year": 2020,
+      "url": "https://niagararails.com/guelph.phtml",
+      "type": "enthusiast_listing",
+      "accessed": "2026-12-09",
+      "retrieval": "search snippet",
+      "key_facts": [
+        "Mileposts: Silver 30.0 (jct CN Halton Sub), Acton 35.6, Rockcut 41.7, Guelph 48.8, Guelph Jct 49.8, Mosborough 53.9, Breslau 58.4, Kitchener 62.7, Petersburg 69.2, Shakespeare 82.1, Stratford 88.5, Cowie 88.6, St. Marys 99.7, Portland 100.1, Kellys 106.0, Thorndale 110.9, CP Galt crossing 118.2, London Jct"
+      ],
+      "notes": "Independent class: not an operator document."
+    },
+    "cta-decision-74-r-2016": {
+      "title": "Decision No. 74-R-2016 (VIA certificate of fitness, appendix of locations)",
+      "publisher": "Canadian Transportation Agency",
+      "year": 2016,
+      "url": "https://otc-cta.gc.ca/eng/ruling/74-r-2016",
+      "type": "government_decision",
+      "accessed": "2026-12-09",
+      "retrieval": "search snippet",
+      "key_facts": [
+        "London: Dundas Subdivision mile 78.20; Strathroy Subdivision mile 0.00",
+        "Komoka: Strathroy Subdivision mile 9.80"
+      ]
+    },
+    "toronto-ttr-appendix-b-2017": {
+      "title": "Toronto rail database and key map (Appendix B, city-wide land use study)",
+      "publisher": "City of Toronto",
+      "year": 2017,
+      "url": "https://www.toronto.ca/wp-content/uploads/2017/10/8682-3-TTR_CityWideLandUse_APPENDIX-B-DATABASE-AND-KEY-MAP_2017-08-30.pdf",
+      "type": "government_report",
+      "accessed": "2026-12-09",
+      "retrieval": "search snippet",
+      "key_facts": [
+        "USRC mile 0.55-1.9: principal, Metrolinx, 9 tracks, 60/15 mph; west end includes track from Weston, Galt and Oakville",
+        "Kingston Sub segments from mile 316 classed principal"
+      ]
+    },
+    "osm-kingston-sub-way-23398045": {
+      "title": "OpenStreetMap way 23398045 (CN Kingston Subdivision)",
+      "publisher": "OpenStreetMap contributors (ODbL)",
+      "year": 2026,
+      "url": "https://www.openstreetmap.org/way/23398045",
+      "type": "map_data",
+      "accessed": "2026-12-09",
+      "retrieval": "search snippet",
+      "key_facts": [
+        "maxspeed tag 95 mph on this way"
+      ],
+      "notes": "Independent; one way only; not used as a limit."
+    },
+    "urbantoronto-forum-kellys-meets-2025": {
+      "title": "UrbanToronto forum post (Dec 2025) on meets between Kitchener and London",
+      "publisher": "UrbanToronto forum",
+      "year": 2025,
+      "url": "https://urbantoronto.ca/forum/goto/post?id=1757140",
+      "type": "forum",
+      "accessed": "2026-12-09",
+      "retrieval": "search snippet",
+      "key_facts": [
+        "The only places for meets now between Kitchener and London are Stratford or Kellys (west of St. Marys)"
+      ],
+      "notes": "Forum class, low reliability."
+    },
+    "urbantoronto-forum-brockville-smiths-falls-15mph": {
+      "title": "UrbanToronto forum post (Dec 2025) on Kingston - Fallowfield timings",
+      "publisher": "UrbanToronto forum",
+      "year": 2025,
+      "url": "https://urbantoronto.ca/forum/goto/post?id=1990077",
+      "type": "forum",
+      "accessed": "2026-12-09",
+      "retrieval": "search snippet",
+      "key_facts": [
+        "15 mph speed restrictions through Brockville and Smiths Falls"
+      ],
+      "notes": "Forum class, low reliability."
+    },
+    "beachburg-blog-via-84-2025": {
+      "title": "Via Train 84: The forgotten stepchild of the corridor (blog, Dec 2025)",
+      "publisher": "beachburg.blogspot.com",
+      "year": 2025,
+      "url": "https://beachburg.blogspot.com/2025/12",
+      "type": "blog",
+      "accessed": "2026-12-09",
+      "retrieval": "search snippet",
+      "key_facts": [
+        "Train 84 calls (some on demand) at Wyoming, Strathroy, London, St. Marys, Stratford, Kitchener, Guelph, Bramalea, Brampton and Malton",
+        "Runs on CN's Strathroy Sub, through London, then the Guelph Sub"
+      ],
+      "notes": "Forum/blog class."
+    },
+    "wikipedia-gananoque-station": {
+      "title": "Gananoque station (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Gananoque_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "44.36889 N, 76.15361 W",
+        "1 side and 1 island platform; 2 tracks"
+      ]
+    },
+    "wikipedia-kingston-station-ontario": {
+      "title": "Kingston station (Ontario) (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Kingston_station_(Ontario)",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "44.25722 N, 76.53694 W",
+        "2 side platforms; 2 tracks"
+      ]
+    },
+    "wikipedia-napanee-station": {
+      "title": "Napanee station (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Napanee_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "44 15 13.3 N, 76 57 15.5 W",
+        "1 side platform; 2 tracks"
+      ]
+    },
+    "wikipedia-belleville-station-ontario": {
+      "title": "Belleville station (Ontario) (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Belleville_station_(Ontario)",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "44.17944 N, 77.37472 W",
+        "1 side and 1 island platform; 3 tracks"
+      ]
+    },
+    "wikipedia-trenton-junction-station": {
+      "title": "Trenton Junction station (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Trenton_Junction_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "44.11556 N, 77.59861 W",
+        "1 side platform; 2 tracks"
+      ]
+    },
+    "wikipedia-cobourg-station": {
+      "title": "Cobourg station (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Cobourg_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "43.96806 N, 78.17083 W",
+        "1 side and 1 island platform; 4 tracks"
+      ]
+    },
+    "wikipedia-port-hope-station": {
+      "title": "Port Hope station (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Port_Hope_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "43.94361 N, 78.29889 W",
+        "1 side platform; 2 tracks"
+      ]
+    },
+    "wikipedia-stratford-station-ontario": {
+      "title": "Stratford station (Ontario) (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Stratford_station_(Ontario)",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "43.36444 N, 80.97583 W",
+        "1 side platform; 2 tracks"
+      ]
+    },
+    "wikipedia-st-marys-junction-station": {
+      "title": "St. Marys Junction station (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/St._Marys_Junction_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "43.27175 N, 81.131222 W",
+        "no platform listed; 1 track"
+      ]
+    },
+    "wikipedia-london-station-ontario": {
+      "title": "London station (Ontario) (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/London_station_(Ontario)",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "42.9819 N, 81.2464 W",
+        "1 side and 1 island platform; 5 tracks"
+      ]
+    },
+    "wikipedia-strathroy-station": {
+      "title": "Strathroy station (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Strathroy_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "42.9548 N, 81.6230 W",
+        "1 side platform; 1 track (formerly 2)"
+      ]
+    },
+    "wikipedia-wyoming-station-ontario": {
+      "title": "Wyoming station (Ontario) (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Wyoming_station_(Ontario)",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "42.9481 N, 82.1205 W",
+        "1 side platform; 1 track"
+      ]
+    },
+    "wikipedia-sarnia-station": {
+      "title": "Sarnia station (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Sarnia_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "42.9572 N, 82.3889 W",
+        "1 side platform; 4 tracks"
+      ]
     }
   }
 }

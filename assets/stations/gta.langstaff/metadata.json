@@ -1,0 +1,230 @@
+{
+  "schema_version": "0.1.0",
+  "asset_id": "gta.langstaff",
+  "name": "Langstaff GO station - GENERIC LAYOUT FROM PLATFORM/TRACK COUNTS",
+  "category": "station",
+  "prototype_manufacturer": "n/a (infrastructure)",
+  "operator": "GO Transit",
+  "model_version": "0.1.0",
+  "status": "AWAITING VISUAL REVIEW",
+  "status_note": "Generated from the kit using platform/track counts and stated features only; not founder approved.",
+  "dimensions": {
+    "length": 475.0,
+    "width": 71.032,
+    "height": 7.127
+  },
+  "track_gauge": 1.435,
+  "coordinate_system": {
+    "units": "m",
+    "forward": "+X (Blender, along the tracks); glTF +X",
+    "up": "+Z (Blender); glTF +Y",
+    "origin": "x = 0 at the middle of the platforms; y = 0 at the northernmost element's north edge/centre; top of rail z = 0",
+    "reference": "docs/COORDINATES.md; docs/STATIONS.md"
+  },
+  "lods": [
+    {
+      "level": 0,
+      "triangles": 5622,
+      "objects": 3,
+      "per_object_triangles": {
+        "station_furniture": 4976,
+        "station_ground": 12,
+        "station_platforms": 634
+      },
+      "materials": [
+        "stn_glass",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_paint_white",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tactile_yellow"
+      ],
+      "bbox_min": [
+        -237.5,
+        -41.032,
+        -0.77
+      ],
+      "bbox_max": [
+        237.5,
+        30.0,
+        7.127
+      ],
+      "file": "exports/glb/stations/gta.langstaff.lod0.glb",
+      "bytes": 267296,
+      "content_digest": "18b118230d3154195ad3a0c3030e9cca2e319f1f14a62c2ac00f700f79192216"
+    },
+    {
+      "level": 1,
+      "triangles": 4656,
+      "objects": 3,
+      "per_object_triangles": {
+        "station_furniture": 4320,
+        "station_ground": 12,
+        "station_platforms": 324
+      },
+      "materials": [
+        "stn_glass",
+        "stn_ground_grass",
+        "stn_lamp_white_off",
+        "stn_paint_white",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tactile_yellow"
+      ],
+      "bbox_min": [
+        -237.5,
+        -41.032,
+        -0.77
+      ],
+      "bbox_max": [
+        237.5,
+        30.0,
+        7.127
+      ],
+      "file": "exports/glb/stations/gta.langstaff.lod1.glb",
+      "bytes": 230392,
+      "content_digest": "aca9e89ce31139e14d8f790ea59792c83036dfc510a366bf490424fed7873dd6"
+    },
+    {
+      "level": 2,
+      "triangles": 1680,
+      "objects": 3,
+      "per_object_triangles": {
+        "station_furniture": 1584,
+        "station_ground": 12,
+        "station_platforms": 84
+      },
+      "materials": [
+        "stn_glass",
+        "stn_ground_grass",
+        "stn_paint_white",
+        "stn_platform_concrete",
+        "stn_pole_black",
+        "stn_roof_metal",
+        "stn_steel_dark",
+        "stn_tactile_yellow"
+      ],
+      "bbox_min": [
+        -237.5,
+        -41.032,
+        -0.77
+      ],
+      "bbox_max": [
+        237.5,
+        30.0,
+        2.977
+      ],
+      "file": "exports/glb/stations/gta.langstaff.lod2.glb",
+      "bytes": 79796,
+      "content_digest": "6766e7b12b96d9720371ef4e6fe471486b26754eb263dc57de3587c9d0fe63ce"
+    }
+  ],
+  "materials": [
+    "stn_glass",
+    "stn_ground_grass",
+    "stn_lamp_white_off",
+    "stn_paint_white",
+    "stn_platform_concrete",
+    "stn_pole_black",
+    "stn_roof_metal",
+    "stn_steel_dark",
+    "stn_tactile_yellow"
+  ],
+  "liveries": [
+    "generic-unbranded"
+  ],
+  "signage_option": "neutral",
+  "components": [
+    {
+      "id": "station_platforms",
+      "kind": "platforms"
+    },
+    {
+      "id": "station_furniture",
+      "kind": "shelters_canopies_poles_fences"
+    },
+    {
+      "id": "station_access",
+      "kind": "entrances_elevators"
+    },
+    {
+      "id": "station_tunnels",
+      "kind": "tunnels_lod0_1"
+    },
+    {
+      "id": "station_ground",
+      "kind": "ground"
+    }
+  ],
+  "sockets": [
+    {
+      "id": "origin",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "note": "see coordinate_system"
+    }
+  ],
+  "physical_spec": "specifications/stations/gta.langstaff.json",
+  "generator": "generators/infrastructure/station_generic.py (kit: station_kit.py)",
+  "build_script": "scripts/build_station_generic.py",
+  "dimension_checks": [
+    {
+      "name": "platform_height_atr[P0]",
+      "spec": 0.127,
+      "model": 0.127,
+      "tolerance": 0.001,
+      "passed": true,
+      "source": "metrolinx-level-boarding-part1-rev01"
+    },
+    {
+      "name": "side_platform_count",
+      "spec": 1,
+      "model": 1,
+      "tolerance": 0,
+      "passed": true,
+      "source": "wikipedia-langstaff-go"
+    },
+    {
+      "name": "track_count",
+      "spec": 2,
+      "model": 2,
+      "tolerance": 0,
+      "passed": true,
+      "source": "wikipedia-langstaff-go"
+    }
+  ],
+  "sources": [
+    "metrolinx-level-boarding-part1-rev01",
+    "metrolinx-gts-3004-sheet2",
+    "metrolinx-ds04-v2-2025",
+    "wikipedia-langstaff-go"
+  ],
+  "licence": "CC-BY-NC-SA-4.0",
+  "copyright": "(c) 2026 Tophacks",
+  "attribution": "RailwayAssets by Tophacks - https://github.com/Tophacks/railwayassets (CC BY-NC-SA 4.0)",
+  "commercial_use": "Not permitted without a separate written licence from Tophacks (COMMERCIAL-LICENSING.md).",
+  "branding": "No trademarks, wordmarks or logos reproduced; blank signage only.",
+  "validation": {
+    "visual": "AWAITING VISUAL REVIEW",
+    "geometric": "GENERATED",
+    "physical": "NOT STARTED"
+  },
+  "known_limitations": [
+    "Only platform and track COUNTS and a few features come from sources; the plan order, spacings, lengths and widths are assumptions (specs say which).",
+    "Platform height 127 mm and edge offset 1,632 mm are Metrolinx standard values, not verified as built here.",
+    "Station buildings, stairs, bridges, parking, signals and wires are not modelled unless the spec lists them.",
+    "No photograph or map of this station was used; do not treat the geometry as a depiction.",
+    "Straight track only. Signs are blank; no operator logos or lettering.",
+    "Not modelled: station building and overpass; track curvature; signals, overhead wire, parking and buses"
+  ],
+  "generated_utc": "2026-12-07T14:10:21+00:00",
+  "blender": "5.3.0"
+}

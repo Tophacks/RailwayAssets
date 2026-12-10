@@ -29,6 +29,11 @@
     </div>
     <div class="strip"><p class="strip-title">Line now <span>passing places drawn with their tracks · chips show train and km/h</span></p>
       <canvas id="schematic" aria-label="Track diagram with train positions"></canvas></div>
+    <div class="strip"><p class="strip-title">Ottawa signal box <span>tracks coloured by the train on them · lit crossovers are set across · generic, assumed signal plan</span></p>
+      <canvas id="box" aria-label="Ottawa station signal box: tracks, crossovers, signal aspects and occupancy"></canvas></div>
+    <div class="strip"><p class="strip-title">Ottawa staff <span>tasks generated from the run · one row per person · assumed roles and durations (real VIA staffing is blocked)</span></p>
+      <canvas id="staff" aria-label="Ottawa station staff tasks over time, one row per person"></canvas>
+      <details id="equip"><summary>Ottawa equipment inventory</summary><div id="equip-body"></div></details></div>
     <div class="strip"><p class="strip-title">Train graph <span>distance against time for the whole run · ○ VIA scheduled arrival · click or drag to jump</span></p>
       <canvas id="graph" aria-label="Time-distance graph of all trains; click to jump in time"></canvas></div>
   </div>
@@ -39,7 +44,7 @@
       <select id="speed"><option>1</option><option>5</option><option selected>30</option><option>120</option><option>600</option></select>×</div>
     <div class="row"><input id="time" type="range" min="0" max="1" step="1" value="0" aria-label="Time"><span id="clock">0:00</span></div>
     <div class="row"><label for="camera">Camera</label>
-      <select id="camera"><option value="free">Free (orbit)</option><option value="follow" selected>Follow train</option><option value="trackside">Trackside (station)</option><option value="overhead">Overhead (station)</option></select></div>
+      <select id="camera"><option value="free">Free (orbit)</option><option value="follow" selected>Follow train</option><option value="trackside">Trackside (station)</option><option value="overhead">Overhead (station)</option><option value="throat">Ottawa throat (signals)</option></select></div>
     <div class="row"><label for="train">Train</label><select id="train"></select></div>
     <div class="row"><label for="station">Station</label><select id="station"></select></div>
     <div class="row"><label for="evfilter">Events</label>

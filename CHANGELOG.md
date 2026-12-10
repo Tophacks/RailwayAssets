@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.2.0-dev — corridor expansion: connected network Ottawa - Toronto Union - Sarnia
+### Added
+- `railnet/`: connected network built on the unchanged Ottawa - Brockville corridor, joined at Brockville (NRWN link), the CN Kingston Sub to
+  Toronto Union (shared station) and the Weston/Halton/Guelph/Strathroy subs to Sarnia. Sourced chainage (VIA timetables, subdivision mileposts),
+  schematic straight geometry (curvature and gradients BLOCKED), ASSUMED interlockings and HYPOTHETICAL sidings, bidirectional signalling
+  (817 signals, 501 routes), movement-authority API, generic driver reusing the corridor engine's parameters.
+- `railnet/data/export/network.json` (`railwayassets.rail-network/1.0.0`); interface 1.1.0 (docs/INTERFACE.md section 9); docs/RAILNET.md.
+- Fitted section caps for the new lines (ESTIMATED, not limits); cross-corridor regression runs; NRWN presets for the new lines (not run: blocked).
+- 25 sources added to references/sources.json (8 existing station entries gained the coordinates and counts used).
+
+## 0.2.0-dev — integration baseline (`claude/integration-v0.2`, awaiting founder review)
+### Integrated
+- Merged `claude/go-rolling-stock`, `claude/stations-gta`, `claude/corridor-ottawa`; verified `physics-advanced`, `stations-ottawa` and
+  `turnouts-signalling` already contained. Conflict resolutions: docs/INTEGRATION_REPORT.md.
+### Fixed
+- Yard planner: mixed-length occupancy in metres (D-Y1); reservations released when a plan fails (D-Y2).
+- `build_go_bilevel.py --kind cab_car --doors-only` built a coach (merge defect).
+- Tests that skipped or failed without Blender or across numpy builds (yards, corridor simulation, train control, doors).
+### Added
+- `scripts/build_manifest.py`: manifest (130 assets, 5 consists) and ASSET_REGISTRY.md generated, with separate classification axes.
+- `docs/INTERFACE.md` 1.0.0, `docs/DOWNSTREAM_GUIDE.md`, `docs/ENVIRONMENT.md`, `requirements-ci.txt`, `.github/workflows/ci.yml`.
+- `station.best_fit` placement on curved track; positioning `doors_status`; positioning for GO push-pull consists.
+- Passenger walking networks for 46 more GTA stations.
+### Changed
+- Corridor runs, Ottawa reports and the site bundle regenerated with the merged engine (IR-C1).
+
 ## 0.1.0-dev — engineering foundation (unreleased)
 ### Changed — corridor train control (2026-12-09)
 - Block and passing-place signals now show a generic four-aspect cascade and trains obey them (lineside mode, new default; `cab` mode keeps the earlier behaviour).
@@ -87,6 +113,9 @@
   instead of swinging it with the body. Low-platform values on curves drop to the wheel/bogie reach (coach R150
   inside below 0.30 m: 1.091 → 0.817 m). Clearance study and Brampton gap report regenerated.
 ### Added — GO Transit BiLevel coach (AWAITING VISUAL REVIEW)
+### Added — GO Transit BiLevel cab car (AWAITING VISUAL REVIEW) and standard GO consists
+- Cab-car spec, generator cab end, GLB LOD0–2, renders and photo comparison; `go-transit.mp40-10-bilevel` and `-12-bilevel` consists (estimated, smoke-tested only). BiLevel coach founder approved 2026-12-07.
+### Added — GO Transit BiLevel coach (FOUNDER APPROVED)
 - Spec (Wikipedia values, estimated truck centres), generator, GLB LOD0–2, renders, photo comparison; MP40PH-3C founder approved 2026-12-07.
 ### Added — GO Transit MP40PH-3C (FOUNDER APPROVED)
 - Sourced spec (secondary sources only), procedural model with GLB LOD0–2, metadata, review renders, photo comparisons, tests; docs/GO_TRANSIT.md.
@@ -197,3 +226,13 @@
 - Smiths Falls Sub passing sidings (founder) checked against NRWN mileposts and road crossings: L1 is Dwyer Hill; L2 (Richmond) kept as unconfirmed; Fallowfield and Smiths Falls East noted.
 - `scripts/natural_meets.py`: where opposing timetable trains would cross if neither waited (each train simulated alone; estimated).
 - Corridor demo view: illustrative sky and fields, train labels, status overlay, travel-direction follow camera, track diagram with passing places drawn as loops, time-distance train graph with VIA scheduled arrivals, coloured event list; site bundle refreshed.
+- Stations: 42 further spec-driven GTA stations (Lakeshore, Barrie, Richmond Hill, Stouffville, Milton) - GLB LOD0-2, metadata, renders, tests.
+- Yards: `yard_layout.py` (turnout geometry, capacity, routes, greedy service plan), `yard_spec.py`, `yard_kit.py`, `yard_builder.py`, `scripts/build_yard.py`, `render_yard.py`, `yard_service_report.py`;
+  8 yard specs (Willowbrook, Whitby, VIA Toronto Maintenance Centre, Bathurst North, Don, Barrie, Georgetown, Heritage Road) with sourced facilities and assumed layouts; `docs/YARDS.md`; sources registered.
+- Brampton: founder visual approval recorded (2026-12-07, `assets/stations/gta.brampton/approval.json`, bound to the export digests); metadata status FOUNDER APPROVED.
+- Stations: Kennedy (Stouffville-line platform), Acton and Courtice (counts assumed), Bowmanville (planned) added. Yards: 11 more layovers from the Wikipedia layover table (trains stored, addresses) incl. UP Express storage and two planned facilities; existing layovers resized to the sourced train counts (19 yards).
+- Baselines: 254 mm, UP Express and mini-platform values upgraded to evidence class 2 on the founder's verification (2026-12-07); evidence registry regenerated. DS-04 island rule still awaiting a decision.
+- Ottawa station signalling (generic, ASSUMED): home signal and eight departure signals, a 16-route table (all 120 route pairs conflict through the single approach track), and a signal-box recorder stored in every run (`ottawa`). Demo: "Ottawa signal box" strip, signals with aspects in 3D, and an "Ottawa throat" camera.
+- Ottawa station equipment inventory (layout / model / sourced / ASSUMED rule basis per item) with switch moves per run, and Ottawa staff tasks, roster and demand generated from each run (ASSUMED roles and durations). Demo: staff strip, equipment panel, point machines in 3D.
+- Ottawa boarding (founder): the Venture deploys its own automatic steps at low-level platforms and staff stand outside the door. Portable boarding aids removed from the equipment inventory; the platform-aid staff role is now "stands outside the doors" (source `founder-venture-low-platform-steps`).
+- Ottawa platform aids: usually one per car (founder), so a standard Venture set at a low-level platform needs 5 aids at once; staff blocks in all runs and the staff report recomputed.

@@ -6,8 +6,8 @@
   "prototype_manufacturer": "Hawker Siddeley / UTDC / Bombardier (Alstom)",
   "operator": "GO Transit (Metrolinx)",
   "model_version": "0.1.0",
-  "status": "AWAITING VISUAL REVIEW",
-  "status_note": "Generated and rendered; not founder approved. Geometry is photo-derived around secondary-source dimensions, not manufacturer CAD.",
+  "status": "FOUNDER APPROVED",
+  "status_note": "Founder approved 2026-12-07 (approval.json).",
   "dimensions": {
     "length": 25.908,
     "width": 3.0856,
@@ -518,7 +518,7 @@
   "commercial_use": "Not permitted without a separate written licence from Tophacks (COMMERCIAL-LICENSING.md).",
   "branding": "No trademarks, wordmarks or logos reproduced; operator colours only (livery file).",
   "validation": {
-    "visual": "AWAITING VISUAL REVIEW",
+    "visual": "FOUNDER APPROVED",
     "geometric": "GENERATED",
     "physical": "NOT STARTED"
   },
@@ -531,7 +531,7 @@
     "Livery colours are visual estimates, not paint codes; roundel logo, wordmark and car numbers are omitted.",
     "Mass sources disagree (GO-2: 49,450 kg vs about 61,000 kg)."
   ],
-  "generated_utc": "2026-12-07T04:37:58+00:00",
+  "generated_utc": "2026-12-07T14:29:28+00:00",
   "blender": "5.3.0",
   "doors": {
     "contract_version": "1.1.0",

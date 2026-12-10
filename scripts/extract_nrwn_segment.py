@@ -22,6 +22,25 @@ PRESETS = {
         "near_deg": (0.02, 0.013),
         "stations": ("Smiths Falls", "Brockville"),
     },
+    # Prepared for railnet (2026-12-09), NOT yet run: the NRWN download is not reachable from the session that wrote them.
+    # Subdivision names follow the sources in railnet/data/lines.json; check OPERATOENA / SUBDI1NAME values in the shapefile.
+    "brockville-toronto": {
+        "bbox": (-79.45, 43.60, -75.55, 44.65),
+        "subdivisions": [("Canadian National", "Kingston"), ("Metrolinx", "Kingston")],
+        "near": {"Brockville": (-75.69278, 44.59204), "Toronto": (-79.38028, 43.64444)},
+        "near_deg": (0.02, 0.013),
+        "stations": ("Brockville", "Gananoque", "Kingston", "Napanee", "Belleville", "Trenton Junction", "Cobourg", "Port Hope",
+                     "Oshawa", "Guildwood", "Toronto"),
+    },
+    "toronto-sarnia": {
+        "bbox": (-82.45, 42.90, -79.35, 43.75),
+        "subdivisions": [("Metrolinx", "Weston"), ("Canadian National", "Halton"), ("Metrolinx", "Halton"), ("Metrolinx", "Guelph"),
+                         ("Canadian National", "Guelph"), ("Goderich-Exeter Railway", "Guelph"), ("Canadian National", "Strathroy")],
+        "near": {"Toronto": (-79.38028, 43.64444), "London": (-81.2464, 42.9819), "Sarnia": (-82.3889, 42.9572)},
+        "near_deg": (0.02, 0.013),
+        "stations": ("Toronto", "Brampton", "Georgetown", "Guelph", "Kitchener", "Stratford", "St. Marys", "London", "Strathroy",
+                     "Wyoming", "Sarnia"),
+    },
 }
 
 

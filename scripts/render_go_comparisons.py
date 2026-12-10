@@ -26,6 +26,7 @@ SETS = {
     "mp40": ([("009", "go-mp40ph-3c/cmp_a"), ("006", "go-mp40ph-3c/cmp_b"), ("010", "go-mp40ph-3c/cmp_c")],
              "renders/go-comparisons"),
     "bilevel": ([("bl1", "go-bilevel-coach/cmp_a")], "renders/go-comparisons"),
+    "bilevel_cab": ([("bl3", "go-bilevel-cab-car/cmp_a")], "renders/go-comparisons"),
 }
 
 
@@ -81,6 +82,8 @@ def main():
             print("skip (render missing):", shot)
             continue
         img = Image.open(src).convert("RGB")
+        if a.set == "bilevel_cab":                      # distant photograph: crop to the cab car
+            img = img.crop((560, 540, 1400, 840))
         ren = Image.open(REPO / "renders" / f"{shot}.png").convert("RGB")
         w = 1000
         img = img.resize((w, int(w * img.height / img.width)))

@@ -10,7 +10,14 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(REPO), str(REPO / "src")]
-bpy = pytest.importorskip("bpy")
+# Only tests that build station geometry need Blender. A module-level importorskip used to skip the whole file
+# (integration 2026-12-09), so the corridor simulation never ran in plain Python or CI.
+try:
+    import bpy  # noqa: F401
+    HAVE_BPY = True
+except ImportError:
+    HAVE_BPY = False
+needs_bpy = pytest.mark.skipif(not HAVE_BPY, reason="needs Blender (bpy): station geometry")
 from corridor import engine, export, network, scenarios  # noqa: E402
 
 
@@ -64,6 +71,7 @@ def test_smiths_falls_is_a_through_station_with_a_passing_track(cor):
     assert sf.platforms[0].u0 < sf.length / 2 < sf.platforms[0].u1                 # platform centred on the NRWN station point
 
 
+@needs_bpy
 def test_ottawa_uses_500m_provisional_platforms(cor):
     g = export.geometry(cor)
     assert "rev2" in g["cps"]["OTT"]["station"]["asset"]
@@ -84,6 +92,7 @@ def test_train_stops_at_ottawa(short_run):
     assert arr and arr[0]["t"] > 300
 
 
+@needs_bpy
 def test_export_schema_and_poses(short_run, cor):
     e, r = short_run
     g = export.geometry(cor)

@@ -338,6 +338,57 @@ def station_fit(cp_id: str, pl: dict, tracks: dict, step: float = 25.0) -> dict:
                       "track by 'misfit' metres. Not a property of the real station."))
 
 
+def _misfit_profile(cp_id: str, pl: dict, tracks: dict, du: float, dv: float, dyaw: float, xs: list[float]) -> list[float]:
+    """Lateral misfit (m) of every model track at model x positions for the placement shifted by (du, dv) in the cp
+    frame and rotated by dyaw about the model origin. Same sign convention as station_fit."""
+    out = []
+    q = dict(pl, u=pl["u"] + du, v=pl["v"] + dv, cp_heading=pl["cp_heading"] + dyaw)
+    for tr in MODEL_TRACKS[cp_id]:
+        t = tracks[tr]
+        al, lat = t["_al"], t["lateral_offset"]
+        y_m = (pl["v"] - lat) if pl["mirror"] else (lat - pl["v"])
+        for x in xs:
+            wx, wy = model_to_world(q, x, y_m)
+            g = min(range(0, int(al.length) + 1, 5), key=lambda s: (al.at(s).x - wx) ** 2 + (al.at(s).y - wy) ** 2)
+            out.append(lateral_offset(al, (wx, wy), float(g))[0])
+    return out
+
+
+def station_best_fit(cp_id: str, pl: dict, tracks: dict, step: float = 25.0) -> dict:
+    """Additional rigid placement of the same (straight) station GLB that minimises the largest |misfit| over all model
+    tracks (minimax, Nelder-Mead on du, dv, dyaw). The default placement (gltf_matrix) is unchanged for backward
+    compatibility. A rigid placement cannot follow a curve: the residual is reported, not hidden. Integration 2026-12-09."""
+    from scipy.optimize import minimize
+    half = _model_half_length(cp_id)
+    n = math.ceil(2 * half / step - 1e-9)
+    xs = [round(-half + 2 * half * k / n, 6) for k in range(n + 1)]
+    before = max(abs(m) for m in _misfit_profile(cp_id, pl, tracks, 0.0, 0.0, 0.0, xs))
+    f = lambda p: max(abs(m) for m in _misfit_profile(cp_id, pl, tracks, p[0], p[1], p[2] / 1000.0, xs))   # yaw in mrad
+    r = minimize(f, [0.0, 0.0, 0.0], method="Nelder-Mead", options=dict(xatol=1e-4, fatol=1e-5, maxiter=600))
+    du, dv, dyaw = float(r.x[0]), float(r.x[1]), float(r.x[2]) / 1000.0
+    after = f(r.x)
+    if after >= before:                                   # never publish a worse placement
+        du = dv = dyaw = 0.0
+        after = before
+    q = dict(pl, u=pl["u"] + du, v=pl["v"] + dv, cp_heading=pl["cp_heading"] + dyaw)
+    h, c, s = q["cp_heading"], math.cos(q["cp_heading"]), math.sin(q["cp_heading"])
+    ox, oy = q["cp_origin"]
+    tx = ox + q["u"] * c - q["v"] * s
+    tz = -(oy + q["u"] * s + q["v"] * c)
+    m = -1.0 if q["mirror"] else 1.0
+    prof = _misfit_profile(cp_id, pl, tracks, du, dv, dyaw, xs)
+    k = len(xs)
+    return dict(
+        du=round(du, 4), dv=round(dv, 4), dyaw_rad=round(dyaw, 7), model_origin_world=[round(tx, 4), round(-tz, 4)],
+        model_yaw=round(h, 7), gltf_matrix=[c, 0.0, -s, 0.0, 0.0, 1.0, 0.0, 0.0, m * s, 0.0, m * c, 0.0, tx, 0.0, tz, 1.0],
+        max_abs_misfit_before=round(before, 4), max_abs_misfit=round(after, 4), x_model=xs,
+        tracks={f"T{tr}": [round(v, 4) for v in prof[i * k:(i + 1) * k]] for i, tr in enumerate(MODEL_TRACKS[cp_id])},
+        status="GENERATED (visual placement only; platform faces stay track-relative and are unaffected)",
+        note=("Optional placement for viewers that want the straight GLB deck closest to the curved track. A rigid "
+              "placement cannot follow a curve; where the residual stays large (e.g. a curve confined to one platform end) "
+              "a curved station model is needed (OPEN_ISSUES OI-I2)."))
+
+
 def model_to_world(pl: dict, x: float, y: float) -> tuple[float, float]:
     """Blender model point of a placed station -> world (x, y)."""
     u = pl["u"] + x
@@ -359,6 +410,7 @@ def place(cor, cp_id: str, geom: dict) -> dict:
     station = station_placement(cor, cp, gcp)
     if station:
         station["fit"] = station_fit(cp_id, station, tracks)
+        station["best_fit"] = station_best_fit(cp_id, station, tracks)
     routes = routes_for(cor, cp, tracks, faces)
     switches = []
     for n, sw in sorted(cor.net.switches.items()):

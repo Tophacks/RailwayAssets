@@ -180,6 +180,59 @@ async function buildStations() {
     stationGroups.push({ id, cp, outer, lods, x, y });
   }
   note(`stations placed: ${stationGroups.map((g) => g.id).join(", ")}`);
+  buildSignals();
+}
+
+// Ottawa signals (generic, ASSUMED plan): a mast on the right of the track for its direction, lamp colour = recorded aspect
+const ASPECT_COL = ["#e8433a", "#f2f2ff", "#f5c542", "#f5c542", "#4cd964"];      // STOP, RESTRICTING, APPROACH, ADV. APPROACH, CLEAR
+const ASPECT_NAME = ["STOP", "RESTRICTING", "APPROACH", "ADVANCE APPROACH", "CLEAR"];
+const signal3D = [];
+let dotTex = null;
+function roundDot() {                       // soft round sprite texture for signal lamps
+  if (dotTex) return dotTex;
+  const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d");
+  const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "#fff"); gr.addColorStop(0.45, "#fff"); gr.addColorStop(0.6, "rgba(255,255,255,.55)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+  x.fillStyle = gr; x.fillRect(0, 0, 64, 64); dotTex = new THREE.CanvasTexture(c); return dotTex;
+}
+function buildSignals() {
+  const sg = geom.cps.OTT && geom.cps.OTT.signalling; if (!sg || !renderer) return;
+  const mastM = new THREE.MeshStandardMaterial({ color: 0x30343a, metalness: 0.4, roughness: 0.6 });
+  const headM = new THREE.MeshStandardMaterial({ color: 0x15171a, roughness: 0.8 });
+  for (const s of sg.signals) {
+    const g = new THREE.Group(), h = s.heading, side = 2.9;                // right-hand side of the direction of travel
+    g.position.copy(W3(s.xy[0] + Math.sin(h) * side, s.xy[1] - Math.cos(h) * side, 0)); g.rotation.y = h;
+    const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 5.2, 8), mastM); mast.position.y = 2.6; g.add(mast);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.9, 0.5), headM); head.position.set(0, 5.0, 0); g.add(head);
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 8), new THREE.MeshBasicMaterial({ color: ASPECT_COL[0] }));
+    lamp.position.set(-0.16, 5.15, 0); g.add(lamp);
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: roundDot(), color: ASPECT_COL[0], transparent: true, depthWrite: false, sizeAttenuation: false }));
+    glow.scale.set(0.024, 0.024, 1);                                       // constant on-screen size so aspects stay readable from afar
+    glow.position.copy(lamp.position); g.add(glow);
+    scene.add(g); signal3D.push({ id: s.id, lamp, glow });
+  }
+  // point machines: one box beside each switch toe (ASSUMED one per switch; see the equipment inventory)
+  const eq = geom.cps.OTT.equipment; if (!eq) return;
+  const pmM = new THREE.MeshStandardMaterial({ color: 0x5b6168, metalness: 0.3, roughness: 0.6 }), capM = new THREE.MeshStandardMaterial({ color: 0xd9b23a, roughness: 0.7 });
+  for (const m of eq.point_machines) {
+    const h = m.heading, side = 1.9, g = new THREE.Group();
+    g.position.copy(W3(m.xy[0] + Math.sin(h) * side, m.xy[1] - Math.cos(h) * side, 0)); g.rotation.y = h;
+    const box = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.35, 0.5), pmM); box.position.y = 0.2; g.add(box);
+    const cap = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.06, 0.52), capM); cap.position.y = 0.4; g.add(cap);
+    scene.add(g);
+  }
+}
+function ottFrame(t) {
+  const fr = run && run.ottawa && run.ottawa.frames; if (!fr || !fr.length) return null;
+  let lo = 0, hi = fr.length - 1; if (t < fr[0][0]) return fr[0];
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (fr[m][0] <= t) lo = m; else hi = m - 1; }
+  return fr[lo];
+}
+function applySignals() {
+  const f = ottFrame(T), ids = run && run.ottawa ? run.ottawa.signals : [];
+  for (const s of signal3D) {
+    const i = ids.indexOf(s.id), a = f && i >= 0 ? Number(f[2][i]) : 0;
+    s.lamp.material.color.set(ASPECT_COL[a]); s.glow.material.color.set(ASPECT_COL[a]);
+  }
 }
 
 const trainsView = new Map();
@@ -307,6 +360,16 @@ function updateCamera(dt) {
     const cx = st.origin[0] + c * u, cy = st.origin[1] + s * u, H = st.kind === "terminal-ladder" ? 520 : (st.kind === "loop" ? 300 : 160);
     camera.position.copy(W3(cx, cy, H)); camera.up.copy(new THREE.Vector3(Math.cos(st.heading), 0, -Math.sin(st.heading)));
     camera.lookAt(W3(cx, cy, 0));
+  } else if (mode === "throat" && geom.cps.OTT && geom.cps.OTT.signalling) {
+    // oblique view along the Ottawa ladder from beside the approach: home signal in front, departure signals beyond
+    const sg = geom.cps.OTT.signalling.signals, H = sg.find((x) => x.id === "H"), ds = sg.filter((x) => x.kind === "departure");
+    const D1 = ds[0], DN = ds[ds.length - 1];
+    const cx = ds.reduce((a, x) => a + x.xy[0], 0) / ds.length, cy = ds.reduce((a, x) => a + x.xy[1], 0) / ds.length;
+    let mx = 0, my = 0, n = 0;                                           // centre of the crossover diagonals (on the ladder itself)
+    for (const [k, e] of Object.entries(geom.edges)) if (k.startsWith("OTT.XW")) { const q = e.pts, i = 2 * Math.floor(q.length / 4); mx += q[i]; my += q[i + 1]; n++; }
+    mx = (mx / n * 2 + H.xy[0] + cx) / 4; my = (my / n * 2 + H.xy[1] + cy) / 4;   // between the ladder, the home and the departure signals
+    let px = DN.xy[0] - D1.xy[0], py = DN.xy[1] - D1.xy[1]; const pl = Math.hypot(px, py) || 1; px /= pl; py /= pl;   // towards the yard side
+    camera.position.copy(W3(mx + px * 330, my + py * 330, 420)); camera.up.set(0, 1, 0); camera.lookAt(W3(mx, my, 0));
   } else if (mode === "free") controls.update();
 }
 
@@ -422,6 +485,102 @@ function drawGraph() {
 gr.addEventListener("pointerdown", (e) => { if (!graphBox) return; const seek = (ev) => { const rc = gr.getBoundingClientRect(); T = graphBox.T(ev.clientX - rc.left); };
   seek(e); gr.setPointerCapture(e.pointerId); gr.onpointermove = (ev) => ev.buttons && seek(ev); });
 
+// Ottawa signal box: the station's tracks, crossovers, signals and occupancy at the current time (recorded by the run).
+const bx = $("box"), g4 = bx.getContext("2d");
+function drawBox() {
+  const O = geom.cps.OTT, sg = O && O.signalling, rec = run && run.ottawa; if (!sg || !rec) { bx.parentElement.hidden = true; return; }
+  bx.parentElement.hidden = false;
+  const [W, H, r] = fitCanvas(bx, 256); g4.setTransform(r, 0, 0, r, 0, 0); g4.clearRect(0, 0, W, H);
+  const nT = O.lateral.length, U1 = 1249, L = 44, R = W - 64, top = 44, dy = (H - top - 46) / (nT - 1);
+  const X = (u) => L + (u / U1) * (R - L), Y = (t) => top + (t - 1) * dy;
+  const f = ottFrame(T); if (!f) return;
+  const swIdx = (id) => rec.switches.indexOf(id), rev = (id) => f[1][swIdx(id)] === "1";
+  const west = { [nT]: -40 }; for (const l of sg.ladder) west[l.to] = l.u1 - 30;
+  g4.font = `10px ${FONT}`; g4.lineCap = "round";
+  // platforms
+  for (const p of O.platforms) {
+    const ts = p.serves, y0 = ts.length > 1 ? (Y(ts[0]) + Y(ts[1])) / 2 : Y(ts[0]) - dy * 0.45;
+    g4.fillStyle = p.level === "standard" ? "#6d8f5e" : "#4f6150"; g4.fillRect(X(p.u0), y0 - 3, X(p.u1) - X(p.u0), 6);
+    g4.fillStyle = "#cfdcca"; g4.textAlign = "left"; g4.fillText(`${p.id}${p.level === "standard" ? " (level)" : ""}`, X(p.u1) + 4, y0 + 3);
+  }
+  // tracks, coloured by the train occupying them
+  for (let t = 1; t <= nT; t++) {
+    const occ = f[3][t - 1], v = occ && trainsView.get(occ.split(",")[0]);
+    g4.strokeStyle = v ? css(v.color) : (O.yard_tracks.includes(t) ? "#4b5651" : "#7b8a82"); g4.lineWidth = v ? 4 : 2;
+    g4.beginPath(); g4.moveTo(X(Math.max(-40, west[t] ?? 0)), Y(t)); g4.lineTo(X(U1), Y(t)); g4.stroke();
+    g4.fillStyle = "#3b4440"; g4.fillRect(X(U1) - 1, Y(t) - 5, 3, 10);                              // buffer stop
+    g4.fillStyle = "#a9b8b0"; g4.textAlign = "right"; g4.fillText(`T${t}`, L - 8, Y(t) + 3);
+  }
+  g4.strokeStyle = "#7b8a82"; g4.lineWidth = 2; g4.beginPath(); g4.moveTo(4, Y(nT)); g4.lineTo(X(0), Y(nT)); g4.stroke();
+  // crossovers: bright when both switches lie reverse (set across), dim otherwise
+  for (const l of sg.ladder) {
+    const id = `OTT.XW${l.from}${l.to}`, on = rev(id + ".A") && rev(id + ".B");
+    g4.strokeStyle = on ? "#f2f2ff" : "#3f4a45"; g4.lineWidth = on ? 2.5 : 1.5;
+    g4.beginPath(); g4.moveTo(X(l.u0), Y(l.from)); g4.lineTo(X(l.u1), Y(l.to)); g4.stroke();
+  }
+  // signals
+  for (const [i, s] of sg.signals.entries()) {
+    const a = Number(f[2][rec.signals.indexOf(s.id)] || 0), x = X(s.u), y = Y(s.track) + (s.direction > 0 ? 9 : -9), d = s.direction;
+    g4.strokeStyle = "#c8d4de"; g4.lineWidth = 1; g4.beginPath(); g4.moveTo(x, Y(s.track)); g4.lineTo(x, y); g4.lineTo(x + 6 * d, y); g4.stroke();
+    g4.fillStyle = ASPECT_COL[a]; g4.beginPath(); g4.arc(x + 10 * d, y, 4, 0, 7); g4.fill();
+    g4.fillStyle = "#c8d4de"; g4.textAlign = "center"; g4.fillText(s.id, x + 10 * d, y + (d > 0 ? 13 : -7));
+  }
+  // last route events
+  const last = rec.log.filter((x) => x[0] <= T).slice(-1)[0];
+  g4.textAlign = "left"; g4.font = `11px ${FONT}`; g4.fillStyle = "#e8efe6";
+  g4.fillText(last ? `${fmt(last[0])}  ${last[2].split("-")[0]} ${last[1] === "proceed" ? "cleared for" : "back to STOP after"} ${last[3]} (route ${last[2]})` : "no route set yet", 8, 14);
+  g4.font = `10px ${FONT}`; g4.textAlign = "left"; let lx = 8;
+  for (const k of [0, 1, 2, 4]) { g4.fillStyle = ASPECT_COL[k]; g4.fillText("●", lx, H - 6); g4.fillStyle = "#7d8b83"; g4.fillText(ASPECT_NAME[k], lx + 10, H - 6); lx += g4.measureText(`● ${ASPECT_NAME[k]}    `).width + 4; }
+}
+
+// Ottawa staff: one row per rostered person, tasks as bars over a one-hour window around the current time.
+const sfc = $("staff"), g5 = sfc.getContext("2d");
+const ROLE_COL = { signaller: "#4fa3e0", platform_aid: "#f2b134", dispatcher: "#6cc46a", car_cleaner: "#b27ae0" };
+const ROLE_NAME = { signaller: "Signaller", platform_aid: "Platform aid", dispatcher: "Dispatcher", car_cleaner: "Car cleaner" };
+const roleOf = (p) => p.replace(/-\d+$/, "");
+function drawStaff() {
+  const st = run && run.ottawa_staff; if (!st) { sfc.parentElement.hidden = true; return; }
+  sfc.parentElement.hidden = false;
+  const order = Object.keys(ROLE_COL);
+  const people = [...new Set(st.tasks.map((x) => x.person))].sort((a, b) => order.indexOf(roleOf(a)) - order.indexOf(roleOf(b)) || a.localeCompare(b, undefined, { numeric: true }));
+  const rowH = 16, top = 24, H = Math.max(70, top + people.length * rowH + 18);
+  if (sfc.style.height !== H + "px") sfc.style.height = H + "px";
+  const [W, , r] = fitCanvas(sfc, H); g5.setTransform(r, 0, 0, r, 0, 0); g5.clearRect(0, 0, W, H);
+  const span = 3600, t0 = T - span / 2, L = 108, R = W - 12, X = (t) => L + ((t - t0) / span) * (R - L);
+  g5.font = `10px ${FONT}`; g5.textAlign = "center";
+  for (let t = Math.ceil(t0 / 600) * 600; t <= t0 + span; t += 600) {
+    g5.fillStyle = "#26302c"; g5.fillRect(X(t), top - 4, 1, H - top - 14);
+    g5.fillStyle = "#7d8b83"; g5.fillText(fmt(t).replace(/:\d\d$/, ""), X(t), 12);
+  }
+  const busy = {};
+  people.forEach((p, i) => {
+    const y = top + i * rowH, role = roleOf(p);
+    g5.fillStyle = "#a9b8b0"; g5.textAlign = "right"; g5.fillText(`${ROLE_NAME[role] || role} ${p.match(/\d+$/)[0]}`, L - 6, y + 11);
+    for (const x of st.tasks) {
+      if (x.person !== p) continue;
+      const now = x.start <= T && T < x.end; if (now) busy[role] = (busy[role] || 0) + 1;
+      if (x.end < t0 || x.start > t0 + span) continue;
+      const a = Math.max(L, X(x.start)), b = Math.min(R, X(x.end)), v = trainsView.get(x.train);
+      g5.fillStyle = ROLE_COL[role] || "#888"; g5.globalAlpha = now ? 1 : 0.45; g5.fillRect(a, y + 2, Math.max(2, b - a), rowH - 5); g5.globalAlpha = 1;
+      if (v) { g5.fillStyle = css(v.color); g5.fillRect(a, y + rowH - 4, Math.max(2, b - a), 2); }
+      if (b - a > 60) { g5.fillStyle = "#101512"; g5.textAlign = "left"; g5.fillText(`${x.train} ${x.what}`.slice(0, Math.floor((b - a) / 6)), a + 3, y + 10); }
+    }
+  });
+  g5.strokeStyle = "#f2f2ff"; g5.lineWidth = 1; g5.beginPath(); g5.moveTo(X(T), top - 4); g5.lineTo(X(T), H - 14); g5.stroke();
+  g5.textAlign = "left"; g5.fillStyle = "#e8efe6";
+  const ro = st.roster, txt = order.filter((k) => ro[k] && ro[k].posts).map((k) => `${ROLE_NAME[k]}: ${busy[k] || 0} busy of ${ro[k].posts}`).join("   ·   ");
+  g5.fillText(txt || "no Ottawa tasks in this run", 8, H - 3);
+}
+function renderEquipment() {
+  const eq = geom.cps.OTT && geom.cps.OTT.equipment, el = $("equip-body"); if (!eq || !el) { if ($("equip")) $("equip").hidden = true; return; }
+  let cat = "", h = `<p class="small">${eq.status}. Basis: layout = counted from the assumed track layout; model = generic station model; sourced = station source; founder = founder statement; rule = an assumed rule.</p><table class="eq">`;
+  for (const it of eq.items) {
+    if (it.category !== cat) { cat = it.category; h += `<tr><th colspan="3">${cat}</th></tr>`; }
+    h += `<tr><td>${it.item}</td><td class="n">${it.count}</td><td><span class="basis ${it.basis}">${it.basis}</span> ${it.note}</td></tr>`;
+  }
+  el.innerHTML = h + "</table>";
+}
+
 // Status line for the selected train
 function whereIs(ch) {
   const cps = geom.order.map((k) => [k, geom.cps[k]]).filter(([, c]) => c.kind !== "block");
@@ -522,7 +681,7 @@ function frame(now) {
     applyTrains();
     if (renderer) {
       try {
-        applyLOD(); updateCamera(dt);
+        applyLOD(); applySignals(); updateCamera(dt);
         const w = $("scene").clientWidth, h = $("scene").clientHeight;
         if (renderer.domElement.width !== w * renderer.getPixelRatio()) { renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
         renderer.render(scene, camera);
@@ -530,13 +689,14 @@ function frame(now) {
       } catch (e) { fail("render failed: " + e.message); renderer = null; }
     }
     if ($("camera").value === "follow" && !pose.has($("train").value) && pose.size) $("train").value = [...pose.keys()][0];   // keep following something
-    drawSchematic(); drawGraph(); markEvents(); updateNow();
+    drawSchematic(); drawGraph(); drawBox(); drawStaff(); markEvents(); updateNow();
   }
   requestAnimationFrame(frame);
 }
 
 async function main() {
   geom = await getJSON("data/geometry.json"); runs = await getJSON("data/runs.json");
+  renderEquipment();
   $("scenario").innerHTML = Object.keys(runs).map((k) => `<option value="${k}">${k} – ${runs[k].description.slice(0, 60)}</option>`).join("");
   $("station").innerHTML = geom.order.filter((k) => geom.cps[k].kind !== "block").map((k) => `<option value="${k}">${geom.cps[k].name}</option>`).join("");
   $("station").value = "FF";
@@ -554,7 +714,7 @@ async function main() {
   $("time").oninput = () => { T = Number($("time").value); };
   $("evfilter").onchange = buildEvents;
   $("train").addEventListener("change", () => { if ($("evfilter").value === "train") buildEvents(); });
-  window.corridorDemo = { get T() { return T; }, set T(v) { T = v; }, stats, run: () => run, pose, diag };   // for automated tests
+  window.corridorDemo = { get T() { return T; }, set T(v) { T = v; }, stats, run: () => run, pose, diag, signals: signal3D, camera: () => camera };   // for automated tests
   requestAnimationFrame(frame);
 }
 main().catch((e) => fail("startup failed: " + e.message));

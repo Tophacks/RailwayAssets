@@ -36,6 +36,17 @@ def load_positioning(consist_id: str) -> dict:
     return json.loads((REPO / "viewer" / "data" / f"{consist_id}.positioning.json").read_text())
 
 
+def doors_status(spec_id: str, doors: dict | None) -> str:
+    """Why a vehicle has or has no doors here (integration 2026-12-09, additive field). A passenger vehicle without a
+    doors contract is reported as MISSING instead of silently having no doors (e.g. go-transit.bilevel-cab-car)."""
+    if doors:
+        return "contract " + doors["contract_version"]
+    cat = json.loads((REPO / "specifications" / "vehicles" / f"{spec_id}.json").read_text()).get("category", "")
+    if not cat.startswith("passenger"):
+        return "none expected (" + (cat or "unknown category") + ")"
+    return "MISSING: passenger vehicle without a doors contract (doors variant not built; see OPEN_ISSUES OI-I4)"
+
+
 def build_positioning(consist_id: str) -> dict:
     """Positioning data for a consist from its spec files and the vehicles' door contracts."""
     from railwayassets.registry import load_consist
@@ -54,7 +65,8 @@ def build_positioning(consist_id: str) -> dict:
                                           y_surface=lf["rest_translation_blender"][1]) for lf in d["leaves"]])
         vehicles.append(dict(index=i, label=v.label, spec=v.spec.id, length=v.length,
                              truck_centres=v.spec.get("geometry.truck_centres"), reversed=bool(v.reversed),
-                             front_offset=c.front_offset[i], centre_offset=c.centre_offset[i], doors=doors))
+                             front_offset=c.front_offset[i], centre_offset=c.centre_offset[i], doors=doors,
+                             doors_status=doors_status(v.spec.id, doors)))
     return dict(schema=SCHEMA, consist_id=consist_id, name=c.name, length=c.length, vehicles=vehicles,
                 convention="s_front = chainage of vehicle 0's outer coupler face (= TrainL1.position). orientation +1: "
                            "vehicle 0 at the high-chainage end (physics); -1: the consist turned round. Vehicle +X = No. 1 end.")

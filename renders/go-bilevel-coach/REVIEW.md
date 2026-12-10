@@ -1,4 +1,4 @@
-# BiLevel coach review sheet — AWAITING VISUAL REVIEW
+# BiLevel coach review sheet — FOUNDER APPROVED 2026-12-07
 
 Not founder approved. Inspected by the generating agent only: orthographic end/side/top views (01-04),
 perspective views (05, 06), bogie, door and undercarriage close-ups (07-09), an environment shot (10), and a

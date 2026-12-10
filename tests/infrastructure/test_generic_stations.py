@@ -12,8 +12,8 @@ from generators.infrastructure import station_generic as sg  # noqa: E402
 from generators.infrastructure.station_layout import val  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
-IDS = ["gta.bloor", "gta.weston", "gta.etobicoke-north", "gta.malton", "gta.bramalea", "gta.mount-pleasant", "gta.georgetown",
-       "gta.guelph-central", "gta.kitchener", "gta.guildwood", "gta.oakville", "gta.aldershot", "gta.oshawa", "gta.burlington", "gta.pickering"]
+IDS = sorted(p.stem for p in (REPO / "specifications" / "stations").glob("gta.*.json")
+             if p.stem not in ("gta.brampton", "gta.toronto-union"))
 SOURCES = json.loads((REPO / "references" / "sources.json").read_text())["sources"]
 
 
@@ -41,7 +41,7 @@ def test_sourcing_rules(sid):
             assert not p["sources"], path
     assert s["layout"]["arrangement"]["status"] == "assumed"          # order is not in the sources
     assert s["layout"]["track_spacing"]["status"] == "assumed"
-    assert s["layout"]["platform_counts"]["status"] == "sourced"
+    assert s["layout"]["platform_counts"]["status"] == ("assumed" if sid in ("gta.acton", "gta.courtice") else "sourced")
     assert "branding" in s and "logos" in s["branding"]
 
 

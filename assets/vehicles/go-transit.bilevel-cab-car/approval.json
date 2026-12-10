@@ -1,0 +1,19 @@
+{
+  "asset_id": "go-transit.bilevel-cab-car",
+  "status": "FOUNDER APPROVED",
+  "approved_by": "founder",
+  "date": "2026-12-07",
+  "scope": "BiLevel cab car visual model (renders/go-bilevel-cab-car, renders/go-comparisons/compare_bilevel_cab_a.png, generator v0.1). Known differences in renders/go-bilevel-cab-car/REVIEW.md were presented and accepted as-is, with the infobox mass 50,910 kg (GO-4) and the assumed truck spacing. The founder also confirmed the 10- and 12-BiLevel consists as the standard GO consists.",
+  "approved_commit": "898cd7103ac05165ff066b2674735a669a4ca7f5",
+  "approved_glb_sha256": {
+    "0": "3c894069ba5d0f580403c3486ae9547782ae91b094863910457af12bfe2b9b4d",
+    "1": "86f13ccaa61987083e37051a57230b3b25685bd7166748f37353edeb7f9360e0",
+    "2": "1dbd6a0b13e5b4098e25772e5ae0b732fd6705c9efba1b2331e39784d86ab600"
+  },
+  "rule": "scripts/build_go_bilevel.py --kind cab_car reports FOUNDER APPROVED only while every exported LOD has the approved content digest. Any geometry/material change reverts the asset to AWAITING VISUAL REVIEW until re-approved.",
+  "approved_content_digest": {
+    "0": "050e611a06ef5f5a2925dbae9ed48f87fd24fa022c8df590e28fed148e97b535",
+    "1": "1ae27e95ca96ab7662bf98e4402b1cf28d55af09ace860ad6e360a36d09b4139",
+    "2": "07e3eb631f255fd37a883e7099f506db49f7a53f0e546859050acec745bf5a88"
+  }
+}

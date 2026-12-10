@@ -28,7 +28,7 @@ def run(i, **kw):
 
 def test_every_station_with_platform_data_is_covered():
     ids = set(IDS)
-    assert len(ids) == 20
+    assert len(ids) >= 66                     # 62 GTA stations + generic terminal + 3 corridor stations (integration 2026-12-09)
     for s in S.REPO.glob("specifications/stations/gta.*.json"):
         assert s.stem in ids or s.stem in INDEX["not_covered"]
     assert {"corridor.SF", "corridor.FF", "corridor.OTT", "terminal.generic-union-style"} <= ids

@@ -1,13 +1,21 @@
 # SPDX-License-Identifier: CC-BY-NC-SA-4.0
 # Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
 import json
+
+import pytest
+
 from corridor import smiths_falls_ottawa as m
 
 
 def test_saved_alignment_matches_rebuild_from_committed_extract():
+    # Compared to 1e-9 relative, not bit-for-bit: the least-squares fit differs in the last floating-point digit
+    # between numpy/scipy builds (observed 40.000061491642214 vs ...223), which is not an engineering change.
     doc, _ = m.build()
     saved = json.loads(m.OUT.read_text())
-    assert saved["quality"] == doc["quality"] and saved["elements"] == doc["elements"]
+    assert saved["quality"] == pytest.approx(doc["quality"], rel=1e-9, abs=1e-12)
+    assert len(saved["elements"]) == len(doc["elements"])
+    for a, b in zip(saved["elements"], doc["elements"]):
+        assert a[0] == b[0] and a[1:] == pytest.approx(b[1:], rel=1e-9, abs=1e-12)
 
 
 def test_corridor_facts_and_honesty_flags():

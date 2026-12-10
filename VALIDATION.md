@@ -118,6 +118,7 @@ constants are scenario or estimated values). **Nothing in this block is empirica
 ## GO Transit discrepancies (go-rolling-stock; detail in docs/GO_TRANSIT.md)
 * **GO-1 — MP40PH-3C mass.** Figures found range 285,000–295,000 lb; the spec uses 288,000 lb with that range. Open.
 * **GO-2 — BiLevel coach mass.** Wikipedia infobox 49,450 kg (agrees with Transit Toronto snippet ~49.5 t) vs about 61,000 kg in the article body. 49,450 kg used, range to 61,000 kg. Open.
+* **GO-4 — BiLevel cab car mass.** Infobox 50,910 kg vs the same about 61,000 kg body-text figure as GO-2; infobox used.
 * **GO-3 — MP40 HEP.** Separate C27 head-end engine, so `hep_demand_default` = 0; dynamic-brake rating is BLOCKED (placeholder 0).
 
 ## Stations (stations session)
@@ -146,3 +147,5 @@ Closed-form and drawing-table checks only (frog angle to 5″; spread tables No.
 | Browser physics profiles and payload | JS = Python with grade profile, curve, speed limits, payload, cab-car leading (tests/viewer/test_js_profile_payload.py) | software validated; not empirically validated |
 | Corridor alignment fit | p95 deviation 1.4 m, max 7.2 m vs NRWN centre-line (tests/corridor) | software validated; NRWN ±10 m, no ORWN comparison |
 | Corridor simulation | no edge overlaps, stops within 3 m, meets at loops, fleet staging (tests/corridor, experiments/results/corridor_sim.md) | software simulated; not compared with real operations; browser demo smoke-tested in headless Chromium only |
+* Yards: geometry tests (frog angle, S-curve closure, built ballast at each track end) and a planning model (capacity, route, greedy service plan) with unit tests; **kinematic and static only,
+  NOT EMPIRICALLY VALIDATED**; track plans are assumed and not compared with any as-built layout. Stations (42 further): self-consistency checks only.
