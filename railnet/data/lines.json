@@ -1,0 +1,1121 @@
+{
+  "schema": "railwayassets.railnet-lines/1.0.0",
+  "disclaimer": "Illustrative engineering model. Station positions, chainages and track counts are sourced where marked; layouts, interlockings, signals and passing sidings marked ASSUMED or HYPOTHETICAL are not real infrastructure and are not VIA Rail, CN, CPKC or Metrolinx data or operating rules.",
+  "status_classes": {
+    "sourced": "Published operator, government or encyclopedia source (see sources[])",
+    "independent": "Independently published (OpenStreetMap tag, enthusiast timetable listing); not verified by an operator",
+    "forum": "Forum or blog report; low reliability, recorded for context only",
+    "derived": "Computed from sourced values (method stated)",
+    "estimated": "Estimated from other data (method stated)",
+    "assumed": "Modelling assumption with no source",
+    "hypothetical": "Hypothetical operating arrangement or infrastructure, for simulation only",
+    "blocked": "Required data exists but could not be obtained in this session"
+  },
+  "defaults": {
+    "track_spacing_m": {
+      "value": 4.5,
+      "status": "assumed",
+      "note": "Same placeholder as the Ottawa-Brockville corridor (BRK_TRACK_SPACING)."
+    },
+    "platform_length_m": {
+      "value": 300.0,
+      "status": "assumed",
+      "note": "Real VIA corridor platform lengths are not known; long enough for a 6-car Venture set (151.3 m)."
+    },
+    "block_length_m": {
+      "value": 3000.0,
+      "status": "assumed",
+      "note": "Same placeholder as corridor.network.BLOCK_SPACING."
+    },
+    "mainline_crossover": {
+      "value": "up.no20-136-141lb",
+      "diverging_kmh": 72.4,
+      "status": "sourced",
+      "sources": [
+        "wikipedia-kingston-subdivision"
+      ],
+      "note": "Kingston Sub interlocking crossovers permit 45 mph (72.4 km/h). Turnout type is the repository's UP No. 20 model (ASSUMED type)."
+    },
+    "loop_crossover": {
+      "value": "up.no15-136-141lb",
+      "diverging_kmh": 48.3,
+      "status": "assumed",
+      "note": "30 mph placeholder for loops, sidings and Union ladders."
+    },
+    "line_speed_kmh": {
+      "value": 160.0,
+      "status": "assumed",
+      "note": "Upper bound only. Canadian passenger limit 160 km/h (siemens-via-venture-datasheet-2024); an OpenStreetMap tag gives 95 mph on one Kingston Sub way (osm-kingston-sub-way-23398045). Run times are governed by the fitted section caps (railnet/data/section_speeds.json)."
+    }
+  },
+  "lines": [
+    {
+      "id": "brockville-toronto",
+      "code": "KGS",
+      "name": "Brockville - Toronto Union (CN Kingston Subdivision)",
+      "axis_origin": "Brockville station (NRWN station point, x = 0); x increases towards Toronto",
+      "chainage_basis": {
+        "status": "sourced",
+        "sources": [
+          "via-timetable-2007-ottawa-toronto"
+        ],
+        "note": "Station x = (VIA timetable km from Ottawa - 111) * 1000; timetable km are rounded to 1 km.",
+        "cross_check": "Kingston Sub mileposts (tsb-r05t0030): Brockville crossing mile 124.88, Toronto mile 333.8 -> 336.2 km vs timetable 335 km (0.4%)."
+      },
+      "ownership": {
+        "status": "sourced",
+        "sources": [
+          "wikipedia-kingston-subdivision"
+        ],
+        "value": "CN; the section Union - Pickering Junction was bought by Metrolinx in 2011 (GO Lakeshore East)."
+      },
+      "signalling": {
+        "status": "sourced",
+        "sources": [
+          "wikipedia-kingston-subdivision"
+        ],
+        "value": "Centralized traffic control (CTC)"
+      },
+      "main_tracks": [
+        {
+          "from_x": 0,
+          "to_x": 314000,
+          "count": 2,
+          "status": "sourced",
+          "sources": [
+            "wikipedia-kingston-subdivision"
+          ],
+          "note": "The subdivision is double track."
+        },
+        {
+          "from_x": 314000,
+          "to_x": 335000,
+          "count": 3,
+          "status": "sourced",
+          "sources": [
+            "wikipedia-kingston-subdivision",
+            "wikipedia-guildwood-go"
+          ],
+          "note": "Triple track Union - Pickering Junction (sourced). Modelled only Union - Guildwood (Guildwood has 3 tracks): the position of Pickering Junction is not in the gathered sources, so the third track east of Guildwood is a model simplification."
+        }
+      ],
+      "stations": [
+        {
+          "id": "brockville",
+          "name": "Brockville",
+          "x": 0,
+          "lonlat": [
+            -75.6927755,
+            44.5920443
+          ],
+          "lonlat_source": "nrcan-nrwn-ontario-2.0",
+          "tracks": 2,
+          "tracks_status": "assumed",
+          "platforms": [
+            {
+              "id": "P1",
+              "kind": "side",
+              "serves": [
+                1
+              ],
+              "status": "sourced",
+              "sources": [
+                "wikipedia-brockville-station"
+              ]
+            }
+          ],
+          "via_stop": true,
+          "spec": "via-rail.brockville-station-generic",
+          "note": "Two Kingston Sub main tracks through the station (double track, sourced for the subdivision). The repository's Brockville model (3 tracks, founder) is the existing corridor's BRK model boundary ~2 km north and is unchanged."
+        },
+        {
+          "id": "gananoque",
+          "name": "Gananoque",
+          "x": 45000,
+          "lonlat": [
+            -76.15361,
+            44.36889
+          ],
+          "tracks": 2,
+          "platforms": [
+            {
+              "id": "P1",
+              "kind": "side",
+              "serves": [
+                1
+              ]
+            },
+            {
+              "id": "P2",
+              "kind": "island",
+              "serves": [
+                2
+              ]
+            }
+          ],
+          "via_stop": true,
+          "sources": [
+            "wikipedia-gananoque-station"
+          ]
+        },
+        {
+          "id": "kingston",
+          "name": "Kingston",
+          "x": 80000,
+          "lonlat": [
+            -76.53694,
+            44.25722
+          ],
+          "tracks": 2,
+          "platforms": [
+            {
+              "id": "P1",
+              "kind": "side",
+              "serves": [
+                1
+              ]
+            },
+            {
+              "id": "P2",
+              "kind": "side",
+              "serves": [
+                2
+              ]
+            }
+          ],
+          "via_stop": true,
+          "sources": [
+            "wikipedia-kingston-station-ontario"
+          ]
+        },
+        {
+          "id": "napanee",
+          "name": "Napanee",
+          "x": 117000,
+          "lonlat": [
+            -76.954306,
+            44.253694
+          ],
+          "tracks": 2,
+          "platforms": [
+            {
+              "id": "P1",
+              "kind": "side",
+              "serves": [
+                1
+              ]
+            }
+          ],
+          "via_stop": true,
+          "sources": [
+            "wikipedia-napanee-station"
+          ]
+        },
+        {
+          "id": "belleville",
+          "name": "Belleville",
+          "x": 153000,
+          "lonlat": [
+            -77.37472,
+            44.17944
+          ],
+          "tracks": 3,
+          "platforms": [
+            {
+              "id": "P1",
+              "kind": "side",
+              "serves": [
+                1
+              ]
+            },
+            {
+              "id": "P2",
+              "kind": "island",
+              "serves": [
+                2,
+                3
+              ]
+            }
+          ],
+          "via_stop": true,
+          "sources": [
+            "wikipedia-belleville-station-ontario"
+          ]
+        },
+        {
+          "id": "trenton-junction",
+          "name": "Trenton Junction",
+          "x": 172000,
+          "lonlat": [
+            -77.59861,
+            44.11556
+          ],
+          "tracks": 2,
+          "platforms": [
+            {
+              "id": "P1",
+              "kind": "side",
+              "serves": [
+                1
+              ]
+            }
+          ],
+          "via_stop": true,
+          "sources": [
+            "wikipedia-trenton-junction-station"
+          ]
+        },
+        {
+          "id": "cobourg",
+          "name": "Cobourg",
+          "x": 222000,
+          "lonlat": [
+            -78.17083,
+            43.96806
+          ],
+          "tracks": 4,
+          "platforms": [
+            {
+              "id": "P1",
+              "kind": "side",
+              "serves": [
+                1
+              ]
+            },
+            {
+              "id": "P2",
+              "kind": "island",
+              "serves": [
+                2,
+                3
+              ]
+            }
+          ],
+          "via_stop": true,
+          "sources": [
+            "wikipedia-cobourg-station"
+          ]
+        },
+        {
+          "id": "port-hope",
+          "name": "Port Hope",
+          "x": 233000,
+          "lonlat": [
+            -78.29889,
+            43.94361
+          ],
+          "tracks": 2,
+          "platforms": [
+            {
+              "id": "P1",
+              "kind": "side",
+              "serves": [
+                1
+              ]
+            }
+          ],
+          "via_stop": true,
+          "sources": [
+            "wikipedia-port-hope-station"
+          ]
+        },
+        {
+          "id": "oshawa",
+          "name": "Oshawa",
+          "x": 283000,
+          "lonlat": [
+            -78.88556,
+            43.87056
+          ],
+          "tracks": 3,
+          "platforms": [
+            {
+              "id": "P1",
+              "kind": "side",
+              "serves": [
+                1
+              ]
+            },
+            {
+              "id": "P2",
+              "kind": "island",
+              "serves": [
+                2,
+                3
+              ]
+            }
+          ],
+          "via_stop": true,
+          "sources": [
+            "wikipedia-oshawa-go"
+          ],
+          "spec": "gta.oshawa",
+          "note": "VIA side: 3 tracks (sourced). Platforms: 1 side + 1 island for VIA per the 2026-12-07 reading of the page; a 2026-12-09 summary of the same page said 1 side platform for VIA (discrepancy RN-D3, the more detailed reading is used). The 2 GO tracks and GO island of the Lakeshore East terminus are not modelled."
+        },
+        {
+          "id": "guildwood",
+          "name": "Guildwood",
+          "x": 314000,
+          "lonlat": [
+            -79.19833,
+            43.755
+          ],
+          "tracks": 3,
+          "platforms": [
+            {
+              "id": "P1",
+              "kind": "side",
+              "serves": [
+                1
+              ]
+            },
+            {
+              "id": "P2",
+              "kind": "island",
+              "serves": [
+                2,
+                3
+              ]
+            }
+          ],
+          "via_stop": true,
+          "sources": [
+            "wikipedia-guildwood-go"
+          ],
+          "spec": "gta.guildwood"
+        }
+      ],
+      "interlockings": {
+        "status": "assumed",
+        "rule": "one universal crossover interlocking midway between stations more than 25 km apart, plus universal crossovers at both ends of every station",
+        "note": "The Kingston Sub has many interlocking crossovers (sourced); their positions are not in the gathered sources."
+      },
+      "boundaries": [
+        {
+          "id": "kgs-east",
+          "at": "brockville",
+          "end": "lo",
+          "track": 2,
+          "length_m": 2000,
+          "status": "sourced",
+          "to": "Kingston Subdivision east towards Cornwall and Montreal (out of scope)",
+          "sources": [
+            "wikipedia-kingston-subdivision"
+          ],
+          "note": "Ottawa trains leave the Kingston Sub onto the Brockville Sub east of Brockville station (sourced). Modelled at the window's east end: track 1 continues to the existing corridor, track 2 to this boundary stub; both Kingston mains continue east in reality."
+        }
+      ]
+    },
+    {
+      "id": "toronto-sarnia",
+      "code": "SAR",
+      "name": "Toronto Union - Sarnia (Weston, Halton, Guelph and Strathroy subdivisions)",
+      "axis_origin": "Toronto Union (x = 0); x increases towards Sarnia",
+      "chainage_basis": {
+        "status": "sourced",
+        "sources": [
+          "via-timetable-2007-toronto-sarnia",
+          "niagararails-guelph-subdivision",
+          "cta-decision-74-r-2016"
+        ],
+        "note": "Station x from VIA timetable km (rounded to 1 km). Between Guelph and St. Marys the Guelph Sub mileposts are used, anchored at Guelph = 79 km: x = 79000 + (mile - 48.8) * 1609.344; Komoka from the Strathroy Sub (London mile 0.0, Komoka 9.80).",
+        "cross_check": "Mileposts give Kitchener 101.4, Stratford 142.9, St. Marys 160.9 km vs timetable 101, 143, 161."
+      },
+      "ownership": {
+        "status": "sourced",
+        "sources": [
+          "wikipedia-malton-go",
+          "wikipedia-brampton-go-station",
+          "wikipedia-kitchener-go",
+          "cta-decision-74-r-2016"
+        ],
+        "value": "Weston Sub (Malton), Halton Sub (Brampton), Guelph Sub (Kitchener), Strathroy Sub from London. Owners per section are not modelled."
+      },
+      "signalling": {
+        "status": "blocked",
+        "value": "Not found in the gathered sources; modelled as generic bidirectional block signalling (ASSUMED)."
+      },
+      "main_tracks": [
+        {
+          "from_x": 0,
+          "to_x": 47000,
+          "count": 2,
+          "status": "assumed",
+          "note": "Malton has 3 tracks, Brampton and Georgetown 2 (sourced); double main ASSUMED between them."
+        },
+        {
+          "from_x": 47000,
+          "to_x": 290000,
+          "count": 1,
+          "status": "assumed",
+          "note": "Single track with passing places ASSUMED. Guelph Central (1 track), St. Marys, Strathroy and Wyoming (1 track each) are sourced as single-track stations; recent Metrolinx double-tracking near Georgetown/Kitchener is not modelled."
+        }
+      ],
+      "stations": [
+        {
+          "id": "malton",
+          "name": "Malton",
+          "x": null,
+          "x_estimate": "interpolate",
+          "lonlat": [
+            -79.63861,
+            43.705
+          ],
+          "tracks": 3,
+          "platforms": [
+            {
+              "id": "P1",
+              "kind": "side",
+              "serves": [
+                1
+              ]
+            },
+            {
+              "id": "P2",
+              "kind": "island",
+              "serves": [
+                2,
+                3
+              ]
+            }
+          ],
+          "via_stop": false,
+          "sources": [
+            "wikipedia-malton-go",
+            "beachburg-blog-via-84-2025"
+          ],
+          "spec": "gta.malton",
+          "note": "x ESTIMATED from straight-line distances Union-Malton-Brampton scaled to the 34 km timetable distance. NOT a VIA stop now: VIA ended service at Malton from 2026-10-25 (wikipedia-malton-go); a 2025 blog still lists it (superseded). Modelled as a GO station on the line."
+        },
+        {
+          "id": "brampton",
+          "name": "Brampton",
+          "x": 34000,
+          "lonlat": [
+            -79.76472,
+            43.68694
+          ],
+          "tracks": 2,
+          "platforms": [
+            {
+              "id": "P1",
+              "kind": "side",
+              "serves": [
+                1
+              ]
+            },
+            {
+              "id": "P2",
+              "kind": "side",
+              "serves": [
+                2
+              ]
+            }
+          ],
+          "via_stop": true,
+          "sources": [
+            "wikipedia-brampton-go-station"
+          ],
+          "spec": "gta.brampton"
+        },
+        {
+          "id": "georgetown",
+          "name": "Georgetown",
+          "x": 47000,
+          "lonlat": [
+            -79.91889,
+            43.65528
+          ],
+          "tracks": 2,
+          "platforms": [
+            {
+              "id": "P1",
+              "kind": "side",
+              "serves": [
+                1
+              ]
+            },
+            {
+              "id": "P2",
+              "kind": "side",
+              "serves": [
+                2
+              ]
+            }
+          ],
+          "via_stop": true,
+          "sources": [
+            "wikipedia-georgetown-go"
+          ],
+          "spec": "gta.georgetown"
+        },
+        {
+          "id": "guelph",
+          "name": "Guelph",
+          "x": 79000,
+          "lonlat": [
+            -80.24694,
+            43.54417
+          ],
+          "tracks": 1,
+          "platforms": [
+            {
+              "id": "P1",
+              "kind": "side",
+              "serves": [
+                1
+              ]
+            }
+          ],
+          "via_stop": true,
+          "sources": [
+            "wikipedia-guelph-central-go"
+          ],
+          "spec": "gta.guelph-central"
+        },
+        {
+          "id": "kitchener",
+          "name": "Kitchener",
+          "x": 101370,
+          "lonlat": [
+            -80.49306,
+            43.45556
+          ],
+          "tracks": 2,
+          "platforms": [
+            {
+              "id": "P1",
+              "kind": "side",
+              "serves": [
+                1
+              ]
+            }
+          ],
+          "via_stop": true,
+          "sources": [
+            "wikipedia-kitchener-go",
+            "niagararails-guelph-subdivision"
+          ],
+          "spec": "gta.kitchener"
+        },
+        {
+          "id": "stratford",
+          "name": "Stratford",
+          "x": 142890,
+          "lonlat": [
+            -80.97583,
+            43.36444
+          ],
+          "tracks": 2,
+          "platforms": [
+            {
+              "id": "P1",
+              "kind": "side",
+              "serves": [
+                1
+              ]
+            }
+          ],
+          "via_stop": true,
+          "sources": [
+            "wikipedia-stratford-station-ontario",
+            "niagararails-guelph-subdivision"
+          ]
+        },
+        {
+          "id": "st-marys",
+          "name": "St. Marys",
+          "x": 160920,
+          "lonlat": [
+            -81.131222,
+            43.27175
+          ],
+          "tracks": 1,
+          "platforms": [
+            {
+              "id": "P1",
+              "kind": "side",
+              "serves": [
+                1
+              ],
+              "status": "assumed",
+              "note": "Wikipedia lists no platform; a stopping place beside the track is ASSUMED."
+            }
+          ],
+          "via_stop": true,
+          "sources": [
+            "wikipedia-st-marys-junction-station",
+            "niagararails-guelph-subdivision"
+          ]
+        },
+        {
+          "id": "london",
+          "name": "London",
+          "x": 195000,
+          "lonlat": [
+            -81.2464,
+            42.9819
+          ],
+          "tracks": 5,
+          "platforms": [
+            {
+              "id": "P1",
+              "kind": "side",
+              "serves": [
+                1
+              ]
+            },
+            {
+              "id": "P2",
+              "kind": "island",
+              "serves": [
+                2,
+                3
+              ]
+            }
+          ],
+          "via_stop": true,
+          "sources": [
+            "wikipedia-london-station-ontario",
+            "cta-decision-74-r-2016"
+          ]
+        },
+        {
+          "id": "strathroy",
+          "name": "Strathroy",
+          "x": 227000,
+          "lonlat": [
+            -81.623,
+            42.9548
+          ],
+          "tracks": 1,
+          "platforms": [
+            {
+              "id": "P1",
+              "kind": "side",
+              "serves": [
+                1
+              ]
+            }
+          ],
+          "via_stop": true,
+          "sources": [
+            "wikipedia-strathroy-station"
+          ]
+        },
+        {
+          "id": "wyoming",
+          "name": "Wyoming",
+          "x": 267000,
+          "lonlat": [
+            -82.1205,
+            42.9481
+          ],
+          "tracks": 1,
+          "platforms": [
+            {
+              "id": "P1",
+              "kind": "side",
+              "serves": [
+                1
+              ]
+            }
+          ],
+          "via_stop": true,
+          "sources": [
+            "wikipedia-wyoming-station-ontario"
+          ]
+        },
+        {
+          "id": "sarnia",
+          "name": "Sarnia",
+          "x": 290000,
+          "lonlat": [
+            -82.3889,
+            42.9572
+          ],
+          "tracks": 4,
+          "terminal": true,
+          "platforms": [
+            {
+              "id": "P1",
+              "kind": "side",
+              "serves": [
+                1
+              ]
+            }
+          ],
+          "via_stop": true,
+          "sources": [
+            "wikipedia-sarnia-station"
+          ],
+          "note": "Modelled as a terminal; the CN line continues through the St. Clair tunnel to Port Huron (out of scope)."
+        }
+      ],
+      "passing_places": [
+        {
+          "id": "rockcut",
+          "name": "Rockcut",
+          "mile": 41.7,
+          "status": "hypothetical",
+          "sources": [
+            "niagararails-guelph-subdivision"
+          ],
+          "note": "Timetable location (sourced); a passing siding there is HYPOTHETICAL."
+        },
+        {
+          "id": "breslau",
+          "name": "Breslau",
+          "mile": 58.4,
+          "status": "hypothetical",
+          "sources": [
+            "niagararails-guelph-subdivision"
+          ],
+          "note": "Timetable location (sourced); passing siding HYPOTHETICAL."
+        },
+        {
+          "id": "petersburg",
+          "name": "Petersburg",
+          "mile": 69.2,
+          "status": "hypothetical",
+          "sources": [
+            "niagararails-guelph-subdivision"
+          ],
+          "note": "Timetable location (sourced); passing siding HYPOTHETICAL."
+        },
+        {
+          "id": "shakespeare",
+          "name": "Shakespeare",
+          "mile": 82.1,
+          "status": "hypothetical",
+          "sources": [
+            "niagararails-guelph-subdivision"
+          ],
+          "note": "Timetable location (sourced); passing siding HYPOTHETICAL."
+        },
+        {
+          "id": "kellys",
+          "name": "Kellys",
+          "mile": 106.0,
+          "status": "forum",
+          "sources": [
+            "niagararails-guelph-subdivision",
+            "urbantoronto-forum-kellys-meets-2025"
+          ],
+          "note": "Timetable location (sourced); a forum post (Dec 2025) names Stratford and Kellys as the only current meeting places between Kitchener and London."
+        },
+        {
+          "id": "thorndale",
+          "name": "Thorndale",
+          "mile": 110.9,
+          "status": "hypothetical",
+          "sources": [
+            "niagararails-guelph-subdivision"
+          ],
+          "note": "Timetable location (sourced); passing siding HYPOTHETICAL (contradicted by the forum post above)."
+        },
+        {
+          "id": "komoka",
+          "name": "Komoka",
+          "x": 210770,
+          "status": "hypothetical",
+          "sources": [
+            "cta-decision-74-r-2016"
+          ],
+          "note": "Strathroy Sub mile 9.80 (sourced junction point); passing siding HYPOTHETICAL."
+        },
+        {
+          "id": "siding-247",
+          "name": "Hypothetical siding (Strathroy - Wyoming)",
+          "x": 247000,
+          "status": "hypothetical",
+          "note": "No source: added so that the 40 km single-track section can hold a meet."
+        }
+      ],
+      "junctions": [
+        {
+          "id": "silver",
+          "name": "Silver (jct. CN Halton Subdivision)",
+          "mile": 30.0,
+          "status": "sourced",
+          "sources": [
+            "niagararails-guelph-subdivision"
+          ],
+          "branch": {
+            "to": "CN Halton Subdivision (freight, out of scope)",
+            "length_m": 2000,
+            "status": "assumed geometry"
+          }
+        },
+        {
+          "id": "london-dundas",
+          "at": "london",
+          "end": "lo",
+          "track": 2,
+          "length_m": 2000,
+          "status": "sourced",
+          "sources": [
+            "cta-decision-74-r-2016"
+          ],
+          "to": "CN Dundas Subdivision towards Brantford and Toronto (London is Dundas Sub mile 78.2; out of scope)"
+        },
+        {
+          "id": "komoka-west",
+          "at": "komoka",
+          "end": "hi",
+          "track": 2,
+          "length_m": 2000,
+          "status": "sourced",
+          "sources": [
+            "cta-decision-74-r-2016"
+          ],
+          "to": "CN line west from Komoka towards Windsor (subdivision name not confirmed; out of scope)"
+        }
+      ],
+      "interlockings": {
+        "status": "assumed",
+        "rule": "universal crossovers at both ends of stations on the double-track part; a crossover pair at each end of every passing place on the single-track part"
+      }
+    }
+  ],
+  "union": {
+    "id": "union",
+    "name": "Toronto Union",
+    "lonlat": [
+      -79.38028,
+      43.64444
+    ],
+    "sources": [
+      "wikipedia-union-station-toronto",
+      "toronto-ttr-appendix-b-2017"
+    ],
+    "tracks_modelled": 6,
+    "tracks_status": "assumed",
+    "facts": [
+      {
+        "value": "16 tracks; 1 side and 11 island platforms (Wikipedia, 2026)",
+        "status": "sourced",
+        "sources": [
+          "wikipedia-union-station-toronto"
+        ]
+      },
+      {
+        "value": "tracks numbered 1..14 north to south (station spec gta.toronto-union, secondary/agency text)",
+        "status": "sourced",
+        "sources": [
+          "metrolinx-union-platform-numbers"
+        ],
+        "discrepancy": "16 vs 14 tracks: recorded, not resolved (RN-D2)"
+      },
+      {
+        "value": "USRC mile 0.55-1.9: 9 tracks, 60/15 mph (Union Station Rail Corridor, west end includes tracks from Weston, Galt and Oakville)",
+        "status": "sourced",
+        "sources": [
+          "toronto-ttr-appendix-b-2017"
+        ]
+      }
+    ],
+    "platforms": [
+      {
+        "id": "P1",
+        "kind": "island",
+        "serves": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "P2",
+        "kind": "island",
+        "serves": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": "P3",
+        "kind": "island",
+        "serves": [
+          5,
+          6
+        ]
+      }
+    ],
+    "note": "Six through platform tracks stand for the real 14-16. Model track numbers are NOT Union's real track numbers. Kingston Sub (3 mains) enters from the east, the Weston Sub (2 mains) from the west; both lines share every platform track.",
+    "boundaries": [
+      {
+        "id": "usrc-west-oakville",
+        "end": "hi",
+        "track": 6,
+        "length_m": 2000,
+        "status": "sourced",
+        "sources": [
+          "wikipedia-union-station-toronto",
+          "wikipedia-via-tmc"
+        ],
+        "to": "USRC west towards the CN Oakville Subdivision and the VIA Toronto Maintenance Centre (out of scope)"
+      }
+    ]
+  },
+  "existing_link": {
+    "id": "brockville-sub-link",
+    "status": "sourced",
+    "sources": [
+      "nrcan-nrwn-ontario-2.0"
+    ],
+    "note": "Slice of the existing Ottawa-Brockville fitted alignment (NRWN) from the Brockville station point (s = 0) to the BRK window of the existing corridor; it contains the real junction curve. The existing corridor network itself is built unchanged by corridor.network.build().",
+    "speed_kmh": {
+      "value": 24.1,
+      "status": "forum",
+      "sources": [
+        "urbantoronto-forum-brockville-smiths-falls-15mph"
+      ],
+      "note": "15 mph restriction through Brockville reported in a forum post (Dec 2025); used as the link speed cap."
+    }
+  },
+  "reference_trains": [
+    {
+      "id": "via-52",
+      "status": "sourced",
+      "sources": [
+        "via-express-bulletin-2026"
+      ],
+      "direction": "Toronto -> Ottawa",
+      "calls": [
+        [
+          "union",
+          null,
+          "08:32"
+        ],
+        [
+          "guildwood",
+          "08:50",
+          "08:52"
+        ],
+        [
+          "oshawa",
+          "09:09",
+          "09:13"
+        ],
+        [
+          "cobourg",
+          "09:44",
+          "09:47"
+        ],
+        [
+          "belleville",
+          "10:20",
+          "10:23"
+        ],
+        [
+          "kingston",
+          "11:00",
+          "11:05"
+        ],
+        [
+          "brockville",
+          "11:57",
+          "12:00"
+        ],
+        [
+          "smiths-falls",
+          "12:35",
+          "12:37"
+        ],
+        [
+          "fallowfield",
+          "13:11",
+          "13:15"
+        ],
+        [
+          "ottawa",
+          "13:32",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "via-85-2007",
+      "status": "sourced",
+      "sources": [
+        "via-timetable-2007-toronto-sarnia"
+      ],
+      "direction": "Toronto -> Sarnia",
+      "note": "2007 timetable: departure times only at intermediate stations; a 1-minute dwell is ASSUMED. Used as the only dated full Toronto-Sarnia schedule found.",
+      "calls": [
+        [
+          "union",
+          null,
+          "10:50"
+        ],
+        [
+          "brampton",
+          null,
+          "11:31"
+        ],
+        [
+          "georgetown",
+          null,
+          "11:43"
+        ],
+        [
+          "guelph",
+          null,
+          "12:09"
+        ],
+        [
+          "kitchener",
+          null,
+          "12:34"
+        ],
+        [
+          "stratford",
+          null,
+          "13:06"
+        ],
+        [
+          "st-marys",
+          null,
+          "13:26"
+        ],
+        [
+          "london",
+          null,
+          "14:04"
+        ],
+        [
+          "strathroy",
+          null,
+          "14:24"
+        ],
+        [
+          "sarnia",
+          "15:00",
+          null
+        ]
+      ]
+    }
+  ],
+  "blocked": [
+    {
+      "what": "Surveyed track geometry (curvature) Brockville - Toronto and Toronto - Sarnia",
+      "need": "NRCan NRWN Ontario v2.0 shapefiles (scripts/extract_nrwn_segment.py)",
+      "why": "ftp.maps.canada.ca / open.canada.ca / geogratis.gc.ca are not reachable from this session (proxy 403)"
+    },
+    {
+      "what": "Current VIA schedules and stop coordinates for the new lines (GTFS)",
+      "need": "https://www.viarail.ca/sites/all/files/gtfs/viarail.zip",
+      "why": "www.viarail.ca not reachable from this session (proxy 403); the earlier session's raw feed was not committed"
+    },
+    {
+      "what": "Gradients",
+      "need": "a dataset with elevation (NRWN Z values are 0)",
+      "why": "no source"
+    },
+    {
+      "what": "Real interlocking, signal and siding positions and speed limits",
+      "need": "railway timetables / track charts",
+      "why": "not public in the gathered sources"
+    }
+  ]
+}

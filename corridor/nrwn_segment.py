@@ -23,6 +23,9 @@ SIDING_CLASSES = ("Siding", "Crossover", "Connecting")
 SEGMENTS = {
     "smiths-falls-brockville": {"extract": "references/corridor/nrwn_smiths_falls_brockville.geojson",
                                 "from": "Smiths Falls", "to": "Brockville"},
+    # prepared for railnet; the extracts do not exist yet (NRWN download blocked in the 2026-12-09 session)
+    "brockville-toronto": {"extract": "references/corridor/nrwn_brockville_toronto.geojson", "from": "Brockville", "to": "Toronto"},
+    "toronto-sarnia": {"extract": "references/corridor/nrwn_toronto_sarnia.geojson", "from": "Toronto", "to": "Sarnia"},
 }
 
 

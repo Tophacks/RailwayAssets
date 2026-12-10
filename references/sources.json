@@ -447,7 +447,8 @@
       "key_facts": [
         "Served by GO Kitchener line and VIA Rail",
         "Second platform on the south side built 2009-2011 with covered section, lighting, snow melting",
-        "Passenger tunnel; track owned by CN, shared with freight"
+        "Passenger tunnel; track owned by CN, shared with freight",
+        "43.68694 N, 79.76472 W; 2 side platforms; 2 tracks; Halton Subdivision"
       ]
     },
     "via-station-brampton": {
@@ -502,7 +503,8 @@
         "train shed with platforms numbered 3-27; platform 3 serves one track",
         "platform number rule: south of track n = 2n, north = 2n-1 (track 1 north = 3)",
         "UP Express uses a separate station west of the main building",
-        "shed roof too low for electrification (2016)"
+        "shed roof too low for electrification (2016)",
+        "43.64444 N, 79.38028 W; 16 tracks; 1 side and 11 island platforms (WebFetch 2026-12-09)"
       ]
     },
     "metrolinx-union-platform-numbers": {
@@ -577,7 +579,8 @@
         "3 tracks",
         "pedestrian tunnel to new platforms",
         "platforms have canopies rather than shelters",
-        "VIA ended service at Malton from 2026-10-25"
+        "VIA ended service at Malton from 2026-10-25",
+        "43.70500 N, 79.63861 W; 1 side and 1 island platform; 3 tracks; Weston Subdivision"
       ]
     },
     "wikipedia-bramalea-go": {
@@ -622,7 +625,8 @@
         "2 side platforms, 2 tracks (infobox)",
         "text: north-side yard with four layover tracks and an island platform used by GO; VIA uses a side platform",
         "heritage station building",
-        "two mainline tracks shared by CN, VIA, GEXR and GO"
+        "two mainline tracks shared by CN, VIA, GEXR and GO",
+        "43.65528 N, 79.91889 W; 2 side platforms; 2 tracks"
       ]
     },
     "wikipedia-guelph-central-go": {
@@ -637,7 +641,8 @@
         "1 side platform, 1 track",
         "opened 1911",
         "accessible",
-        "bus platforms are separate (not rail)"
+        "bus platforms are separate (not rail)",
+        "43.54417 N, 80.24694 W; 1 side platform; 1 track"
       ]
     },
     "wikipedia-kitchener-go": {
@@ -652,7 +657,8 @@
         "1 side platform, 2 tracks",
         "heritage station building",
         "opened 1856",
-        "accessible"
+        "accessible",
+        "43.45556 N, 80.49306 W; 1 side platform; 2 tracks; Guelph Subdivision"
       ]
     },
     "wikipedia-guildwood-go": {
@@ -667,7 +673,8 @@
         "1 side platform and 1 island platform",
         "3 tracks",
         "unstaffed; tunnels and elevators to all tracks",
-        "accessible"
+        "accessible",
+        "43.75500 N, 79.19833 W; 1 side and 1 island platform; 3 tracks; CN Kingston Subdivision"
       ]
     },
     "wikipedia-oakville-go": {
@@ -713,7 +720,8 @@
         "1 island platform for GO; 1 island and 1 side platform for VIA",
         "5 tracks (2 GO, 3 VIA)",
         "VIA building; GO shelters",
-        "accessible"
+        "accessible",
+        "43.87056 N, 78.88556 W; 5 tracks (2 GO, 3 VIA); WebFetch summary 2026-12-09 said 1 side platform for VIA (conflicts with the 2026-12-07 reading above: 1 island + 1 side for VIA)"
       ]
     },
     "wikipedia-burlington-go": {
@@ -1759,6 +1767,334 @@
         "Founder: usually one aid per car"
       ],
       "notes": "The linked data sheet is the vehicle reference; it was not checked for the step mechanism. Step geometry, deploy time and lift provision for wheelchairs are not stated (BLOCKED)."
+    },
+    "wikipedia-kingston-subdivision": {
+      "title": "Kingston Subdivision / CN Kingston Subdivision (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Kingston_Subdivision",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch summary + search snippets",
+      "key_facts": [
+        "Entire subdivision double track; triple track between Union Station and Pickering Junction",
+        "Interlocking crossovers permit up to 45 mph",
+        "Ottawa trains turn north onto the Brockville Subdivision east of Brockville station",
+        "Metrolinx bought Union - Pickering section in March 2011",
+        "Signalling: centralized traffic control (infobox)"
+      ],
+      "notes": "Pages state no mileposts or passenger speed limits."
+    },
+    "tsb-r05t0030": {
+      "title": "Railway Investigation Report R05T0030 (Brockville, Kingston Subdivision mile 124.88)",
+      "publisher": "Transportation Safety Board of Canada",
+      "year": 2005,
+      "url": "https://bst.gc.ca/eng/rapports-reports/rail/2005/r05t0030/r05t0030.html",
+      "type": "government_report",
+      "accessed": "2026-12-09",
+      "retrieval": "search snippet",
+      "key_facts": [
+        "CN Kingston Subdivision extends from Montreal (Mile 0.0) to Toronto (Mile 333.8)",
+        "Bartholomew Street crossing, Brockville: Mile 124.88"
+      ]
+    },
+    "via-timetable-2007-ottawa-toronto": {
+      "title": "VIA Rail Corridor timetable May 2007 (Ottawa - Kingston - Toronto), archived",
+      "publisher": "VIA Rail Canada (archived by Library and Archives Canada)",
+      "year": 2007,
+      "url": "https://bac-lac.wayback.archive-it.org/web/20071116141751/http://www.viarail.ca/pdf/2007/timetable/VIA200705_Corridor_SouthQuebec-SouthOntario2.pdf",
+      "type": "operator_timetable",
+      "accessed": "2026-12-09",
+      "retrieval": "search snippet of the archived PDF",
+      "key_facts": [
+        "km from Ottawa: Fallowfield 16, Smiths Falls 66, Brockville 111, Gananoque 156, Kingston 191, Napanee 228, Belleville 264, Trenton Jct 283, Cobourg 333, Port Hope 344, Oshawa 394, Guildwood 425, Toronto 446"
+      ]
+    },
+    "via-timetable-2007-toronto-sarnia": {
+      "title": "VIA Rail timetable May 2007 (Toronto - London - Sarnia), archived",
+      "publisher": "VIA Rail Canada (archived by Library and Archives Canada)",
+      "year": 2007,
+      "url": "https://bac-lac.wayback.archive-it.org/web/20071116141751/http://www.viarail.ca/pdf/2007/timetable/VIA200705_Toronto-London-Sarnia.pdf",
+      "type": "operator_timetable",
+      "accessed": "2026-12-09",
+      "retrieval": "search snippet of the archived PDF",
+      "key_facts": [
+        "km from Toronto: Brampton 34, Georgetown 47, Guelph 79, Kitchener 101, Stratford 143, St. Marys 161, London 195, Strathroy 227, Wyoming 267, Sarnia 290",
+        "Train 85: Toronto 1050, Brampton 1131, Georgetown 1143, Guelph 1209, Kitchener 1234, Stratford 1306, St. Marys 1326, London 1404, Strathroy 1424, Sarnia 1500"
+      ]
+    },
+    "via-express-bulletin-2026": {
+      "title": "Express trains - passenger travel advisory bulletin",
+      "publisher": "VIA Rail Canada",
+      "year": 2026,
+      "url": "https://service-pages.viarail.ca/express-trains--passenger-travel-advisory-bulletin-en",
+      "type": "operator_timetable",
+      "accessed": "2026-12-09",
+      "retrieval": "search snippet",
+      "key_facts": [
+        "Train 52: Toronto 8:32; Guildwood 8:50/8:52; Oshawa 9:09/9:13; Cobourg 9:44/9:47; Belleville 10:20/10:23; Kingston 11:00/11:05; Brockville 11:57/12:00; Smiths Falls 12:35/12:37; Fallowfield 13:11/13:15; Ottawa 13:32"
+      ]
+    },
+    "niagararails-guelph-subdivision": {
+      "title": "CN Guelph Subdivision - trackside guide (timetable listing)",
+      "publisher": "niagararails.com (enthusiast site)",
+      "year": 2020,
+      "url": "https://niagararails.com/guelph.phtml",
+      "type": "enthusiast_listing",
+      "accessed": "2026-12-09",
+      "retrieval": "search snippet",
+      "key_facts": [
+        "Mileposts: Silver 30.0 (jct CN Halton Sub), Acton 35.6, Rockcut 41.7, Guelph 48.8, Guelph Jct 49.8, Mosborough 53.9, Breslau 58.4, Kitchener 62.7, Petersburg 69.2, Shakespeare 82.1, Stratford 88.5, Cowie 88.6, St. Marys 99.7, Portland 100.1, Kellys 106.0, Thorndale 110.9, CP Galt crossing 118.2, London Jct"
+      ],
+      "notes": "Independent class: not an operator document."
+    },
+    "cta-decision-74-r-2016": {
+      "title": "Decision No. 74-R-2016 (VIA certificate of fitness, appendix of locations)",
+      "publisher": "Canadian Transportation Agency",
+      "year": 2016,
+      "url": "https://otc-cta.gc.ca/eng/ruling/74-r-2016",
+      "type": "government_decision",
+      "accessed": "2026-12-09",
+      "retrieval": "search snippet",
+      "key_facts": [
+        "London: Dundas Subdivision mile 78.20; Strathroy Subdivision mile 0.00",
+        "Komoka: Strathroy Subdivision mile 9.80"
+      ]
+    },
+    "toronto-ttr-appendix-b-2017": {
+      "title": "Toronto rail database and key map (Appendix B, city-wide land use study)",
+      "publisher": "City of Toronto",
+      "year": 2017,
+      "url": "https://www.toronto.ca/wp-content/uploads/2017/10/8682-3-TTR_CityWideLandUse_APPENDIX-B-DATABASE-AND-KEY-MAP_2017-08-30.pdf",
+      "type": "government_report",
+      "accessed": "2026-12-09",
+      "retrieval": "search snippet",
+      "key_facts": [
+        "USRC mile 0.55-1.9: principal, Metrolinx, 9 tracks, 60/15 mph; west end includes track from Weston, Galt and Oakville",
+        "Kingston Sub segments from mile 316 classed principal"
+      ]
+    },
+    "osm-kingston-sub-way-23398045": {
+      "title": "OpenStreetMap way 23398045 (CN Kingston Subdivision)",
+      "publisher": "OpenStreetMap contributors (ODbL)",
+      "year": 2026,
+      "url": "https://www.openstreetmap.org/way/23398045",
+      "type": "map_data",
+      "accessed": "2026-12-09",
+      "retrieval": "search snippet",
+      "key_facts": [
+        "maxspeed tag 95 mph on this way"
+      ],
+      "notes": "Independent; one way only; not used as a limit."
+    },
+    "urbantoronto-forum-kellys-meets-2025": {
+      "title": "UrbanToronto forum post (Dec 2025) on meets between Kitchener and London",
+      "publisher": "UrbanToronto forum",
+      "year": 2025,
+      "url": "https://urbantoronto.ca/forum/goto/post?id=1757140",
+      "type": "forum",
+      "accessed": "2026-12-09",
+      "retrieval": "search snippet",
+      "key_facts": [
+        "The only places for meets now between Kitchener and London are Stratford or Kellys (west of St. Marys)"
+      ],
+      "notes": "Forum class, low reliability."
+    },
+    "urbantoronto-forum-brockville-smiths-falls-15mph": {
+      "title": "UrbanToronto forum post (Dec 2025) on Kingston - Fallowfield timings",
+      "publisher": "UrbanToronto forum",
+      "year": 2025,
+      "url": "https://urbantoronto.ca/forum/goto/post?id=1990077",
+      "type": "forum",
+      "accessed": "2026-12-09",
+      "retrieval": "search snippet",
+      "key_facts": [
+        "15 mph speed restrictions through Brockville and Smiths Falls"
+      ],
+      "notes": "Forum class, low reliability."
+    },
+    "beachburg-blog-via-84-2025": {
+      "title": "Via Train 84: The forgotten stepchild of the corridor (blog, Dec 2025)",
+      "publisher": "beachburg.blogspot.com",
+      "year": 2025,
+      "url": "https://beachburg.blogspot.com/2025/12",
+      "type": "blog",
+      "accessed": "2026-12-09",
+      "retrieval": "search snippet",
+      "key_facts": [
+        "Train 84 calls (some on demand) at Wyoming, Strathroy, London, St. Marys, Stratford, Kitchener, Guelph, Bramalea, Brampton and Malton",
+        "Runs on CN's Strathroy Sub, through London, then the Guelph Sub"
+      ],
+      "notes": "Forum/blog class."
+    },
+    "wikipedia-gananoque-station": {
+      "title": "Gananoque station (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Gananoque_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "44.36889 N, 76.15361 W",
+        "1 side and 1 island platform; 2 tracks"
+      ]
+    },
+    "wikipedia-kingston-station-ontario": {
+      "title": "Kingston station (Ontario) (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Kingston_station_(Ontario)",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "44.25722 N, 76.53694 W",
+        "2 side platforms; 2 tracks"
+      ]
+    },
+    "wikipedia-napanee-station": {
+      "title": "Napanee station (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Napanee_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "44 15 13.3 N, 76 57 15.5 W",
+        "1 side platform; 2 tracks"
+      ]
+    },
+    "wikipedia-belleville-station-ontario": {
+      "title": "Belleville station (Ontario) (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Belleville_station_(Ontario)",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "44.17944 N, 77.37472 W",
+        "1 side and 1 island platform; 3 tracks"
+      ]
+    },
+    "wikipedia-trenton-junction-station": {
+      "title": "Trenton Junction station (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Trenton_Junction_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "44.11556 N, 77.59861 W",
+        "1 side platform; 2 tracks"
+      ]
+    },
+    "wikipedia-cobourg-station": {
+      "title": "Cobourg station (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Cobourg_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "43.96806 N, 78.17083 W",
+        "1 side and 1 island platform; 4 tracks"
+      ]
+    },
+    "wikipedia-port-hope-station": {
+      "title": "Port Hope station (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Port_Hope_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "43.94361 N, 78.29889 W",
+        "1 side platform; 2 tracks"
+      ]
+    },
+    "wikipedia-stratford-station-ontario": {
+      "title": "Stratford station (Ontario) (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Stratford_station_(Ontario)",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "43.36444 N, 80.97583 W",
+        "1 side platform; 2 tracks"
+      ]
+    },
+    "wikipedia-st-marys-junction-station": {
+      "title": "St. Marys Junction station (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/St._Marys_Junction_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "43.27175 N, 81.131222 W",
+        "no platform listed; 1 track"
+      ]
+    },
+    "wikipedia-london-station-ontario": {
+      "title": "London station (Ontario) (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/London_station_(Ontario)",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "42.9819 N, 81.2464 W",
+        "1 side and 1 island platform; 5 tracks"
+      ]
+    },
+    "wikipedia-strathroy-station": {
+      "title": "Strathroy station (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Strathroy_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "42.9548 N, 81.6230 W",
+        "1 side platform; 1 track (formerly 2)"
+      ]
+    },
+    "wikipedia-wyoming-station-ontario": {
+      "title": "Wyoming station (Ontario) (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Wyoming_station_(Ontario)",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "42.9481 N, 82.1205 W",
+        "1 side platform; 1 track"
+      ]
+    },
+    "wikipedia-sarnia-station": {
+      "title": "Sarnia station (Wikipedia)",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/wiki/Sarnia_station",
+      "type": "encyclopedia",
+      "accessed": "2026-12-09",
+      "retrieval": "WebFetch stored copy / search snippet (infobox)",
+      "key_facts": [
+        "42.9572 N, 82.3889 W",
+        "1 side platform; 4 tracks"
+      ]
     }
   }
 }
