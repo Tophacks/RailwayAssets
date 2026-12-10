@@ -28,6 +28,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(REPO / "src"), str(REPO)]
 
 from railwayassets.glb import content_digest  # noqa: E402
+from railwayassets.registry import INTERFACE_VERSION  # noqa: E402
 
 MANIFEST = REPO / "assets" / "manifest.json"
 REGISTRY_MD = REPO / "ASSET_REGISTRY.md"
@@ -248,7 +249,9 @@ def build() -> tuple[dict, list[str], list[str]]:
         "corridor_runs": {"index": "corridor_demo/data/runs.json", "geometry": "corridor_demo/data/geometry.json"},
         "yard_specs": {"dir": "specifications/stations/yards", "planner": "generators/infrastructure/yard_layout.py"},
         "evidence_registry": {"file": "specifications/stations/evidence_registry.json"},
-        "interface": {"doc": "docs/INTERFACE.md", "version": "1.0.0"},
+        "rail_network": {"file": "railnet/data/export/network.json", "schema": "railwayassets.rail-network/1.0.0",
+                         "doc": "docs/RAILNET.md"},
+        "interface": {"doc": "docs/INTERFACE.md", "version": INTERFACE_VERSION},
     }
     man = {"schema_version": SCHEMA_VERSION,
            "generated_by": "scripts/build_manifest.py",

@@ -175,3 +175,39 @@ Walking networks exist for all 62 GTA stations; surroundings GLBs only for the o
 Status: OPEN
 No doors contract for `go-transit.bilevel-cab-car`; push-pull consists report its doors as MISSING. `scripts/build_go_bilevel.py --kind cab_car --doors-only`
 now builds the cab car (merge defect fixed: it built a coach). Needs Blender and visual review of the doors variant.
+
+## H-044 corridor expansion -> RailOps: connected network export and interface 1.1.0
+Status: OPEN
+New: `railnet/data/export/network.json` (`railwayassets.rail-network/1.0.0`) with the connected Ottawa - Toronto Union - Sarnia network
+(nodes, edges with lon/lat and `geometry_status`, switches, windows, stations/platforms, yard records, 817 signals, 501 routes, blocks,
+control areas, boundaries, speed data, evidence) and the movement-authority API in `railnet/operation.py`. docs/INTERFACE.md is now 1.1.0
+(section 9 added; nothing removed or changed). Dependency revision: none (same pinned environment). Limitations: docs/RAILNET.md sections 3, 7, 8;
+new-line geometry is schematic (straight, chainage-true), curvature and gradients BLOCKED; signalling and sidings ASSUMED/HYPOTHETICAL.
+The existing corridor keeps its own signalling: railnet signals stop at the Brockville link.
+
+## H-045 corridor expansion -> founder / admin: allow two data hosts
+Status: OPEN
+The NRCan NRWN Ontario download (ftp.maps.canada.ca, open.canada.ca, geogratis.gc.ca) and VIA's GTFS feed (www.viarail.ca) are refused by the
+session network (proxy 403). With them allowed, run `scripts/extract_nrwn_segment.py brockville-toronto|toronto-sarnia` (presets prepared) and
+`scripts/gtfs_to_corridor_timetable.py`, then replace the schematic axis with fitted alignments (corridor.nrwn_segment) and refit the caps.
+
+## H-046 corridor expansion -> corridor / train control: Brockville link
+Status: OPEN (information)
+railnet joins the existing corridor at node `BRK.W1` with `LINK.brockville-sub` (slice s = 0 .. BRK.s0 of the existing alignment). No corridor file
+was changed. If the BRK window or its node names change, `tests/railnet/test_railnet_network.py` fails. The link carries a 15 mph cap (forum report).
+Brockville -> Smiths Falls through the link with the corridor's own caps simulates 2077 s vs 2100 s scheduled (train 52).
+Also: the merged default-branch fix 2a16cff (lineside: signal passed only past the signal) changes engine behaviour; the committed
+corridor runs were not regenerated after it (neither on the default branch nor here) - corridor workstream to decide (see H-040).
+Cross-owner edits (additive only): `scripts/extract_nrwn_segment.py` and `corridor/nrwn_segment.py` gained presets `brockville-toronto`
+and `toronto-sarnia` (not run); existing presets unchanged.
+
+## H-047 corridor expansion -> stations: new VIA stations have no station specs
+Status: OPEN
+Gananoque, Kingston, Napanee, Belleville, Trenton Junction, Cobourg, Port Hope, Stratford, St. Marys, London, Strathroy, Wyoming and Sarnia exist
+only as railnet windows (sourced coordinates and platform/track counts in railnet/data/lines.json). Recorded: Malton is no longer a VIA stop
+(VIA ended service 2026-10-25); Oshawa VIA platform readings conflict (RN-D3); Union 16 vs 14 tracks (RN-D2).
+
+## H-048 corridor expansion -> passengers: walking networks for the new VIA stations
+Status: OPEN
+Passenger networks exist for the GTA stations; the new VIA stations above have none (they need station specs first, H-047).
+

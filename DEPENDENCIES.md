@@ -12,3 +12,5 @@
 | D demo | three.js (MIT), vendored in corridor_demo/vendor/three | corridor demo | AVAILABLE |
 | RailOps, TransitOps | assets, specs, geometry, positions, doors, platforms, nav networks, yards, signalling, telemetry | integration | AVAILABLE: docs/INTERFACE.md 1.0.0, docs/DOWNSTREAM_GUIDE.md |
 | C rolling stock | Blender run for BiLevel cab car doors (H-043) | rolling stock | OPEN |
+| RailOps | connected network export (railnet) | corridor expansion | AVAILABLE: railnet/data/export/network.json, docs/RAILNET.md |
+| corridor expansion | NRWN geometry and VIA GTFS for the new lines | founder / admin (H-045) | BLOCKED: hosts not reachable |

@@ -12,7 +12,7 @@ import pytest
 REPO = Path(__file__).resolve().parents[1]
 DOC = (REPO / "docs" / "INTERFACE.md").read_text()
 SCHEMA_IDS = sorted(set(re.findall(r"railwayassets\.[a-z0-9-]+/\d+\.\d+\.\d+", DOC)))
-SEARCH = [p for g in ("corridor/*.py", "geometry/*.py", "passengers/*.py", "viewer/js/*.js", "scripts/*.py",
+SEARCH = [p for g in ("corridor/*.py", "geometry/*.py", "passengers/*.py", "viewer/js/*.js", "scripts/*.py", "railnet/*.py", "railnet/data/lines.json",
                       "corridor/data/transitops/index.json", "passengers/data/*.json", "passengers/data/stations/index.json")
           for p in REPO.glob(g)]
 CORPUS = "\n".join(p.read_text(errors="ignore") for p in SEARCH)
@@ -29,7 +29,7 @@ def test_schema_ids_are_produced(sid):
     assert sid in CORPUS, f"{sid} named in docs/INTERFACE.md but not produced by any module or data file"
 
 
-@pytest.mark.parametrize("path", sorted(set(re.findall(r"`((?:assets|specifications|corridor|corridor_demo|passengers|viewer|geometry|signalling|generators|physics|schemas|experiments|docs)/[A-Za-z0-9_./-]+\.(?:json|py|js|md))`", DOC))))
+@pytest.mark.parametrize("path", sorted(set(re.findall(r"`((?:assets|specifications|corridor|corridor_demo|passengers|viewer|geometry|signalling|generators|physics|schemas|experiments|docs|railnet)/[A-Za-z0-9_./-]+\.(?:json|py|js|md))`", DOC))))
 def test_named_files_exist(path):
     assert (REPO / path).exists(), path
 
@@ -45,6 +45,9 @@ def test_named_files_exist(path):
     ("signalling.system", ["SignalSystem", "occupied_edges", "edges_covered"]),
     ("railwayassets.physics", ["Simulation"]),
     ("railwayassets.glb", ["content_digest"]),
+    ("railnet.build", ["build", "RailNet"]),
+    ("railnet.operation", ["plan_path", "routes_on_path", "set_routes", "signals_on_path", "movement_authority", "run"]),
+    ("railnet.export", ["build_document", "write"]),
 ])
 def test_python_api_exists(mod, names):
     m = importlib.import_module(mod)

@@ -123,9 +123,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: pip install -r requirements-ci.txt && pip install --no-deps --no-build-isolation -e .
-      - run: python -m pytest -q -rs -p no:cacheprovider tests/corridor tests/stations
+      - run: python -m pytest -q -rs -p no:cacheprovider tests/corridor tests/stations tests/railnet
       - name: TransitOps export is current
         run: python scripts/export_corridor_transitops.py && git diff --exit-code -- corridor/data/transitops
+      - name: Connected network (railnet) export is current
+        run: python scripts/export_railnet.py && git diff --exit-code -- railnet/data/export
 
   yard-and-passengers:
     name: Yard scheduling and passenger simulation tests

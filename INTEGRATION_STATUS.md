@@ -19,6 +19,7 @@ review). Details: `docs/INTEGRATION_REPORT.md`. Every engineering item is PROVIS
 | passengers | Walking networks and agents | 66 stations (46 added); surroundings GLBs for 20 (OI-I3) |
 | corridor | Brockville - Ottawa simulation | runs regenerated with the merged engine (IR-C1); TransitOps export unchanged + `best_fit` |
 | signalling | Interlocking, aspects, Ottawa signal plan | generic and ASSUMED |
+| corridor expansion | Connected network Ottawa - Toronto Union - Sarnia (`railnet`) | GENERATED: sourced chainage, schematic geometry, ASSUMED layout/signalling; export rail-network/1.0.0; interface 1.1.0 (docs/RAILNET.md) |
 
 ## TransitOps corridor requests (2026-12-08)
 Details in docs/TRANSITOPS_INTERFACE.md section 8. Illustrative model only; not VIA Rail operations or infrastructure.

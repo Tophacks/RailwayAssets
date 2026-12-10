@@ -12,6 +12,7 @@ should correct it. Shared registry files (`assets/manifest.json`, `ASSET_REGISTR
 | Rolling stock (workstream C) | rolling-stock session | `generators/vehicles/`, `assets/vehicles/`, approved `exports/glb/*.glb`, `renders/charger`, `renders/venture-*` |
 | Viewer | viewer session | `viewer/` |
 | Corridor simulation and train control | corridor session(s) | `corridor/`, `corridor_demo/`, `site/corridor-demo/`, `scripts/*corridor*`, `scripts/ottawa_*.py`, `experiments/results/corridor_sim.md`, `experiments/results/ottawa_*` |
+| Connected network (Ottawa - Toronto Union - Sarnia) | corridor expansion session | `railnet/`, `scripts/fit_railnet_speeds.py`, `scripts/run_railnet_sim.py`, `scripts/export_railnet.py`, `tests/railnet/`, `docs/RAILNET.md` |
 | Passengers | passengers session | `passengers/`, `generators/people/`, `station_equipment.py`, `station_surroundings.py`, `viewer/js/passengers*.js` |
 | Yards | stations session | `generators/infrastructure/yard_*.py`, `specifications/stations/yards/`, `assets/stations/yards/`, `docs/YARDS.md` |
 | Evidence registry (workstream D) | integration session (station-side feed: stations session) | station parameters feed `specifications/stations/evidence_registry.json` |

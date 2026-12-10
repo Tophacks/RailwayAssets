@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0-dev — corridor expansion: connected network Ottawa - Toronto Union - Sarnia
+### Added
+- `railnet/`: connected network built on the unchanged Ottawa - Brockville corridor, joined at Brockville (NRWN link), the CN Kingston Sub to
+  Toronto Union (shared station) and the Weston/Halton/Guelph/Strathroy subs to Sarnia. Sourced chainage (VIA timetables, subdivision mileposts),
+  schematic straight geometry (curvature and gradients BLOCKED), ASSUMED interlockings and HYPOTHETICAL sidings, bidirectional signalling
+  (817 signals, 501 routes), movement-authority API, generic driver reusing the corridor engine's parameters.
+- `railnet/data/export/network.json` (`railwayassets.rail-network/1.0.0`); interface 1.1.0 (docs/INTERFACE.md section 9); docs/RAILNET.md.
+- Fitted section caps for the new lines (ESTIMATED, not limits); cross-corridor regression runs; NRWN presets for the new lines (not run: blocked).
+- 25 sources added to references/sources.json (8 existing station entries gained the coordinates and counts used).
+
 ## 0.2.0-dev — integration baseline (`claude/integration-v0.2`, awaiting founder review)
 ### Integrated
 - Merged `claude/go-rolling-stock`, `claude/stations-gta`, `claude/corridor-ottawa`; verified `physics-advanced`, `stations-ottawa` and
