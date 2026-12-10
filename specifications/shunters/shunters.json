@@ -1,0 +1,48 @@
+{
+  "schema": "railwayassets.shunters/1",
+  "status": "PROVISIONAL",
+  "empirical_validation": "NOT VALIDATED",
+  "note": "Every numeric value below is ASSUMED from typical published class data for the vehicle TYPE. None has been verified against a specific facility's actual shunter, and none has been validated empirically. Assignment of a type to a facility is likewise an assumption (see assignments).",
+  "vehicles": [
+    {
+      "id": "yard-switcher-1200",
+      "kind": "switcher",
+      "description": "Four-axle 1,200 hp diesel-electric yard switcher (generic class: SW1200 / MP15-type)",
+      "provenance": "ASSUMED: typical class values, not verified for any facility",
+      "mass_t": 113.0,
+      "dimensions_m": { "length": 14.2, "width": 3.1, "height": 4.6 },
+      "running_gear": "4 axles, 2 powered trucks",
+      "traction": { "starting_tractive_effort_kN": 330, "adhesion_coefficient": 0.30, "continuous_tractive_effort_kN": 215, "note": "starting effort is adhesion-limited: 0.30 x 113 t x 9.81 = 332 kN" },
+      "braking": { "service_decel_mps2_light": 0.6, "service_decel_mps2_with_cut": 0.35, "emergency_decel_mps2": 1.0 },
+      "speed_limits_kmh": { "yard": 15, "lead": 25, "coupling_approach": 4 },
+      "coupling": { "coupler": "AAR knuckle (type E assumed)", "height_mm": 880, "compatible_with": ["go-transit.mp40ph-3c", "go-transit.bilevel-coach", "go-transit.bilevel-cab-car"], "unverified": ["via-rail.siemens-venture-*: Venture formations are never split in yards; shunter coupling to them is UNVERIFIED"] },
+      "max_cut_t": 1100,
+      "visual": { "asset": null, "status": "NOT MODELLED (RailOps draws a functional box; GLB requested from the vehicles workstream, see HANDOFFS)" }
+    },
+    {
+      "id": "railcar-mover-light",
+      "kind": "railcar-mover",
+      "description": "Rubber-tyred / road-rail railcar mover for light cuts (generic class: Trackmobile-type)",
+      "provenance": "ASSUMED: typical class values, not verified for any facility",
+      "mass_t": 21.0,
+      "dimensions_m": { "length": 6.4, "width": 2.6, "height": 3.2 },
+      "running_gear": "road-rail, rail wheels lowered for traction",
+      "traction": { "starting_tractive_effort_kN": 75, "adhesion_coefficient": 0.35, "continuous_tractive_effort_kN": 45, "note": "drawbar limited, light cuts only" },
+      "braking": { "service_decel_mps2_light": 0.5, "service_decel_mps2_with_cut": 0.25, "emergency_decel_mps2": 0.9 },
+      "speed_limits_kmh": { "yard": 8, "lead": 12, "coupling_approach": 4 },
+      "coupling": { "coupler": "AAR knuckle adapter (assumed)", "height_mm": 880, "compatible_with": [], "unverified": ["all stock: not used for passenger consists in the model"] },
+      "max_cut_t": 300,
+      "visual": { "asset": null, "status": "NOT MODELLED" }
+    }
+  ],
+  "vehicle_masses_lengths": {
+    "note": "ASSUMED typical class values used for shunting dynamics only; the authoritative rolling-stock specs live under specifications/vehicles and take precedence once reconciled (open item)",
+    "via:loco": { "length_m": 22.2, "mass_t": 118 }, "via:coach": { "length_m": 25.9, "mass_t": 45 }, "via:cab": { "length_m": 25.9, "mass_t": 47 },
+    "go:loco": { "length_m": 21.4, "mass_t": 132 }, "go:coach": { "length_m": 25.9, "mass_t": 57 }, "go:cab": { "length_m": 25.9, "mass_t": 58 }
+  },
+  "assignments": {
+    "status": "ASSUMED: no facility's actual shunting vehicle has been verified. Default in RailOps: one yard-switcher-1200 per yard.",
+    "default": "yard-switcher-1200"
+  },
+  "operating_assumptions_s": { "couple": 60, "uncouple": 45, "change_direction": 20, "basis": "ASSUMED durations including air-hose connection / cut-out" }
+}

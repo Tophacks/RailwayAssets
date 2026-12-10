@@ -211,3 +211,12 @@ only as railnet windows (sourced coordinates and platform/track counts in railne
 Status: OPEN
 Passenger networks exist for the GTA stations; the new VIA stations above have none (they need station specs first, H-047).
 
+
+## H-0xx yards -> integration: register `specifications/shunters/shunters.json`
+Status: OPEN
+New spec `specifications/shunters/shunters.json` (+ `docs/SHUNTERS.md`, `tests/shunters/`). PROVISIONAL / NOT VALIDATED, every value ASSUMED. Please register in the manifest via
+`scripts/build_manifest.py` (not run by the yards work: generated files left untouched) and pin a revision that includes it for TransitOps.
+
+## H-0xx yards -> vehicles: visual assets for yard shunters
+Status: OPEN
+Request low-detail GLBs (LOD1/LOD2) for `yard-switcher-1200` (14.2 x 3.1 x 4.6 m) and `railcar-mover-light` (6.4 x 2.6 x 3.2 m), with coupler at 880 mm. Until then RailOps renders functional boxes.
