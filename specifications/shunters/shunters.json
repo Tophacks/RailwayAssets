@@ -27,7 +27,7 @@
       "mass_t": 21.0,
       "dimensions_m": { "length": 6.4, "width": 2.6, "height": 3.2 },
       "running_gear": "road-rail, rail wheels lowered for traction",
-      "traction": { "starting_tractive_effort_kN": 75, "adhesion_coefficient": 0.35, "continuous_tractive_effort_kN": 45, "note": "drawbar limited, light cuts only" },
+      "traction": { "starting_tractive_effort_kN": 72, "adhesion_coefficient": 0.35, "continuous_tractive_effort_kN": 45, "note": "drawbar limited, light cuts only" },
       "braking": { "service_decel_mps2_light": 0.5, "service_decel_mps2_with_cut": 0.25, "emergency_decel_mps2": 0.9 },
       "speed_limits_kmh": { "yard": 8, "lead": 12, "coupling_approach": 4 },
       "coupling": { "coupler": "AAR knuckle adapter (assumed)", "height_mm": 880, "compatible_with": [], "unverified": ["all stock: not used for passenger consists in the model"] },
