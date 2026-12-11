@@ -2095,6 +2095,37 @@
         "42.9572 N, 82.3889 W",
         "1 side platform; 4 tracks"
       ]
+    },
+    "aws-terrain-tiles-terrarium": {
+      "title": "Terrain Tiles (Terrarium encoding), AWS Open Data Registry",
+      "publisher": "AWS Open Data / upstream elevation providers",
+      "year": 2026,
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "type": "dataset",
+      "accessed": "2026-12-11",
+      "retrieval": "tiles fetched (zoom 12) from s3.amazonaws.com/elevation-tiles-prod/terrarium; registry page not read",
+      "licence": "per the AWS registry entry; upstream licences not individually confirmed",
+      "key_facts": [
+        "Terrain (ground) elevation, ~28 m pixels at 44 N; used only as context along the NRWN centrelines",
+        "Not railhead elevation; bridges, cuttings, embankments and tunnels are not resolved",
+        "Vertical datum and per-tile upstream source UNVERIFIED"
+      ],
+      "notes": "geospatial/terrain.py; exported as z_terrain_m; no gradient is derived from it."
+    },
+    "osm-api-map-smiths-falls-tile-2026-12-11": {
+      "title": "OpenStreetMap API 0.6 /map, Smiths Falls station tile (-76.0235,44.9017,-76.0115,44.9097)",
+      "publisher": "OpenStreetMap contributors",
+      "year": 2026,
+      "url": "https://api.openstreetmap.org/api/0.6/map",
+      "type": "dataset",
+      "accessed": "2026-12-11",
+      "retrieval": "one request; XML converted by geospatial/layers.py",
+      "licence": "Open Database Licence 1.0 (attribution and share-alike)",
+      "key_facts": [
+        "Demonstration surroundings layers (roads, level crossings, bridges, tunnels, buildings, land use, facility boundary) for ~0.9 km square",
+        "50 OSM rail ways in the tile used as an independent position cross-check of the NRWN centreline (median 1.4 m, max 5.0 m over 48 samples)"
+      ],
+      "notes": "Not corridor coverage. Overpass (overpass-api.de) resets the TLS connection from the build session; the /map API caps at 50,000 nodes and is unsuitable for bulk extraction."
     }
   }
 }
