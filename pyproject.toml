@@ -15,6 +15,7 @@ authors = [{ name = "Tophacks" }]
 dev = ["pytest>=8"]
 blender = ["bpy>=4.2"]
 experiments = ["matplotlib>=3.8"]
+geospatial = ["pyproj>=3.6", "pillow>=10"]
 
 [tool.setuptools]
 package-dir = { "railwayassets" = "src/railwayassets", "railwayassets.physics" = "physics", "railwayassets.geometry" = "geometry" }
