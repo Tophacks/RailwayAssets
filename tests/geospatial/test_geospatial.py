@@ -106,3 +106,32 @@ def test_committed_export_passes_independent_verification():
         pytest.skip("export not built")
     r = subprocess.run([sys.executable, str(ROOT / "scripts/verify_geospatial.py"), str(export)], capture_output=True, text=True, cwd=ROOT)
     assert r.returncode == 0, r.stdout[-3000:]
+
+
+def test_geo_export_1_1_0_never_exposes_fallback_as_track_geometry():
+    import json
+    d = ROOT / "exports" / "geospatial" / "1.1.0"
+    man = json.loads((d / "manifest.json").read_text())
+    assert man["schema"] == "railwayassets.geo-export/1.1.0"
+    for m in man["segments"]:
+        seg = json.loads((d / m["file"]).read_text())
+        if seg["geometry_class"].startswith("nrwn"):
+            assert seg["usable_as_track_geometry"] is True and seg["samples"]
+        else:
+            assert seg["usable_as_track_geometry"] is False and seg["samples"] is None
+            assert seg["schematic_connector"]["usable_as_track_geometry"] is False
+            assert all(len(r) == 3 for r in seg["schematic_connector"]["rows"])      # no x/y, heading or curvature to misuse
+
+
+def test_geo_d1_migration_is_a_scale_not_a_displacement():
+    from geospatial import migrate
+    t = migrate.chainage_table("corridor/data/smiths_falls_ottawa.alignment.json")
+    assert abs(t["scale_geodesic_over_plane"] - 1.000846) < 2e-5
+    assert t["plane_round_trip_max_m"] < 1e-6
+    ch = [r[1] for r in t["rows"]]
+    assert ch == sorted(ch)
+    from geospatial import export as E
+    from geospatial import pipeline as P
+    from geospatial.segments import SEGMENTS
+    v = E._vs_validated(P.build_nrwn(SEGMENTS[0], None), SEGMENTS[0])
+    assert v["max_distance_m"] < 1.5                       # positions agree; the earlier "~12 m" was a sampling artefact

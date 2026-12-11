@@ -216,15 +216,18 @@ Passenger networks exist for the GTA stations; the new VIA stations above have n
 Status: OPEN
 Network export is now 1.1.0 (see export `migration`: boundary BND.usrc-west-oakville is split into .a.a/.a.b/.b; YARD.* edges added). Benchmarks are simulated only. Missing upstream docs and Agent 1/2 branches are listed in docs/INFRASTRUCTURE_AUDIT.md section 5.
 
-## H-049 geospatial -> corridor/railnet/viewer consumers (Agents 2 and 3): geographic export schema proposal
+## H-051 geospatial -> corridor/railnet/viewer consumers (Agents 2 and 3): geographic export schema proposal
 Status: OPEN (proposed; the other agents were not reachable from the session that wrote it, so nothing is agreed)
 `exports/geospatial/1.0.0/` (`railwayassets.geo-export/1.0.0`, docs/GEOSPATIAL.md section 6). Please review before any integration: sample layout `[s, lon, lat, x, y, heading, curvature]` + `z_terrain_m`;
 per-segment engineering frames (not one global frame); stable ids `geo.seg.<id>` / `geo.stn.<segment>.<name>`; `geometry_class` (`nrwn-centreline-fitted` vs `fallback-station-polyline`) must be honoured:
 fallback segments have null curvature and elevation and understate length by 3.8-5.7 %. No gradient is exported (terrain is not railhead). Requested: confirm field names, whether railnet wants `corridor/data`-style
 element lists in addition to samples, and which id scheme the viewer uses for stations.
 
-## H-050 geospatial -> corridor: GEO-D1 LocalPlane scale error
-Status: OPEN
-`corridor.georef.LocalPlane` under-measures Smiths Falls - Ottawa by 56 m (0.085 %) and displaces positions up to ~12 m at 65 km (`exports/geospatial/1.0.0/segments/*.json`
+## H-052 geospatial -> corridor: GEO-D1 LocalPlane scale error
+Status: RESOLVED by chainage map (geo-export/1.1.0 `migration`); alignments unchanged by design
+`corridor.georef.LocalPlane` under-measures Smiths Falls - Ottawa by 56 m (0.085 %) but its positions agree with the geodesic frame to <= 1 m, so this is a length scale, not a displacement (`exports/geospatial/1.0.0/segments/*.json`
 `quality.vs_validated_alignment`). Nothing was changed. Decide whether to rebuild `corridor/data/*.alignment.json` in the new frame (affects window chainages, signal positions and fitted section caps).
 
+
+Note (phase 5 integration): the geospatial entries were H-049/H-050 and collided with phase 5.2's H-049; renumbered H-051/H-052. geo-export/1.1.0 is the
+consumer contract (fallback chords are `schematic_connector`, never track geometry); 1.0.0 stays published, with the GEO-D1 numbers corrected.

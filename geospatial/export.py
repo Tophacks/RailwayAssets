@@ -25,7 +25,7 @@ from .terrain import SOURCE as TERRAIN_SOURCE
 from .terrain import Terrain
 
 ROOT = P.ROOT
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 OUT = ROOT / "exports" / "geospatial" / VERSION
 UNION_X_KGS = 335000.0           # VIA timetable km Brockville -> Toronto (railnet/data/lines.json, docs/RAILNET.md RN-D1)
 
@@ -65,19 +65,29 @@ def _vs_validated(rec, spec) -> dict | None:
     pts = [plane.inv(*al._xy_heading_curv(float(v))[:2]) for v in s]
     new = np.array([[r[3], r[4]] for r in rec["samples"]["rows"]])
     frame = crs.SegmentFrame.from_spec(rec["frame"])
-    d = []
-    for lo, la in pts:
-        x, y = frame.fwd(lo, la)
-        d.append(float(np.min(np.hypot(new[:, 0] - x, new[:, 1] - y))))
-    d = np.array(d)
+    d = _pt_polyline_dist(np.array([frame.fwd(lo, la) for lo, la in pts]), new)
     return {"reference": ref, "length_m": round(al.length, 1), "length_diff_m": round(rec["length_m"] - al.length, 1),
             "length_ratio_new_over_reference": round(rec["length_m"] / al.length, 5),
             "max_distance_m": round(float(d.max()), 2), "p95_distance_m": round(float(np.percentile(d, 95)), 2),
             "finding": "GEO-D1: the reference alignment was built in corridor.georef.LocalPlane (equirectangular about the Smiths Falls point). "
-                       "Its lengths are ~0.085 % short of the GRS80 geodesic and its lon/lat positions are displaced by up to ~12 m at 65 km "
-                       "from the origin. The new frame matches the geodesic (see scripts/verify_geospatial.py). The reference was NOT modified.",
-            "note": "reference includes the network model's straight control-point windows (interior shift <= 1 m); distance is to the nearest "
-                    "sample of the new centreline (25 m spacing adds up to ~0.1 m on curves)"}
+                       "Its lengths are ~0.085 % short of the GRS80 geodesic. Its positions agree with the new centreline to the distance given "
+                       "here (point to polyline), so the effect is a length scale, not a displacement. The reference was NOT modified; "
+                       "see docs/GEOSPATIAL.md section 10 for the migration.",
+            "note": "reference includes the network model's straight control-point windows (interior shift <= 1 m); distances are point to "
+                    "polyline (perpendicular), not to the nearest sample"}
+
+
+def _pt_polyline_dist(pts: np.ndarray, line: np.ndarray) -> np.ndarray:
+    """Perpendicular distance from each point to a polyline (vectorised per segment)."""
+    a, b = line[:-1], line[1:]
+    ab = b - a
+    L2 = np.maximum((ab ** 2).sum(1), 1e-12)
+    out = np.empty(len(pts))
+    for i, p in enumerate(pts):
+        t = np.clip(((p - a) * ab).sum(1) / L2, 0.0, 1.0)
+        c = a + ab * t[:, None]
+        out[i] = np.sqrt(((c - p) ** 2).sum(1).min())
+    return out
 
 
 def build_all(terrain: bool = True, offline: bool = False) -> dict:
@@ -141,13 +151,35 @@ BLOCKED = [
 ]
 
 
-def write(out: Path = OUT, terrain: bool = True, offline: bool = False) -> dict:
+def _to_1_1(rec: dict) -> dict:
+    """geo-export/1.1.0 contract: only reconstructed centrelines may be consumed as track geometry. A fallback segment keeps its
+    station points but its chord polyline moves to ``schematic_connector`` (display-only, explicitly not track)."""
+    rec = dict(rec)
+    if rec["geometry_class"].startswith("nrwn"):
+        rec["usable_as_track_geometry"] = True
+        return rec
+    sm = rec.pop("samples")
+    rec["usable_as_track_geometry"] = False
+    rec["samples"] = None
+    rec["schematic_connector"] = {
+        "usable_as_track_geometry": False,
+        "purpose": "display-only straight link between sourced station points so the route reads as continuous; not a railway centreline, "
+                   "no curvature, no elevation, no chainage authority",
+        "step_m": sm["step_m"], "columns": ["connector_m", "lon", "lat"], "rows": [[r[0], r[1], r[2]] for r in sm["rows"]]}
+    return rec
+
+
+def write(out: Path | None = None, terrain: bool = True, offline: bool = False, version: str = VERSION) -> dict:
+    out = out or ROOT / "exports" / "geospatial" / version
     res = build_all(terrain, offline)
+    schema = EXPORT_SCHEMA if version == "1.0.0" else EXPORT_SCHEMA.rsplit("/", 1)[0] + "/" + version
+    if version != "1.0.0":
+        res["segments"] = [_to_1_1(r) for r in res["segments"]]
     (out / "segments").mkdir(parents=True, exist_ok=True)
     (out / "layers").mkdir(parents=True, exist_ok=True)
     idx = []
     for rec in res["segments"]:
-        doc = {"schema": EXPORT_SCHEMA, "kind": "segment", **rec}
+        doc = {"schema": schema, "kind": "segment", **rec}
         b = _dump(doc)
         (out / "segments" / f"{rec['id']}.json").write_bytes(b)
         idx.append({"id": rec["id"], "name": rec["name"], "file": f"segments/{rec['id']}.json", "geometry_class": rec["geometry_class"],
@@ -158,7 +190,9 @@ def write(out: Path = OUT, terrain: bool = True, offline: bool = False) -> dict:
     for rec in res["segments"]:
         feats.append({"type": "Feature", "properties": {"id": f"geo.seg.{rec['id']}", "name": rec["name"], "geometry_class": rec["geometry_class"],
                                                          "length_m": rec["length_m"]},
-                      "geometry": {"type": "LineString", "coordinates": [[r[1], r[2]] for r in rec["samples"]["rows"]]}})
+                      "geometry": {"type": "LineString", "coordinates": [[r[1], r[2]] for r in (rec["samples"] or rec["schematic_connector"])["rows"]]}})
+        if rec.get("usable_as_track_geometry") is False:
+            feats[-1]["properties"].update({"track_geometry": False, "kind": "schematic-connector"})
         for s in rec["stations"]:
             feats.append({"type": "Feature", "properties": {"id": f"geo.stn.{rec['id']}.{s['name']}", "name": s["name"], "status": s["status"],
                                                              "chainage_m": s["chainage_m"], "offset_m": s["offset_from_centreline_m"]},
@@ -175,7 +209,7 @@ def write(out: Path = OUT, terrain: bool = True, offline: bool = False) -> dict:
     nr = [r for r in res["segments"] if r["geometry_class"].startswith("nrwn")]
     fb = [r for r in res["segments"] if not r["geometry_class"].startswith("nrwn")]
     man = {
-        "schema": EXPORT_SCHEMA, "kind": "manifest", "version": VERSION, "base": "claude/integration-v0.2",
+        "schema": schema, "kind": "manifest", "version": version, "base": "claude/integration-v0.3",
         "status": "NOT survey-grade. NRWN centrelines are mapped to a declared 10 m accuracy; six of eight segments are fallback "
                   "station polylines; elevation is terrain context only. Not empirically validated.",
         "contract": crs.contract(), "route": {"direction": "Ottawa -> Sarnia", "length_m": res["route_length_m"],
@@ -186,5 +220,17 @@ def write(out: Path = OUT, terrain: bool = True, offline: bool = False) -> dict:
         "terrain_tiles_used": res["terrain_tiles"], "id_scheme": {"segment": "geo.seg.<id>", "station": "geo.stn.<segment>.<name>",
                                                                   "note": "ids are stable; segments keep their id when fallback geometry is replaced by NRWN geometry"},
     }
+    if version != "1.0.0":
+        from .migrate import migration
+        man["migration"] = migration(SEGMENTS)
+        man["consumer_rules"] = [
+            "Segments with usable_as_track_geometry=false must not be drawn, measured or simulated as railway track; show them only as a "
+            "labelled schematic connector.",
+            "Station points on fallback segments are positions only (sourced coordinates), not track locations.",
+            "Segment geometry never carries elevation, gradient or curvature unless the segment is nrwn-centreline-fitted, and then elevation is terrain context.",
+            "Route chainage across a fallback segment is a display value, not an operating chainage; sourced chainage lives in quality.sourced_chainage_km.",
+        ]
+        man["changes_from_1.0.0"] = ["fallback samples -> schematic_connector (+ usable_as_track_geometry flag on every segment)",
+                                     "migration block (GEO-D1 chainage map)", "consumer_rules", "corridor.geojson marks connectors track_geometry=false"]
     (out / "manifest.json").write_bytes(_dump(man))
     return man

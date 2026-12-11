@@ -41,6 +41,23 @@ def load(export: Path):
     return man, segs
 
 
+def restore_view(segs: dict) -> None:
+    """geo-export/1.1.0 stores fallback chords as schematic_connector, not samples. Rebuild a samples-shaped VIEW (independently, with pyproj)
+    so the numeric checks below still run on the connector; the view is never exported or used as track geometry."""
+    for s in segs.values():
+        if s.get("samples") is None:
+            f = CRS.from_proj4(s["frame"]["proj4"])
+            fw = Transformer.from_crs(4326, f, always_xy=True)
+            c = s["schematic_connector"]
+            xy = [fw.transform(r[1], r[2]) for r in c["rows"]]
+            rows = []
+            for i, r in enumerate(c["rows"]):
+                a, b = xy[max(i - 1, 0)], xy[min(i + 1, len(xy) - 1)]
+                rows.append([r[0], r[1], r[2], round(xy[i][0], 2), round(xy[i][1], 2),
+                             round(float(np.degrees(np.arctan2(b[1] - a[1], b[0] - a[0])) % 360.0), 3), None])
+            s["samples"] = {"step_m": c["step_m"], "rows": rows, "z_terrain_m": [None] * len(rows), "_view": True}
+
+
 def p2s(px, py, ax, ay, bx, by):
     """Distance from points (px, py) to segments a-b (all numpy arrays broadcast)."""
     dx, dy = bx - ax, by - ay
@@ -51,13 +68,16 @@ def p2s(px, py, ax, ay, bx, by):
 
 def verify(export: Path, rebuild: bool) -> None:
     man, segs = load(export)
+    v11 = man["version"] != "1.0.0"
+    if v11:
+        restore_view(segs)
     lines = json.loads((ROOT / "railnet/data/lines.json").read_text())
     ref_ll = {s["name"]: tuple(s["lonlat"]) for L in lines["lines"] for s in L["stations"]}
     ref_ll["Toronto Union"] = tuple(lines["union"]["lonlat"])
 
     # ---- 1. schema, provenance, licensing
     print("== schema, provenance, licensing")
-    check(man["schema"] == "railwayassets.geo-export/1.0.0" and man["version"] == "1.0.0", "manifest schema and version")
+    check(man["schema"] == f"railwayassets.geo-export/{man['version']}" and man["version"] in ("1.0.0", "1.1.0"), "manifest schema and version", man["schema"])
     check(len(man["segments"]) == 8, "eight corridor segments present", str([s["id"] for s in man["segments"]]))
     ids = {"ottawa-smiths-falls", "smiths-falls-brockville", "brockville-belleville", "belleville-union", "union-georgetown",
            "georgetown-kitchener", "kitchener-london", "london-sarnia"}
@@ -83,6 +103,34 @@ def verify(export: Path, rebuild: bool) -> None:
               f"{s['id']}: fallback segment does not claim curvature or elevation")
     for s in nr:
         check(all(r[6] is not None for r in s["samples"]["rows"]), f"{s['id']}: NRWN segment has curvature on every sample")
+
+    if v11:
+        print("== 1.1.0 contract: fallback is never track geometry")
+        for k, sg in segs.items():
+            isn = sg["geometry_class"].startswith("nrwn")
+            check(sg["usable_as_track_geometry"] is isn, f"{k}: usable_as_track_geometry is {isn}")
+            if not isn:
+                check(sg["schematic_connector"]["usable_as_track_geometry"] is False and "not a railway" in sg["schematic_connector"]["purpose"],
+                      f"{k}: connector labelled display-only")
+                raw = (export / man["segments"][[m['id'] for m in man['segments']].index(k)]["file"]).read_text()
+                check('"samples":null' in raw.replace(" ", ""), f"{k}: no centreline 'samples' in the exported file")
+        gj = json.loads((export / man["geojson"]["file"]).read_text())
+        conn = [f for f in gj["features"] if f["properties"].get("kind") == "schematic-connector"]
+        check(len(conn) == len(fb) and all(f["properties"]["track_geometry"] is False for f in conn), "corridor.geojson marks every fallback line track_geometry=false", f"{len(conn)}")
+        check(len(man["consumer_rules"]) >= 4, "consumer rules published")
+        print("== GEO-D1 migration (independent recomputation)")
+        sys.path.insert(0, str(ROOT))
+        from corridor import georef as g
+        for t in man["migration"]["alignments"]:
+            doc = json.loads((ROOT / t["reference"]).read_text())
+            pl = g.LocalPlane(*doc["source"]["origin_lonlat"])
+            chk = [(0.0, 0.0)] + [(x, y) for x, y in ((1234.5, 77.0), (-8000.0, 4000.0), (30000.0, -2000.0))]
+            rt = max(np.hypot(*np.subtract(pl.fwd(*pl.inv(x, y)), (x, y))) for x, y in chk[1:])
+            check(rt < 1e-6, f"{t['reference']}: LocalPlane pair round trip", f"{rt:.1e} m")
+            ch = np.array(t["rows"])
+            check(bool(np.all(np.diff(ch[:, 0]) > 0) and np.all(np.diff(ch[:, 1]) > 0)), "chainage map strictly monotonic")
+            ratio = ch[-1, 1] / ch[-1, 0]
+            check(abs(ratio - t["scale_geodesic_over_plane"]) < 1e-5 and abs(ratio - 1) < 0.0015, "chainage map ends at the stated geodesic scale", f"{ratio:.6f}")
 
     # ---- 2. coordinate round trip
     print("== coordinate round trip (independent pyproj)")
@@ -267,7 +315,7 @@ def verify(export: Path, rebuild: bool) -> None:
         import tempfile
         from geospatial import export as E
         with tempfile.TemporaryDirectory() as td:
-            m2 = E.write(Path(td), terrain=True, offline=True)
+            m2 = E.write(Path(td), terrain=True, offline=True, version=man["version"])
         same = [a["sha256"] == b["sha256"] for a, b in zip(man["segments"], m2["segments"])]
         check(all(same), "offline rebuild reproduces every segment byte for byte", f"{sum(same)}/{len(same)}")
     else:
@@ -276,6 +324,6 @@ def verify(export: Path, rebuild: bool) -> None:
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    verify(Path(args[0]) if args else ROOT / "exports/geospatial/1.0.0", "--rebuild" in sys.argv)
+    verify(Path(args[0]) if args else ROOT / "exports/geospatial/1.1.0", "--rebuild" in sys.argv)
     print(f"\n{res['PASS']} pass, {res['WARN']} warn, {res['FAIL']} fail, {res['INFO']} info")
     sys.exit(1 if res["FAIL"] else 0)

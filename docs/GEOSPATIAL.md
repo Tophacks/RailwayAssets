@@ -42,11 +42,14 @@ the joint stations do not change.
 * Chainage: **segment** (m along the fitted centreline from its first station), **route** (sum of segment lengths from Ottawa, in the manifest) and
   **sourced** (VIA timetable / milepost km from lines.json, never derived from geometry).
 * Round trips are exact to export rounding: lon/lat <-> x/y 12 mm worst case (0.01 m and 1e-7 degree rounding), EPSG:3161 round trip < 1 micrometre.
-* **GEO-D1 (finding).** `corridor.georef.LocalPlane`, used for the existing validated alignments in `corridor/data/`, is an equirectangular
-  approximation. Against the GRS80 geodesic its lengths are 0.085 % short (Smiths Falls - Ottawa 65 678 m vs 65 734 m; Smiths Falls - Brockville
-  44 950 m vs 44 909 m after the new fit) and the lon/lat positions derived from it are displaced by up to ~12 m at 65 km from its origin, i.e. a systematic error
-  of the same size as NRWN's declared accuracy. Those alignments were **not modified** (the network model, signal positions and run-time fits depend on them);
-  the new export is the corrected reference. Decide with the corridor owner whether to rebuild `corridor/data` in the new frame.
+* **GEO-D1 (finding, corrected in Phase 5).** `corridor.georef.LocalPlane`, used for the existing validated alignments in `corridor/data/`, is an
+  equirectangular approximation. Its **metre scale** differs from the GRS80 geodesic: Smiths Falls - Ottawa 65 678 m vs 65 734 m (+0.085 %
+  in the new frame), Smiths Falls - Brockville 44 950 m vs 44 909 m (the stored alignment is longer there by 0.09 %). Its **positions are not
+  displaced**: converting the stored alignment through `LocalPlane.inv` to lon/lat and measuring perpendicular (point to polyline) distance to the new
+  centreline gives max 0.96 m / 0.29 m (p95 0.06 / 0.03 m), which is the straight-window allowance of the network model, not a systematic error.
+  (An earlier draft reported "up to ~12 m displaced"; that was an artefact of measuring to the nearest 25 m sample instead of the polyline.)
+  So lon/lat from the existing alignments are usable to about 1 m, while distances and chainages computed in plane metres carry the length scale.
+  The migration is defined in section 10. The alignments themselves were not modified.
 
 ## 3. Sources, licences, blocked sources
 
@@ -122,7 +125,7 @@ The 7 warnings are the expected fallback shortfalls: Ottawa -> Union 429.6 km vs
 
 | id | item |
 |---|---|
-| GEO-D1 | existing `LocalPlane` alignments 0.085 % short, positions up to ~12 m displaced (section 2); not modified |
+| GEO-D1 | existing `LocalPlane` alignments carry a ~0.09 % length scale difference, positions agree to <= 1 m (section 2, migration section 10) |
 | GEO-D2 | Brockville: the fitted centreline ends at the nearest NRWN node, 85 m beyond the station point (the station snaps to it at a 5.0 m offset, chainage 44 825 of 44 910 m); segment 3 starts at that end point so the route is continuous. The real CN/CPKC junction is east of the station (RAILNET.md) and is not in these extracts |
 | GEO-D3 | fallback segments 3-8: 3.8-5.7 % shorter than sourced chainage (RN-D7); curvature, junctions, elevation null |
 | GEO-D4 | Bramalea: no coordinates in the gathered sources; segment 5 is Union - Malton - Brampton - Georgetown |
@@ -137,3 +140,25 @@ municipal cross-checks; survey of individual tracks in stations and yards.
 
 Agent 2 and Agent 3 were not reachable from this session, so the schema is **proposed, not agreed**: HANDOFFS.md H-049 (consumers) and H-050 (corridor owner: GEO-D1). Integration into `railnet`
 (replacing the schematic axis with `segments/*.json` samples) has not been done and must not happen before those agree.
+
+## 10. Phase 5: export contract 1.1.0 and the GEO-D1 migration
+
+**Contract 1.1.0** (`exports/geospatial/1.1.0/`; 1.0.0 stays published, with GEO-D1 numbers corrected):
+
+| Change | Reason |
+|---|---|
+| fallback segments: `samples` is `null`, `usable_as_track_geometry: false`; the chord points live in `schematic_connector` (`[connector_m, lon, lat]`, display-only, no heading/curvature/elevation) | a consumer must not be able to draw, measure or simulate station chords as railway |
+| NRWN segments: `usable_as_track_geometry: true` (10 m source accuracy; elevation is terrain context) | explicit rather than inferred |
+| `corridor.geojson`: connectors have `properties.kind = "schematic-connector"`, `track_geometry: false` | same rule for GIS consumers |
+| `consumer_rules`, `migration`, `changes_from_1.0.0` in the manifest | contract and GEO-D1 travel with the data |
+
+**GEO-D1 migration.** Measured, not assumed (point to polyline): the stored `LocalPlane` alignments agree with the new geodesic frame to 0.96 m
+(Ottawa - Smiths Falls) and 0.29 m (Smiths Falls - Brockville). Only the metre scale differs: geodesic/plane = 1.000846 and 0.999091. Rebuilding the alignments
+would move window chainages, signals and sim chainage for no positional gain, so they are intentionally unchanged; `manifest.migration.alignments[]` gives
+plane chainage -> geodesic chainage every 1 km (linear interpolation; verified monotonic, `LocalPlane` fwd/inv round trip 4e-10 m). Rule: plane chainage for
+anything defined in the existing alignments; the table for a true distance; `LocalPlane.inv` for lon/lat as before.
+
+**Data acquisition (Brockville - Toronto, Toronto - Sarnia).** Re-probed in phase 5: `ftp.maps.canada.ca` and `open.canada.ca` are still refused by the
+session proxy (HTTP 403); Overpass still resets TLS. No new track geometry was obtainable, so segments 3-8 remain `fallback-station-polyline`, and 1.1.0 now
+makes that impossible to mistake for track. Unblock: allow the NRCan hosts, then `scripts/extract_nrwn_segment.py` presets `brockville-toronto` and `toronto-sarnia`
+and `scripts/build_geospatial.py`; segment ids and the contract do not change.

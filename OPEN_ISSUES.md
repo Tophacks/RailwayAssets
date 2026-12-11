@@ -27,7 +27,7 @@
 | OI-R4 | Union modelled with 6 of 14-16 tracks; model track numbers are not Union's. Kingston Sub triple track modelled only Union - Guildwood (Pickering Jct position not found). | corridor expansion | OPEN |
 | OI-R5 | The corridor engine (meets, lineside dispatch, recorder) runs only on Ottawa - Brockville; railnet runs one train per run with routes set along its path (no multi-train dispatcher on the new lines). | corridor expansion | OPEN |
 | OI-G1 | Phase 5.1: NRWN for Brockville - Toronto and Toronto - Sarnia (six segments) still BLOCKED; those segments are fallback station polylines with null curvature/elevation (docs/GEOSPATIAL.md). Railhead elevation and structures unavailable. |
-| OI-G2 | Phase 5.1 GEO-D1: `corridor.georef.LocalPlane` is 0.085 % short / up to ~12 m displaced at 65 km; existing corridor alignments unchanged pending a decision by the corridor owner. |
+| OI-G2 | Phase 5.1 GEO-D1: `corridor.georef.LocalPlane` has a ~0.09 % length-scale difference, positions agree to <= 1 m; existing corridor alignments unchanged pending a decision by the corridor owner. |
 
 
 - P52-1: Bramalea/Bloor/Weston, Guelph Central, Smiths Falls-Brockville siding specifics, western loops: no sourced data (docs/INFRASTRUCTURE_AUDIT.md).

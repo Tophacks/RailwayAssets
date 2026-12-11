@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0-dev - phase 5 final integration (geospatial contract)
+### Added
+- `railwayassets.geo-export/1.1.0` (`exports/geospatial/1.1.0/`, default of `scripts/build_geospatial.py`): fallback segments no longer expose a centreline
+  (`samples: null`, `usable_as_track_geometry: false`, chords moved to a labelled display-only `schematic_connector`); `consumer_rules`; GEO-D1 `migration` block.
+- `geospatial/migrate.py`: GEO-D1 chainage map (LocalPlane plane chainage -> GRS80 geodesic chainage, every 1 km) with exact LocalPlane pair.
+- `verify_geospatial.py` is version-aware (162 pass / 7 warn / 0 fail on 1.1.0).
+### Fixed
+- GEO-D1 was mis-stated in 1.0.0 as "positions displaced up to ~12 m". It was an artefact of measuring to the nearest 25 m sample. Perpendicular distance is
+  <= 0.96 m; the real effect is a ~0.09 % length scale. 1.0.0 `quality.vs_validated_alignment` numbers and wording corrected (errata, same schema).
+- HANDOFFS numbering collision (two H-049): geospatial entries are now H-051/H-052.
+
 ## 0.2.0-dev - phase 5.1 geographic reconstruction (`phase5/geospatial`, not merged)
 ### Added
 - `geospatial/`: coordinate contract (per-segment local transverse Mercator, EPSG:3161 network frame, UTM 17/18 reference), cleaning/ordering/fitting pipeline reusing `corridor.georef`,
@@ -8,7 +19,7 @@
 - Ottawa - Brockville re-derived in the new frame from the committed NRWN extracts (real mapped centreline, 10 m source accuracy). Six segments Brockville - Sarnia are
   **labelled fallback station polylines** because the NRWN download, Overpass and the other sources were not reachable (documented, nothing fabricated).
 ### Findings
-- GEO-D1: `corridor.georef.LocalPlane` lengths are 0.085 % short of the GRS80 geodesic and positions up to ~12 m displaced at 65 km; existing alignments left unchanged.
+- GEO-D1: `corridor.georef.LocalPlane` lengths differ from the GRS80 geodesic by ~0.09 % (a length scale; positions agree to <= 1 m); existing alignments left unchanged.
 
 ## 0.2.0-dev — corridor expansion: connected network Ottawa - Toronto Union - Sarnia
 ### Added
