@@ -1,0 +1,71 @@
+{
+ "network": {
+  "edges": 1254,
+  "switches": 416,
+  "joint_audit": {
+   "curvature_steps_over_1e4": 66,
+   "joints": 571,
+   "open_ends": 118,
+   "switches": 416,
+   "crossings": 0,
+   "max_gap_m": 0.023006489631160375,
+   "max_heading_deg": 2.5444437451708134e-14,
+   "max_curvature_step": 0.006666666666666667,
+   "worst": {
+    "max_heading_deg": "B01.W1",
+    "max_curvature_step": "YARD.go.willowbrook-rmf.lead.n1"
+   }
+  },
+  "joint_defects": [],
+  "radius": {
+   "min_radius_m": 96.4056105646467,
+   "min_radius_edge": "SF.XW12.diag",
+   "max_curvature_rate_per_m": 0.00133410823285937,
+   "max_rate_edge": "YARD.go.willowbrook-rmf.lead.curve",
+   "edges_below_min_radius": [],
+   "min_radius_limit_m": 90.0
+  },
+  "spacing": {
+   "expected_m": 4.5,
+   "max_error_m": 6.426148502214346e-11,
+   "windows": 37,
+   "defects": []
+  },
+  "traversal": {
+   "pairs": 36,
+   "unreachable": []
+  }
+ },
+ "corridor_alignment_retrofit": {
+  "source_joints": 2686,
+  "source_heading_kinks_over_1e5_rad": 1684,
+  "source_max_heading_kink_deg": 0.7991,
+  "source_curvature_steps": 989,
+  "source_max_joint_gap_m": 0.04,
+  "bridges_inserted": 1698,
+  "bridges_length_limited": 366,
+  "total_length_before_m": 110621.68815399142,
+  "total_length_after_m": 110621.68815399132,
+  "max_joint_gap_m": 0.0679,
+  "max_heading_kink_deg": 0.00057,
+  "max_curvature_step": 0.0,
+  "max_lateral_shift_m": 0.0652,
+  "end_drift_m": 0.0,
+  "params": {
+   "design_speed_ms": 44.44444444444444,
+   "max_jerk_ms3": 0.35,
+   "min_length_m": 20.0
+  },
+  "status": "ESTIMATED engineering parameters; sourced centreline preserved within max_lateral_shift_m"
+ },
+ "estimated_cant": {
+  "max_m": 0.125,
+  "params": {
+   "status": "ESTIMATED",
+   "max_cant_m": 0.125,
+   "unbalance_m": 0.075,
+   "gauge_centres_m": 1.5,
+   "speed_ms": 27.77777777777778
+  }
+ }
+}

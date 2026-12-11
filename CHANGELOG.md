@@ -236,3 +236,7 @@
 - Ottawa station equipment inventory (layout / model / sourced / ASSUMED rule basis per item) with switch moves per run, and Ottawa staff tasks, roster and demand generated from each run (ASSUMED roles and durations). Demo: staff strip, equipment panel, point machines in 3D.
 - Ottawa boarding (founder): the Venture deploys its own automatic steps at low-level platforms and staff stand outside the door. Portable boarding aids removed from the equipment inventory; the platform-aid staff role is now "stands outside the doors" (source `founder-venture-low-platform-steps`).
 - Ottawa platform aids: usually one per car (founder), so a standard Venture set at a low-level platform needs 5 aids at once; staff blocks in all runs and the staff report recomputed.
+
+## Phase 5.2 infrastructure (phase5/infrastructure)
+- rail-network export 1.1.0 (yards in graph, engineering report, variants, migration map); interface 1.2.0.
+- Independent geometry validator, transition retrofit, Brockville tangent fix, Breslau 2.6 km passing track, variants, capacity benchmark. See docs/INFRASTRUCTURE_AUDIT.md.

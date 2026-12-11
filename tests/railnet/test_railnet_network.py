@@ -170,6 +170,6 @@ def test_export_is_current():
     from railnet import export as X
     committed = json.loads((REPO / "railnet/data/export/network.json").read_text())
     assert committed == json.loads(json.dumps(X.build_document(), separators=(",", ":")))
-    assert committed["schema"] == "railwayassets.rail-network/1.0.0"
+    assert committed["schema"] == "railwayassets.rail-network/1.1.0"
     kinds = {e["geometry_status"] for e in committed["edges"]}
     assert kinds == {"nrwn-fitted", "schematic-straight"}

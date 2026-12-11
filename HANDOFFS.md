@@ -211,3 +211,7 @@ only as railnet windows (sourced coordinates and platform/track counts in railne
 Status: OPEN
 Passenger networks exist for the GTA stations; the new VIA stations above have none (they need station specs first, H-047).
 
+
+## H-049 phase 5.2 infrastructure -> integration / TransitOps
+Status: OPEN
+Network export is now 1.1.0 (see export `migration`: boundary BND.usrc-west-oakville is split into .a.a/.a.b/.b; YARD.* edges added). Benchmarks are simulated only. Missing upstream docs and Agent 1/2 branches are listed in docs/INFRASTRUCTURE_AUDIT.md section 5.

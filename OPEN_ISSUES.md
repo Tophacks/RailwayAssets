@@ -27,3 +27,6 @@
 | OI-R4 | Union modelled with 6 of 14-16 tracks; model track numbers are not Union's. Kingston Sub triple track modelled only Union - Guildwood (Pickering Jct position not found). | corridor expansion | OPEN |
 | OI-R5 | The corridor engine (meets, lineside dispatch, recorder) runs only on Ottawa - Brockville; railnet runs one train per run with routes set along its path (no multi-train dispatcher on the new lines). | corridor expansion | OPEN |
 
+
+- P52-1: Bramalea/Bloor/Weston, Guelph Central, Smiths Falls-Brockville siding specifics, western loops: no sourced data (docs/INFRASTRUCTURE_AUDIT.md).
+- P52-2: NRWN curvature/gradient for the new lines blocked; yard graph has no interlocking.

@@ -249,7 +249,7 @@ def build() -> tuple[dict, list[str], list[str]]:
         "corridor_runs": {"index": "corridor_demo/data/runs.json", "geometry": "corridor_demo/data/geometry.json"},
         "yard_specs": {"dir": "specifications/stations/yards", "planner": "generators/infrastructure/yard_layout.py"},
         "evidence_registry": {"file": "specifications/stations/evidence_registry.json"},
-        "rail_network": {"file": "railnet/data/export/network.json", "schema": "railwayassets.rail-network/1.0.0",
+        "rail_network": {"file": "railnet/data/export/network.json", "schema": "railwayassets.rail-network/1.1.0",
                          "doc": "docs/RAILNET.md"},
         "interface": {"doc": "docs/INTERFACE.md", "version": INTERFACE_VERSION},
     }

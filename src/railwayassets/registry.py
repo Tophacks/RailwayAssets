@@ -20,7 +20,7 @@ def load_manifest(path: str | Path | None = None) -> dict:
     return json.loads(Path(path or MANIFEST).read_text())
 
 
-INTERFACE_VERSION = "1.1.0"     # docs/INTERFACE.md (1.1.0: connected network export, railnet)
+INTERFACE_VERSION = "1.2.0"     # docs/INTERFACE.md (1.1.0: connected network export, railnet)
 
 
 def list_assets(kind: str | None = None, visual: str | None = None, manifest: dict | None = None) -> list[dict]:

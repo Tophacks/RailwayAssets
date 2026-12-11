@@ -32,7 +32,7 @@ LEAD = 30.0            # plain track between a window end and its first switch (
 XO_GAP = 10.0          # gap between consecutive crossovers of a ladder (ASSUMED)
 PASSING_LOOP = 1000.0  # usable length of a hypothetical/assumed passing siding (ASSUMED)
 XO_SPACING_KM = 25.0   # add a crossover interlocking midway when stations are further apart (ASSUMED rule)
-SCHEMA = "railwayassets.rail-network/1.0.0"
+SCHEMA = "railwayassets.rail-network/1.1.0"
 
 
 def haversine(a, b) -> float:

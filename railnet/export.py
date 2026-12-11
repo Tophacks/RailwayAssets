@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: CC-BY-NC-SA-4.0
 # Copyright (c) 2026 Tophacks - see NOTICE (attribution required; commercial use needs a licence)
-"""Versioned network export for RailOps: ``railwayassets.rail-network/1.0.0`` (docs/RAILNET.md, docs/INTERFACE.md section 9).
+"""Versioned network export for RailOps: ``railwayassets.rail-network/1.1.0`` (docs/RAILNET.md, docs/INTERFACE.md section 9; 1.1.0 adds traversable yard graphs, variants,
+engineering audit and an id migration map, all additive).
 
 One JSON document with the connected Ottawa - Toronto Union - Sarnia network: lines, nodes, edges (with lon/lat display
 geometry and geometry status), switches, windows (control points), stations and platforms, yards, signals, interlocking
@@ -15,6 +16,8 @@ from pathlib import Path
 from geometry.network import END, START
 
 from . import build as B
+from . import variants as VR
+from . import yards as YD
 from .operation import cap_ranges
 
 OUT = B.REPO / "railnet" / "data" / "export" / "network.json"
@@ -72,7 +75,10 @@ def _lonlat_edge(rn, e, existing_plane):
 
 def build_document(rn: B.RailNet | None = None) -> dict:
     from corridor import georef as g
-    rn = rn or B.build()
+    if rn is None:
+        rn = B.build()
+        YD.attach_yards(rn)                                   # 1.1.0: yards are traversable graph, not records
+    yard_graphs = {r["yard"]: r for r in getattr(rn, "yards", [])}
     plane = g.LocalPlane(*rn.frame["plane_origin_lonlat"])
     x_union = rn.data["_x_union"]
     net = rn.net
@@ -151,8 +157,11 @@ def build_document(rn: B.RailNet | None = None) -> dict:
         a["boundary_nodes"] = sorted(n for n, s in bnodes.items() if a["id"] in s and len(s - {None}) > 1)
     yards = []
     for yid, at, status, why in YARDS:
+        g = yard_graphs.get(yid)
         yards.append(dict(id=yid, spec=f"specifications/stations/yards/{yid}.json", attaches_to=at, status=status, basis=why,
-                          connection="record only: yard track is in the yard planning model, not in this network"))
+                          connection=("traversable graph: lead turnout on the boundary stub, S-curved lead, ladder of No. 8 turnouts, one edge chain per yard track "
+                                      "(see graph)" if g else "record only: yard track is in the yard planning model, not in this network"),
+                          graph=g))
     doc = dict(
         schema=B.SCHEMA,
         generated_by="railnet/export.py",
@@ -174,8 +183,42 @@ def build_document(rn: B.RailNet | None = None) -> dict:
         quality=dict(rn.quality, nodes=len(nodes), edges=len(edges), switches=len(switches)),
         blocked=rn.data["blocked"],
         reference_trains=rn.data["reference_trains"],
+        engineering=_engineering(rn),
+        variants=[dict(id=v["id"], name=v["name"], **{"class": v["class"]}, scope=v.get("scope", "railnet"), notes=v.get("notes", ""),
+                       evidence=v.get("evidence", [])) for v in VR.load()["variants"]],
+        migration=_migration(rn),
     )
     return doc
+
+
+def _engineering(rn) -> dict:
+    """Geometry audit of the exported graph (geometry/validate.py) and the status of every engineering approximation."""
+    from geometry import validate as V
+    j = V.joint_audit(rn.net)
+    return dict(
+        joint_audit=dict(joints=j["joints"], switches=j["switches"], open_ends=j["open_ends"], max_gap_m=round(j["max_gap_m"], 4),
+                         max_heading_deg=round(j["max_heading_deg"], 8), curvature_steps_over_1e4=j["curvature_steps_over_1e4"], defects=len(j["defects"])),
+        spacing=V.parallel_spacing_audit(rn), traversal=V.traversal_audit(rn),
+        approximations=[
+            dict(id="schematic-axis", status="ESTIMATED", note="New lines lie on a chainage-true straight axis; it leaves Brockville tangent to the existing alignment (heading kink of %.2f deg removed in 1.1.0)." % rn.frame.get("heading_kink_removed_deg", 0.0)),
+            dict(id="transition-curves", status="ESTIMATED", note="The NRWN-fitted corridor alignment has curvature steps and heading kinks at element joints. geometry/engineering.py can derive an engineered alignment (clothoids, ESTIMATED cant); the export keeps the sourced geometry and reports the retrofit in experiments/results/geometry_engineering.json."),
+            dict(id="cant-gradient", status="BLOCKED/ESTIMATED", note="No sourced cant or gradient; the retrofit estimates cant from the equilibrium relation only on request."),
+            dict(id="yard-ladders", status="ASSUMED", note="Yard track plans are generic ladders from the yard specs; no yard signalling."),
+        ])
+
+
+def _migration(rn) -> dict:
+    """Identifier changes since rail-network/1.0.0. Everything not listed keeps its id."""
+    stub = "BND.usrc-west-oakville"
+    split = sorted(e for e in rn.net.edges if e == stub or e.startswith(stub + "."))
+    return dict(
+        from_schema="railwayassets.rail-network/1.0.0",
+        edge_split={stub: split},
+        edge_split_note="The Union west boundary stub is split by the yard lead turnouts; consumers that referenced the old id should use the listed edges (ordered from Union).",
+        added_prefixes=["YARD."],
+        changed_values=[dict(path="windows[SAR.breslau]", change="passing track length 1000 m -> 2600 m, status hypothetical -> sourced (secondary source)"),
+                        dict(path="frame.heading", change="axis heading now tangent to the existing alignment at Brockville (was towards Gananoque); schematic xy of all new-line geometry rotates by frame.heading_kink_removed_deg about the Brockville station point; lon/lat display positions are unchanged")],
+        unchanged="all existing corridor ids, all window ids, station ids, signal ids and route ids")
 
 
 def write(path: Path = OUT) -> dict:
