@@ -269,8 +269,14 @@ def build(data_path: Path = DATA, signals: bool = True) -> RailNet:
     p0 = cor.al.at(0.0)
     kgs, sar = data["lines"]
     gx, gy = plane.fwd(*kgs["stations"][1]["lonlat"])          # towards Gananoque
-    heading = math.atan2(gy - p0.y, gx - p0.x)
-    frame = dict(x0=p0.x, y0=p0.y, heading=heading, spacing=sp, plane_origin_lonlat=origin,
+    heading_towards_gananoque = math.atan2(gy - p0.y, gx - p0.x)
+    # Tangent continuity (phase 5.2): the schematic axis leaves the Brockville station point along the reverse tangent of the existing
+    # alignment, instead of the straight line to Gananoque, which left a ~5 degree heading kink at the first joint. The axis is
+    # schematic (display positions come from lon/lat interpolation), so this changes no sourced value.
+    heading = p0.heading + math.pi
+    heading = math.atan2(math.sin(heading), math.cos(heading))
+    heading_kink_removed_deg = math.degrees(abs((heading - heading_towards_gananoque + math.pi) % (2 * math.pi) - math.pi))
+    frame = dict(x0=p0.x, y0=p0.y, heading=heading, spacing=sp, plane_origin_lonlat=origin, heading_kink_removed_deg=round(heading_kink_removed_deg, 3),
                  note="Schematic straight axis from the Brockville station point (existing corridor plane) towards Gananoque; "
                       "x = chainage. Not real geometry: use lon/lat for display.")
 
