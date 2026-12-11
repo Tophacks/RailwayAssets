@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0-dev - phase 5.1 geographic reconstruction (`phase5/geospatial`, not merged)
+### Added
+- `geospatial/`: coordinate contract (per-segment local transverse Mercator, EPSG:3161 network frame, UTM 17/18 reference), cleaning/ordering/fitting pipeline reusing `corridor.georef`,
+  terrain context, surroundings-layer converter, versioned export `railwayassets.geo-export/1.0.0` in `exports/geospatial/1.0.0/`; `scripts/build_geospatial.py`,
+  `scripts/verify_geospatial.py` (independent, 141 pass / 7 warn / 0 fail), `scripts/fetch_osm_demo_tile.py`; `tests/geospatial/`; docs/GEOSPATIAL.md.
+- Ottawa - Brockville re-derived in the new frame from the committed NRWN extracts (real mapped centreline, 10 m source accuracy). Six segments Brockville - Sarnia are
+  **labelled fallback station polylines** because the NRWN download, Overpass and the other sources were not reachable (documented, nothing fabricated).
+### Findings
+- GEO-D1: `corridor.georef.LocalPlane` lengths are 0.085 % short of the GRS80 geodesic and positions up to ~12 m displaced at 65 km; existing alignments left unchanged.
+
 ## 0.2.0-dev — corridor expansion: connected network Ottawa - Toronto Union - Sarnia
 ### Added
 - `railnet/`: connected network built on the unchanged Ottawa - Brockville corridor, joined at Brockville (NRWN link), the CN Kingston Sub to

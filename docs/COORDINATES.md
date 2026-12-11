@@ -35,3 +35,8 @@ about glTF +Z (right-hand rule, wheels turning forward).
   direction relative to chainage.
 * Gradient is positive uphill in the direction of increasing chainage.
 * Coupler force is positive in tension.
+
+## Geographic frames (phase 5.1)
+Geographic reconstruction uses WGS 84 lon/lat for storage, a per-segment local transverse Mercator (metres, x east / y north) for chainage and curvature, and EPSG:3161 only to join
+segments; none of this changes the vehicle, glTF or track/physics conventions above. Chainage sign, heading (anticlockwise from +x) and curvature sign (positive = left) follow `geometry.alignment`.
+Contract, error budget and the `corridor.georef.LocalPlane` finding (GEO-D1): [GEOSPATIAL.md](GEOSPATIAL.md).

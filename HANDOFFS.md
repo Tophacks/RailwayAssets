@@ -211,3 +211,15 @@ only as railnet windows (sourced coordinates and platform/track counts in railne
 Status: OPEN
 Passenger networks exist for the GTA stations; the new VIA stations above have none (they need station specs first, H-047).
 
+## H-049 geospatial -> corridor/railnet/viewer consumers (Agents 2 and 3): geographic export schema proposal
+Status: OPEN (proposed; the other agents were not reachable from the session that wrote it, so nothing is agreed)
+`exports/geospatial/1.0.0/` (`railwayassets.geo-export/1.0.0`, docs/GEOSPATIAL.md section 6). Please review before any integration: sample layout `[s, lon, lat, x, y, heading, curvature]` + `z_terrain_m`;
+per-segment engineering frames (not one global frame); stable ids `geo.seg.<id>` / `geo.stn.<segment>.<name>`; `geometry_class` (`nrwn-centreline-fitted` vs `fallback-station-polyline`) must be honoured:
+fallback segments have null curvature and elevation and understate length by 3.8-5.7 %. No gradient is exported (terrain is not railhead). Requested: confirm field names, whether railnet wants `corridor/data`-style
+element lists in addition to samples, and which id scheme the viewer uses for stations.
+
+## H-050 geospatial -> corridor: GEO-D1 LocalPlane scale error
+Status: OPEN
+`corridor.georef.LocalPlane` under-measures Smiths Falls - Ottawa by 56 m (0.085 %) and displaces positions up to ~12 m at 65 km (`exports/geospatial/1.0.0/segments/*.json`
+`quality.vs_validated_alignment`). Nothing was changed. Decide whether to rebuild `corridor/data/*.alignment.json` in the new frame (affects window chainages, signal positions and fitted section caps).
+
