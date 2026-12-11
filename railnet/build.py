@@ -223,8 +223,8 @@ def _windows(data: dict) -> tuple[list[Window], float]:
     for p in sar["passing_places"]:
         x = p["x"] if "x" in p else 79000.0 + (p["mile"] - 48.8) * 1609.344
         p["x"] = round(x, 1)
-        W.append(Window(f"SAR.{p['id']}", p["name"], sar["id"], "passing", x_union + x, 2, p["status"].upper() + " passing siding",
-                        middle=PASSING_LOOP, sources=p.get("sources", []), note=p.get("note", "")))
+        W.append(Window(f"SAR.{p['id']}", p["name"], sar["id"], "passing", x_union + x, p.get("tracks", 2), p["status"].upper() + " passing siding",
+                        middle=float(p.get("length_m", PASSING_LOOP)), sources=p.get("sources", []), note=p.get("note", "")))
     W.sort(key=lambda w: w.xc)
 
     def mains_at(X):

@@ -1,0 +1,80 @@
+{
+  "schema": "railwayassets.infrastructure-variants/1.0.0",
+  "disclaimer": "Infrastructure variants for simulation experiments. Only class 'existing' is supported by evidence. 'planned' items are published intentions (status noted per item); 'hypothetical' items are engineering experiments and are NOT claims about real or planned infrastructure. Results compare variants with each other on identical timetables, fleets and controller settings; they are not predictions of real railway performance.",
+  "classes": {
+    "existing": "Infrastructure supported by evidence (sourced or independent); layout details may still be ASSUMED where noted.",
+    "planned": "Published planned or under-construction infrastructure.",
+    "hypothetical": "Engineering experiment with no published plan."
+  },
+  "variants": [
+    {
+      "id": "baseline",
+      "name": "Baseline (v0.3 existing configuration)",
+      "class": "existing",
+      "patches": [],
+      "notes": "Corrected configuration: Breslau passing track 2.6 km (sourced, secondary). Remaining Guelph/Strathroy passing sidings are timetable locations with HYPOTHETICAL sidings, as in v0.2."
+    },
+    {
+      "id": "evidence-only",
+      "name": "Evidence-only passing places",
+      "class": "existing",
+      "patches": [
+        {"op": "remove_passing_with_status", "status": "hypothetical"}
+      ],
+      "notes": "Removes every passing siding that has no source (Rockcut, Petersburg, Shakespeare, Thorndale, siding-247); Komoka stays because it hosts the Windsor-line junction window. Keeps Breslau (sourced) and Kellys (forum). Shows how much of the baseline capacity rests on assumed loops. The real network may have more sidings than this evidence shows."
+    },
+    {
+      "id": "planned-third-track-brampton-georgetown",
+      "name": "Third main Brampton - Georgetown (published intent)",
+      "class": "planned",
+      "evidence": ["metrolinx-kitchener-corridor-work", "metrolinx-kitchener-2021-pdbc"],
+      "patches": [
+        {"op": "set_main_tracks", "line": "toronto-sarnia", "from_x": 34000, "to_x": 47000, "count": 3, "status": "planned"},
+        {"op": "set_station_tracks", "station": "brampton", "tracks": 3},
+        {"op": "set_station_tracks", "station": "georgetown", "tracks": 3}
+      ],
+      "notes": "Metrolinx documents a third track on part of Bramalea - Georgetown; the full extent and phasing are only in forum posts (low reliability). Modelled between the modelled stations Brampton and Georgetown; Bramalea is not in the model (see docs/INFRASTRUCTURE_AUDIT.md)."
+    },
+    {
+      "id": "hyp-georgetown-kitchener-double",
+      "name": "Georgetown - Kitchener double track (experiment)",
+      "class": "hypothetical",
+      "patches": [
+        {"op": "set_main_tracks", "line": "toronto-sarnia", "from_x": 47000, "to_x": 101370, "count": 2, "status": "hypothetical"},
+        {"op": "set_main_tracks", "line": "toronto-sarnia", "from_x": 101370, "to_x": 290000, "count": 1, "status": "assumed"},
+        {"op": "set_station_tracks", "station": "guelph", "tracks": 2}
+      ],
+      "notes": "Whole Georgetown - Kitchener section double track, including Guelph (modelled with 2 tracks). No published plan found for full double tracking; Metrolinx documents only a passing track at Breslau and an agreement for upgrades west of Georgetown."
+    },
+    {
+      "id": "hyp-western-loops",
+      "name": "Additional western corridor passing loops (experiment)",
+      "class": "hypothetical",
+      "patches": [
+        {"op": "add_passing", "id": "x-petersburg-shakespeare", "name": "Experimental loop (Petersburg - Shakespeare)", "x": 122000, "length_m": 2000},
+        {"op": "add_passing", "id": "x-stratford-st-marys", "name": "Experimental loop (Stratford - St. Marys)", "x": 152000, "length_m": 2000},
+        {"op": "add_passing", "id": "x-thorndale-london", "name": "Experimental loop (Thorndale - London)", "x": 187000, "length_m": 2000},
+        {"op": "add_passing", "id": "x-strathroy-wyoming-a", "name": "Experimental loop (Strathroy - Wyoming)", "x": 237000, "length_m": 2000},
+        {"op": "add_passing", "id": "x-wyoming-sarnia", "name": "Experimental loop (Wyoming - Sarnia)", "x": 280000, "length_m": 2000}
+      ],
+      "notes": "Five 2 km loops at arbitrary mid-section positions between existing nodes. Not a proposal."
+    },
+    {
+      "id": "hyp-union-8-track",
+      "name": "Union terminal capacity: 8 modelled tracks (experiment)",
+      "class": "hypothetical",
+      "patches": [
+        {"op": "set_union_tracks", "tracks": 8, "platform": {"id": "P4", "kind": "island", "serves": [7, 8]}}
+      ],
+      "notes": "Union modelled with 8 of the real 14 numbered tracks (baseline 6). Real Union track and platform numbers are not used."
+    },
+    {
+      "id": "hyp-ottawa-smiths-falls-double",
+      "name": "Ottawa - Smiths Falls double track (experiment)",
+      "class": "hypothetical",
+      "scope": "corridor",
+      "patches": [{"op": "corridor_double_from", "cp": "SF"}],
+      "notes": "Applies to the existing Ottawa - Brockville corridor model. No double-track implementation exists in the corridor model on claude/integration-v0.2 (the brief assumed one); this experiment changes the capacity-benchmark structure only (section track counts), not corridor geometry or the corridor interlocking."
+    }
+  ]
+}

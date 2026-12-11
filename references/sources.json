@@ -2095,6 +2095,97 @@
         "42.9572 N, 82.3889 W",
         "1 side platform; 4 tracks"
       ]
+    },
+    "wikipedia-kitchener-line": {
+      "title": "Kitchener line (GO Transit) - Wikipedia",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kitchener_line",
+      "type": "encyclopedia",
+      "accessed": "2026-12-11",
+      "retrieval": "search snippet (page not fetched: host not on the session allow-list)",
+      "key_facts": [
+        "By Oct 2025 Metrolinx reached an agreement with CN to upgrade the line west of Georgetown for all-day two-way hourly service to Kitchener",
+        "Metrolinx has completed a 2.6 km passing track in Breslau and a storage track west of Guelph"
+      ],
+      "notes": "Secondary source read only as a search-engine summary; verify against the page and Metrolinx before relying on it."
+    },
+    "metrolinx-kitchener-2021-pdbc": {
+      "title": "Kitchener Mid-Term Service Expansion preliminary design business case (2021)",
+      "publisher": "Metrolinx",
+      "url": "https://assets.metrolinx.com/image/upload/v1663237565/Documents/Metrolinx/2021-03-04-Kitchener-Mid-Term-Service-Expansion-PDBC-FINAL.pdf",
+      "type": "agency_document",
+      "accessed": "2026-12-11",
+      "retrieval": "search snippet (page not fetched: host not on the session allow-list)",
+      "key_facts": [
+        "Service increases limited because Bramalea-Georgetown is a CN freight corridor",
+        "Primarily single track through most of the Guelph and Halton Subdivisions"
+      ],
+      "notes": "Read only as a search-engine summary."
+    },
+    "metrolinx-kitchener-corridor-work": {
+      "title": "Kitchener line GO expansion: corridor work",
+      "publisher": "Metrolinx",
+      "url": "https://www.metrolinx.com/en/projects-and-programs/kitchener-line-go-expansion/what-were-building/corridor-work",
+      "type": "agency_document",
+      "accessed": "2026-12-11",
+      "retrieval": "search snippet (page not fetched: host not on the session allow-list)",
+      "key_facts": [
+        "Bramalea-Georgetown ~26 km owned by CN; Metrolinx working to purchase a portion (agreement in principle)",
+        "Weston Subdivision (Union-Bramalea) owned by Metrolinx (bought 2009)"
+      ],
+      "notes": "Planned third track phasing was seen only in forum posts (low reliability); no official schedule found."
+    },
+    "wikipedia-union-station-rail-corridor": {
+      "title": "Union Station Rail Corridor - Wikipedia",
+      "publisher": "Wikipedia",
+      "url": "https://www.wikipedia.org/wiki/Toronto_Terminals_Railway",
+      "type": "encyclopedia",
+      "accessed": "2026-12-11",
+      "retrieval": "search snippet (page not fetched: host not on the session allow-list)",
+      "key_facts": [
+        "Up to 14 tracks across its width"
+      ],
+      "notes": "Search-engine summary only."
+    },
+    "metrolinx-union-platform-numbers-2026": {
+      "title": "The mystery of how Toronto's Union Station platform numbers work",
+      "publisher": "Metrolinx",
+      "url": "https://www.metrolinx.com/en/discover/the-mystery-of-how-toronto%E2%80%99s-union-station-platform-numbers-work",
+      "type": "agency_document",
+      "accessed": "2026-12-11",
+      "retrieval": "search snippet (page not fetched: host not on the session allow-list)",
+      "key_facts": [
+        "14 station tracks with platform access, numbered north to south",
+        "Platform edge south of track n is 2n, north is 2n-1; no Platform 2/3 and no 22/23",
+        "New track and platform numbers are coming (Shed Replacement & Track Upgrades)"
+      ],
+      "notes": "Search-engine summary only; a forum commenter disputes the formula (not authoritative)."
+    },
+    "railwaygazette-via-brockville-sub": {
+      "title": "VIA Rail acquires Brockville Subdivision",
+      "publisher": "Railway Gazette International",
+      "url": "https://www.railwaygazette.com/infrastructure/via-rail-acquires-brockville-subdivision/41694.article",
+      "type": "trade_press",
+      "accessed": "2026-12-11",
+      "retrieval": "search snippet (page not fetched: host not on the session allow-list)",
+      "key_facts": [
+        "45 km of single track between Smiths Falls and Brockville",
+        "Project: two new passing sidings, new CTC, grade-crossing upgrades (locations and lengths not given; completion not confirmed)"
+      ],
+      "notes": "Trade-press summary; the sidings' status today is unverified."
+    },
+    "beachburg-strathroy-sub": {
+      "title": "Lambton County rail blog (Strathroy Subdivision)",
+      "publisher": "beachburg.blogspot.com (enthusiast blog)",
+      "url": "https://beachburg.blogspot.com/search/label/Lambton%20County",
+      "type": "forum",
+      "accessed": "2026-12-11",
+      "retrieval": "search snippet (page not fetched: host not on the session allow-list)",
+      "key_facts": [
+        "Strathroy Sub was once double track Sarnia-London, reduced to single track after modern signalling",
+        "Several passing sidings in rural Lambton County"
+      ],
+      "notes": "Low reliability; no siding locations or lengths."
     }
   }
 }

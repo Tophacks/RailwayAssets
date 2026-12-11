@@ -767,11 +767,14 @@
           "id": "breslau",
           "name": "Breslau",
           "mile": 58.4,
-          "status": "hypothetical",
+          "status": "sourced",
           "sources": [
-            "niagararails-guelph-subdivision"
+            "niagararails-guelph-subdivision",
+            "wikipedia-kitchener-line"
           ],
-          "note": "Timetable location (sourced); passing siding HYPOTHETICAL."
+          "note": "A 2.6 km passing track at Breslau has been completed (Wikipedia Kitchener line, via search summary: secondary, verify). Location: the Guelph Sub timetable point Breslau (mile 58.4); the exact limits of the new track are not known, so it is centred on the timetable point (position ESTIMATED, length sourced).",
+          "length_m": 2600.0,
+          "position_status": "estimated"
         },
         {
           "id": "petersburg",

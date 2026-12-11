@@ -1,0 +1,756 @@
+{
+ "schema": "railwayassets.infrastructure-benchmark/1.0.0",
+ "disclaimer": "Infrastructure variants for simulation experiments. Only class 'existing' is supported by evidence. 'planned' items are published intentions (status noted per item); 'hypothetical' items are engineering experiments and are NOT claims about real or planned infrastructure. Results compare variants with each other on identical timetables, fleets and controller settings; they are not predictions of real railway performance.",
+ "scenarios": [
+  "moderate (locals every 60 min each way)",
+  "heavy (locals every 30 min each way)"
+ ],
+ "results": [
+  {
+   "id": "baseline",
+   "name": "Baseline (v0.3 existing configuration)",
+   "notes": "Corrected configuration: Breslau passing track 2.6 km (sourced, secondary). Remaining Guelph/Strathroy passing sidings are timetable locations with HYPOTHETICAL sidings, as in v0.2.",
+   "class": "existing",
+   "model": "Baseline (v0.3 existing configuration)",
+   "line": "Union - Sarnia",
+   "scenario": "moderate (locals every 60 min each way)",
+   "geometry": {
+    "edges": 1122,
+    "switches": 383,
+    "joint_defects": 0,
+    "max_gap_m": 0.023,
+    "spacing_error_m": 6.426148502214346e-11,
+    "unreachable": 0
+   },
+   "deadlock": false,
+   "t": 30700.0,
+   "trains": 16,
+   "completed": 16,
+   "completion": 1.0,
+   "mean_delay_s": 718.6,
+   "max_delay_s": 2119.1,
+   "total_delay_h": 3.19,
+   "meet_conflicts": 16,
+   "hold_s_by_cause": {
+    "opposing traffic on a single-track section": 10365,
+    "headway": 240
+   },
+   "busiest_sections": [
+    {
+     "section": "SAR.guelph~SAR.breslau",
+     "mains": 1,
+     "utilisation": 0.493
+    },
+    {
+     "section": "SAR.georgetown~SAR.rockcut",
+     "mains": 1,
+     "utilisation": 0.478
+    },
+    {
+     "section": "UNI.union~SAR.malton",
+     "mains": 2,
+     "utilisation": 0.409
+    }
+   ],
+   "mean_section_utilisation": 0.172
+  },
+  {
+   "id": "baseline",
+   "name": "Baseline (v0.3 existing configuration)",
+   "notes": "Corrected configuration: Breslau passing track 2.6 km (sourced, secondary). Remaining Guelph/Strathroy passing sidings are timetable locations with HYPOTHETICAL sidings, as in v0.2.",
+   "class": "existing",
+   "model": "Baseline (v0.3 existing configuration)",
+   "line": "Union - Sarnia",
+   "scenario": "heavy (locals every 30 min each way)",
+   "geometry": {
+    "edges": 1122,
+    "switches": 383,
+    "joint_defects": 0,
+    "max_gap_m": 0.023,
+    "spacing_error_m": 6.426148502214346e-11,
+    "unreachable": 0
+   },
+   "deadlock": false,
+   "t": 31950.0,
+   "trains": 28,
+   "completed": 28,
+   "completion": 1.0,
+   "mean_delay_s": 1525.6,
+   "max_delay_s": 3649.1,
+   "total_delay_h": 11.87,
+   "meet_conflicts": 35,
+   "hold_s_by_cause": {
+    "opposing traffic on a single-track section": 39425,
+    "headway": 1535,
+    "no free track at SAR.rockcut": 395
+   },
+   "busiest_sections": [
+    {
+     "section": "SAR.guelph~SAR.breslau",
+     "mains": 1,
+     "utilisation": 0.829
+    },
+    {
+     "section": "SAR.georgetown~SAR.rockcut",
+     "mains": 1,
+     "utilisation": 0.804
+    },
+    {
+     "section": "UNI.union~SAR.malton",
+     "mains": 2,
+     "utilisation": 0.688
+    }
+   ],
+   "mean_section_utilisation": 0.249
+  },
+  {
+   "id": "evidence-only",
+   "name": "Evidence-only passing places",
+   "notes": "Removes every passing siding that has no source (Rockcut, Petersburg, Shakespeare, Thorndale, siding-247); Komoka stays because it hosts the Windsor-line junction window. Keeps Breslau (sourced) and Kellys (forum). Shows how much of the baseline capacity rests on assumed loops. The real network may have more sidings than this evidence shows.",
+   "class": "existing",
+   "model": "Evidence-only passing places",
+   "line": "Union - Sarnia",
+   "scenario": "moderate (locals every 60 min each way)",
+   "geometry": {
+    "edges": 1055,
+    "switches": 343,
+    "joint_defects": 0,
+    "max_gap_m": 0.023,
+    "spacing_error_m": 6.426148502214346e-11,
+    "unreachable": 0
+   },
+   "deadlock": false,
+   "t": 30960.0,
+   "trains": 16,
+   "completed": 16,
+   "completion": 1.0,
+   "mean_delay_s": 1232.7,
+   "max_delay_s": 3679.1,
+   "total_delay_h": 5.48,
+   "meet_conflicts": 14,
+   "hold_s_by_cause": {
+    "opposing traffic on a single-track section": 18060,
+    "headway": 1070
+   },
+   "busiest_sections": [
+    {
+     "section": "SAR.georgetown~SAR.guelph",
+     "mains": 1,
+     "utilisation": 0.738
+    },
+    {
+     "section": "SAR.guelph~SAR.breslau",
+     "mains": 1,
+     "utilisation": 0.489
+    },
+    {
+     "section": "UNI.union~SAR.malton",
+     "mains": 2,
+     "utilisation": 0.406
+    }
+   ],
+   "mean_section_utilisation": 0.232
+  },
+  {
+   "id": "evidence-only",
+   "name": "Evidence-only passing places",
+   "notes": "Removes every passing siding that has no source (Rockcut, Petersburg, Shakespeare, Thorndale, siding-247); Komoka stays because it hosts the Windsor-line junction window. Keeps Breslau (sourced) and Kellys (forum). Shows how much of the baseline capacity rests on assumed loops. The real network may have more sidings than this evidence shows.",
+   "class": "existing",
+   "model": "Evidence-only passing places",
+   "line": "Union - Sarnia",
+   "scenario": "heavy (locals every 30 min each way)",
+   "geometry": {
+    "edges": 1055,
+    "switches": 343,
+    "joint_defects": 0,
+    "max_gap_m": 0.023,
+    "spacing_error_m": 6.426148502214346e-11,
+    "unreachable": 0
+   },
+   "deadlock": false,
+   "t": 38555.0,
+   "trains": 28,
+   "completed": 28,
+   "completion": 1.0,
+   "mean_delay_s": 6605.8,
+   "max_delay_s": 19910.9,
+   "total_delay_h": 51.38,
+   "meet_conflicts": 3,
+   "hold_s_by_cause": {
+    "no free track at SAR.malton": 50750,
+    "opposing traffic on a single-track section": 45120,
+    "no free track at SAR.brampton": 42555,
+    "no free track at SAR.georgetown": 35750,
+    "headway": 5270,
+    "single-track zone at capacity (no place to meet)": 290
+   },
+   "busiest_sections": [
+    {
+     "section": "SAR.georgetown~SAR.guelph",
+     "mains": 1,
+     "utilisation": 1.037
+    },
+    {
+     "section": "SAR.guelph~SAR.breslau",
+     "mains": 1,
+     "utilisation": 0.687
+    },
+    {
+     "section": "UNI.union~SAR.malton",
+     "mains": 2,
+     "utilisation": 0.57
+    }
+   ],
+   "mean_section_utilisation": 0.281
+  },
+  {
+   "id": "planned-third-track-brampton-georgetown",
+   "name": "Third main Brampton - Georgetown (published intent)",
+   "notes": "Metrolinx documents a third track on part of Bramalea - Georgetown; the full extent and phasing are only in forum posts (low reliability). Modelled between the modelled stations Brampton and Georgetown; Bramalea is not in the model (see docs/INFRASTRUCTURE_AUDIT.md).",
+   "class": "planned",
+   "model": "Third main Brampton - Georgetown (published intent)",
+   "line": "Union - Sarnia",
+   "scenario": "moderate (locals every 60 min each way)",
+   "geometry": {
+    "edges": 1152,
+    "switches": 399,
+    "joint_defects": 0,
+    "max_gap_m": 0.023,
+    "spacing_error_m": 6.426148502214346e-11,
+    "unreachable": 0
+   },
+   "deadlock": false,
+   "t": 30700.0,
+   "trains": 16,
+   "completed": 16,
+   "completion": 1.0,
+   "mean_delay_s": 718.6,
+   "max_delay_s": 2119.1,
+   "total_delay_h": 3.19,
+   "meet_conflicts": 16,
+   "hold_s_by_cause": {
+    "opposing traffic on a single-track section": 10365,
+    "headway": 240
+   },
+   "busiest_sections": [
+    {
+     "section": "SAR.guelph~SAR.breslau",
+     "mains": 1,
+     "utilisation": 0.493
+    },
+    {
+     "section": "SAR.georgetown~SAR.rockcut",
+     "mains": 1,
+     "utilisation": 0.478
+    },
+    {
+     "section": "UNI.union~SAR.malton",
+     "mains": 2,
+     "utilisation": 0.409
+    }
+   ],
+   "mean_section_utilisation": 0.169
+  },
+  {
+   "id": "planned-third-track-brampton-georgetown",
+   "name": "Third main Brampton - Georgetown (published intent)",
+   "notes": "Metrolinx documents a third track on part of Bramalea - Georgetown; the full extent and phasing are only in forum posts (low reliability). Modelled between the modelled stations Brampton and Georgetown; Bramalea is not in the model (see docs/INFRASTRUCTURE_AUDIT.md).",
+   "class": "planned",
+   "model": "Third main Brampton - Georgetown (published intent)",
+   "line": "Union - Sarnia",
+   "scenario": "heavy (locals every 30 min each way)",
+   "geometry": {
+    "edges": 1152,
+    "switches": 399,
+    "joint_defects": 0,
+    "max_gap_m": 0.023,
+    "spacing_error_m": 6.426148502214346e-11,
+    "unreachable": 0
+   },
+   "deadlock": false,
+   "t": 31950.0,
+   "trains": 28,
+   "completed": 28,
+   "completion": 1.0,
+   "mean_delay_s": 1525.6,
+   "max_delay_s": 3649.1,
+   "total_delay_h": 11.87,
+   "meet_conflicts": 35,
+   "hold_s_by_cause": {
+    "opposing traffic on a single-track section": 39425,
+    "headway": 1535,
+    "no free track at SAR.rockcut": 395
+   },
+   "busiest_sections": [
+    {
+     "section": "SAR.guelph~SAR.breslau",
+     "mains": 1,
+     "utilisation": 0.829
+    },
+    {
+     "section": "SAR.georgetown~SAR.rockcut",
+     "mains": 1,
+     "utilisation": 0.804
+    },
+    {
+     "section": "UNI.union~SAR.malton",
+     "mains": 2,
+     "utilisation": 0.688
+    }
+   ],
+   "mean_section_utilisation": 0.245
+  },
+  {
+   "id": "hyp-georgetown-kitchener-double",
+   "name": "Georgetown - Kitchener double track (experiment)",
+   "notes": "Whole Georgetown - Kitchener section double track, including Guelph (modelled with 2 tracks). No published plan found for full double tracking; Metrolinx documents only a passing track at Breslau and an agreement for upgrades west of Georgetown.",
+   "class": "hypothetical",
+   "model": "Georgetown - Kitchener double track (experiment)",
+   "line": "Union - Sarnia",
+   "scenario": "moderate (locals every 60 min each way)",
+   "geometry": {
+    "edges": 1148,
+    "switches": 391,
+    "joint_defects": 0,
+    "max_gap_m": 0.023,
+    "spacing_error_m": 5.81508174946066e-11,
+    "unreachable": 0
+   },
+   "deadlock": false,
+   "t": 30710.0,
+   "trains": 16,
+   "completed": 16,
+   "completion": 1.0,
+   "mean_delay_s": 131.4,
+   "max_delay_s": 840.9,
+   "total_delay_h": 0.58,
+   "meet_conflicts": 3,
+   "hold_s_by_cause": {
+    "opposing traffic on a single-track section": 890,
+    "headway": 240
+   },
+   "busiest_sections": [
+    {
+     "section": "UNI.union~SAR.malton",
+     "mains": 2,
+     "utilisation": 0.409
+    },
+    {
+     "section": "SAR.guelph~SAR.breslau",
+     "mains": 2,
+     "utilisation": 0.246
+    },
+    {
+     "section": "SAR.georgetown~SAR.rockcut",
+     "mains": 2,
+     "utilisation": 0.239
+    }
+   ],
+   "mean_section_utilisation": 0.134
+  },
+  {
+   "id": "hyp-georgetown-kitchener-double",
+   "name": "Georgetown - Kitchener double track (experiment)",
+   "notes": "Whole Georgetown - Kitchener section double track, including Guelph (modelled with 2 tracks). No published plan found for full double tracking; Metrolinx documents only a passing track at Breslau and an agreement for upgrades west of Georgetown.",
+   "class": "hypothetical",
+   "model": "Georgetown - Kitchener double track (experiment)",
+   "line": "Union - Sarnia",
+   "scenario": "heavy (locals every 30 min each way)",
+   "geometry": {
+    "edges": 1148,
+    "switches": 391,
+    "joint_defects": 0,
+    "max_gap_m": 0.023,
+    "spacing_error_m": 5.81508174946066e-11,
+    "unreachable": 0
+   },
+   "deadlock": false,
+   "t": 30710.0,
+   "trains": 28,
+   "completed": 28,
+   "completion": 1.0,
+   "mean_delay_s": 112.8,
+   "max_delay_s": 840.9,
+   "total_delay_h": 0.88,
+   "meet_conflicts": 3,
+   "hold_s_by_cause": {
+    "opposing traffic on a single-track section": 890,
+    "headway": 595
+   },
+   "busiest_sections": [
+    {
+     "section": "UNI.union~SAR.malton",
+     "mains": 2,
+     "utilisation": 0.716
+    },
+    {
+     "section": "SAR.guelph~SAR.breslau",
+     "mains": 2,
+     "utilisation": 0.431
+    },
+    {
+     "section": "SAR.georgetown~SAR.rockcut",
+     "mains": 2,
+     "utilisation": 0.418
+    }
+   ],
+   "mean_section_utilisation": 0.192
+  },
+  {
+   "id": "hyp-western-loops",
+   "name": "Additional western corridor passing loops (experiment)",
+   "notes": "Five 2 km loops at arbitrary mid-section positions between existing nodes. Not a proposal.",
+   "class": "hypothetical",
+   "model": "Additional western corridor passing loops (experiment)",
+   "line": "Union - Sarnia",
+   "scenario": "moderate (locals every 60 min each way)",
+   "geometry": {
+    "edges": 1190,
+    "switches": 423,
+    "joint_defects": 0,
+    "max_gap_m": 0.023,
+    "spacing_error_m": 6.426148502214346e-11,
+    "unreachable": 0
+   },
+   "deadlock": false,
+   "t": 30100.0,
+   "trains": 16,
+   "completed": 16,
+   "completion": 1.0,
+   "mean_delay_s": 713.3,
+   "max_delay_s": 2119.1,
+   "total_delay_h": 3.17,
+   "meet_conflicts": 17,
+   "hold_s_by_cause": {
+    "opposing traffic on a single-track section": 10100,
+    "headway": 240
+   },
+   "busiest_sections": [
+    {
+     "section": "SAR.guelph~SAR.breslau",
+     "mains": 1,
+     "utilisation": 0.503
+    },
+    {
+     "section": "SAR.georgetown~SAR.rockcut",
+     "mains": 1,
+     "utilisation": 0.488
+    },
+    {
+     "section": "UNI.union~SAR.malton",
+     "mains": 2,
+     "utilisation": 0.417
+    }
+   ],
+   "mean_section_utilisation": 0.139
+  },
+  {
+   "id": "hyp-western-loops",
+   "name": "Additional western corridor passing loops (experiment)",
+   "notes": "Five 2 km loops at arbitrary mid-section positions between existing nodes. Not a proposal.",
+   "class": "hypothetical",
+   "model": "Additional western corridor passing loops (experiment)",
+   "line": "Union - Sarnia",
+   "scenario": "heavy (locals every 30 min each way)",
+   "geometry": {
+    "edges": 1190,
+    "switches": 423,
+    "joint_defects": 0,
+    "max_gap_m": 0.023,
+    "spacing_error_m": 6.426148502214346e-11,
+    "unreachable": 0
+   },
+   "deadlock": false,
+   "t": 31660.0,
+   "trains": 28,
+   "completed": 28,
+   "completion": 1.0,
+   "mean_delay_s": 1507.0,
+   "max_delay_s": 3649.1,
+   "total_delay_h": 11.72,
+   "meet_conflicts": 36,
+   "hold_s_by_cause": {
+    "opposing traffic on a single-track section": 38740,
+    "headway": 1520,
+    "no free track at SAR.rockcut": 395
+   },
+   "busiest_sections": [
+    {
+     "section": "SAR.guelph~SAR.breslau",
+     "mains": 1,
+     "utilisation": 0.837
+    },
+    {
+     "section": "SAR.georgetown~SAR.rockcut",
+     "mains": 1,
+     "utilisation": 0.812
+    },
+    {
+     "section": "UNI.union~SAR.malton",
+     "mains": 2,
+     "utilisation": 0.694
+    }
+   ],
+   "mean_section_utilisation": 0.199
+  },
+  {
+   "id": "hyp-union-8-track",
+   "name": "Union terminal capacity: 8 modelled tracks (experiment)",
+   "notes": "Union modelled with 8 of the real 14 numbered tracks (baseline 6). Real Union track and platform numbers are not used.",
+   "class": "hypothetical",
+   "model": "Union terminal capacity: 8 modelled tracks (experiment)",
+   "line": "Union - Sarnia",
+   "scenario": "moderate (locals every 60 min each way)",
+   "geometry": {
+    "edges": 1148,
+    "switches": 399,
+    "joint_defects": 0,
+    "max_gap_m": 0.023,
+    "spacing_error_m": 6.426148502214346e-11,
+    "unreachable": 0
+   },
+   "deadlock": false,
+   "t": 30700.0,
+   "trains": 16,
+   "completed": 16,
+   "completion": 1.0,
+   "mean_delay_s": 718.6,
+   "max_delay_s": 2119.1,
+   "total_delay_h": 3.19,
+   "meet_conflicts": 16,
+   "hold_s_by_cause": {
+    "opposing traffic on a single-track section": 10365,
+    "headway": 240
+   },
+   "busiest_sections": [
+    {
+     "section": "SAR.guelph~SAR.breslau",
+     "mains": 1,
+     "utilisation": 0.493
+    },
+    {
+     "section": "SAR.georgetown~SAR.rockcut",
+     "mains": 1,
+     "utilisation": 0.478
+    },
+    {
+     "section": "UNI.union~SAR.malton",
+     "mains": 2,
+     "utilisation": 0.409
+    }
+   ],
+   "mean_section_utilisation": 0.172
+  },
+  {
+   "id": "hyp-union-8-track",
+   "name": "Union terminal capacity: 8 modelled tracks (experiment)",
+   "notes": "Union modelled with 8 of the real 14 numbered tracks (baseline 6). Real Union track and platform numbers are not used.",
+   "class": "hypothetical",
+   "model": "Union terminal capacity: 8 modelled tracks (experiment)",
+   "line": "Union - Sarnia",
+   "scenario": "heavy (locals every 30 min each way)",
+   "geometry": {
+    "edges": 1148,
+    "switches": 399,
+    "joint_defects": 0,
+    "max_gap_m": 0.023,
+    "spacing_error_m": 6.426148502214346e-11,
+    "unreachable": 0
+   },
+   "deadlock": false,
+   "t": 31950.0,
+   "trains": 28,
+   "completed": 28,
+   "completion": 1.0,
+   "mean_delay_s": 1525.6,
+   "max_delay_s": 3649.1,
+   "total_delay_h": 11.87,
+   "meet_conflicts": 35,
+   "hold_s_by_cause": {
+    "opposing traffic on a single-track section": 39425,
+    "headway": 1535,
+    "no free track at SAR.rockcut": 395
+   },
+   "busiest_sections": [
+    {
+     "section": "SAR.guelph~SAR.breslau",
+     "mains": 1,
+     "utilisation": 0.829
+    },
+    {
+     "section": "SAR.georgetown~SAR.rockcut",
+     "mains": 1,
+     "utilisation": 0.804
+    },
+    {
+     "section": "UNI.union~SAR.malton",
+     "mains": 2,
+     "utilisation": 0.688
+    }
+   ],
+   "mean_section_utilisation": 0.249
+  },
+  {
+   "id": "baseline-corridor",
+   "name": "Ottawa - Smiths Falls double track (experiment)",
+   "notes": "Applies to the existing Ottawa - Brockville corridor model. No double-track implementation exists in the corridor model on claude/integration-v0.2 (the brief assumed one); this experiment changes the capacity-benchmark structure only (section track counts), not corridor geometry or the corridor interlocking.",
+   "class": "existing",
+   "model": "baseline corridor",
+   "line": "Brockville - Ottawa",
+   "scenario": "hourly",
+   "geometry": "not rebuilt (benchmark structure only)",
+   "deadlock": false,
+   "t": 23180.0,
+   "trains": 12,
+   "completed": 12,
+   "completion": 1.0,
+   "mean_delay_s": 606.5,
+   "max_delay_s": 1349.8,
+   "total_delay_h": 2.02,
+   "meet_conflicts": 13,
+   "hold_s_by_cause": {
+    "opposing traffic on a single-track section": 6800
+   },
+   "busiest_sections": [
+    {
+     "section": "BRK~L0",
+     "mains": 1,
+     "utilisation": 0.62
+    },
+    {
+     "section": "FF~OTT",
+     "mains": 1,
+     "utilisation": 0.415
+    },
+    {
+     "section": "SF~L1",
+     "mains": 1,
+     "utilisation": 0.278
+    }
+   ],
+   "mean_section_utilisation": 0.31
+  },
+  {
+   "id": "baseline-corridor",
+   "name": "Ottawa - Smiths Falls double track (experiment)",
+   "notes": "Applies to the existing Ottawa - Brockville corridor model. No double-track implementation exists in the corridor model on claude/integration-v0.2 (the brief assumed one); this experiment changes the capacity-benchmark structure only (section track counts), not corridor geometry or the corridor interlocking.",
+   "class": "existing",
+   "model": "baseline corridor",
+   "line": "Brockville - Ottawa",
+   "scenario": "every 30 min",
+   "geometry": "not rebuilt (benchmark structure only)",
+   "deadlock": false,
+   "t": 15190.0,
+   "trains": 12,
+   "completed": 12,
+   "completion": 1.0,
+   "mean_delay_s": 858.2,
+   "max_delay_s": 1679.8,
+   "total_delay_h": 2.86,
+   "meet_conflicts": 18,
+   "hold_s_by_cause": {
+    "opposing traffic on a single-track section": 9820
+   },
+   "busiest_sections": [
+    {
+     "section": "BRK~L0",
+     "mains": 1,
+     "utilisation": 0.945
+    },
+    {
+     "section": "FF~OTT",
+     "mains": 1,
+     "utilisation": 0.634
+    },
+    {
+     "section": "SF~L1",
+     "mains": 1,
+     "utilisation": 0.424
+    }
+   ],
+   "mean_section_utilisation": 0.473
+  },
+  {
+   "id": "hyp-ottawa-smiths-falls-double",
+   "name": "Ottawa - Smiths Falls double track (experiment)",
+   "notes": "Applies to the existing Ottawa - Brockville corridor model. No double-track implementation exists in the corridor model on claude/integration-v0.2 (the brief assumed one); this experiment changes the capacity-benchmark structure only (section track counts), not corridor geometry or the corridor interlocking.",
+   "class": "hypothetical",
+   "model": "Ottawa - Smiths Falls double track (experiment)",
+   "line": "Brockville - Ottawa",
+   "scenario": "hourly",
+   "geometry": "not rebuilt (benchmark structure only)",
+   "deadlock": false,
+   "t": 23040.0,
+   "trains": 12,
+   "completed": 12,
+   "completion": 1.0,
+   "mean_delay_s": 527.3,
+   "max_delay_s": 1209.8,
+   "total_delay_h": 1.76,
+   "meet_conflicts": 5,
+   "hold_s_by_cause": {
+    "opposing traffic on a single-track section": 5850
+   },
+   "busiest_sections": [
+    {
+     "section": "BRK~L0",
+     "mains": 1,
+     "utilisation": 0.623
+    },
+    {
+     "section": "FF~OTT",
+     "mains": 2,
+     "utilisation": 0.209
+    },
+    {
+     "section": "L0~SF",
+     "mains": 1,
+     "utilisation": 0.207
+    }
+   ],
+   "mean_section_utilisation": 0.225
+  },
+  {
+   "id": "hyp-ottawa-smiths-falls-double",
+   "name": "Ottawa - Smiths Falls double track (experiment)",
+   "notes": "Applies to the existing Ottawa - Brockville corridor model. No double-track implementation exists in the corridor model on claude/integration-v0.2 (the brief assumed one); this experiment changes the capacity-benchmark structure only (section track counts), not corridor geometry or the corridor interlocking.",
+   "class": "hypothetical",
+   "model": "Ottawa - Smiths Falls double track (experiment)",
+   "line": "Brockville - Ottawa",
+   "scenario": "every 30 min",
+   "geometry": "not rebuilt (benchmark structure only)",
+   "deadlock": false,
+   "t": 14220.0,
+   "trains": 12,
+   "completed": 12,
+   "completion": 1.0,
+   "mean_delay_s": 842.3,
+   "max_delay_s": 3009.8,
+   "total_delay_h": 2.81,
+   "meet_conflicts": 8,
+   "hold_s_by_cause": {
+    "opposing traffic on a single-track section": 7415,
+    "single-track zone at capacity (no place to meet)": 1825,
+    "headway": 180
+   },
+   "busiest_sections": [
+    {
+     "section": "BRK~L0",
+     "mains": 1,
+     "utilisation": 1.01
+    },
+    {
+     "section": "FF~OTT",
+     "mains": 2,
+     "utilisation": 0.338
+    },
+    {
+     "section": "L0~SF",
+     "mains": 1,
+     "utilisation": 0.335
+    }
+   ],
+   "mean_section_utilisation": 0.365
+  }
+ ]
+}
