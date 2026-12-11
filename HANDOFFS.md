@@ -231,3 +231,12 @@ Status: RESOLVED by chainage map (geo-export/1.1.0 `migration`); alignments unch
 
 Note (phase 5 integration): the geospatial entries were H-049/H-050 and collided with phase 5.2's H-049; renumbered H-051/H-052. geo-export/1.1.0 is the
 consumer contract (fallback chords are `schematic_connector`, never track geometry); 1.0.0 stays published, with the GEO-D1 numbers corrected.
+
+## H-053 integration -> railnet / corridor: GEO-D2 Brockville link and KGS.brockville frame position
+Status: OPEN
+Found while reconciling TransitOps with geo-export/1.1.0 (phase 5). The simulation plane agrees with the NRWN centreline to <= 5 m along Ottawa - Brockville
+(Smiths Falls datum, `corridor.georef.LocalPlane`). The last ~1 km before Brockville is the 1.96 km `link` edge of the rail-network export (its own lon/lat polyline), and
+it ends up to ~350 m from the NRWN centreline; the `KGS.brockville` window frame places the station point ~0.55 km south-west of the NRWN Brockville station point
+(-75.6927755, 44.5920443). Nothing was changed. Needs a decision by the railnet owner: re-derive the link and the KGS frame origin from the geo-export NRWN
+Brockville end (it is exact there), or document the frame as schematic. Impact on RailOps: positions east of Brockville are chainage-based anyway; the 3D scene and the
+geographic map agree with each other (both use the simulation plane), the offset is against the real map.
