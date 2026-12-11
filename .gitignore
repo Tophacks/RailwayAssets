@@ -18,3 +18,4 @@ viewer/dist/
 # Scratch
 experiments/**/scratch/
 .DS_Store
+references/terrain/cache/
